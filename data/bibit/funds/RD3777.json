@@ -22,7 +22,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18368,
+    "exchange_rate": 18340,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -60,11 +60,11 @@
   "asset": [
     {
       "name": "Saham syariah",
-      "percentage": 86.62
+      "percentage": 87.09
     },
     {
       "name": "Pasar uang syariah dan/ atau kas",
-      "percentage": 13.18
+      "percentage": 12.97
     }
   ],
   "investment_manager": {
@@ -141,9 +141,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-11-27",
+    "date": "2026-12-01",
     "first_date": "2020-08-19",
-    "value": 1.0792
+    "value": 1.0699
   },
   "trade": null
 }

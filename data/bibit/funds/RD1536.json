@@ -60,15 +60,15 @@
   "asset": [
     {
       "name": "Sukuk",
-      "percentage": 26.16
+      "percentage": 25.18
     },
     {
       "name": "Saham Syariah",
-      "percentage": 70.94
+      "percentage": 69.09
     },
     {
       "name": "Pasar Uang Syariah",
-      "percentage": 2.9
+      "percentage": 5.74
     }
   ],
   "holding": [
@@ -203,9 +203,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "first_date": "2010-02-11",
-    "value": 894.7864
+    "value": 899.6172
   },
   "trade": null
 }

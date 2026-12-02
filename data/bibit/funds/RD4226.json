@@ -58,12 +58,8 @@
   },
   "asset": [
     {
-      "name": "Efek Utang",
-      "percentage": 95.83
-    },
-    {
-      "name": "pasar uang",
-      "percentage": 4.17
+      "name": "Obligasi",
+      "percentage": 95.37
     }
   ],
   "investment_manager": {
@@ -141,9 +137,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "first_date": "2022-05-25",
-    "value": 1013.72
+    "value": 1013.89
   },
   "trade": null
 }

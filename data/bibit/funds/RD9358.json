@@ -21,7 +21,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18387,
+    "exchange_rate": 18340,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -58,12 +58,12 @@
   },
   "asset": [
     {
-      "name": "Pasar Uang",
-      "percentage": 2.62
+      "name": "Deposito",
+      "percentage": 0.71
     },
     {
       "name": "Obligasi",
-      "percentage": 97.38
+      "percentage": 96.23
     }
   ],
   "investment_manager": {
@@ -140,9 +140,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "first_date": "2025-05-14",
-    "value": 1.0097
+    "value": 1.0099
   },
   "trade": null
 }

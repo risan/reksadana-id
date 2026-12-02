@@ -58,12 +58,8 @@
   },
   "asset": [
     {
-      "name": "Pasar Uang",
-      "percentage": 2.48
-    },
-    {
       "name": "Obligasi",
-      "percentage": 97.52
+      "percentage": 97.1
     }
   ],
   "investment_manager": {
@@ -140,9 +136,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "first_date": "2025-09-24",
-    "value": 1015.7071
+    "value": 1015.8349
   },
   "trade": null
 }
