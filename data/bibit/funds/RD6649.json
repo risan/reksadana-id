@@ -70,20 +70,10 @@
   ],
   "holding": [
     {
-      "symbol": "AKRA",
-      "name": "AKR Corporindo Tbk.",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 4475,
-      "product_type": "Saham",
-      "serie_id": null
-    },
-    {
       "symbol": "ANTM",
       "name": "Aneka Tambang Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4396,
       "product_type": "Saham",
@@ -93,7 +83,7 @@
       "symbol": "ASII",
       "name": "Astra International Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4547,
       "product_type": "Saham",
@@ -103,7 +93,7 @@
       "symbol": "BBCA",
       "name": "Bank Central Asia Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4320,
       "product_type": "Saham",
@@ -113,7 +103,7 @@
       "symbol": "BMRI",
       "name": "Bank Mandiri (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4331,
       "product_type": "Saham",
@@ -123,7 +113,7 @@
       "symbol": "BBNI",
       "name": "Bank Negara Indonesia (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4338,
       "product_type": "Saham",
@@ -133,7 +123,7 @@
       "symbol": "BBRI",
       "name": "Bank Rakyat Indonesia (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4327,
       "product_type": "Saham",
@@ -143,7 +133,7 @@
       "symbol": "ICBP",
       "name": "Indofood CBP Sukses Makmur Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4891,
       "product_type": "Saham",
@@ -153,7 +143,7 @@
       "symbol": "INDF",
       "name": "Indofood Sukses Makmur Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4919,
       "product_type": "Saham",
@@ -163,9 +153,19 @@
       "symbol": "KLBF",
       "name": "Kalbe Farma Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4973,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
+      "symbol": "PGAS",
+      "name": "Perusahaan Gas Negara Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 5027,
       "product_type": "Saham",
       "serie_id": null
     }
@@ -192,8 +192,8 @@
   "index": true,
   "is_instant_redemption": true,
   "aum": {
-    "value": 99925795240,
-    "date": "2026-10-01"
+    "value": 110720372150,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -204,40 +204,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.13679240916454527,
+    "1y": -0.1482974287699791,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": -0.0280762988481138
+    "all": -0.03370195938522247
   },
   "cagr_adjusted": {
-    "1y": -0.13679240916454527,
+    "1y": -0.1482974287699791,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": -0.0280762988481138
+    "all": -0.03370195938522247
   },
   "simplereturn": {
-    "1d": -0.006350965431993538,
-    "1m": 0.11894019391379484,
-    "3m": -0.04021409088569805,
-    "ytd": -0.14678378625674815,
-    "1y": -0.13679240916454527,
+    "1d": -0.01424159231297184,
+    "1m": 0.1383986624558795,
+    "3m": -0.07113046817368807,
+    "ytd": -0.158934943727697,
+    "1y": -0.1482974287699791,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": -0.06752000000000002
+    "all": -0.08079999999999998
   },
   "changesvalue": {
-    "1d": -5.960000000000036,
-    "1m": 99.12,
-    "3m": -39.069999999999936,
-    "ytd": -160.42000000000007,
-    "1y": -147.76999999999998,
+    "1d": -13.279999999999973,
+    "1m": 111.75,
+    "3m": -70.38999999999999,
+    "ytd": -173.70000000000005,
+    "1y": -160.04999999999995,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": -67.51999999999998
+    "all": -80.79999999999995
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -248,20 +248,20 @@
     "all": -0.3431500355534486
   },
   "maxdrawdown_adjusted": {
-    "1y": -0.3162592742717163,
-    "3y": -0.3431500355534487,
-    "5y": -0.3431500355534487,
-    "10y": -0.3431500355534487,
-    "all": -0.3431500355534487
+    "1y": -0.3162592742717162,
+    "3y": -0.3431500355534486,
+    "5y": -0.3431500355534486,
+    "10y": -0.3431500355534486,
+    "all": -0.3431500355534486
   },
   "instant_redemption": {
     "type": 2,
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "first_date": "2024-06-19",
-    "value": 932.48
+    "value": 919.2
   },
   "trade": null
 }

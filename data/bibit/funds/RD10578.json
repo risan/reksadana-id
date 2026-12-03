@@ -18,7 +18,6 @@
   },
   "released_date": "2026-05-22",
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -64,42 +63,42 @@
       "percentage": 23.5
     },
     {
-      "name": "Pasar Uang dan/atau Deposito",
-      "percentage": 35.97
-    },
-    {
       "name": "Obligasi Negara",
       "percentage": 40.53
+    },
+    {
+      "name": "Pasar Uang dan/atau Deposito",
+      "percentage": 35.97
     }
   ],
   "holding": [
     {
-      "symbol": "AKRA",
-      "name": "AKR Corporindo Tbk.",
+      "symbol": "BBCA",
+      "name": "Bank Central Asia Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
-      "company_id": 4475,
+      "company_id": 4320,
       "product_type": "Saham",
       "serie_id": null
     },
     {
-      "symbol": "ASII",
-      "name": "Astra International Tbk.",
+      "symbol": "BMRI",
+      "name": "Bank Mandiri (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
-      "company_id": 4547,
+      "company_id": 4331,
       "product_type": "Saham",
       "serie_id": null
     },
     {
-      "symbol": "CMRY",
-      "name": "Cisarua Mountain Dairy Tbk.",
+      "symbol": "BBRI",
+      "name": "Bank Rakyat Indonesia (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
-      "company_id": 4898,
+      "company_id": 4327,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -107,7 +106,7 @@
       "symbol": "",
       "name": "DEPOSITO PT BANK ALADIN SYARIAH Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -117,7 +116,7 @@
       "symbol": "",
       "name": "DEPOSITO PT BANK CAPITAL INDONESIA Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -127,7 +126,17 @@
       "symbol": "",
       "name": "DEPOSITO PT BANK JABAR BANTEN SYARIAH",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "DEPOSITO PT BANK MEGA TBK",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -137,7 +146,7 @@
       "symbol": "FR0108",
       "name": "Obligasi FR",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 9548,
       "product_type": "FR",
@@ -147,7 +156,7 @@
       "symbol": "FR0109",
       "name": "Obligasi FR",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 9551,
       "product_type": "FR",
@@ -157,20 +166,10 @@
       "symbol": "FR0110",
       "name": "Obligasi FR",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 10929,
       "product_type": "FR",
-      "serie_id": null
-    },
-    {
-      "symbol": "TOTL",
-      "name": "Total Bangun Persada Tbk.",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 5020,
-      "product_type": "Saham",
       "serie_id": null
     }
   ],
@@ -196,8 +195,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 19860172316.84,
-    "date": "2026-10-01"
+    "value": 19815730386.83,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -208,40 +207,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.06302747427302557,
+    "1y": -0.06759418830767927,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": -0.06302747427302557
+    "all": -0.06759418830767927
   },
   "cagr_adjusted": {
-    "1y": -0.06302747427302557,
+    "1y": -0.06759418830767927,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": -0.06302747427302557
+    "all": -0.06759418830767927
   },
   "simplereturn": {
-    "1d": -0.0026122330979225783,
-    "1m": 0.002667580079300791,
-    "3m": -0.08222965397989623,
+    "1d": -0.0027847079162310884,
+    "1m": 0.006909239147477209,
+    "3m": -0.09383378016085786,
     "ytd": null,
-    "1y": -0.034009999999999985,
+    "1y": -0.036700000000000066,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": -0.034009999999999985
+    "all": -0.036700000000000066
   },
   "changesvalue": {
-    "1d": -2.5299999999999727,
-    "1m": 2.57000000000005,
-    "3m": -86.54999999999995,
+    "1d": -2.6900000000000546,
+    "1m": 6.6099999999999,
+    "3m": -99.75,
     "ytd": null,
-    "1y": -34.00999999999999,
+    "1y": -36.700000000000045,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": -34.00999999999999
+    "all": -36.700000000000045
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -252,16 +251,16 @@
     "all": -0.10722384494069548
   },
   "maxdrawdown_adjusted": {
-    "1y": -0.1072238449406956,
-    "3y": -0.1072238449406956,
-    "5y": -0.1072238449406956,
-    "10y": -0.1072238449406956,
-    "all": -0.1072238449406956
+    "1y": -0.10722384494069548,
+    "3y": -0.10722384494069548,
+    "5y": -0.10722384494069548,
+    "10y": -0.10722384494069548,
+    "all": -0.10722384494069548
   },
   "nav": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "first_date": "2026-05-22",
-    "value": 965.99
+    "value": 963.3
   },
   "trade": null
 }

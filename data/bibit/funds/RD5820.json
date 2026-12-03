@@ -60,7 +60,7 @@
   "asset": [
     {
       "name": "Time deposit",
-      "percentage": 1
+      "percentage": 4
     },
     {
       "name": "Govt. Bond",
@@ -72,7 +72,7 @@
     },
     {
       "name": "Cash",
-      "percentage": 3
+      "percentage": 1
     }
   ],
   "investment_manager": {
@@ -149,9 +149,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-01",
+    "date": "2026-12-02",
     "first_date": "2023-02-03",
-    "value": 1207.1699
+    "value": 1206.8218
   },
   "trade": null
 }

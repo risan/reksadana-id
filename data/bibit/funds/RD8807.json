@@ -60,24 +60,24 @@
   },
   "asset": [
     {
+      "name": "Obligasi Negara",
+      "percentage": 82.33
+    },
+    {
       "name": "Obligasi Korporasi",
-      "percentage": 14.65
+      "percentage": 14.68
     },
     {
       "name": "Pasar Uang dan/atau Deposito",
       "percentage": 3.02
-    },
-    {
-      "name": "Obligasi Negara",
-      "percentage": 82.23
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "DEPOSITO PT BANK JABAR BANTEN SYARIAH",
+      "name": "OBL BKLJT I ENERGI MEGA PERSADA THP V THN 2026 SERI B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -85,9 +85,9 @@
     },
     {
       "symbol": "",
-      "name": "OBL BKLJT I ENERGI MEGA PERSADA THP V THN 2026 SERI B",
+      "name": "OBL I MARUWAI COAL THN 2026 SERI B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -97,7 +97,7 @@
       "symbol": "",
       "name": "OBL NEGARA REPUBLIK INDONESIA SERI FR0073",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -107,7 +107,17 @@
       "symbol": "",
       "name": "OBL NEGARA REPUBLIK INDONESIA SERI FR0079",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "OBL NEGARA REPUBLIK INDONESIA SERI FR0098",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -117,7 +127,7 @@
       "symbol": "FR0102",
       "name": "Obligasi FR",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 6374,
       "product_type": "FR",
@@ -127,7 +137,7 @@
       "symbol": "FR0103",
       "name": "Obligasi FR",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 8710,
       "product_type": "FR",
@@ -137,19 +147,9 @@
       "symbol": "FR0106",
       "name": "Obligasi FR",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 9238,
-      "product_type": "FR",
-      "serie_id": null
-    },
-    {
-      "symbol": "FR0107",
-      "name": "Obligasi FR",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 9239,
       "product_type": "FR",
       "serie_id": null
     },
@@ -157,7 +157,7 @@
       "symbol": "FR0111",
       "name": "Obligasi FR",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 10996,
       "product_type": "FR",
@@ -167,7 +167,7 @@
       "symbol": "FR0112",
       "name": "Obligasi FR",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 11070,
       "product_type": "FR",
@@ -196,52 +196,52 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 126177024642.23,
-    "date": "2026-10-01"
+    "value": 121570063476.55,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
     "percentage": 0.0059
   },
   "avg_yield": {
-    "date": "2026-10-30",
-    "percentage": 0.072
+    "date": "2026-11-30",
+    "percentage": 0.073
   },
   "cagr": {
-    "1y": -0.0353649221934903,
+    "1y": -0.03779904306220094,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.021977708847470856
+    "all": 0.020816686114179417
   },
   "cagr_adjusted": {
-    "1y": -0.0353649221934903,
+    "1y": -0.03779904306220094,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.021977708847470856
+    "all": 0.020816686114179417
   },
   "simplereturn": {
-    "1d": -0.0013528190080598357,
-    "1m": 0.0030908795131148192,
-    "3m": -0.020446305087279848,
-    "ytd": -0.04424811036042198,
-    "1y": -0.0353649221934903,
+    "1d": -0.0024040296115392934,
+    "1m": -0.00026768642447416724,
+    "3m": -0.025859820397212796,
+    "ytd": -0.04654576620440021,
+    "1y": -0.03779904306220094,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.04824000000000006
+    "all": 0.04571999999999998
   },
   "changesvalue": {
-    "1d": -1.4200000000000728,
-    "1m": 3.230000000000018,
-    "3m": -21.87999999999988,
-    "ytd": -48.52999999999997,
-    "1y": -38.430000000000064,
+    "1d": -2.519999999999982,
+    "1m": -0.2799999999999727,
+    "3m": -27.75999999999999,
+    "ytd": -51.049999999999955,
+    "1y": -41.07999999999993,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 48.24000000000001
+    "all": 45.72000000000003
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -252,16 +252,16 @@
     "all": -0.0613519270330789
   },
   "maxdrawdown_adjusted": {
-    "1y": -0.0613519270330791,
-    "3y": -0.0613519270330791,
-    "5y": -0.0613519270330791,
-    "10y": -0.0613519270330791,
-    "all": -0.0613519270330791
+    "1y": -0.0613519270330789,
+    "3y": -0.0613519270330789,
+    "5y": -0.0613519270330789,
+    "10y": -0.0613519270330789,
+    "all": -0.0613519270330789
   },
   "nav": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "first_date": "2024-10-02",
-    "value": 1048.24
+    "value": 1045.72
   },
   "trade": null
 }

@@ -23,7 +23,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18340,
+    "exchange_rate": 18347,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -74,7 +74,7 @@
       "symbol": "",
       "name": "DEPOSITO PT Bank Allo Indonesia Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -84,7 +84,7 @@
       "symbol": "",
       "name": "DEPOSITO PT BANK CAPITAL INDONESIA Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -94,7 +94,7 @@
       "symbol": "",
       "name": "DEPOSITO PT Bank China Construction Bank Indonesia Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -102,9 +102,9 @@
     },
     {
       "symbol": "",
-      "name": "DEPOSITO PT BANK JAGO Tbk",
+      "name": "DEPOSITO PT BANK JAGO TBK",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -114,7 +114,7 @@
       "symbol": "",
       "name": "DEPOSITO PT BANK MANDIRI (PERSERO) Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -122,9 +122,9 @@
     },
     {
       "symbol": "",
-      "name": "DEPOSITO PT BANK MEGA Tbk",
+      "name": "DEPOSITO PT BANK MEGA TBK",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -134,7 +134,7 @@
       "symbol": "",
       "name": "DEPOSITO PT BANK NEGARA INDONESIA (PERSERO) Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -144,7 +144,7 @@
       "symbol": "",
       "name": "DEPOSITO PT Bank Rakyat Indonesia (Persero) Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -154,7 +154,7 @@
       "symbol": "",
       "name": "DEPOSITO PT BANK TABUNGAN NEGARA (PERSERO)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -164,7 +164,7 @@
       "symbol": "",
       "name": "OBL INDON 4.35 01/08/27 REGS",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -195,52 +195,52 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 1777225.44,
-    "date": "2026-10-01"
+    "value": 1817842.58,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
     "percentage": 0
   },
   "avg_yield": {
-    "date": "2026-10-30",
+    "date": "2026-11-30",
     "percentage": 0.04
   },
   "cagr": {
-    "1y": 0.023734865604704503,
+    "1y": 0.023791827654283892,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.023734865604704503
+    "all": 0.023791827654283892
   },
   "cagr_adjusted": {
-    "1y": 0.023734865604704503,
+    "1y": 0.023791827654283892,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.023734865604704503
+    "all": 0.023791827654283892
   },
   "simplereturn": {
-    "1d": 0.0000985804416404612,
-    "1m": 0.0023713071830846477,
-    "3m": 0.006548268677448066,
+    "1d": 0.0000985707244947065,
+    "1m": 0.002371072910491989,
+    "3m": 0.006547619047619024,
     "ytd": null,
-    "1y": 0.014499999999999957,
+    "1y": 0.014599999999999946,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.014499999999999957
+    "all": 0.014599999999999946
   },
   "changesvalue": {
     "1d": 0.00009999999999998899,
     "1m": 0.0023999999999999577,
     "3m": 0.006599999999999939,
     "ytd": null,
-    "1y": 0.014499999999999957,
+    "1y": 0.014599999999999946,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.014499999999999957
+    "all": 0.014599999999999946
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -251,16 +251,16 @@
     "all": -0.00029999999999996696
   },
   "maxdrawdown_adjusted": {
-    "1y": -0.0003,
-    "3y": -0.0003,
-    "5y": -0.0003,
-    "10y": -0.0003,
-    "all": -0.0003
+    "1y": -0.00029999999999996696,
+    "3y": -0.00029999999999996696,
+    "5y": -0.00029999999999996696,
+    "10y": -0.00029999999999996696,
+    "all": -0.00029999999999996696
   },
   "nav": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "first_date": "2026-04-22",
-    "value": 1.0145
+    "value": 1.0146
   },
   "trade": null
 }
