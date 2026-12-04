@@ -19,6 +19,7 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,11 +62,11 @@
   "asset": [
     {
       "name": "Pasar Uang",
-      "percentage": 6.28
+      "percentage": 6.69
     },
     {
       "name": "Pendapatan Tetap",
-      "percentage": 93.72
+      "percentage": 93.31
     }
   ],
   "holding": [
@@ -190,9 +191,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "first_date": "2019-02-20",
-    "value": 1467.4
+    "value": 1462.45
   },
   "trade": null
 }

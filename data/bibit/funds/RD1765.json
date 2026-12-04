@@ -19,6 +19,7 @@
   },
   "released_date": "2008-05-26",
   "is_top_product": 1,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -212,7 +213,7 @@
     "3y": -0.0533435043869821,
     "5y": -0.004925299302353525,
     "10y": 0.020480253923762515,
-    "all": 0.07217087424818036
+    "all": 0.07215983000244108
   },
   "cagr_adjusted": {
     "1y": -0.24687846293908522,
@@ -259,7 +260,8 @@
     "all": -0.7641316877962241
   },
   "instant_redemption": {
-    "type": 2
+    "type": 2,
+    "quota_limit": null
   },
   "nav": {
     "date": "2026-12-03",

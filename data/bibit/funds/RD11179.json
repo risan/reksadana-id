@@ -58,7 +58,16 @@
       "currency": "IDR"
     }
   },
-  "asset": [],
+  "asset": [
+    {
+      "name": "Sukuk",
+      "percentage": 75.1
+    },
+    {
+      "name": "Pasar Uang Syariah",
+      "percentage": 24.9
+    }
+  ],
   "investment_manager": {
     "name": "Danapathi Asset Management, PT"
   },
@@ -133,9 +142,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "first_date": "2026-11-12",
-    "value": 1002.4319
+    "value": 1002.5886
   },
   "trade": null
 }

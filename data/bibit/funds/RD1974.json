@@ -19,6 +19,7 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,15 +62,15 @@
   "asset": [
     {
       "name": "Obligasi < 1tahun",
-      "percentage": 73.66
+      "percentage": 68.71
     },
     {
       "name": "Deposito",
-      "percentage": 25.63
+      "percentage": 31.22
     },
     {
       "name": "Kas",
-      "percentage": 3.47
+      "percentage": 0.33
     }
   ],
   "holding": [
@@ -204,9 +205,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "first_date": "2018-01-26",
-    "value": 1583.2798
+    "value": 1583.5583
   },
   "trade": null
 }

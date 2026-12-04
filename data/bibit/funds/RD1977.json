@@ -19,6 +19,7 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,11 +62,11 @@
   "asset": [
     {
       "name": "Sukuk",
-      "percentage": 96.39
+      "percentage": 92.14
     },
     {
       "name": "Pasar Uang Syariah",
-      "percentage": 3.61
+      "percentage": 7.86
     }
   ],
   "investment_manager": {
@@ -148,9 +149,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "first_date": "2018-01-26",
-    "value": 2063.702
+    "value": 2060.459
   },
   "trade": null
 }

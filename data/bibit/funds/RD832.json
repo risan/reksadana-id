@@ -19,7 +19,6 @@
   },
   "released_date": "2018-01-09",
   "is_top_product": 1,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -205,15 +204,15 @@
     "percentage": 0.0068
   },
   "avg_yield": {
-    "date": "2026-10-30",
-    "percentage": 0.0713
+    "date": "2026-11-30",
+    "percentage": 0.0735
   },
   "cagr": {
     "1y": 0.046449019218745224,
     "3y": 0.050367369333355505,
     "5y": 0.047006454775084805,
     "10y": null,
-    "all": 0.047411161056446716
+    "all": 0.04739623263432402
   },
   "cagr_adjusted": {
     "1y": 0.046449019218745224,
@@ -269,7 +268,7 @@
     "value": 1510.2955
   },
   "trade": {
-    "total_trades": 18581,
+    "total_trades": 14213,
     "period": "1d"
   }
 }

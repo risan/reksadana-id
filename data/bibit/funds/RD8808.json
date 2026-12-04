@@ -19,6 +19,7 @@
   },
   "released_date": "2024-10-02",
   "is_top_product": 0,
+  "is_featured_product": 1,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -212,7 +213,7 @@
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.04543740321626677
+    "all": 0.04537882428608708
   },
   "cagr_adjusted": {
     "1y": 0.04402813856918031,
@@ -259,7 +260,8 @@
     "all": -0.0005695505219323049
   },
   "instant_redemption": {
-    "type": 2
+    "type": 2,
+    "quota_limit": null
   },
   "nav": {
     "date": "2026-12-03",
