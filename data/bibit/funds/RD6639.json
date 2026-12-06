@@ -19,6 +19,7 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -212,7 +213,7 @@
     "3y": 0.02589784280701357,
     "5y": 0.010678592604529413,
     "10y": 0.022913022203583155,
-    "all": 0.017989974719657464
+    "all": 0.017985157631114745
   },
   "cagr_adjusted": {
     "1y": -0.01427091506006195,
