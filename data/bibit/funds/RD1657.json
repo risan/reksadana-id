@@ -19,7 +19,6 @@
   },
   "released_date": "2014-10-20",
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -217,7 +216,7 @@
     "3y": 0.049668951730954536,
     "5y": 0.04531233774313281,
     "10y": 0.05542277116247063,
-    "all": 0.05872414955641814
+    "all": 0.05871051180725906
   },
   "cagr_adjusted": {
     "1y": 0.04077306603920272,
@@ -273,7 +272,7 @@
     "value": 2008.13
   },
   "trade": {
-    "total_trades": 4243,
+    "total_trades": 3235,
     "period": "1d"
   }
 }
