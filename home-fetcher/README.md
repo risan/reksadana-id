@@ -36,4 +36,4 @@ Run it from the repository root, because paths are relative:
 ```
 
 `scripts/home-fetch.sh` wraps it with `git pull`, commit, and push; the GitHub run links the pushed data.
-Kontan uses 4 workers with 50 ms pacing; OJK keeps its 3 s pause. Peak RSS is around 9 MB.
+Kontan uses 3 workers with 100 ms pacing (4/50 hit Kontan's 403 rate limit on the 1-core box); OJK keeps its 3 s pause. Peak RSS is around 9 MB.

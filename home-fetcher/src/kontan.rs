@@ -15,8 +15,10 @@ const BASE_URL: &str = "https://pusatdata.kontan.co.id";
 const DATA_DIR: &str = "data/kontan";
 const BIBIT_FUNDS_FILE: &str = "data/bibit/funds.csv";
 const ALIASES_FILE: &str = "scrapers/fund-aliases.json";
-const CONCURRENCY: usize = 4;
-const REQUEST_DELAY_MS: u64 = 50;
+// Kontan starts returning 403 above roughly 20 requests/second; 4 workers at 50 ms hit that
+// on the 1-core container (30 req/s). 3 workers at 100 ms stays near 16 req/s and still beats 2/100.
+const CONCURRENCY: usize = 3;
+const REQUEST_DELAY_MS: u64 = 100;
 const REQUEST_TIMEOUT_MS: u64 = 30_000;
 const FUND_HEADER: [&str; 7] = [
     "kontan_id",
