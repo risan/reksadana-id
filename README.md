@@ -279,7 +279,7 @@ You can also start the workflow by hand from the Actions tab. The `sources` inpu
 
 | Task | When | How |
 |---|---|---|
-| Refresh Kontan | From home, at least every few months, because Kontan serves only the last 12 months | `scripts/home-refresh.sh` runs Kontan and OJK, relinks, checks, and pushes one data commit; cron it monthly on the 20th, after OJK publishes the month, e.g. `17 3 20 * * cd /path/to/reksadana-id && scripts/home-refresh.sh >> "$HOME/reksadana-home.log" 2>&1`. By hand: `npm run scrape:kontan`, then `npm run link`, commit `data/`, push. After a long gap, or to find funds past a gap in the IDs, use `npm run scrape:kontan:full` (about 30 minutes) first. |
+| Refresh Kontan | From home, at least every few months, because Kontan serves only the last 12 months | `scripts/home-fetch.sh` runs the small Rust fetcher (`home-fetcher/`, Kontan and OJK only) and pushes the raw data; the next GitHub run links it, so no Node runs on the home box. Cron it monthly on the 20th, after OJK publishes the month, e.g. `17 3 20 * * cd /path/to/reksadana-id && scripts/home-fetch.sh >> "$HOME/reksadana-home.log" 2>&1`. For a full local refresh with the linker, use `scripts/home-refresh.sh`. After a long gap, or to find funds past a gap in the IDs, use `npm run scrape:kontan:full` (about 30 minutes) first. |
 | Load Bareksa's daily NAV from launch | For a fund that CI started with only a year, or to fill a gap longer than a year (CI asks for at most the last year) | `npm run sync:bareksa-nav` with a browser logged in to Bareksa, see [Bareksa daily NAV](#bareksa-daily-nav) |
 | Anything else that failed | When the job summary shows a failed source | Run the same `npm run scrape:<source>` locally, then `npm run link`, commit `data/`, push. |
 
