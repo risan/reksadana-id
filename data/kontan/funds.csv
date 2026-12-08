@@ -69,7 +69,7 @@ kontan_id,name,manager,category,nav_date,nav,bibit_symbol
 274,Proteksi Equator Dana Traana,PT. Equator Investments,TERPROTEKSI,2026-12-07,625.97,
 280,EMCO Growth Fund,PT. Emco Asset Management,SAHAM,2026-12-07,76.06,RD637
 281,Makinta Mantap,PT. Emco Asset Management,SAHAM,2026-12-07,338.07,
-290,Mandiri Investa Aktif,PT. Mandiri Manajemen Investasi,CAMPURAN,2026-02-03,4265.16,RD10287
+290,Mandiri Investa Aktif,PT. Mandiri Manajemen Investasi,CAMPURAN,2026-02-03,4265.16,
 291,Mandiri Investa Syariah Berimbang,PT. Mandiri Manajemen Investasi,CAMPURAN,2026-03-31,4497.96,
 293,Mandiri Investa Dana Obligasi Seri II Kelas A,PT. Mandiri Manajemen Investasi,PENDAPATAN TETAP,2026-12-07,1638.17,RD857
 294,Mandiri Investa Dana Syariah Kelas A,PT. Mandiri Manajemen Investasi,PENDAPATAN TETAP,2026-12-07,4667.46,RD860
@@ -152,7 +152,7 @@ kontan_id,name,manager,category,nav_date,nav,bibit_symbol
 519,TRIM Kombinasi 2,PT. Trimegah Asset Management,CAMPURAN,2026-12-07,2258.67,RD1767
 520,TRIM Syariah Berimbang,PT. Trimegah Asset Management,CAMPURAN,2026-12-07,2813.17,RD1365
 521,TRIM Syariah Saham,PT. Trimegah Asset Management,SAHAM,2026-08-31,1715.98,
-529,HENAN ULTIMA EKUITAS KELAS A,PT. Henan Putihrai Asset Management,SAHAM,2026-12-07,2087.33,
+529,HENAN ULTIMA EKUITAS KELAS A,PT. Henan Putihrai Asset Management,SAHAM,2026-12-07,2087.33,RD3161
 531,Bahana B Optima Protected Fund 36,PT. Bahana TCW Investment Management,TERPROTEKSI,2026-12-07,1000,
 541,Danareksa Indeks Syariah,PT BRI MANAJEMEN INVESTASI,INDEKS,2026-12-07,1455.94,
 544,Schroder Regular Income Plan VII,PT. Schroder Investment Management Indonesia,TERPROTEKSI,2026-12-07,1162.93,
@@ -252,7 +252,7 @@ kontan_id,name,manager,category,nav_date,nav,bibit_symbol
 1017,Insight Terproteksi 2,PT. Insight Investments Management,TERPROTEKSI,2025-11-07,1016.25,RD753
 1032,BNIAM Dana Lancar Syariah,PT. BNI Asset Management,PASAR UANG,2026-12-07,1923.89,
 1055,Aberdeen Dana Pendapatan Riil,PT. Aberdeen Asset Management,PENDAPATAN TETAP,2026-12-07,1232.46,RD1349
-1062,SUCORINVEST Sharia Equity Fund,PT. Sucorinvest Asset Management,SAHAM,2026-10-12,1743.65,RD1668
+1062,SUCORINVEST Sharia Equity Fund,PT. Sucorinvest Asset Management,SAHAM,2026-10-12,1743.65,
 1067,Reliance Dana Terencana,PT. Reliance Manajer Investasi,PENDAPATAN TETAP,2026-12-07,1922.2,RD1474
 1068,MANULIFE USD FIXED INCOME KELAS A,PT. Manulife Aset Manajemen Indonesia,PENDAPATAN TETAP,2026-12-07,1.24,RD1003
 1069,Mega Asset Mantap Plus,PT. Mega Capital Investama,PENDAPATAN TETAP,2026-12-07,1854.05,
@@ -274,7 +274,7 @@ kontan_id,name,manager,category,nav_date,nav,bibit_symbol
 1125,Semesta Dana Saham,PT. Semesta Aset Manajemen,SAHAM,2026-12-07,1209.38,RD1568
 1126,Pacific Equity Growth Fund,PT. Pacific Capital Investment,SAHAM,2026-12-07,734.23,RD1170
 1127,Batavia Dana Obligasi Cemerlang,PT. Batavia Prosperindo Aset Manajemen,PENDAPATAN TETAP,2026-12-07,1414.06,RD208
-1131,Treasure Fund Super Maxxi,PT. Treasure Fund Investama,SAHAM,2026-11-18,138.31,
+1131,Treasure Fund Super Maxxi,PT. Treasure Fund Investama,SAHAM,2026-11-18,138.31,RD1753
 1135,I AM BUMN Balanced Plus Fund,PT. Indoasia Aset Manajemen,CAMPURAN,2026-12-07,1068.68,RD703
 1136,I AM Equity Fund,PT. Indoasia Aset Manajemen,SAHAM,2026-12-07,636.47,RD704
 1140,BNI - AM Dana Saham Inspiring Equity Fund,PT. BNI Asset Management,SAHAM,2026-12-07,722.49,RD334
@@ -757,7 +757,7 @@ kontan_id,name,manager,category,nav_date,nav,bibit_symbol
 15866,BNI AM PROTEKSI REDWOOD RESTRUKTURISASI,PT. BNI Asset Management,TERPROTEKSI,2026-12-07,115.38,
 15868,PRINCIPAL BUKAREKSA PASAR UANG,PT.Principal Asset Management,PASAR UANG,2026-01-14,1324.43,RD478
 15870,EASTSPRING INVESTMENTS IDR HIGH GRADE KELAS B,PT. Eastspring Investments Indonesia,PENDAPATAN TETAP,2026-12-07,1028.2,RD3410
-15873,Sucorinvest Maxi Fund,PT. Sucorinvest Asset Management,SAHAM,2026-10-12,2567.75,RD1656
+15873,Sucorinvest Maxi Fund,PT. Sucorinvest Asset Management,SAHAM,2026-10-12,2567.75,
 15874,BNI AM PROTEKSI EBONY RESTRUKTURISASI,PT. BNI Asset Management,TERPROTEKSI,2026-12-07,118.17,
 15875,TRIMEGAH TERPROTEKSI FUTURA XVI RESTRUKTURISASI,PT. Trimegah Asset Management,TERPROTEKSI,2026-12-07,189.43,
 15883,BRI PROTEKSI SOSIAL 1,PT. Danareksa Investment Management,TERPROTEKSI,2026-12-07,1065.48,
@@ -877,7 +877,7 @@ kontan_id,name,manager,category,nav_date,nav,bibit_symbol
 16211,EASTSPRING SYARIAH FIXED INCOME USD KELAS A,PT. Eastspring Investments Indonesia,PENDAPATAN TETAP,2026-12-07,0.9332,RD3937
 16213,STAR SHARIA MONEY MARKET,PT. Surya Timur Alam Raya,PASAR UANG,2026-12-07,1288.26,RD3938
 16215,BAHANA PROTECTED FUND 216,PT. Bahana TCW Investment Management,TERPROTEKSI,2025-11-12,997.31,RD3939
-16217,SUCORINVEST STABLE FUND,PT. Sucorinvest Asset Management,PENDAPATAN TETAP,2026-12-07,1453.01,RD3561
+16217,SUCORINVEST STABLE FUND,PT. Sucorinvest Asset Management,PENDAPATAN TETAP,2026-12-07,1453.01,
 16218,BAHANA PROTECTED FUND 210,PT. Bahana TCW Investment Management,TERPROTEKSI,2026-05-06,607.6,RD3943
 16219,BMI INDO OBLIGASI MANTAP,PT. Berdikari Manajemen Investasi,PENDAPATAN TETAP,2026-12-07,1271.48,RD3946
 16221,BMI INDO SAHAM ANDALAN,PT. Berdikari Manajemen Investasi,SAHAM,2026-12-07,1040.19,RD3948
@@ -1050,7 +1050,7 @@ kontan_id,name,manager,category,nav_date,nav,bibit_symbol
 16507,TRIMEGAH TERPROTEKSI DANA BERKALA 11,PT. Trimegah Asset Management,TERPROTEKSI,2026-12-07,1021.28,RD5800
 16508,EASTSPRING SYARIAH  BERKAH PROTEKSI 1,PT. Eastspring Investments Indonesia,TERPROTEKSI,2026-12-07,1071.52,RD5798
 16509,BATAVIA PROTEKSI MAXIMA 50,PT. Batavia Prosperindo Aset Manajemen,TERPROTEKSI,2026-12-07,1028.85,RD5797
-16510,LIF BOND PLUS,PT. Corpus Kapital Manajemen,PENDAPATAN TETAP,2026-12-07,2217.2,
+16510,LIF BOND PLUS,PT. Corpus Kapital Manajemen,PENDAPATAN TETAP,2026-12-07,2217.2,RD535
 16511,Batavia Saham Cemerlang,PT. Batavia Prosperindo Aset Manajemen,SAHAM,2026-12-07,931.22,
 16512,TRIMEGAH SAHAM NUSANTARA,PT. Trimegah Asset Management,SAHAM,2026-12-07,900.98,
 16513,Panin 26,PT. Panin Asset Management,TERPROTEKSI,2026-12-07,1014.46,RD4213
@@ -1414,7 +1414,7 @@ kontan_id,name,manager,category,nav_date,nav,bibit_symbol
 16926,MEGA ASSET TERPROTEKSI 29,PT. Mega Asset Management,TERPROTEKSI,2026-12-07,1029.05,RD9222
 16927,PREMIER ETF IDX PEFINDO PRIME BANK,PT. Indo Premier Investment Management,ETF,2026-12-07,165.55,RD9217
 16928,BAHANA ETF PEFINDO I GRADE,PT. Bahana TCW Investment Management,ETF,2026-12-07,415.33,RD9236
-16929,CAPITAL OPTIMAL PROTECTED FUND 12,PT. Capital Asset Management,TERPROTEKSI,2026-12-07,1006.23,
+16929,CAPITAL OPTIMAL PROTECTED FUND 12,PT. Capital Asset Management,TERPROTEKSI,2026-12-07,1006.23,RD9210
 16930,SBSN ANARGYA SUPEROPTIMA,PT ANARGYA ASSET MANAGEMENT,PENDAPATAN TETAP,2026-12-07,978.4,
 16931,MAYBANK FINANCIAL INFOBANK15 INDEX FUND KELAS C,PT. Maybank Asset Management,INDEKS,2026-12-07,674.25,RD9255
 16932,INSIGHT TERPROTEKSI SYARIAH X,PT. Insight Investments Management,TERPROTEKSI,2026-12-07,1014.9,RD9234
@@ -1470,7 +1470,7 @@ kontan_id,name,manager,category,nav_date,nav,bibit_symbol
 16986,PANIN 40,PT. Panin Asset Management,TERPROTEKSI,2026-12-07,1025.58,RD9516
 16987,PANIN 41,PT. Panin Asset Management,TERPROTEKSI,2026-12-07,1018.42,RD9013
 16988,ALLIANZ INDO ASIA EQUITY FUND KELAS B1,PT Allianz Global Investors Asset Management Indonesia,SAHAM,2026-12-07,970.21,RD9523
-16989,INDO ARTHABUANA GOLDEN COMPASS,PT. Indo Premier Investment Management,CAMPURAN,2026-12-07,607.58,
+16989,INDO ARTHABUANA GOLDEN COMPASS,PT. Indo Premier Investment Management,CAMPURAN,2026-12-07,607.58,RD9525
 16990,EASTSPRING SYARIAH BERKAH PROTEKSI 4,PT. Eastspring Investments Indonesia,TERPROTEKSI,2026-12-07,1017.47,
 16991,BNI AM PROTEKSI LILY,PT. BNI Asset Management,TERPROTEKSI,2026-12-07,1020.79,RD9527
 16992,TRIMEGAH TERPROTEKSI OPTIMA 6,PT. Trimegah Asset Management,TERPROTEKSI,2026-12-07,1023.01,RD9528
