@@ -44,15 +44,18 @@ pub struct Http {
 
 impl Http {
     pub fn new(timeout_ms: u64, delay_ms: u64) -> Self {
+        // ureq 3 is built without a default TLS provider; install ring once for both sources.
+        // Ring lacks post-quantum algorithms; these are public HTML endpoints, and ring keeps the binary ~3 MB.
+        #[allow(deprecated)]
+        let _ = rustls::crypto::ring::default_provider().install_default();
         let timeout = Duration::from_millis(timeout_ms);
-        let agent = ureq::AgentBuilder::new()
-            .timeout_connect(timeout)
-            .timeout_read(timeout)
-            .timeout_write(timeout)
+        let config = ureq::Agent::config_builder()
+            .timeout_global(Some(timeout))
+            .timeout_connect(Some(timeout))
+            .timeout_recv_body(Some(timeout))
             .user_agent("Mozilla/5.0 (X11; Linux x86_64) reksadana-id-scraper")
-            .max_idle_connections(8)
-            .max_idle_connections_per_host(8)
             .build();
+        let agent = ureq::Agent::new_with_config(config);
 
         Self {
             agent,
@@ -70,11 +73,12 @@ impl Http {
             match self
                 .agent
                 .get(url)
-                .set("Accept", "text/html")
+                .header("Accept", "text/html")
                 .call()
             {
-                Ok(response) => response
-                    .into_string()
+                Ok(mut response) => response
+                    .body_mut()
+                    .read_to_string()
                     .map_err(|error| HttpError {
                         status: None,
                         message: format!("GET {url} failed: {error}"),
@@ -94,11 +98,12 @@ impl Http {
             match self
                 .agent
                 .post(url)
-                .set("Accept", "text/html,*/*")
-                .send_form(&form)
+                .header("Accept", "text/html,*/*")
+                .send_form(form.iter().copied())
             {
-                Ok(response) => response
-                    .into_string()
+                Ok(mut response) => response
+                    .body_mut()
+                    .read_to_string()
                     .map_err(|error| HttpError {
                         status: None,
                         message: format!("POST {url} failed: {error}"),
@@ -140,13 +145,13 @@ impl Http {
 
 fn to_http_error(url: &str, error: ureq::Error) -> HttpError {
     match error {
-        ureq::Error::Status(status, response) => HttpError {
+        ureq::Error::StatusCode(status) => HttpError {
             status: Some(status),
-            message: format!("GET {url} failed with {status}: {}", response.status_text()),
+            message: format!("GET {url} failed with {status}"),
         },
-        ureq::Error::Transport(transport) => HttpError {
+        other => HttpError {
             status: None,
-            message: format!("GET {url} failed: {transport}"),
+            message: format!("GET {url} failed: {other}"),
         },
     }
 }
@@ -490,11 +495,20 @@ pub fn read_aliases(path: &str) -> Result<Map<String, Value>, String> {
 
 pub fn sort_by_name(rows: &mut [Vec<String>]) {
     rows.sort_by(|left, right| {
-        left.get(2)
-            .cmp(&right.get(2))
-            .then(left.first().cmp(&right.first()))
-            .then(left.get(1).cmp(&right.get(1)))
+        compare_text(left.get(2), right.get(2))
+            .then(compare_text(left.first(), right.first()))
+            .then(compare_text(left.get(1), right.get(1)))
     });
+}
+
+// JS localeCompare compares case-insensitively at the primary level; byte order does not.
+fn compare_text(left: Option<&String>, right: Option<&String>) -> std::cmp::Ordering {
+    let left = left.map(String::as_str).unwrap_or("");
+    let right = right.map(String::as_str).unwrap_or("");
+
+    left.to_lowercase()
+        .cmp(&right.to_lowercase())
+        .then_with(|| left.cmp(right))
 }
 
 pub fn merge_rows_by_date(stored: Vec<Vec<String>>, fresh: &[(String, String)]) -> Vec<Vec<String>> {

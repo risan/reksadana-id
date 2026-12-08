@@ -5,22 +5,36 @@ set -u
 
 cd "$(dirname "$0")/.." || exit 1
 
-git pull --rebase --quiet
+if ! git pull --rebase --quiet; then
+  echo "home-fetch: git pull failed" >&2
+  exit 1
+fi
+
 /usr/local/bin/reksadana-fetch
 status=$?
 
 git add data/kontan data/ojk
 
 if ! git diff --cached --quiet; then
-  git commit -m "Update Kontan and OJK data $(date -u +%F) from home"
+  if ! git commit -m "Update Kontan and OJK data $(date -u +%F) from home"; then
+    echo "home-fetch: git commit failed" >&2
+    status=1
+  else
+    pushed=false
+    for attempt in 1 2 3; do
+      if git pull --rebase --quiet && git push; then
+        pushed=true
+        break
+      fi
 
-  for attempt in 1 2 3; do
-    if git pull --rebase --quiet && git push; then
-      break
+      sleep $((attempt * 5))
+    done
+
+    if [ "$pushed" != true ]; then
+      echo "home-fetch: git push failed" >&2
+      status=1
     fi
-
-    sleep $((attempt * 5))
-  done
+  fi
 fi
 
 exit "$status"

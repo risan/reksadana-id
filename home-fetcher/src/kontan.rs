@@ -15,8 +15,8 @@ const BASE_URL: &str = "https://pusatdata.kontan.co.id";
 const DATA_DIR: &str = "data/kontan";
 const BIBIT_FUNDS_FILE: &str = "data/bibit/funds.csv";
 const ALIASES_FILE: &str = "scrapers/fund-aliases.json";
-const CONCURRENCY: usize = 2;
-const REQUEST_DELAY_MS: u64 = 100;
+const CONCURRENCY: usize = 4;
+const REQUEST_DELAY_MS: u64 = 50;
 const REQUEST_TIMEOUT_MS: u64 = 30_000;
 const FUND_HEADER: [&str; 7] = [
     "kontan_id",
@@ -99,7 +99,7 @@ pub fn parse_chart(html: &str) -> Result<Chart, String> {
 
         let nav: f64 = value.parse().unwrap_or(f64::NAN);
 
-        if value.is_empty() || !(nav > 0.0) {
+        if value.is_empty() || !nav.is_finite() || !(nav > 0.0) {
             continue;
         }
 
