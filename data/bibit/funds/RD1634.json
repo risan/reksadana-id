@@ -19,6 +19,7 @@
   },
   "released_date": "2014-08-08",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -60,30 +61,20 @@
   },
   "asset": [
     {
-      "name": "Sbsn &/ Sukuk Korporasi &/ Pemerintah, Inst Pasar Uang",
-      "percentage": 18.9
+      "name": "Ekuitas Syariah",
+      "percentage": 83.7
     },
     {
-      "name": "Efek Ekuitas Syariah",
-      "percentage": 81.1
+      "name": "Sukuk, Pasar Uang & Kas Syariah",
+      "percentage": 16.3
     }
   ],
   "holding": [
     {
-      "symbol": "AADI",
-      "name": "Adaro Andalan Indonesia Tbk.",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 8951,
-      "product_type": "Saham",
-      "serie_id": null
-    },
-    {
       "symbol": "ADRO",
       "name": "Alamtri Resources Indonesia Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 5007,
       "product_type": "Saham",
@@ -93,7 +84,7 @@
       "symbol": "ARCI",
       "name": "Archi Indonesia Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4850,
       "product_type": "Saham",
@@ -103,19 +94,29 @@
       "symbol": "AALI",
       "name": "Astra Agro Lestari Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 5009,
       "product_type": "Saham",
       "serie_id": null
     },
     {
-      "symbol": "ELSA",
-      "name": "Elnusa Tbk.",
+      "symbol": "",
+      "name": "Bank Jabar Banten Syariah",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "BUMI",
+      "name": "Bumi Resources Tbk",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": 1,
-      "company_id": 4426,
+      "company_id": 4498,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -123,9 +124,19 @@
       "symbol": "ERAA",
       "name": "Erajaya Swasembada Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4420,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
+      "symbol": "HRTA",
+      "name": "Hartadinata Abadi Tbk",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 4911,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -133,19 +144,19 @@
       "symbol": "ITMG",
       "name": "Indo Tambangraya Megah Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4283,
       "product_type": "Saham",
       "serie_id": null
     },
     {
-      "symbol": "PTBA",
-      "name": "Bukit Asam Tbk.",
+      "symbol": "MBMA",
+      "name": "Merdeka Battery Materials Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
-      "company_id": 5051,
+      "company_id": 5896,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -153,17 +164,7 @@
       "symbol": "",
       "name": "PT Bank Nano Syariah",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "PT Bank Syariah Nasional",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -197,7 +198,7 @@
   "is_instant_redemption": true,
   "aum": {
     "value": 31000000000,
-    "date": "2026-10-01"
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -208,40 +209,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.30569545642407003,
-    "3y": -0.014299186240686046,
-    "5y": -0.0016206707499976103,
-    "10y": -0.046842151153910994,
-    "all": -0.042311905584725196
+    "1y": -0.2871456788658734,
+    "3y": -0.016832779506367523,
+    "5y": -0.002144988798530534,
+    "10y": -0.046042410862684235,
+    "all": -0.04174063413865259
   },
   "cagr_adjusted": {
-    "1y": -0.30569545642407003,
-    "3y": -0.014299186240686046,
-    "5y": -0.0016206707499976103,
-    "10y": -0.046842151153910994,
-    "all": -0.04233952003164687
+    "1y": -0.2871456788658734,
+    "3y": -0.016832779506367523,
+    "5y": -0.002144988798530534,
+    "10y": -0.046042410862684235,
+    "all": -0.041749711437081394
   },
   "simplereturn": {
-    "1d": -0.015267116662030622,
-    "1m": 0.06235122581242991,
-    "3m": -0.13988610948008673,
-    "ytd": -0.2747578016964014,
-    "1y": -0.30569545642407003,
-    "3y": -0.04228708224843214,
-    "5y": -0.008077130546816913,
-    "10y": -0.38106037918889857,
-    "all": -0.4132343003378851
+    "1d": 0.007263122243022169,
+    "1m": 0.05886672316550112,
+    "3m": -0.12982665808113336,
+    "ytd": -0.2694902789543242,
+    "1y": -0.2871456788658734,
+    "3y": -0.04965308056262607,
+    "5y": -0.010679032807834998,
+    "10y": -0.3758475587226181,
+    "all": -0.4089725493332268
   },
   "changesvalue": {
-    "1d": -9.100199999999973,
-    "1m": 34.44999999999993,
-    "3m": -95.46209999999996,
-    "ytd": -222.37160000000006,
-    "1y": -258.43500000000006,
-    "3y": -25.91700000000003,
-    "5y": -4.779600000000073,
-    "10y": -361.37480000000005,
-    "all": -413.37480000000005
+    "1d": 4.2631999999999834,
+    "1m": 32.868799999999965,
+    "3m": -88.20910000000003,
+    "ytd": -218.10840000000007,
+    "1y": -238.15340000000003,
+    "3y": -30.890100000000075,
+    "5y": -6.381900000000087,
+    "10y": -356.02160000000003,
+    "all": -409.11160000000007
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -263,9 +264,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2014-08-11",
-    "value": 586.9652
+    "value": 591.2284
   },
   "trade": null
 }

@@ -60,16 +60,16 @@
   },
   "asset": [
     {
-      "name": "Deposito",
-      "percentage": 4.35
+      "name": "Saham",
+      "percentage": 91.01
     },
     {
       "name": "Kas",
-      "percentage": 1.22
+      "percentage": 4.86
     },
     {
-      "name": "Saham",
-      "percentage": 94.43
+      "name": "Deposito",
+      "percentage": 4.13
     }
   ],
   "holding": [
@@ -77,7 +77,7 @@
       "symbol": "ANTM",
       "name": "Aneka Tambang Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4396,
       "product_type": "Saham",
@@ -87,7 +87,7 @@
       "symbol": "CMRY",
       "name": "Cisarua Mountain Dairy Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4898,
       "product_type": "Saham",
@@ -97,7 +97,7 @@
       "symbol": "INKP",
       "name": "Indah Kiat Pulp & Paper Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4514,
       "product_type": "Saham",
@@ -107,7 +107,7 @@
       "symbol": "INDF",
       "name": "Indofood Sukses Makmur Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4919,
       "product_type": "Saham",
@@ -117,7 +117,7 @@
       "symbol": "ISAT",
       "name": "Indosat Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4866,
       "product_type": "Saham",
@@ -127,27 +127,27 @@
       "symbol": "KLBF",
       "name": "Kalbe Farma Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4973,
       "product_type": "Saham",
       "serie_id": null
     },
     {
-      "symbol": "MDKA",
-      "name": "Merdeka Copper Gold Tbk.",
+      "symbol": "MIKA",
+      "name": "PT Mitra Keluarga Karyasehat Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
-      "company_id": 4563,
+      "company_id": 5056,
       "product_type": "Saham",
       "serie_id": null
     },
     {
       "symbol": "",
-      "name": "TD Bank Btpn Syariah Tbk PT-MM",
+      "name": "TD Bank Btpn Syariah Tbk PT - MM",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -157,19 +157,19 @@
       "symbol": "TLKM",
       "name": "PT Telkom Indonesia (Persero) Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4623,
       "product_type": "Saham",
       "serie_id": null
     },
     {
-      "symbol": "TINS",
-      "name": "Timah Tbk.",
+      "symbol": "EXCL",
+      "name": "XLSMART Telecom Sejahtera Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
-      "company_id": 4493,
+      "company_id": 4785,
       "product_type": "Saham",
       "serie_id": null
     }
@@ -200,8 +200,8 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 172260000000,
-    "date": "2026-10-01"
+    "value": 169350000000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -212,40 +212,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.24395212440491298,
-    "3y": -0.05184888152809797,
-    "5y": -0.03212541562733651,
-    "10y": -0.020038825527561532,
-    "all": 0.036757414632820895
+    "1y": -0.25058943157565394,
+    "3y": -0.05288104001584237,
+    "5y": -0.03461123981448466,
+    "10y": -0.020873592662077,
+    "all": 0.036374764915185764
   },
   "cagr_adjusted": {
-    "1y": -0.24395212440491298,
-    "3y": -0.05184888152809797,
-    "5y": -0.03212541562733651,
-    "10y": -0.020038825527561532,
-    "all": 0.036773117481826656
+    "1y": -0.25058943157565394,
+    "3y": -0.05288104001584237,
+    "5y": -0.03461123981448466,
+    "10y": -0.020873592662077,
+    "all": 0.036379941560026774
   },
   "simplereturn": {
-    "1d": -0.0021027335536196734,
-    "1m": 0.03511827836152159,
-    "3m": -0.18072143024637954,
-    "ytd": -0.24758746932122389,
-    "1y": -0.24395212440491298,
-    "3y": -0.14762111072319406,
-    "5y": -0.1506329113924051,
-    "10y": -0.1832508423750947,
-    "all": 1.0287530660259296
+    "1d": -0.007111062859624373,
+    "1m": 0.02213947155855167,
+    "3m": -0.19003490239808063,
+    "ytd": -0.25293792212324984,
+    "1y": -0.25058943157565394,
+    "3y": -0.1504017836406707,
+    "5y": -0.16148431541702601,
+    "10y": -0.1901816044950333,
+    "all": 1.0143264754467638
   },
   "changesvalue": {
-    "1d": -4.269999999999982,
-    "1m": 68.75,
-    "3m": -447,
-    "ytd": -666.81,
-    "1y": -653.8600000000001,
-    "3y": -350.9499999999998,
-    "5y": -359.3800000000001,
-    "10y": -454.65999999999985,
-    "all": 1027.5700000000002
+    "1d": -14.410000000000082,
+    "1m": 43.57999999999993,
+    "3m": -472.0600000000002,
+    "ytd": -681.22,
+    "1y": -672.78,
+    "3y": -356.18000000000006,
+    "5y": -387.4799999999998,
+    "10y": -472.51,
+    "all": 1013.16
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -267,9 +267,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2007-05-08",
-    "value": 2026.42
+    "value": 2012.01
   },
   "trade": null
 }

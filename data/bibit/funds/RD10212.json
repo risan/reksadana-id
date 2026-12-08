@@ -60,8 +60,12 @@
   },
   "asset": [
     {
+      "name": "Pasar Uang",
+      "percentage": 99.73
+    },
+    {
       "name": "Kas & Setara Kas",
-      "percentage": 100
+      "percentage": 0.27
     }
   ],
   "investment_manager": {
@@ -138,9 +142,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2026-01-12",
-    "value": 981.1185
+    "value": 981.5813
   },
   "trade": null
 }

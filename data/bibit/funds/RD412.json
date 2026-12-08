@@ -61,20 +61,20 @@
   },
   "asset": [
     {
+      "name": "Saham",
+      "percentage": 88.02
+    },
+    {
       "name": "Pendapatan Tetap",
-      "percentage": 6.68
+      "percentage": 6.08
     },
     {
       "name": "Kas",
-      "percentage": 1.25
+      "percentage": 3.1
     },
     {
       "name": "Deposito",
-      "percentage": 4.42
-    },
-    {
-      "name": "Saham",
-      "percentage": 87.65
+      "percentage": 2.8
     }
   ],
   "holding": [
@@ -82,19 +82,9 @@
       "symbol": "AMMN",
       "name": "Amman Mineral Internasional Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 6026,
-      "product_type": "Saham",
-      "serie_id": null
-    },
-    {
-      "symbol": "ANTM",
-      "name": "Aneka Tambang Tbk.",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 4396,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -102,7 +92,7 @@
       "symbol": "ASII",
       "name": "Astra International Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4547,
       "product_type": "Saham",
@@ -112,7 +102,7 @@
       "symbol": "BBCA",
       "name": "Bank Central Asia Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4320,
       "product_type": "Saham",
@@ -122,9 +112,19 @@
       "symbol": "BMRI",
       "name": "Bank Mandiri (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4331,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
+      "symbol": "BBNI",
+      "name": "Bank Negara Indonesia (Persero) Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 4338,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -132,19 +132,9 @@
       "symbol": "BBRI",
       "name": "Bank Rakyat Indonesia (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4327,
-      "product_type": "Saham",
-      "serie_id": null
-    },
-    {
-      "symbol": "ISAT",
-      "name": "Indosat Tbk",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 4866,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -152,7 +142,7 @@
       "symbol": "FR0109",
       "name": "Obligasi FR",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 9551,
       "product_type": "FR",
@@ -160,9 +150,9 @@
     },
     {
       "symbol": "",
-      "name": "TD PT Bank Maybank Indonesia Tbk",
+      "name": "TD PT Bank Maybank Indonesia Tbk - MM",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -172,9 +162,19 @@
       "symbol": "TLKM",
       "name": "PT Telkom Indonesia (Persero) Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4623,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
+      "symbol": "UNTR",
+      "name": "United Tractors Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 4571,
       "product_type": "Saham",
       "serie_id": null
     }
@@ -205,8 +205,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 240390000000,
-    "date": "2026-10-01"
+    "value": 249780000000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -217,40 +217,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.211765586621654,
-    "3y": -0.08944180837962412,
-    "5y": -0.047717147248338976,
-    "10y": -0.021494135395689562,
-    "all": 0.040987483286257564
+    "1y": -0.2189583644656975,
+    "3y": -0.08823056785564976,
+    "5y": -0.052739273280972276,
+    "10y": -0.02293913220744659,
+    "all": 0.040600786530063715
   },
   "cagr_adjusted": {
-    "1y": -0.211765586621654,
-    "3y": -0.08944180837962412,
-    "5y": -0.047717147248338976,
-    "10y": -0.021494135395689562,
-    "all": 0.041004899601638334
+    "1y": -0.2189583644656975,
+    "3y": -0.08823056785564976,
+    "5y": -0.052739273280972276,
+    "10y": -0.02293913220744659,
+    "all": 0.0406065337101007
   },
   "simplereturn": {
-    "1d": 0.002252813750776239,
-    "1m": 0.07876428285666903,
-    "3m": -0.1492791707866985,
-    "ytd": -0.22070278081274464,
-    "1y": -0.211765586621654,
-    "3y": -0.24504143377595378,
-    "5y": -0.2168772844473409,
-    "10y": -0.19529939258951934,
-    "all": 1.2101275438806924
+    "1d": -0.007200036181086333,
+    "1m": 0.05000884900723701,
+    "3m": -0.15428179562651212,
+    "ytd": -0.22631374898671286,
+    "1y": -0.2189583644656975,
+    "3y": -0.24202464685388336,
+    "5y": -0.23731068963001312,
+    "10y": -0.20710405409310262,
+    "all": 1.1942145455999356
   },
   "changesvalue": {
-    "1d": 4.9699999999998,
-    "1m": 161.44000000000005,
-    "3m": -387.99000000000024,
-    "ytd": -626.2000000000003,
-    "1y": -594.0300000000002,
-    "3y": -717.6700000000001,
-    "5y": -612.3400000000001,
-    "10y": -536.6300000000001,
-    "all": 1210.6599999999999
+    "1d": -15.920000000000073,
+    "1m": 104.54999999999973,
+    "3m": -400.46000000000004,
+    "ytd": -642.1200000000003,
+    "1y": -615.4000000000001,
+    "3y": -700.9300000000003,
+    "5y": -683.0300000000002,
+    "10y": -573.3800000000001,
+    "all": 1194.7399999999998
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -268,9 +268,9 @@
     "all": -0.6609548134244148
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2007-03-16",
-    "value": 2211.1
+    "value": 2195.18
   },
   "trade": null
 }

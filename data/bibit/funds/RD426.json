@@ -23,7 +23,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18398,
+    "exchange_rate": 18372,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -62,19 +62,19 @@
   "asset": [
     {
       "name": "Pendapatan Tetap",
-      "percentage": 93.35
+      "percentage": 95.71
     },
     {
       "name": "Kas",
-      "percentage": 6.65
+      "percentage": 4.29
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "Indois 5.2 5.2% 07Feb2034-FI",
+      "name": "Perusahaan Penerbit Sbsn 5.1 07/02/29",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -82,9 +82,9 @@
     },
     {
       "symbol": "",
-      "name": "Indonesia Govt Sukuk 4.55% 23Jul2030-FI",
+      "name": "Perusahaan Penerbit Sbsn 5.2 07/02/34",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -92,9 +92,9 @@
     },
     {
       "symbol": "",
-      "name": "Perusahaan Pener 5.25% 25Nov34 - FI",
+      "name": "Perusahaan Penerbit Sbsn 5.4 11/15/28",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -102,9 +102,9 @@
     },
     {
       "symbol": "",
-      "name": "REP ID 3.55 03/31/32-FI",
+      "name": "Perusahaan Penerbit Sbsn 5.45 11/13/29",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -112,9 +112,9 @@
     },
     {
       "symbol": "",
-      "name": "REP ID 4.65 09/20/32-FI",
+      "name": "Perusahaan Penerbit Sbsn 5.6 11/15/33",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -122,9 +122,9 @@
     },
     {
       "symbol": "",
-      "name": "REP ID 6 3/4 01/15/44-FI",
+      "name": "Republic Of Indonesia 6.75 01/15/44",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -132,9 +132,9 @@
     },
     {
       "symbol": "",
-      "name": "Republic Of Indonesia 5.95% 08/01/2046-FI",
+      "name": "Republic Of Indonesia 3.55 03/31/32",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -142,9 +142,9 @@
     },
     {
       "symbol": "",
-      "name": "Republic Of Indonesia 8.50% 10/12/35-FI",
+      "name": "Republic Of Indonesia 4.65 09/20/32",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -152,9 +152,9 @@
     },
     {
       "symbol": "",
-      "name": "Sbsn Indo lii Indois 5.4% 11/15/28-FI",
+      "name": "Republic Of Indonesia 5.95 01/08/46",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -162,9 +162,9 @@
     },
     {
       "symbol": "",
-      "name": "Sbsn Indo lii Indois 5.6 11/15/33-FI",
+      "name": "Republic Of Indonesia 8.5 10/12/35",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -199,52 +199,52 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 118470000,
-    "date": "2026-10-01"
+    "value": 131740000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
     "percentage": 0.0122
   },
   "avg_yield": {
-    "date": "2026-10-30",
-    "percentage": 0.0572
+    "date": "2026-11-30",
+    "percentage": 0.0564
   },
   "cagr": {
-    "1y": -0.025423107919994137,
-    "3y": 0.021708360353637213,
-    "5y": -0.0013327989637375026,
-    "10y": 0.020753385988196316,
-    "all": 0.017899617133449786
+    "1y": -0.0245403267159916,
+    "3y": 0.019944844055109545,
+    "5y": -0.0014058863307440106,
+    "10y": 0.020325119825619575,
+    "all": 0.01796212147509957
   },
   "cagr_adjusted": {
-    "1y": -0.025423107919994137,
-    "3y": 0.021708360353637213,
-    "5y": -0.0013327989637375026,
-    "10y": 0.020753385988196316,
-    "all": 0.017899617133449786
+    "1y": -0.0245403267159916,
+    "3y": 0.019944844055109545,
+    "5y": -0.0014058863307440106,
+    "10y": 0.020325119825619575,
+    "all": 0.017965160634941357
   },
   "simplereturn": {
-    "1d": -0.0009013068949976777,
-    "1m": -0.010856632956573464,
-    "3m": -0.02032699955810857,
-    "ytd": -0.027844770883578174,
-    "1y": -0.025423107919994137,
-    "3y": 0.06654906991661313,
-    "5y": -0.006646254947352603,
-    "10y": 0.22802806499261452,
-    "all": 0.33621295831240583
+    "1d": 0.0010524733122836416,
+    "1m": -0.0102571725880779,
+    "3m": -0.01886236368994998,
+    "ytd": -0.026821603449536102,
+    "1y": -0.0245403267159916,
+    "3y": 0.06103585657370525,
+    "5y": -0.007009694258016452,
+    "10y": 0.22288548076040038,
+    "all": 0.3376192867905574
   },
   "changesvalue": {
-    "1d": -0.0011999999999998678,
-    "1m": -0.014599999999999946,
-    "3m": -0.027599999999999847,
-    "ytd": -0.03810000000000002,
-    "1y": -0.03469999999999995,
-    "3y": 0.08299999999999996,
-    "5y": -0.008899999999999908,
-    "10y": 0.2470000000000001,
-    "all": 0.3347
+    "1d": 0.0013999999999998458,
+    "1m": -0.013800000000000034,
+    "3m": -0.025600000000000067,
+    "ytd": -0.03670000000000018,
+    "1y": -0.033500000000000085,
+    "3y": 0.0766,
+    "5y": -0.009400000000000075,
+    "10y": 0.24269999999999992,
+    "all": 0.33609999999999984
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -262,9 +262,9 @@
     "all": -0.16105309604353568
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2010-08-10",
-    "value": 1.3302
+    "value": 1.3316
   },
   "trade": null
 }

@@ -61,33 +61,23 @@
   "asset": [
     {
       "name": "Efek Bersifat Ekuitas",
-      "percentage": 67.13
+      "percentage": 67.24
     },
     {
       "name": "Efek Bersifat Utang",
-      "percentage": 30.02
+      "percentage": 30.2
     },
     {
       "name": "Pasar Uang",
-      "percentage": 2.85
+      "percentage": 2.56
     }
   ],
   "holding": [
     {
-      "symbol": "AKRA",
-      "name": "AKR Corporindo Tbk.",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 4475,
-      "product_type": "Saham",
-      "serie_id": null
-    },
-    {
       "symbol": "ASII",
       "name": "Astra International Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4547,
       "product_type": "Saham",
@@ -97,7 +87,7 @@
       "symbol": "BBCA",
       "name": "Bank Central Asia Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4320,
       "product_type": "Saham",
@@ -107,9 +97,19 @@
       "symbol": "BDMN",
       "name": "Bank Danamon Indonesia Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4880,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
+      "symbol": "KLBF",
+      "name": "Kalbe Farma Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 4973,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -117,7 +117,7 @@
       "symbol": "",
       "name": "OBLIGASI BERKELANJUTAN IV BANK PANIN TAHAP II TAHUN 2024",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -127,7 +127,7 @@
       "symbol": "",
       "name": "OBLIGASI BERKELANJUTAN V MERDEKA COPPER GOLD TAHAP I TAHUN 2024",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -137,7 +137,7 @@
       "symbol": "",
       "name": "OBLIGASI I MARUWAI COAL TAHUN 2026 SERI B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -147,7 +147,7 @@
       "symbol": "",
       "name": "SBSN SERI PBS029",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -157,7 +157,7 @@
       "symbol": "PBS037",
       "name": "FR Syariah",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 6077,
       "product_type": "FR",
@@ -167,7 +167,7 @@
       "symbol": "ULTJ",
       "name": "Ultra Jaya Milk Industry & Trading Company Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4398,
       "product_type": "Saham",
@@ -200,8 +200,8 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 53688626783,
-    "date": "2026-10-01"
+    "value": 53504325540,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -212,40 +212,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.15836991359124952,
-    "3y": -0.04068191993349679,
-    "5y": -0.00010388558607943299,
-    "10y": 0.023188027696060987,
-    "all": 0.034196508203152565
+    "1y": -0.1607571683100384,
+    "3y": -0.038622110899071416,
+    "5y": -0.0033574231470745453,
+    "10y": 0.022855030255442887,
+    "all": 0.03398734585486296
   },
   "cagr_adjusted": {
-    "1y": -0.15836991359124952,
-    "3y": -0.04068191993349679,
-    "5y": -0.00010388558607943299,
-    "10y": 0.023188027696060987,
-    "all": 0.03421939153740006
+    "1y": -0.1607571683100384,
+    "3y": -0.038622110899071416,
+    "5y": -0.0033574231470745453,
+    "10y": 0.022855030255442887,
+    "all": 0.03399492117443992
   },
   "simplereturn": {
-    "1d": -0.001923379897069477,
-    "1m": 0.05066650081887358,
-    "3m": -0.12231067187743527,
-    "ytd": -0.17343676948669717,
-    "1y": -0.15836991359124952,
-    "3y": -0.11714803330662305,
-    "5y": -0.0005193200194580916,
-    "10y": 0.2576346611964002,
-    "all": 0.5223634015199303
+    "1d": -0.0024335220957228954,
+    "1m": 0.026586348099766566,
+    "3m": -0.12315581352326332,
+    "ytd": -0.17544822937166338,
+    "1y": -0.1607571683100384,
+    "3y": -0.11144894169200392,
+    "5y": -0.01667477065707157,
+    "10y": 0.2535476672589776,
+    "all": 0.5186586965446116
   },
   "changesvalue": {
-    "1d": -2.9299999999998363,
-    "1m": 73.32000000000016,
-    "3m": -211.87999999999988,
-    "ytd": -319.03,
-    "1y": -286.0999999999999,
-    "3y": -201.75,
-    "5y": -0.7899999999999636,
-    "10y": 311.47,
-    "all": 521.7
+    "1d": -3.7000000000000455,
+    "1m": 39.27999999999997,
+    "3m": -213.02999999999997,
+    "ytd": -322.73,
+    "1y": -290.53,
+    "3y": -190.24,
+    "5y": -25.720000000000027,
+    "10y": 306.78,
+    "all": 518
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -267,9 +267,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2014-06-11",
-    "value": 1520.43
+    "value": 1516.73
   },
   "trade": null
 }

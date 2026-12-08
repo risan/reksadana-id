@@ -19,11 +19,10 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18398,
+    "exchange_rate": 18372,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -62,11 +61,11 @@
   "asset": [
     {
       "name": "Saham",
-      "percentage": 94.65
+      "percentage": 94.36
     },
     {
       "name": "Instrumen Pasar Uang",
-      "percentage": 5.35
+      "percentage": 5.64
     }
   ],
   "holding": [
@@ -201,9 +200,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2015-05-19",
-    "value": 0.6684
+    "value": 0.6637
   },
   "trade": null
 }

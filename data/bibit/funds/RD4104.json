@@ -19,7 +19,6 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -69,11 +68,11 @@
     },
     {
       "name": "Pasar Uang",
-      "percentage": 93
+      "percentage": 91
     },
     {
       "name": "Kas dan Liabilitas",
-      "percentage": 7
+      "percentage": 9
     }
   ],
   "investment_manager": {
@@ -150,9 +149,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2022-01-05",
-    "value": 1159.6
+    "value": 1160
   },
   "trade": null
 }

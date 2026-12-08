@@ -60,15 +60,15 @@
   "asset": [
     {
       "name": "Saham",
-      "percentage": 55.66
+      "percentage": 50.32
     },
     {
       "name": "Pendapatan Tetap",
-      "percentage": 25.1
+      "percentage": 29.56
     },
     {
       "name": "Kas & Pasar Uang",
-      "percentage": 19.24
+      "percentage": 20.12
     }
   ],
   "investment_manager": {
@@ -145,9 +145,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2026-02-09",
-    "value": 840.3215
+    "value": 834.4753
   },
   "trade": null
 }

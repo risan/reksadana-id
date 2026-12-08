@@ -19,6 +19,7 @@
   },
   "released_date": "1997-11-10",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -60,8 +61,8 @@
   },
   "asset": [
     {
-      "name": "Deposito",
-      "percentage": 3.09
+      "name": "Saham",
+      "percentage": 92.79
     },
     {
       "name": "Pendapatan Tetap",
@@ -69,11 +70,7 @@
     },
     {
       "name": "Kas",
-      "percentage": 0.89
-    },
-    {
-      "name": "Saham",
-      "percentage": 90.67
+      "percentage": 1.85
     }
   ],
   "holding": [
@@ -81,7 +78,7 @@
       "symbol": "AMMN",
       "name": "Amman Mineral Internasional Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 6026,
       "product_type": "Saham",
@@ -91,7 +88,7 @@
       "symbol": "ASII",
       "name": "Astra International Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4547,
       "product_type": "Saham",
@@ -101,7 +98,7 @@
       "symbol": "BBCA",
       "name": "Bank Central Asia Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4320,
       "product_type": "Saham",
@@ -111,9 +108,19 @@
       "symbol": "BMRI",
       "name": "Bank Mandiri (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4331,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
+      "symbol": "BBNI",
+      "name": "Bank Negara Indonesia (Persero) Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 4338,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -121,7 +128,7 @@
       "symbol": "BBRI",
       "name": "Bank Rakyat Indonesia (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4327,
       "product_type": "Saham",
@@ -131,7 +138,7 @@
       "symbol": "ISAT",
       "name": "Indosat Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4866,
       "product_type": "Saham",
@@ -141,7 +148,7 @@
       "symbol": "MSTI",
       "name": "Mastersystem Infotama Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 6260,
       "product_type": "Saham",
@@ -151,27 +158,17 @@
       "symbol": "FR0109",
       "name": "Obligasi FR",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 9551,
       "product_type": "FR",
       "serie_id": null
     },
     {
-      "symbol": "",
-      "name": "TD PT Bank Maybank Indonesia Tbk - MM",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
       "symbol": "TLKM",
       "name": "PT Telkom Indonesia (Persero) Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4623,
       "product_type": "Saham",
@@ -204,8 +201,8 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 194200000000,
-    "date": "2026-10-01"
+    "value": 194690000000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -216,40 +213,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.2464115727028935,
-    "3y": -0.10530274934647443,
-    "5y": -0.05586414478330659,
-    "10y": -0.027497030593241822,
-    "all": 0.09323301366520509
+    "1y": -0.25630965156816554,
+    "3y": -0.10512294379142062,
+    "5y": -0.0595605128807738,
+    "10y": -0.02893171202149536,
+    "all": 0.09277664012891051
   },
   "cagr_adjusted": {
-    "1y": -0.2464115727028935,
-    "3y": -0.10530274934647443,
-    "5y": -0.05586414478330659,
-    "10y": -0.027497030593241822,
-    "all": 0.09326275469217826
+    "1y": -0.25630965156816554,
+    "3y": -0.10512294379142062,
+    "5y": -0.0595605128807738,
+    "10y": -0.02893171202149536,
+    "all": 0.09278650014970324
   },
   "simplereturn": {
-    "1d": 0.00380208394043402,
-    "1m": 0.06721036565615934,
-    "3m": -0.15869260357578352,
-    "ytd": -0.26052079178086696,
-    "1y": -0.2464115727028935,
-    "3y": -0.2838099083140353,
-    "5y": -0.24980795395329758,
-    "10y": -0.24332504326425575,
-    "all": 10.038512631677076
+    "1d": -0.01094500998119885,
+    "1m": 0.05034736430258624,
+    "3m": -0.17130576570895106,
+    "ytd": -0.2686143990957144,
+    "1y": -0.25630965156816554,
+    "3y": -0.2833780275691793,
+    "5y": -0.2643787270293295,
+    "10y": -0.2544140479208794,
+    "all": 9.917696000745782
   },
   "changesvalue": {
-    "1d": 71.7599999999984,
-    "1m": 1193.1499999999978,
-    "3m": -3573.6399999999994,
-    "ytd": -6674.600000000002,
-    "1y": -6194.920000000002,
-    "3y": -7507.720000000001,
-    "5y": -6308.740000000002,
-    "10y": -6092.370000000003,
-    "all": 17229.3
+    "1d": -207.36000000000058,
+    "1m": 898.1999999999971,
+    "3m": -3873.5300000000025,
+    "ytd": -6881.960000000003,
+    "1y": -6458.060000000001,
+    "3y": -7409.7800000000025,
+    "5y": -6734.440000000002,
+    "10y": -6394,
+    "all": 17021.94
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -271,9 +268,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2000-01-05",
-    "value": 18945.62
+    "value": 18738.26
   },
   "trade": null
 }

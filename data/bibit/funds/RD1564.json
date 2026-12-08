@@ -60,43 +60,53 @@
   "asset": [
     {
       "name": "Efek Syariah Bersifat Ekuitas",
-      "percentage": 37.11
+      "percentage": 37.94
     },
     {
       "name": "SBSN dan/atau Sukuk",
-      "percentage": 56.17
+      "percentage": 54.57
     },
     {
       "name": "Instrumen Pasar Uang Syariah",
-      "percentage": 6.72
+      "percentage": 7.5
     }
   ],
   "holding": [
     {
+      "symbol": "AADI",
+      "name": "Adaro Andalan Indonesia Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 8951,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
+      "symbol": "ANTM",
+      "name": "Aneka Tambang Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 4396,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
       "symbol": "",
       "name": "PT BANK BTPN SYARIAH Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
       "serie_id": null
     },
     {
-      "symbol": "PBS003",
-      "name": "FR Syariah",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 6020,
-      "product_type": "FR",
-      "serie_id": null
-    },
-    {
       "symbol": "PBS030",
       "name": "FR Syariah",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 6385,
       "product_type": "FR",
@@ -104,19 +114,9 @@
     },
     {
       "symbol": "",
-      "name": "SUKUK MUDHARABAH BERKELANJUTAN IV PEGADAIAN TAHAP II TAHUN 2026 SEI",
+      "name": "SUKUK MUDHARABAH BERKELANJUTAN IV PEGADAIAN TAHAP II TAHUN 2026 SERI",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "SUKUK MUDHARABAH BERKELANJUTAN VI ADIRA FINANCE TAHAP II TAHUN 2025",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -126,7 +126,7 @@
       "symbol": "SR018-T5",
       "name": "Sukuk Ritel",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 5864,
       "product_type": "SBN",
@@ -136,7 +136,7 @@
       "symbol": "SR019-T5",
       "name": "Sukuk Ritel",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 6179,
       "product_type": "SBN",
@@ -146,7 +146,7 @@
       "symbol": "SR021-T3",
       "name": "Sukuk Ritel",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 8720,
       "product_type": "SBN",
@@ -156,19 +156,19 @@
       "symbol": "SR022-T3",
       "name": "Sukuk Ritel",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 9136,
       "product_type": "SBN",
       "serie_id": 4263
     },
     {
-      "symbol": "ULTJ",
-      "name": "Ultra Jaya Milk Industry & Trading Company Tbk.",
+      "symbol": "TLKM",
+      "name": "PT Telkom Indonesia (Persero) Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
-      "company_id": 4398,
+      "company_id": 4623,
       "product_type": "Saham",
       "serie_id": null
     }
@@ -199,8 +199,8 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 165259688573,
-    "date": "2026-10-01"
+    "value": 159485333746,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -211,40 +211,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.11947288702358905,
-    "3y": 0.01718528386362994,
-    "5y": 0.020244360031289377,
-    "10y": 0.012680648108820192,
-    "all": 0.05844352264503039
+    "1y": -0.12000453140424983,
+    "3y": 0.018017945410043534,
+    "5y": 0.01989414882193441,
+    "10y": 0.012756032300474507,
+    "all": 0.05852144250981661
   },
   "cagr_adjusted": {
-    "1y": -0.11947288702358905,
-    "3y": 0.01718528386362994,
-    "5y": 0.020244360031289377,
-    "10y": 0.012680648108820192,
-    "all": 0.058471637912117735
+    "1y": -0.12000453140424983,
+    "3y": 0.018017945410043534,
+    "5y": 0.01989414882193441,
+    "10y": 0.012756032300474507,
+    "all": 0.058530822632846036
   },
   "simplereturn": {
-    "1d": -0.0058808236082478205,
-    "1m": 0.021772675950319842,
-    "3m": -0.08693283288434184,
-    "ytd": -0.1395168984130104,
-    "1y": -0.11947288702358905,
-    "3y": 0.052446928933616466,
-    "5y": 0.10540395280091852,
-    "10y": 0.13429262606384973,
-    "all": 1.7148499999999998
+    "1d": 0.0014512772344696945,
+    "1m": 0.013668241285843763,
+    "3m": -0.0867288325752944,
+    "ytd": -0.1382680988770314,
+    "1y": -0.12000453140424983,
+    "3y": 0.05503362476086271,
+    "5y": 0.10350803849385293,
+    "10y": 0.13513727913423956,
+    "all": 1.7187899999999998
   },
   "changesvalue": {
-    "1d": -16.059999999999945,
-    "1m": 57.84999999999991,
-    "3m": -258.48,
-    "ytd": -440.1800000000003,
-    "1y": -368.3600000000001,
-    "3y": 135.28999999999996,
-    "5y": 258.8699999999999,
-    "10y": 321.4200000000001,
-    "all": 1714.85
+    "1d": 3.9400000000000546,
+    "1m": 36.659999999999854,
+    "3m": -258.19000000000005,
+    "ytd": -436.24000000000024,
+    "1y": -370.7600000000002,
+    "3y": 141.82000000000016,
+    "5y": 255.01999999999998,
+    "10y": 323.6700000000001,
+    "all": 1718.79
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -266,9 +266,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2009-05-12",
-    "value": 2714.85
+    "value": 2718.79
   },
   "trade": null
 }

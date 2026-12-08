@@ -68,9 +68,19 @@
   "holding": [
     {
       "symbol": "",
+      "name": "OBLIGASI BERKELANJUTAN V MERDEKA COPPER GOLD TAHAP IV TAHUN 2026 SERI A",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
       "name": "OBLIGASI BERKELANJUTAN VII PEGADAIAN TAHAP II TAHUN 2026 SERI A",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -80,7 +90,7 @@
       "symbol": "",
       "name": "OBLIGASI BERKELANJUTAN VIII SARANA MULTIGRIYA FINANSIAL TAHAP III TAHUN 2026",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -90,7 +100,7 @@
       "symbol": "",
       "name": "OBLIGASI I ADARO INDONESIA TAHUN 2026 SERI A",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -100,7 +110,7 @@
       "symbol": "FR0090",
       "name": "Obligasi FR",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 5806,
       "product_type": "FR",
@@ -110,7 +120,7 @@
       "symbol": "ORI025-T3",
       "name": "Obligasi Negara Ritel",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 6410,
       "product_type": "SBN",
@@ -118,29 +128,19 @@
     },
     {
       "symbol": "",
-      "name": "PT BANK CIMB NIAGA, Tbk",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "PT BANK DANAMON INDONESIA, Tbk",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
       "name": "PT BANK MAYBANK INDONESIA Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "PT BANK SYARIAH INDONESIA Tbk",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -150,7 +150,7 @@
       "symbol": "",
       "name": "PT BANK TABUNGAN NEGARA (PERSERO), Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -160,7 +160,7 @@
       "symbol": "PBS003",
       "name": "FR Syariah",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 6020,
       "product_type": "FR",
@@ -193,8 +193,8 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 514495751868,
-    "date": "2026-10-01"
+    "value": 500824892729,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -205,40 +205,40 @@
     "percentage": 0.0576
   },
   "cagr": {
-    "1y": 0.034499392553419383,
-    "3y": 0.0397748669939042,
-    "5y": 0.03256221635195233,
-    "10y": 0.03526139397768002,
-    "all": 0.02483872171478496
+    "1y": 0.03479425951289228,
+    "3y": 0.039810592123408206,
+    "5y": 0.032572713895178795,
+    "10y": 0.035154673499241174,
+    "all": 0.02485243261104153
   },
   "cagr_adjusted": {
-    "1y": 0.034499392553419383,
-    "3y": 0.0397748669939042,
-    "5y": 0.03256221635195233,
-    "10y": 0.03526139397768002,
-    "all": 0.024847907586417417
+    "1y": 0.03479425951289228,
+    "3y": 0.039810592123408206,
+    "5y": 0.032572713895178795,
+    "10y": 0.035154673499241174,
+    "all": 0.024855495150896134
   },
   "simplereturn": {
-    "1d": -0.00026474058300485215,
-    "1m": 0.004231776478953897,
-    "3m": 0.01201892266641802,
-    "ytd": 0.031814104886755734,
-    "1y": 0.034499392553419383,
-    "3y": 0.12413364654720538,
-    "5y": 0.17376497537045665,
-    "10y": 0.4141653437538162,
-    "all": 0.73709
+    "1d": 0.00036843226315275146,
+    "1m": 0.004183786095267816,
+    "3m": 0.012055700832251048,
+    "ytd": 0.03219425849257229,
+    "1y": 0.03479425951289228,
+    "3y": 0.12424952124631217,
+    "5y": 0.17382464198865155,
+    "10y": 0.4127082198574066,
+    "all": 0.73773
   },
   "changesvalue": {
-    "1d": -0.4600000000000364,
-    "1m": 7.319999999999936,
-    "3m": 20.62999999999988,
-    "ytd": 53.559999999999945,
-    "1y": 57.929999999999836,
-    "3y": 191.81999999999994,
-    "5y": 257.15999999999985,
-    "10y": 508.74,
-    "all": 737.0899999999999
+    "1d": 0.6400000000001,
+    "1m": 7.240000000000009,
+    "3m": 20.700000000000045,
+    "ytd": 54.200000000000045,
+    "1y": 58.430000000000064,
+    "3y": 192.04999999999995,
+    "5y": 257.3299999999999,
+    "10y": 507.6600000000001,
+    "all": 737.73
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -260,9 +260,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2004-06-10",
-    "value": 1737.09
+    "value": 1737.73
   },
   "trade": null
 }

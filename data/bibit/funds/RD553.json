@@ -60,12 +60,12 @@
   },
   "asset": [
     {
-      "name": "Pasar Uang & Kas",
-      "percentage": 4.1
-    },
-    {
       "name": "Obligasi",
       "percentage": 95.9
+    },
+    {
+      "name": "Pasar Uang & Kas",
+      "percentage": 4.1
     }
   ],
   "holding": [
@@ -73,7 +73,7 @@
       "symbol": "",
       "name": "Armadian Tritunggal, PT",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -83,7 +83,7 @@
       "symbol": "",
       "name": "Barito Pacific Tbk, PT",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -93,7 +93,7 @@
       "symbol": "",
       "name": "Chandra Asri Pacific Tbk, PT.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -103,7 +103,7 @@
       "symbol": "",
       "name": "Federal International Finance, PT",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -113,7 +113,7 @@
       "symbol": "",
       "name": "Hino Finance Indonesia, PT",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -123,7 +123,7 @@
       "symbol": "",
       "name": "Indah Kiat Pulp & Paper Tbk, PT",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -133,7 +133,7 @@
       "symbol": "",
       "name": "Lontar Papyrus Pulp & Paper Industry, PT",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -143,7 +143,7 @@
       "symbol": "",
       "name": "Petrosea Tbk, PT",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -153,7 +153,7 @@
       "symbol": "",
       "name": "Pindo Deli Pulp And Paper Mills, PT",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -161,9 +161,9 @@
     },
     {
       "symbol": "",
-      "name": "PT Bank Pembangunan Daerah Jawa Barat",
+      "name": "PT Bank Pembangunan Daerah Jawa Barat I",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -217,8 +217,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 551000000000,
-    "date": "2026-10-01"
+    "value": 520000000000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -229,40 +229,40 @@
     "percentage": 0.0848
   },
   "cagr": {
-    "1y": 0.04040258337580194,
-    "3y": 0.057080387015022716,
-    "5y": 0.05489873324265293,
-    "10y": 0.06083136028542735,
-    "all": 0.0729363344445133
+    "1y": 0.04023676115281183,
+    "3y": 0.05692344388315296,
+    "5y": 0.05478767403111484,
+    "10y": 0.06074254093979614,
+    "all": 0.07292679544221525
   },
   "cagr_adjusted": {
-    "1y": 0.04040258337580194,
-    "3y": 0.057080387015022716,
-    "5y": 0.05489873324265293,
-    "10y": 0.06083136028542735,
-    "all": 0.07296303459364051
+    "1y": 0.04023676115281183,
+    "3y": 0.05692344388315296,
+    "5y": 0.05478767403111484,
+    "10y": 0.06074254093979614,
+    "all": 0.07293569107055875
   },
   "simplereturn": {
-    "1d": -0.0010808657547326517,
-    "1m": 0.0015119969811192568,
-    "3m": 0.009851043929141934,
-    "ytd": 0.03646035764868727,
-    "1y": 0.04040258337580194,
-    "3y": 0.18120165042819147,
-    "5y": 0.30633286803930226,
-    "10y": 0.8049430296360749,
-    "all": 4.142313103381362
+    "1d": -0.000013947663151325784,
+    "1m": 0.0012591845561267245,
+    "3m": 0.00941207040919867,
+    "ytd": 0.03644590144874904,
+    "1y": 0.04023676115281183,
+    "3y": 0.18067561484929784,
+    "5y": 0.3056453624569506,
+    "10y": 0.8034323892347475,
+    "all": 4.142241380130377
   },
   "changesvalue": {
-    "1d": -5.84940000000006,
-    "1m": 8.161399999999958,
-    "3m": 52.73449999999957,
-    "ytd": 190.16830000000027,
-    "1y": 209.9314999999997,
-    "3y": 829.2929999999997,
-    "5y": 1267.6800000000003,
-    "10y": 2410.8575,
-    "all": 4354.6605
+    "1d": -0.07539999999971769,
+    "1m": 6.7984000000005835,
+    "3m": 50.405800000000454,
+    "ytd": 190.09290000000055,
+    "1y": 209.10030000000006,
+    "3y": 827.2424000000001,
+    "5y": 1265.4832999999999,
+    "10y": 2408.3151000000003,
+    "all": 4354.5851
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -280,9 +280,9 @@
     "all": -0.20563282870975175
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2003-09-09",
-    "value": 5405.9235
+    "value": 5405.8481
   },
   "trade": null
 }

@@ -59,20 +59,20 @@
   },
   "asset": [
     {
-      "name": "Obligasi Pemerintah",
-      "percentage": 10.1
+      "name": "Ekuitas",
+      "percentage": 15.4
     },
     {
       "name": "Obligasi Korporasi",
-      "percentage": 0
+      "percentage": 8.1
+    },
+    {
+      "name": "Obligasi Pemerintah",
+      "percentage": 10.3
     },
     {
       "name": "Pasar Uang & Kas",
-      "percentage": 71.2
-    },
-    {
-      "name": "Efek Ekuitas",
-      "percentage": 18.8
+      "percentage": 66.2
     }
   ],
   "holding": [
@@ -80,7 +80,17 @@
       "symbol": "",
       "name": "Bank Jabar Banten Syariah",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "Bank Kb Indonesia Tbk, PT",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -90,7 +100,7 @@
       "symbol": "",
       "name": "Bank Mega Syariah",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -100,7 +110,7 @@
       "symbol": "",
       "name": "Bank Mega Tbk, PT",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -110,7 +120,7 @@
       "symbol": "",
       "name": "Bank Raya Indonesia Tbk, PT",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -118,9 +128,9 @@
     },
     {
       "symbol": "",
-      "name": "Bank Victoria International Tbk, PT",
+      "name": "Bank Sulut",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -130,47 +140,37 @@
       "symbol": "",
       "name": "Pemerintah Republik Indonesia",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "PGAS",
+      "name": "Perusahaan Gas Negara Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 5027,
+      "product_type": "Saham",
       "serie_id": null
     },
     {
       "symbol": "",
       "name": "Perusahaan Listrik Negara (Persero), PT",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "PTBA",
-      "name": "Bukit Asam Tbk.",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 5051,
-      "product_type": "Saham",
       "serie_id": null
     },
     {
       "symbol": "",
       "name": "PT Bank Nano Syariah",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "PT Bank Syariah Nasional",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -203,8 +203,8 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 64000000000,
-    "date": "2026-10-01"
+    "value": 62000000000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -215,40 +215,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.07295007925273123,
-    "3y": 0.027063950871300424,
-    "5y": 0.020244993841469272,
-    "10y": 0.03595269290254999,
-    "all": 0.08483025216167972
+    "1y": -0.06964224587292978,
+    "3y": 0.02738217988728242,
+    "5y": 0.01825275965366302,
+    "10y": 0.03542506531318734,
+    "all": 0.08485423533426606
   },
   "cagr_adjusted": {
-    "1y": -0.07295007925273123,
-    "3y": 0.027063950871300424,
-    "5y": 0.020244993841469272,
-    "10y": 0.03595269290254999,
-    "all": 0.08485829105009635
+    "1y": -0.06964224587292978,
+    "3y": 0.02738217988728242,
+    "5y": 0.01825275965366302,
+    "10y": 0.03542506531318734,
+    "all": 0.08486358132751004
   },
   "simplereturn": {
-    "1d": -0.003995530723884144,
-    "1m": 0.0048383280941901585,
-    "3m": -0.10773957863416461,
-    "ytd": -0.16472894778821678,
-    "1y": -0.07295007925273123,
-    "3y": 0.08340904811627747,
-    "5y": 0.10540738637612979,
-    "10y": 0.42363690172529944,
-    "all": 7.239839289279297
+    "1d": 0.000796070491482892,
+    "1m": 0.006564604504817773,
+    "3m": -0.11186590082317538,
+    "ytd": -0.16406401315116115,
+    "1y": -0.06964224587292978,
+    "3y": 0.08441642170219987,
+    "5y": 0.09465679911731462,
+    "10y": 0.4164026827364764,
+    "all": 7.246398782192054
   },
   "changesvalue": {
-    "1d": -33.11409999999887,
-    "1m": 39.746500000001106,
-    "3m": -996.7435000000005,
-    "ytd": -1627.9544999999998,
-    "1y": -649.564699999999,
-    "3y": 635.5072,
-    "5y": 787.1336000000001,
-    "10y": 2456.3730000000005,
-    "all": 7252.871
+    "1d": 6.57129999999961,
+    "1m": 53.878099999999904,
+    "3m": -1040.5537999999997,
+    "ytd": -1621.3832000000002,
+    "1y": -618.3981000000003,
+    "3y": 643.0965999999999,
+    "5y": 714.3634000000002,
+    "10y": 2428.6903,
+    "all": 7259.4423
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -270,9 +270,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2001-01-18",
-    "value": 8254.671
+    "value": 8261.2423
   },
   "trade": null
 }

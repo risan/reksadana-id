@@ -61,15 +61,15 @@
   "asset": [
     {
       "name": "Obligasi",
-      "percentage": 10.93
+      "percentage": 11.3
     },
     {
       "name": "Kas & Setara Kas",
-      "percentage": 5
+      "percentage": 1.99
     },
     {
       "name": "Pasar Uang",
-      "percentage": 84.07
+      "percentage": 86.71
     }
   ],
   "investment_manager": {
@@ -146,9 +146,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2022-04-27",
-    "value": 1241.0079
+    "value": 1241.2442
   },
   "trade": null
 }

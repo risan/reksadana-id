@@ -22,7 +22,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18398,
+    "exchange_rate": 18372,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -59,20 +59,20 @@
   },
   "asset": [
     {
-      "name": "Kas",
-      "percentage": -2.79
+      "name": "Saham",
+      "percentage": 98.03
     },
     {
-      "name": "Saham",
-      "percentage": 102.79
+      "name": "Kas",
+      "percentage": 1.97
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "Advanced Micro Devices - EQ",
+      "name": "Advanced Micro Devices",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -80,9 +80,9 @@
     },
     {
       "symbol": "",
-      "name": "Alphabet Class A A-EQ",
+      "name": "Alphabet Class A A",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -90,9 +90,9 @@
     },
     {
       "symbol": "",
-      "name": "Alphabet Class CC-EQ",
+      "name": "Alphabet Class C C",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -100,9 +100,9 @@
     },
     {
       "symbol": "",
-      "name": "Apple - EQ",
+      "name": "Apple",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -110,9 +110,9 @@
     },
     {
       "symbol": "",
-      "name": "Broadcom Inc-EQ",
+      "name": "Broadcom Inc",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -120,9 +120,9 @@
     },
     {
       "symbol": "",
-      "name": "Meta Platforms Class A A-EQ",
+      "name": "Meta Platforms Class A A",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -130,9 +130,9 @@
     },
     {
       "symbol": "",
-      "name": "Micron Technology - EQ",
+      "name": "Micron Technology",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -140,9 +140,9 @@
     },
     {
       "symbol": "",
-      "name": "Microsoft - EQ",
+      "name": "Microsoft",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -150,9 +150,9 @@
     },
     {
       "symbol": "",
-      "name": "Nvidia - EQ",
+      "name": "Nvidia",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -160,9 +160,9 @@
     },
     {
       "symbol": "",
-      "name": "Taiwan Semiconductor Manufacturing-EQ",
+      "name": "Taiwan Semiconductor Manufacturing",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -193,8 +193,8 @@
   "index": true,
   "is_instant_redemption": false,
   "aum": {
-    "value": 156280000,
-    "date": "2026-10-01"
+    "value": 168690000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -205,40 +205,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": 0.02007854066379533,
-    "3y": 0.16700906311424157,
-    "5y": 0.0949003042034886,
+    "1y": -0.018757104964001403,
+    "3y": 0.15728956154842488,
+    "5y": 0.08706587774007435,
     "10y": null,
-    "all": 0.09565725704947492
+    "all": 0.08809333445417167
   },
   "cagr_adjusted": {
-    "1y": 0.02007854066379533,
-    "3y": 0.16700906311424157,
-    "5y": 0.0949003042034886,
+    "1y": -0.036077938403519694,
+    "3y": 0.14782876921653698,
+    "5y": 0.07626078539863856,
     "10y": null,
-    "all": 0.09581522708594825
+    "all": 0.08538204587229004
   },
   "simplereturn": {
-    "1d": 0.0066883360420051385,
-    "1m": -0.05464897863348206,
-    "3m": -0.11787259681218165,
-    "ytd": 0.01672979797979801,
-    "1y": 0.02007854066379533,
-    "3y": 0.5893614921543471,
-    "5y": 0.5735222276502197,
+    "1d": -0.012936860397760208,
+    "1m": -0.05263157894736836,
+    "3m": -0.16823950536934595,
+    "ytd": -0.03181818181818186,
+    "1y": -0.036077938403519694,
+    "3y": 0.512276895769648,
+    "5y": 0.4440677966101696,
     "10y": null,
-    "all": 0.6105
+    "all": 0.5336000000000001
   },
   "changesvalue": {
-    "1d": 0.010699999999999932,
-    "1m": -0.09309999999999996,
-    "3m": -0.21520000000000006,
-    "ytd": 0.026499999999999968,
-    "1y": 0.03170000000000006,
-    "3y": 0.5972,
-    "5y": 0.587,
+    "1d": -0.020100000000000007,
+    "1m": -0.08519999999999994,
+    "3m": -0.31020000000000003,
+    "ytd": -0.0504,
+    "1y": -0.057399999999999896,
+    "3y": 0.5195000000000001,
+    "5y": 0.4716,
     "10y": null,
-    "all": 0.6105
+    "all": 0.5336000000000001
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -256,9 +256,9 @@
     "all": -0.2503692762186116
   },
   "nav": {
-    "date": "2026-12-03",
+    "date": "2026-12-07",
     "first_date": "2021-09-20",
-    "value": 1.6105
+    "value": 1.5336
   },
   "trade": null
 }

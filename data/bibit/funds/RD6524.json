@@ -61,19 +61,19 @@
   "asset": [
     {
       "name": "Pendapatan Tetap",
-      "percentage": 94.75
+      "percentage": 97.55
     },
     {
       "name": "Kas",
-      "percentage": 5.25
+      "percentage": 2.45
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "Pbs023 8.125% 15May2030-FI",
+      "name": "Pbs023 8.125% 15May2030",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -81,29 +81,19 @@
     },
     {
       "symbol": "",
-      "name": "Pbs029 6.375% 15Mar2034-FI",
+      "name": "Pbs029 6.375% 15Mar2034",
       "annualDividend": 0,
-      "date": "2026-09-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "PBS034",
-      "name": "FR Syariah",
-      "annualDividend": 0,
-      "date": "2026-09-30",
-      "clickable": 1,
-      "company_id": 6024,
-      "product_type": "FR",
       "serie_id": null
     },
     {
       "symbol": "PBS037",
       "name": "FR Syariah",
       "annualDividend": 0,
-      "date": "2026-09-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 6077,
       "product_type": "FR",
@@ -111,9 +101,9 @@
     },
     {
       "symbol": "",
-      "name": "Sbsn Pbs012 8.875% 15Nov31-FI",
+      "name": "Sbsn Pbs012 8.875% 15Nov31",
       "annualDividend": 0,
-      "date": "2026-09-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -121,29 +111,29 @@
     },
     {
       "symbol": "",
-      "name": "Sbsn Pbs028-FI",
+      "name": "Sbsn Pbs028",
       "annualDividend": 0,
-      "date": "2026-09-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
       "serie_id": null
     },
     {
-      "symbol": "",
-      "name": "Sbsn Pbs033 6.75% 15Jun2047 - FI",
+      "symbol": "PBS033",
+      "name": "FR Syariah",
       "annualDividend": 0,
-      "date": "2026-09-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 6023,
+      "product_type": "FR",
       "serie_id": null
     },
     {
       "symbol": "PBS003",
       "name": "FR Syariah",
       "annualDividend": 0,
-      "date": "2026-09-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 6020,
       "product_type": "FR",
@@ -151,9 +141,9 @@
     },
     {
       "symbol": "",
-      "name": "Sbsn Seri Pbs005 6.75% 15Apr43-FI",
+      "name": "Sbsn Seri Pbs005 6.75% 15Apr43",
       "annualDividend": 0,
-      "date": "2026-09-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -182,72 +172,72 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 16380000000,
-    "date": "2026-10-01"
+    "value": 9530000000,
+    "date": "2026-11-30"
   },
   "shareholders": [],
   "expenseratio": {
     "percentage": 0.0226
   },
   "avg_yield": {
-    "date": "2026-10-30",
-    "percentage": 0.0725
+    "date": "2026-11-30",
+    "percentage": 0.0735
   },
   "cagr": {
-    "1y": -0.028987211258434065,
+    "1y": -0.029672973266287928,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.026862418661681264
+    "all": 0.026584953971036107
   },
   "cagr_adjusted": {
-    "1y": -0.028987211258434065,
+    "1y": -0.029672973266287928,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.026946176002081268
+    "all": 0.02661249548904787
   },
   "simplereturn": {
-    "1d": -0.0020078641345270265,
-    "1m": -0.0032957035166550908,
-    "3m": -0.02705127508020244,
-    "ytd": -0.033750033750033714,
-    "1y": -0.028987211258434065,
+    "1d": -0.0006520058494237091,
+    "1m": -0.004675541537176975,
+    "3m": -0.027447674471305916,
+    "ytd": -0.03438003438003423,
+    "1y": -0.029672973266287928,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.07360999999999995
+    "all": 0.07291000000000003
   },
   "changesvalue": {
-    "1d": -2.160000000000082,
-    "1m": -3.550000000000182,
-    "3m": -29.850000000000136,
-    "ytd": -37.5,
-    "1y": -32.05000000000018,
+    "1d": -0.6999999999998181,
+    "1m": -5.039999999999964,
+    "3m": -30.279999999999973,
+    "ytd": -38.19999999999982,
+    "1y": -32.809999999999945,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 73.6099999999999
+    "all": 72.91000000000008
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
-    "1y": -0.035278154681139706,
-    "3y": -0.035278154681139706,
-    "5y": -0.035278154681139706,
-    "10y": -0.035278154681139706,
-    "all": -0.035278154681139706
+    "1y": -0.035907158967354524,
+    "3y": -0.035907158967354524,
+    "5y": -0.035907158967354524,
+    "10y": -0.035907158967354524,
+    "all": -0.035907158967354524
   },
   "maxdrawdown_adjusted": {
-    "1y": -0.035278154681139706,
-    "3y": -0.035278154681139706,
-    "5y": -0.035278154681139706,
-    "10y": -0.035278154681139706,
-    "all": -0.035278154681139706
+    "1y": -0.035907158967354524,
+    "3y": -0.035907158967354524,
+    "5y": -0.035907158967354524,
+    "10y": -0.035907158967354524,
+    "all": -0.035907158967354524
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2024-04-03",
-    "value": 1073.61
+    "value": 1072.91
   },
   "trade": null
 }

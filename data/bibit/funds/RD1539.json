@@ -62,19 +62,19 @@
   "asset": [
     {
       "name": "Efek Bersifat Utang",
-      "percentage": 96.63
+      "percentage": 91.07
     },
     {
       "name": "Kas",
-      "percentage": 3.37
+      "percentage": 8.93
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN IV BANK PANIN TAHAP III TAHUN 2025 SERI A",
+      "name": "OBLIGASI BERKELANJUTAN IV BANK PANIN TAHAP III TAHUN 2025 SERI A (Bond)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -82,9 +82,9 @@
     },
     {
       "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN IV SARANA MULTI INFRASTRUKTUR TAHAP II TAHUN 2024 SERI B",
+      "name": "OBLIGASI BERKELANJUTAN IV SARANA MULTI INFRASTRUKTUR TAHAP II TAHUN 2024 SERI B (Bond)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -92,9 +92,9 @@
     },
     {
       "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN V BANK SMBC INDONESIA TAHAP II TAHUN 2024 SERI A",
+      "name": "OBLIGASI BERKELANJUTAN V BANK SMBC INDONESIA TAHAP II TAHUN 2024 SERI A (Bond)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -102,9 +102,9 @@
     },
     {
       "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN V MERDEKA COPPER GOLD TAHAP I TAHUN 2024",
+      "name": "OBLIGASI BERKELANJUTAN VI TOWER BERSAMA INFRASTUCTURE TAHAP VI TAHUN 2025 SERI A (Bond)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -112,9 +112,9 @@
     },
     {
       "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN VI TOWER BERSAMA INFRASTUCTURE TAHAP VI TAHUN 2025 SERI A",
+      "name": "OBLIGASI BERKELANJUTAN VII FEDERAL INTERNATIONAL FINANCE TAHAP II TAHUN 2025 SERI B (Bond)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -122,29 +122,29 @@
     },
     {
       "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN VII FEDERAL INTERNATIONAL FINANCE TAHAP II TAHUN 2025 SERI B",
+      "name": "OBLIGASI BERKELANJUTAN VIII SARANA MULTIGRIYA FINANSIAL TAHAP III TAHUN 2026 (Bond)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
       "serie_id": null
     },
     {
-      "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN VIII SARANA MULTIGRIYA FINANSIAL TAHAP III TAHUN 2026",
+      "symbol": "FR0090",
+      "name": "Obligasi FR",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 5806,
+      "product_type": "FR",
       "serie_id": null
     },
     {
       "symbol": "",
-      "name": "PT BANK DANAMON INDONESIA, Tbk",
+      "name": "PT BANK MAYBANK INDONESIA Tbk (TD)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -154,7 +154,7 @@
       "symbol": "SR021-T3",
       "name": "Sukuk Ritel",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 8720,
       "product_type": "SBN",
@@ -164,7 +164,7 @@
       "symbol": "SR022-T3",
       "name": "Sukuk Ritel",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 9136,
       "product_type": "SBN",
@@ -197,8 +197,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 165727410661,
-    "date": "2026-10-01"
+    "value": 152284586493,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -209,40 +209,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.008873942876825303,
-    "3y": 0.00542051918287334,
-    "5y": -0.001600060624367572,
-    "10y": 0.0036632409677874733,
-    "all": 0.0049543277884891435
+    "1y": -0.009026072299201604,
+    "3y": 0.0053952503245617844,
+    "5y": -0.0016035816194615027,
+    "10y": 0.0034642469693246802,
+    "all": 0.004957129707771513
   },
   "cagr_adjusted": {
-    "1y": 0.024139855514937025,
-    "3y": 0.03048074200785411,
-    "5y": 0.013257500772235087,
-    "10y": 0.011103605754427148,
-    "all": 0.009067335498453843
+    "1y": 0.023982658755218544,
+    "3y": 0.030454843320324,
+    "5y": 0.013253927379901498,
+    "10y": 0.010903136571980054,
+    "all": 0.009066768339659026
   },
   "simplereturn": {
-    "1d": -0.0003017087687539055,
-    "1m": 0.0030658743988316584,
-    "3m": 0.008419889583011875,
-    "ytd": 0.020928718532343016,
-    "1y": 0.024139855514937025,
-    "3y": 0.0942577718382962,
-    "5y": 0.06806857355745244,
-    "10y": 0.11675162100611924,
-    "all": 0.17741028716956286
+    "1d": 0.00006401814457124289,
+    "1m": 0.002048359148550505,
+    "3m": 0.008309207327921175,
+    "ytd": 0.020994076494642577,
+    "1y": 0.023982658755218544,
+    "3y": 0.09417526919645258,
+    "5y": 0.06804974023458077,
+    "10y": 0.11453943773347874,
+    "all": 0.17748566279154576
   },
   "changesvalue": {
-    "1d": -0.32999999999992724,
-    "1m": 3.351245987875018,
-    "3m": 9.204960087731934,
-    "ytd": 23.161812799743984,
-    "1y": 26.63181279974401,
-    "3y": 101.40722383223101,
-    "5y": 75.0272238322309,
-    "10y": 123.07722383223086,
-    "all": 177.38722383223092
+    "1d": 0.06999999999993634,
+    "1m": 2.2414374818929446,
+    "3m": 9.085536568568841,
+    "ytd": 23.234144456620925,
+    "1y": 26.464144456620943,
+    "3y": 101.33258965538289,
+    "5y": 75.01258965538295,
+    "10y": 120.99258965538297,
+    "all": 177.46258965538289
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -260,9 +260,9 @@
     "all": -0.05048130946138296
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2008-11-04",
-    "value": 1093.44
+    "value": 1093.51
   },
   "trade": null
 }

@@ -22,7 +22,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18398,
+    "exchange_rate": 18372,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -60,12 +60,12 @@
   },
   "asset": [
     {
-      "name": "Kas",
-      "percentage": 12.35
+      "name": "Saham",
+      "percentage": 90.9
     },
     {
-      "name": "Saham",
-      "percentage": 87.65
+      "name": "Kas",
+      "percentage": 9.1
     }
   ],
   "holding": [
@@ -73,7 +73,7 @@
       "symbol": "",
       "name": "Alibaba Group Holding",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -81,9 +81,9 @@
     },
     {
       "symbol": "",
-      "name": "Aspeed Technology",
+      "name": "Anji Microelectronics Technology Shanghai",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -93,7 +93,7 @@
       "symbol": "",
       "name": "Beone Medicines Ag",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -101,9 +101,9 @@
     },
     {
       "symbol": "",
-      "name": "Contemporary Amperex Technology Co",
+      "name": "Contemporary Amperex Technology",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -113,7 +113,7 @@
       "symbol": "",
       "name": "Delta Electronics",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -123,7 +123,7 @@
       "symbol": "",
       "name": "Elite Material",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -133,7 +133,7 @@
       "symbol": "",
       "name": "Jiangsu Hengli Hydraulic A A",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -143,7 +143,7 @@
       "symbol": "",
       "name": "Mediatek",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -153,7 +153,7 @@
       "symbol": "",
       "name": "Taiwan Semiconductor Manufacturing",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -161,9 +161,9 @@
     },
     {
       "symbol": "",
-      "name": "Wuxi ApPTec AA",
+      "name": "Wuxi ApPTec A A",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -198,8 +198,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 206870000,
-    "date": "2026-10-01"
+    "value": 197850000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -210,40 +210,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": 0.029965063155065863,
-    "3y": 0.11017050521402627,
-    "5y": -0.03778694625738854,
+    "1y": 0.001468428781204123,
+    "3y": 0.10935306519550791,
+    "5y": -0.041914594681509376,
     "10y": null,
-    "all": -0.03792575752336169
+    "all": -0.04090401170606284
   },
   "cagr_adjusted": {
-    "1y": 0.029965063155065863,
-    "3y": 0.11017050521402627,
-    "5y": -0.03778694625738854,
+    "1y": -0.02624950285032468,
+    "3y": 0.10866672150762446,
+    "5y": -0.04569156001469121,
     "10y": null,
-    "all": -0.037970144694748575
+    "all": -0.04383990847182617
   },
   "simplereturn": {
-    "1d": 0.008287292817679592,
-    "1m": 0.008287292817679592,
-    "3m": -0.1288782816229117,
-    "ytd": 0.016982884436778534,
-    "1y": 0.029965063155065863,
-    "3y": 0.3682613352374151,
-    "5y": -0.17518562358764667,
+    "1d": -0.020927752599306793,
+    "1m": -0.02985074626865669,
+    "3m": -0.18207126948775054,
+    "ytd": -0.0254743266551678,
+    "1y": -0.02624950285032468,
+    "3y": 0.36270871985157704,
+    "5y": -0.20851293103448276,
     "10y": null,
-    "all": -0.23403617467772553
+    "all": -0.2660137903467572
   },
   "changesvalue": {
-    "1d": 0.006299999999999972,
-    "1m": 0.006299999999999972,
-    "3m": -0.11340000000000006,
-    "ytd": 0.012799999999999923,
-    "1y": 0.022299999999999986,
-    "3y": 0.20629999999999993,
-    "5y": -0.16280000000000006,
+    "1d": -0.015699999999999936,
+    "1m": -0.022599999999999953,
+    "3m": -0.16349999999999998,
+    "ytd": -0.019199999999999995,
+    "1y": -0.01979999999999993,
+    "3y": 0.1955,
+    "5y": -0.1935,
     "10y": null,
-    "all": -0.23419999999999996
+    "all": -0.2661999999999999
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -261,9 +261,9 @@
     "all": -0.5720364741641337
   },
   "nav": {
-    "date": "2026-12-03",
+    "date": "2026-12-07",
     "first_date": "2020-01-16",
-    "value": 0.7665
+    "value": 0.7345
   },
   "trade": null
 }

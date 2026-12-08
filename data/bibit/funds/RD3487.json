@@ -19,6 +19,7 @@
   },
   "released_date": "2017-04-17",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -60,40 +61,20 @@
   },
   "asset": [
     {
-      "name": "Pasar Uang Syariah",
-      "percentage": 1.85
+      "name": "Sukuk",
+      "percentage": 97.5
     },
     {
-      "name": "Obligasi Syariah",
-      "percentage": 98.15
+      "name": "Pasar Uang Syariah",
+      "percentage": 2.5
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "PBS040 5.00% 15-Nov-2030",
+      "name": "Perusahaan Penerbit 5% 15112030",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "PBS030",
-      "name": "FR Syariah",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 6385,
-      "product_type": "FR",
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "PBS004 6.10% 15-Feb-2037",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -101,29 +82,9 @@
     },
     {
       "symbol": "",
-      "name": "PBS029 6.375% 15-Mar-2034",
+      "name": "Perusahaan Penerbit 5.875% 150728",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "PBS034",
-      "name": "FR Syariah",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 6024,
-      "product_type": "FR",
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "PBSG001 6.625% 15-Sep-2029",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -131,39 +92,79 @@
     },
     {
       "symbol": "",
-      "name": "PBS033 6.75% 15-Jun-2047",
+      "name": "Perusahaan Penerbit 6.1% 150237",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
       "serie_id": null
     },
     {
-      "symbol": "PBS037",
-      "name": "FR Syariah",
+      "symbol": "",
+      "name": "Perusahaan Penerbit 6.375% 150334",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 6077,
-      "product_type": "FR",
-      "serie_id": null
-    },
-    {
-      "symbol": "PBS038",
-      "name": "FR Syariah",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 6386,
-      "product_type": "FR",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
       "serie_id": null
     },
     {
       "symbol": "",
-      "name": "PBS022 8.625% 15-Apr-2034",
+      "name": "Perusahaan Penerbit 6.5% 150639",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "Perusahaan Penerbit 6.625% 150929",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "Perusahaan Penerbit 6.75% 150647",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "Perusahaan Penerbit 6.875% 150336",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "Perusahaan Penerbit 6.875% 151249",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "Perusahaan Penerbit 8.625% 150434",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -196,8 +197,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 978260000000,
-    "date": "2026-10-01"
+    "value": 973290000000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -208,60 +209,60 @@
     "percentage": 0.0662
   },
   "cagr": {
-    "1y": -0.03336371923427539,
-    "3y": 0.026248786494972087,
-    "5y": 0.02546322488536168,
+    "1y": -0.03428571428571425,
+    "3y": 0.026343260244875877,
+    "5y": 0.025298568467731375,
     "10y": null,
-    "all": 0.04561220893974083
+    "all": 0.04550234780820728
   },
   "cagr_adjusted": {
-    "1y": -0.03336371923427539,
-    "3y": 0.026248786494972087,
-    "5y": 0.02546322488536168,
+    "1y": -0.03428571428571425,
+    "3y": 0.026343260244875877,
+    "5y": 0.025298568467731375,
     "10y": null,
-    "all": 0.04565199102806483
+    "all": 0.04551556443310245
   },
   "simplereturn": {
-    "1d": -0.0018047729102287358,
-    "1m": -0.0027499967570793205,
-    "3m": -0.026687935989466727,
-    "ytd": -0.03884429775210663,
-    "1y": -0.03336371923427539,
-    "3y": 0.0808314412444906,
-    "5y": 0.1339670926965255,
+    "1d": -0.0008910105490445019,
+    "1m": -0.005245060900984866,
+    "3m": -0.027191843713390118,
+    "ytd": -0.039700697622083836,
+    "1y": -0.03428571428571425,
+    "3y": 0.08112996417839025,
+    "5y": 0.13305699176138264,
     "10y": null,
-    "all": 0.5374723769336145
+    "all": 0.5361024728269022
   },
   "changesvalue": {
-    "1d": -2.7799999999999727,
-    "1m": -4.240000000000009,
-    "3m": -42.16000000000008,
-    "ytd": -62.1400000000001,
-    "1y": -53.070000000000164,
-    "3y": 114.99000000000001,
-    "5y": 181.64999999999986,
+    "1d": -1.3699999999998909,
+    "1m": -8.099999999999909,
+    "3m": -42.940000000000055,
+    "ytd": -63.50999999999999,
+    "1y": -54.539999999999964,
+    "3y": 115.27999999999997,
+    "5y": 180.4000000000001,
     "10y": null,
-    "all": 537.5099999999999
+    "all": 536.14
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
-    "1y": -0.04093662090431083,
-    "3y": -0.04093662090431083,
-    "5y": -0.04093662090431083,
+    "1y": -0.041791156492287374,
+    "3y": -0.041791156492287374,
+    "5y": -0.041791156492287374,
     "10y": -0.06586583437507776,
     "all": -0.06586583437507776
   },
   "maxdrawdown_adjusted": {
-    "1y": -0.04093662090431083,
-    "3y": -0.04093662090431083,
-    "5y": -0.04093662090431083,
+    "1y": -0.041791156492287374,
+    "3y": -0.041791156492287374,
+    "5y": -0.041791156492287374,
     "10y": -0.06586583437507776,
     "all": -0.06586583437507776
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2017-04-18",
-    "value": 1537.58
+    "value": 1536.21
   },
   "trade": null
 }

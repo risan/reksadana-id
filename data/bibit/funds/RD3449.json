@@ -61,16 +61,16 @@
   },
   "asset": [
     {
-      "name": "kas/Pasar Uang Syariah",
+      "name": "Kas dan/atau Pasar Uang",
       "percentage": 100
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "BANK CIMB NIAGA SYARIAH",
+      "name": "BANK DANAMON INDONESIA UNIT USAHA SYARIAH",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -78,9 +78,9 @@
     },
     {
       "symbol": "",
-      "name": "BANK DANAMON INDONESIA UNIT USAHA SYARIAH",
+      "name": "BANK PANIN DUBAI SYARIAH",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -90,7 +90,7 @@
       "symbol": "",
       "name": "BANK PERMATA UNIT USAHA SYARIAH",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -100,7 +100,7 @@
       "symbol": "",
       "name": "PT BANK ALADIN SYARIAH",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -110,7 +110,7 @@
       "symbol": "",
       "name": "PT BANK BTPN SYARIAH",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -120,7 +120,7 @@
       "symbol": "",
       "name": "PT BANK SYARIAH INDONESIA TBK",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -130,17 +130,27 @@
       "symbol": "PBS003",
       "name": "FR Syariah",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 6020,
       "product_type": "FR",
       "serie_id": null
     },
     {
+      "symbol": "SR020-T3",
+      "name": "Sukuk Ritel",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 6465,
+      "product_type": "SBN",
+      "serie_id": 3823
+    },
+    {
       "symbol": "SR021-T3",
       "name": "Sukuk Ritel",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 8720,
       "product_type": "SBN",
@@ -173,8 +183,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 54200000000,
-    "date": "2026-10-01"
+    "value": 59630000000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -185,40 +195,40 @@
     "percentage": 0.0551
   },
   "cagr": {
-    "1y": 0.0358683881715951,
-    "3y": 0.03306631011473793,
-    "5y": 0.026936822323614162,
+    "1y": 0.036299726794162934,
+    "3y": 0.03309257619851169,
+    "5y": 0.02700241573590967,
     "10y": null,
-    "all": 0.027759378036471327
+    "all": 0.027809941041943897
   },
   "cagr_adjusted": {
-    "1y": 0.0358683881715951,
-    "3y": 0.03306631011473793,
-    "5y": 0.026936822323614162,
+    "1y": 0.036299726794162934,
+    "3y": 0.03309257619851169,
+    "5y": 0.02700241573590967,
     "10y": null,
-    "all": 0.02778850002866262
+    "all": 0.027819656147063165
   },
   "simplereturn": {
-    "1d": -0.00002412370636617478,
-    "1m": 0.003599386651601977,
-    "3m": 0.01100795109022612,
-    "ytd": 0.03366415640117704,
-    "1y": 0.0358683881715951,
-    "3y": 0.10251522700876814,
-    "5y": 0.14213813372520212,
+    "1d": 0.0004664029077809939,
+    "1m": 0.0038001339325335337,
+    "3m": 0.011093141756536085,
+    "ytd": 0.03414626036939161,
+    "1y": 0.036299726794162934,
+    "3y": 0.10259932468959665,
+    "5y": 0.14250293858360275,
     "10y": null,
-    "all": 0.24321190066781306
+    "all": 0.2437917383132724
   },
   "changesvalue": {
-    "1d": -0.029999999999972715,
-    "1m": 4.460000000000036,
-    "3m": 13.539999999999964,
-    "ytd": 40.5,
-    "1y": 43.059999999999945,
-    "3y": 115.62999999999988,
-    "5y": 154.76,
+    "1d": 0.5800000000001546,
+    "1m": 4.710000000000036,
+    "3m": 13.650000000000091,
+    "ytd": 41.080000000000155,
+    "1y": 43.580000000000155,
+    "3y": 115.77000000000021,
+    "5y": 155.18000000000006,
     "10y": null,
-    "all": 243.27999999999997
+    "all": 243.86000000000013
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -236,9 +246,9 @@
     "all": -0.02453668956757693
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2018-12-27",
-    "value": 1243.56
+    "value": 1244.14
   },
   "trade": null
 }

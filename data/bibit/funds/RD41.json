@@ -19,7 +19,6 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -62,15 +61,15 @@
   "asset": [
     {
       "name": "Instrumen Pasar Uang",
-      "percentage": 2.39
+      "percentage": 16.63
     },
     {
       "name": "Obligasi Pemerintah",
-      "percentage": 92.45
+      "percentage": 78.19
     },
     {
       "name": "Obligasi Korporasi",
-      "percentage": 5.16
+      "percentage": 5.17
     }
   ],
   "holding": [
@@ -205,9 +204,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2017-11-27",
-    "value": 975.02
+    "value": 974.74
   },
   "trade": null
 }

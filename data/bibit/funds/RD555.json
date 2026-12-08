@@ -61,12 +61,12 @@
   },
   "asset": [
     {
-      "name": "Obligas &/ Sukuk Pemerintah &/ Korporasi",
-      "percentage": 97.2
+      "name": "Obligasi <1 Tahun",
+      "percentage": 94.6
     },
     {
-      "name": "Inst Pasar Uang",
-      "percentage": 2.8
+      "name": "Pasar Uang & Kas",
+      "percentage": 5.4
     }
   ],
   "holding": [
@@ -74,7 +74,7 @@
       "symbol": "",
       "name": "Astra Sedaya Finance, PT",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -82,9 +82,9 @@
     },
     {
       "symbol": "",
-      "name": "Bank Kb Indonesia Tbk, PT",
+      "name": "Chandra Asri Pacific Tbk, PT.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -92,19 +92,9 @@
     },
     {
       "symbol": "",
-      "name": "Indah Kiat Pulp & Paper Tbk, PT",
+      "name": "Hutama Karya (Persero), PT",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "Indomobil Finance Indonesia, PT",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -114,7 +104,7 @@
       "symbol": "",
       "name": "Pindo Deli Pulp And Paper Mills, PT",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -124,7 +114,7 @@
       "symbol": "",
       "name": "Prime Agri Resources Tbk, PT",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -134,7 +124,7 @@
       "symbol": "",
       "name": "Profesional Telekomunikasi Indonesia, PT",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -144,7 +134,7 @@
       "symbol": "",
       "name": "Sinar Mas Multiartha Tbk, PT",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -154,7 +144,17 @@
       "symbol": "",
       "name": "Surya Artha Nusantara Finance, PT",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "Trimegah Sekuritas Indonesia Tbk, PT",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -164,7 +164,7 @@
       "symbol": "",
       "name": "Wahana Inti Selaras, PT",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -197,8 +197,8 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 1364000000000,
-    "date": "2026-10-01"
+    "value": 1430000000000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -209,40 +209,40 @@
     "percentage": 0.0703
   },
   "cagr": {
-    "1y": 0.04214072748891895,
-    "3y": 0.0466445997363063,
-    "5y": 0.04361180097812434,
-    "10y": 0.0472873925655255,
-    "all": 0.03251415348285147
+    "1y": 0.04258782328283495,
+    "3y": 0.04671246343170621,
+    "5y": 0.043638230366159325,
+    "10y": 0.04727698247701717,
+    "all": 0.0325371715873386
   },
   "cagr_adjusted": {
-    "1y": 0.04214072748891895,
-    "3y": 0.0466445997363063,
-    "5y": 0.04361180097812434,
-    "10y": 0.0472873925655255,
-    "all": 0.03252743214584641
+    "1y": 0.04258782328283495,
+    "3y": 0.04671246343170621,
+    "5y": 0.043638230366159325,
+    "10y": 0.04727698247701717,
+    "all": 0.03254159919238009
   },
   "simplereturn": {
-    "1d": 0.00018472235901989542,
-    "1m": 0.005460760268956255,
-    "3m": 0.012773481758620031,
-    "ytd": 0.03913751631344109,
-    "1y": 0.04214072748891895,
-    "3y": 0.14656244078977942,
-    "5y": 0.237926634056693,
-    "10y": 0.5872990433266301,
-    "all": 0.9243239000000001
+    "1d": 0.0005439312997150836,
+    "1m": 0.005643577843454484,
+    "3m": 0.01299130947093996,
+    "ytd": 0.03970273573327221,
+    "1y": 0.04258782328283495,
+    "3y": 0.14678548214357923,
+    "5y": 0.23808339397702505,
+    "10y": 0.5871412720735039,
+    "all": 0.9253705999999999
   },
   "changesvalue": {
-    "1d": 0.35540000000014516,
-    "1m": 10.451200000000199,
-    "3m": 24.270300000000134,
-    "ytd": 72.47670000000016,
-    "1y": 77.81330000000003,
-    "3y": 245.9819,
-    "5y": 369.8506,
-    "10y": 711.9979000000001,
-    "all": 924.3239000000001
+    "1d": 1.0466999999998734,
+    "1m": 10.805000000000064,
+    "3m": 24.692299999999932,
+    "ytd": 73.52340000000004,
+    "1y": 78.64789999999994,
+    "3y": 246.44229999999993,
+    "5y": 370.2486999999999,
+    "10y": 712.2646,
+    "all": 925.3706
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -264,9 +264,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2006-06-28",
-    "value": 1924.3239
+    "value": 1925.3706
   },
   "trade": null
 }

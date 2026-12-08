@@ -23,7 +23,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18398,
+    "exchange_rate": 18372,
     "currency": "USD"
   },
   "is_has_dividend": true,
@@ -61,19 +61,19 @@
   "asset": [
     {
       "name": "Sukuk",
-      "percentage": 92.33
+      "percentage": 89.04
     },
     {
       "name": "Pasar Uang Syariah",
-      "percentage": 7.67
+      "percentage": 10.96
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "PERUSAHAAN PENERBIT SBSN 4.5% 01/12/2030",
+      "name": "INDONESIA GOVT SUKUK 4.5% 01/12/2030",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -81,9 +81,9 @@
     },
     {
       "symbol": "",
-      "name": "PERUSAHAAN PENERBIT SBSN 4.55% 23/07/2030",
+      "name": "PERUSAHAAN PENERBIT 4.55% 23/07/2030",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -91,9 +91,9 @@
     },
     {
       "symbol": "",
-      "name": "PERUSAHAAN PENERBIT SBSN 2.55% 09/06/2031",
+      "name": "PERUSAHAAN PENERBIT SBSN 2.55%09/06/2031",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -101,9 +101,9 @@
     },
     {
       "symbol": "",
-      "name": "PERUSAHAAN PENERBIT SBSN 4.4% 01/03/2028",
+      "name": "PERUSAHAAN PENERBIT SBSN 4.4%01/03/28",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -113,7 +113,7 @@
       "symbol": "",
       "name": "PERUSAHAAN PENERBIT SBSN 5.1% 02/07/2029",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -123,7 +123,7 @@
       "symbol": "",
       "name": "PERUSAHAAN PENERBIT SBSN 5.4% 15/11/2028",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -154,8 +154,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 9590000,
-    "date": "2026-10-01"
+    "value": 9360000,
+    "date": "2026-11-30"
   },
   "shareholders": [],
   "expenseratio": {
@@ -166,60 +166,60 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.04460745643242803,
-    "3y": -0.002449356423953275,
-    "5y": -0.010981111376015762,
+    "1y": -0.04395435517151647,
+    "3y": -0.0030204531108557475,
+    "5y": -0.010924830468320601,
     "10y": null,
-    "all": -0.012288898200926823
+    "all": -0.0121656998021753
   },
   "cagr_adjusted": {
-    "1y": -0.025303023951151027,
-    "3y": 0.004224648597208613,
-    "5y": -0.007016252693505254,
+    "1y": -0.02463672628265945,
+    "3y": 0.0036497310495753332,
+    "5y": -0.0069597461623238654,
     "10y": null,
-    "all": -0.008785194657877526
+    "all": -0.008667443937952712
   },
   "simplereturn": {
-    "1d": -0.00019727376237521632,
-    "1m": -0.004262580056848653,
-    "3m": -0.011499276204359976,
-    "ytd": -0.016780045026451806,
-    "1y": -0.025303023951151027,
-    "3y": 0.012727564159009441,
-    "5y": -0.034592427296029626,
+    "1d": 0.0006712920763942698,
+    "1m": -0.0046336000000000155,
+    "3m": -0.010711109099611704,
+    "ytd": -0.016120017261104458,
+    "1y": -0.02463672628265945,
+    "3y": 0.010989203375305179,
+    "5y": -0.03431770959676139,
     "10y": null,
-    "all": -0.04862752258799996
+    "all": -0.04798887378200001
   },
   "changesvalue": {
-    "1d": -0.000184000000000073,
-    "1m": -0.0039919999999999956,
-    "3m": -0.010956613860999997,
-    "ytd": -0.016236522588000013,
-    "1y": -0.024697522587999954,
-    "3y": 0.01195647741200001,
-    "5y": -0.03408952258799991,
+    "1d": 0.0006260000000000154,
+    "1m": -0.0043440000000000145,
+    "3m": -0.010204355816999966,
+    "ytd": -0.01559787378200006,
+    "1y": -0.02404687378199999,
+    "3y": 0.010348126217999964,
+    "5y": -0.03383187378200003,
     "10y": null,
-    "all": -0.04862752258799996
+    "all": -0.04798887378200001
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
-    "1y": -0.04707141905805934,
+    "1y": -0.04697280343945354,
     "3y": -0.05847692161304763,
     "5y": -0.08174666734249081,
     "10y": -0.0966371134226246,
     "all": -0.0966371134226246
   },
   "maxdrawdown_adjusted": {
-    "1y": -0.027816772813896495,
+    "1y": -0.027716164591764625,
     "3y": -0.03945273221667511,
     "5y": -0.08174666734249081,
     "10y": -0.0966371134226246,
     "all": -0.0966371134226246
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2021-04-15",
-    "value": 0.93253
+    "value": 0.933156
   },
   "trade": null
 }

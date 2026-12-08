@@ -19,7 +19,6 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,11 +60,11 @@
   "asset": [
     {
       "name": "Pasar Uang & Lain Lain",
-      "percentage": 45
+      "percentage": 46
     },
     {
       "name": "Obligasi",
-      "percentage": 55
+      "percentage": 54
     }
   ],
   "investment_manager": {
@@ -142,9 +141,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2022-11-28",
-    "value": 1181.5726
+    "value": 1181.8971
   },
   "trade": null
 }

@@ -19,6 +19,7 @@
   },
   "released_date": "2013-07-03",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -60,16 +61,16 @@
   },
   "asset": [
     {
-      "name": "Kas dan/ Pasar Uang",
+      "name": "Kas dan/atau Pasar Uang",
       "percentage": 100
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "BANK DANAMON INDONESIA UNIT USAHA SYARIAH",
+      "name": "BANK PANIN DUBAI SYARIAH",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -79,17 +80,7 @@
       "symbol": "",
       "name": "BANK PERMATA UNIT USAHA SYARIAH",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "BANK RAKYAT INDONESIA",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -99,7 +90,7 @@
       "symbol": "",
       "name": "BANK TABUNGAN NEGARA",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -109,7 +100,27 @@
       "symbol": "",
       "name": "BANK UOB INDONESIA",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "OB BWWSN SOS ORANGE BK I PNM IV 26 A",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "OBL BRWWSN SOSIAL BKL I BANK BRII 25 A",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -119,7 +130,7 @@
       "symbol": "FR0090",
       "name": "Obligasi FR",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 5806,
       "product_type": "FR",
@@ -129,7 +140,7 @@
       "symbol": "",
       "name": "PT BANK ALADIN SYARIAH",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -139,7 +150,7 @@
       "symbol": "",
       "name": "PT BANK BTPN SYARIAH",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -149,17 +160,7 @@
       "symbol": "",
       "name": "PT BANK SYARIAH INDONESIA TBK",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "SKIJR II INTGR JARINGAN EKOSISTEM 26 A",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -192,8 +193,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 18520000000,
-    "date": "2026-10-01"
+    "value": 19040000000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -204,40 +205,40 @@
     "percentage": 0.058
   },
   "cagr": {
-    "1y": 0.03574343822214043,
-    "3y": 0.038141871785229986,
-    "5y": 0.03162043323562824,
-    "10y": 0.03773347757354406,
-    "all": 0.044799520382964975
+    "1y": 0.036081140892917585,
+    "3y": 0.03809889196606209,
+    "5y": 0.03164649774468287,
+    "10y": 0.03761812137349341,
+    "all": 0.044818659268737404
   },
   "cagr_adjusted": {
-    "1y": 0.03574343822214043,
-    "3y": 0.038141871785229986,
-    "5y": 0.03162043323562824,
-    "10y": 0.03773347757354406,
-    "all": 0.044827548728948896
+    "1y": 0.036081140892917585,
+    "3y": 0.03809889196606209,
+    "5y": 0.03164649774468287,
+    "10y": 0.03761812137349341,
+    "all": 0.04482800032562606
   },
   "simplereturn": {
-    "1d": -0.0003495281370150538,
-    "1m": 0.0037435657463733563,
-    "3m": 0.011026007911791869,
-    "ytd": 0.03349183496710473,
-    "1y": 0.03574343822214043,
-    "3y": 0.118845511391509,
-    "5y": 0.16842187175762602,
-    "10y": 0.4482991447495339,
-    "all": 0.8018540556216684
+    "1d": 0.000366300366300365,
+    "1m": 0.0037421898493099626,
+    "3m": 0.011055952881783737,
+    "ytd": 0.033870403404821614,
+    "1y": 0.036081140892917585,
+    "3y": 0.11870655412115183,
+    "5y": 0.16856948361373147,
+    "10y": 0.4466899961474251,
+    "all": 0.8025140754222626
   },
   "changesvalue": {
-    "1d": -0.6300000000001091,
+    "1d": 0.6600000000000819,
     "1m": 6.720000000000027,
-    "3m": 19.649999999999864,
-    "ytd": 58.38999999999987,
-    "1y": 62.180000000000064,
-    "3y": 191.38999999999987,
-    "5y": 259.72,
-    "10y": 557.72,
-    "all": 801.8299999999999
+    "3m": 19.710000000000036,
+    "ytd": 59.049999999999955,
+    "1y": 62.76999999999998,
+    "3y": 191.26,
+    "5y": 260.01,
+    "10y": 556.54,
+    "all": 802.49
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -255,9 +256,9 @@
     "all": -0.0032399627646069185
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2013-07-04",
-    "value": 1801.8
+    "value": 1802.46
   },
   "trade": null
 }

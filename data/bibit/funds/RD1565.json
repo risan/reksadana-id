@@ -23,7 +23,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18398,
+    "exchange_rate": 18372,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -62,11 +62,11 @@
   "asset": [
     {
       "name": "Efek Bersifat Utang",
-      "percentage": 83.09
+      "percentage": 91.35
     },
     {
       "name": "Kas",
-      "percentage": 16.91
+      "percentage": 8.65
     }
   ],
   "holding": [
@@ -74,17 +74,7 @@
       "symbol": "",
       "name": "PERUSAHAAN PENERBIT SBSN 4.4 03/01/28",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "PERUSAHAAN PENERBIT SBSN 4.45 02/20/29",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -94,7 +84,7 @@
       "symbol": "",
       "name": "PERUSAHAAN PENERBIT SBSN 4.7 06/06/32",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -104,7 +94,7 @@
       "symbol": "",
       "name": "PERUSAHAAN PENERBIT SBSN 5 05/25/30",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -114,7 +104,7 @@
       "symbol": "",
       "name": "PERUSAHAAN PENERBIT SBSN 5.1 07/02/29",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -124,7 +114,7 @@
       "symbol": "",
       "name": "PERUSAHAAN PENERBIT SBSN 5.25 11/25/34",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -134,7 +124,17 @@
       "symbol": "",
       "name": "PERUSAHAAN PENERBIT SBSN 5.4 11/15/28",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "PERUSAHAAN PENERBIT SBSN 5.45 11/13/29",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -144,7 +144,7 @@
       "symbol": "",
       "name": "REPUBLIC OF INDONESIA 4.65 09/20/32",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -154,7 +154,7 @@
       "symbol": "",
       "name": "REPUBLIC OF INDONESIA 4.75 02/11/29",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -164,7 +164,7 @@
       "symbol": "",
       "name": "REPUBLIC OF INDONESIA 5.69 05/29/36",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -199,8 +199,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 30738876,
-    "date": "2026-10-01"
+    "value": 29835054,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -211,40 +211,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.013479116047668604,
-    "3y": 0.024018137026861508,
-    "5y": 0.004047994501459096,
-    "10y": 0.017499608234137876,
-    "all": 0.02819717046738046
+    "1y": -0.01243781094527352,
+    "3y": 0.023112871472985796,
+    "5y": 0.004079686770962265,
+    "10y": 0.01737302737862878,
+    "all": 0.028249595525533966
   },
   "cagr_adjusted": {
-    "1y": -0.013479116047668604,
-    "3y": 0.024018137026861508,
-    "5y": 0.004047994501459096,
-    "10y": 0.017499608234137876,
-    "all": 0.02819717046738046
+    "1y": -0.01243781094527352,
+    "3y": 0.023112871472985796,
+    "5y": 0.004079686770962265,
+    "10y": 0.01737302737862878,
+    "all": 0.02825368415914875
   },
   "simplereturn": {
-    "1d": -0.000586063412061133,
-    "1m": -0.0077965904462674596,
-    "3m": -0.013307874790256302,
-    "ytd": -0.016040620852807108,
-    "1y": -0.013479116047668604,
-    "3y": 0.0737988791637807,
-    "5y": 0.02040449976065095,
-    "10y": 0.18943991072051336,
-    "all": 0.7053
+    "1d": 0.001055532750835697,
+    "1m": -0.0064602490978931115,
+    "3m": -0.012209235042240474,
+    "ytd": -0.015002019502625363,
+    "1y": -0.01243781094527352,
+    "3y": 0.07095357590966112,
+    "5y": 0.020565552699228773,
+    "10y": 0.18796102992345154,
+    "all": 0.7071000000000001
   },
   "changesvalue": {
-    "1d": -0.0009999999999998899,
-    "1m": -0.013399999999999856,
-    "3m": -0.02299999999999991,
-    "ytd": -0.027800000000000047,
-    "1y": -0.023299999999999876,
-    "3y": 0.11719999999999997,
-    "5y": 0.03410000000000002,
-    "10y": 0.27160000000000006,
-    "all": 0.7053
+    "1d": 0.0018000000000000238,
+    "1m": -0.011099999999999888,
+    "3m": -0.021099999999999897,
+    "ytd": -0.026000000000000023,
+    "1y": -0.021499999999999853,
+    "3y": 0.11309999999999998,
+    "5y": 0.034399999999999986,
+    "10y": 0.2701,
+    "all": 0.7071000000000001
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -262,9 +262,9 @@
     "all": -0.35113691340106445
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2007-10-02",
-    "value": 1.7053
+    "value": 1.7071
   },
   "trade": null
 }

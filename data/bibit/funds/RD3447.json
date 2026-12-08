@@ -61,19 +61,29 @@
   "asset": [
     {
       "name": "Obligasi",
-      "percentage": 98.22
+      "percentage": 93.9
     },
     {
       "name": "Kas dan/atau Pasar Uang",
-      "percentage": 1.78
+      "percentage": 6.1
     }
   ],
   "holding": [
     {
-      "symbol": "",
-      "name": "OBLIGASI NEGARA REPUBLIK IND SERI FR0079",
+      "symbol": "FR0111",
+      "name": "Obligasi FR",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 10996,
+      "product_type": "FR",
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "OBL NEGARA REP INDO SERI FR0079",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -81,9 +91,9 @@
     },
     {
       "symbol": "",
-      "name": "OBLIGASI NEGARA REPUBLIK IND SERI FR0068",
+      "name": "OBL NEGARA REPUBLIK INDONESIA FR0068",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -93,7 +103,7 @@
       "symbol": "FR0080",
       "name": "Obligasi FR",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 5809,
       "product_type": "FR",
@@ -101,9 +111,9 @@
     },
     {
       "symbol": "",
-      "name": "OBLIGASI NEGARA REPUBLIK IND SERI FR0087",
+      "name": "OBL NEGARA REPUBLIK INDONESIA FR0087",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -113,7 +123,7 @@
       "symbol": "",
       "name": "OBLIGASI NEGARA REPUBLIK IND SERI FR0098",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -123,7 +133,7 @@
       "symbol": "FR0100",
       "name": "Obligasi FR",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 6155,
       "product_type": "FR",
@@ -133,7 +143,7 @@
       "symbol": "FR0103",
       "name": "Obligasi FR",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 8710,
       "product_type": "FR",
@@ -143,7 +153,7 @@
       "symbol": "FR0104",
       "name": "Obligasi FR",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 8733,
       "product_type": "FR",
@@ -153,19 +163,9 @@
       "symbol": "FR0108",
       "name": "Obligasi FR",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 9548,
-      "product_type": "FR",
-      "serie_id": null
-    },
-    {
-      "symbol": "FR0109",
-      "name": "Obligasi FR",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 9551,
       "product_type": "FR",
       "serie_id": null
     }
@@ -196,8 +196,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 4900000000000,
-    "date": "2026-10-01"
+    "value": 4890000000000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -208,60 +208,60 @@
     "percentage": 0.0722
   },
   "cagr": {
-    "1y": -0.04320997505173174,
-    "3y": 0.023178651379630155,
-    "5y": 0.028160382496249525,
-    "10y": 0.052819841861400985,
-    "all": 0.05153209980362261
+    "1y": -0.04416640500683866,
+    "3y": 0.022724245351201544,
+    "5y": 0.02805250545753557,
+    "10y": 0.050737313049871835,
+    "all": 0.051389178365289556
   },
   "cagr_adjusted": {
-    "1y": -0.04320997505173174,
-    "3y": 0.023178651379630155,
-    "5y": 0.028160382496249525,
-    "10y": 0.052819841861400985,
-    "all": 0.05156913618538628
+    "1y": -0.04416640500683866,
+    "3y": 0.022724245351201544,
+    "5y": 0.02805250545753557,
+    "10y": 0.050737313049871835,
+    "all": 0.0514014799893312
   },
   "simplereturn": {
-    "1d": -0.00269473030518097,
-    "1m": -0.005484966106005684,
-    "3m": -0.02943017483272181,
-    "ytd": -0.04777383662449042,
-    "1y": -0.04320997505173174,
-    "3y": 0.0711601565058928,
-    "5y": 0.1489584597596889,
-    "10y": 0.6731720930232559,
-    "all": 0.8033125463696338
+    "1d": -0.0014566399430687715,
+    "1m": -0.010767849569561339,
+    "3m": -0.03024216408844249,
+    "ytd": -0.049160887288898336,
+    "1y": -0.04416640500683866,
+    "3y": 0.06973364463715637,
+    "5y": 0.1483558289269249,
+    "10y": 0.6403689834688098,
+    "all": 0.8006857692847547
   },
   "changesvalue": {
-    "1d": -4.8599999999999,
-    "1m": -9.919999999999845,
-    "3m": -54.539999999999964,
-    "ytd": -90.24000000000001,
-    "1y": -81.23000000000002,
-    "3y": 119.49000000000001,
-    "5y": 233.19000000000005,
-    "10y": 723.6600000000001,
-    "all": 801.2400000000001
+    "1d": -2.6200000000001182,
+    "1m": -19.549999999999955,
+    "3m": -56.00999999999999,
+    "ytd": -92.86000000000013,
+    "1y": -82.99000000000001,
+    "3y": 117.07999999999993,
+    "5y": 232.02999999999997,
+    "10y": 701.1399999999999,
+    "all": 798.62
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
-    "1y": -0.050031953269004226,
-    "3y": -0.050031953269004226,
-    "5y": -0.050031953269004226,
+    "1y": -0.05141571467051165,
+    "3y": -0.05141571467051165,
+    "5y": -0.05141571467051165,
     "10y": -0.09233205475595585,
     "all": -0.1112936914106969
   },
   "maxdrawdown_adjusted": {
-    "1y": -0.050031953269004226,
-    "3y": -0.050031953269004226,
-    "5y": -0.050031953269004226,
+    "1y": -0.05141571467051165,
+    "3y": -0.05141571467051165,
+    "5y": -0.05141571467051165,
     "10y": -0.09233205475595585,
     "all": -0.1112936914106969
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2015-03-17",
-    "value": 1798.66
+    "value": 1796.04
   },
   "trade": null
 }

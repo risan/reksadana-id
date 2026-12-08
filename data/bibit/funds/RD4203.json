@@ -19,7 +19,6 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -65,15 +64,15 @@
     },
     {
       "name": "Pasar Uang",
-      "percentage": 8
+      "percentage": 10
     },
     {
       "name": "Kas dan Liabilitas",
-      "percentage": 0
+      "percentage": 1
     },
     {
       "name": "Saham",
-      "percentage": 92
+      "percentage": 89
     }
   ],
   "investment_manager": {
@@ -150,9 +149,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2022-04-06",
-    "value": 1281.2682
+    "value": 1249.7292
   },
   "trade": null
 }
