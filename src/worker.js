@@ -1,11 +1,14 @@
-// Does two jobs, and everything else is served as a static asset without running this Worker (see
+// Does three jobs, and everything else is served as a static asset without running this Worker (see
 // `run_worker_first` in wrangler.toml).
 // 1. Sends a first-time visitor of "/" to the English page when Cloudflare says they are outside Indonesia.
-// 2. Serves the per-fund CSV files. They are not built as files (that would be two more files per fund, and
+// 2. Sends a retired fund page to the fund that holds its record. Four static redirect lines per retired ID
+//    would pass Cloudflare's 2,000-line limit for `_redirects`, so the lookup happens here instead.
+// 3. Serves the per-fund CSV files. They are not built as files (that would be two more files per fund, and
 //    Cloudflare's free plan allows 20,000 per deployment). Each one is made from the fund's JSON record,
 //    whose `history` holds the series the site draws.
 
 const CSV_PATH = /^\/csv\/(nav|aum)\/([A-Za-z0-9_-]+)\.csv$/;
+const FUND_PAGE_PATH = /^\/(en\/)?funds\/([A-Za-z0-9_-]+)\/?$/;
 
 // The same headers public/_headers gives the other CSV files, which static asset headers cannot add here.
 const CSV_HEADERS = {
@@ -91,6 +94,31 @@ async function readFundRecord(env, request, id) {
   return currentId ? readJsonAsset(env, request, `/api/funds/${currentId}.json`) : null;
 }
 
+// A live fund page is a static asset. Only when the asset is missing does the registry decide: a retired ID
+// goes to the fund that holds its record, in the same language, and anything else keeps the 404 page.
+async function serveFundPage(request, env) {
+  const response = await env.ASSETS.fetch(request);
+
+  if (response.status !== 404) {
+    return response;
+  }
+
+  const [, language = '', id] = FUND_PAGE_PATH.exec(new URL(request.url).pathname);
+  let retiredIds;
+
+  try {
+    retiredIds = await readJsonAsset(env, request, '/fund-ids.json');
+  } catch {
+    return response;
+  }
+
+  const currentId = retiredIds?.[id];
+
+  return currentId && currentId !== id
+    ? new Response(null, { status: 301, headers: { Location: `/${language}funds/${currentId}/` } })
+    : response;
+}
+
 const toCsv = (kind, points) => `date,${kind},source\n${points.map((point) => `${point.date},${point.value},${point.source}`).join('\n')}\n`;
 
 export default {
@@ -103,6 +131,10 @@ export default {
 
     if (pathname === '/') {
       return serveHome(request, env);
+    }
+
+    if (FUND_PAGE_PATH.test(pathname)) {
+      return serveFundPage(request, env);
     }
 
     const match = CSV_PATH.exec(pathname);

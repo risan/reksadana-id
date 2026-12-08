@@ -12,6 +12,8 @@ const ASSETS = {
   '/api/funds/RD1983.json': { history: { nav: NAV_POINTS, aum: [] } },
   '/api/funds/BRK9.json': { history: { nav: [], aum: [{ date: '2026-09-01', value: 5000, source: 'bareksa' }] } },
   '/fund-ids.json': { RD1352: 'RD1983', RD2000: 'RD1983', GONE: 'MISSING', KTN14438: '' },
+  '/funds/RD1983/': '<html>live</html>',
+  '/en/funds/RD1983/': '<html>live en</html>',
 };
 
 // What the build writes to dist/_redirects. The platform follows these before the Worker sees the answer.
@@ -26,7 +28,9 @@ const fakeAssets = (files, status = 200) => ({
       return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/html' } });
     }
 
-    return Response.json(file, { status });
+    return typeof file === 'string'
+      ? new Response(file, { status, headers: { 'Content-Type': 'text/html' } })
+      : Response.json(file, { status });
   },
 });
 
@@ -56,6 +60,29 @@ test('serves an AUM history', async () => {
   const response = await call('/csv/aum/BRK9.csv');
 
   assert.equal(await response.text(), 'date,aum,source\n2026-09-01,5000,bareksa\n');
+});
+
+test('a retired fund page goes to the live fund page in the same language, with or without the slash', async () => {
+  for (const [path, location] of [
+    ['/funds/RD1352', '/funds/RD1983/'],
+    ['/funds/RD1352/', '/funds/RD1983/'],
+    ['/en/funds/RD1352', '/en/funds/RD1983/'],
+    ['/en/funds/RD1352/', '/en/funds/RD1983/'],
+  ]) {
+    const response = await call(path);
+
+    assert.equal(response.status, 301, path);
+    assert.equal(response.headers.get('Location'), location, path);
+  }
+});
+
+test('a live fund page is a static asset, and an unknown or unlinked one keeps the 404 page', async () => {
+  const live = await call('/funds/RD1983/');
+
+  assert.equal(live.status, 200);
+  assert.equal(await live.text(), '<html>live</html>');
+  assert.equal((await call('/funds/NOPE/')).status, 404);
+  assert.equal((await call('/funds/KTN14438/')).status, 404);
 });
 
 test('a retired ID serves the CSV of the fund that replaced it, through the redirect or the registry', async () => {

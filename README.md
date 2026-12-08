@@ -41,11 +41,11 @@ Conventions: returns and ratios are fractions (`0.0106` is 1.06%), dates are ISO
 
 | Source | Folder | Funds | What it adds | Updated |
 |---|---|---|---|---|
-| Bibit | `data/bibit/` | 3,046 (the master list) | Fees, returns, documents, daily NAV for buyable funds, AUM | Daily |
-| Kontan | `data/kontan/` | 1,660 | Daily NAV for the last 12 months, growing every run | By hand from a home connection (GitHub is blocked) |
-| Fund managers | `data/managers/` | 500 | The audited operating expenses in the prospectuses on the managers' own websites (19 managers) | Weekly |
-| Makmur | `data/makmur/` | 141 | Latest price, returns, asset allocation, top holdings, and factsheet and prospectus links | Weekly |
-| Bareksa | `data/bareksa/` | 3,812 | Monthly AUM, units, and asset allocation, back to each fund's launch. Daily NAV: the last year every day, older history loaded by hand. Fund pages: custodian, minimums, maximum fees. Prospectus: the audited operating expenses | Daily (NAV, fund pages), weekly (prospectus), monthly (the rest) |
+| Bibit | `data/bibit/` | 3,100 (the master list) | Fees, returns, documents, daily NAV for buyable funds, AUM | Daily |
+| Kontan | `data/kontan/` | 1,692 | Daily NAV for the last 12 months, growing every run | By hand from a home connection (GitHub is blocked) |
+| Fund managers | `data/managers/` | 523 | The audited operating expenses in the prospectuses on the managers' own websites (19 managers) | Weekly |
+| Makmur | `data/makmur/` | 144 | Latest price, returns, asset allocation, top holdings, and factsheet and prospectus links | Weekly |
+| Bareksa | `data/bareksa/` | 3,845 | Monthly AUM, units, and asset allocation, back to each fund's launch. Daily NAV: the last year every day, older history loaded by hand. Fund pages: custodian, minimums, maximum fees. Prospectus: the audited operating expenses | Daily (NAV, fund pages), weekly (prospectus), monthly (the rest) |
 | Benchmarks | `data/benchmarks/` | 10 series | Daily levels of IHSG, LQ45, IDX30, JII, ISSI, SRI-KEHATI and four Bareksa fund category indices | Daily |
 | Macro | `data/macro/` | 3 series | USD/IDR (JISDOR), the BI-Rate, and monthly inflation, from Bank Indonesia | Daily |
 | OJK | `data/ojk/` | about 2,100 per month | Month-end AUM and units of every registered fund, for the last 36 months | Daily from the 8th to the 15th of the month (UTC); from a home connection when OJK does not answer GitHub |
@@ -54,14 +54,14 @@ Conventions: returns and ratios are fractions (`0.0106` is 1.06%), dates are ISO
 
 ### One record per fund (`data/funds.csv`)
 
-The same fund appears in several sources, and Bibit lists some funds under more than one symbol or under a stale name. `scripts/link-funds.js` joins the records of all four sources into one fund each (4,510 funds today). It writes:
+The same fund appears in several sources, and Bibit lists some funds under more than one symbol or under a stale name. `scripts/link-funds.js` joins the records of all four sources into one fund each (4,584 funds today). It writes:
 
 | File | Content |
 |---|---|
 | `data/funds.csv` | One row per fund: `id`, `name`, `other_names` (separated by `\|`), `manager`, `type` (Bibit's labels), `currency` and `sharia` (empty when no source says), `launch_date`, the source IDs of `bibit`, `bareksa`, `kontan`, and `makmur` (space-separated, the best record first), and `ojk`, the fund's name in the OJK files (empty when there is no confident match). |
 | `data/fund-ids.csv` | Every fund ID ever published: `id`, `first_published`, `current_id`. A retired ID points at the fund that now holds its record (never at another retired ID: the linker follows chains to the live fund). IDs are only added, never removed. |
 
-A fund keeps its ID: the Bibit symbol of the group, or `BRK<id>`, `KTN<id>`, `MKR<id>` for a fund Bibit does not list. Of the 4,796 IDs ever published, 282 are retired and redirect to a live fund, and 4 belong to an excluded record and have no fund (see "Aliases"). 2,893 funds have a Bibit record, 3,812 a Bareksa record, 1,626 a Kontan record, 141 a Makmur record, and 2,101 an OJK name.
+A fund keeps its ID: the Bibit symbol of the group, or `BRK<id>`, `KTN<id>`, `MKR<id>` for a fund Bibit does not list. Of the 5,174 IDs ever published, 590 are retired and redirect to a live fund, and 4 belong to an excluded record and have no fund (see "Aliases"). 2,947 funds have a Bibit record, 3,845 a Bareksa record, 1,657 a Kontan record, 144 a Makmur record, and 2,116 an OJK name.
 
 Fund types (`type` column), in Bibit's labels: `Pasar Uang` (money market), `Obligasi` (fixed income), `Saham` (equity), `Campuran` (balanced), `Terproteksi` (capital protected), `Reksadana Global` (global), `Penyertaan Terbatas` (private placement), `Dana Investasi Real Estate` (DIRE), and `Benchmark` (Bibit's label for its gold ETFs, which the site calls "ETF Emas" and "Gold ETFs"). Funds with no Bibit label, such as index funds, ETFs and DPLK, can have an empty type.
 
@@ -99,8 +99,8 @@ Kontan only serves the last 12 months of NAV per fund. Every run merges that win
 | `data/bareksa/funds.csv` | One row per fund in Bareksa's list of all funds: `bareksa_id`, name, `slug` (the end of its Bareksa URL), type, manager, launch date, and `bibit_symbol`. `bibit_symbol` is the matching Bibit fund, or empty when there is no confident match. The page columns are described below the table. |
 | `data/bareksa/aum/<bareksa_id>.csv` | Monthly assets under management: `date,aum_idr,aum_usd`. |
 | `data/bareksa/units/<bareksa_id>.csv` | Monthly units outstanding: `date,units`. |
-| `data/bareksa/allocation/<bareksa_id>.csv` | Asset allocation in percent: `date,saham,obligasi,pasar_uang,lainnya` (equity, bonds, money market, other). Bareksa's own chart uses these four names in this order. Only some funds have it (1,337). |
-| `data/bareksa/nav/<bareksa_id>.csv` | Daily NAV per unit: `date,nav`. 3,635 of the 3,812 files reach back more than a year, the oldest to 2001. See "Bareksa daily NAV". |
+| `data/bareksa/allocation/<bareksa_id>.csv` | Asset allocation in percent: `date,saham,obligasi,pasar_uang,lainnya` (equity, bonds, money market, other). Bareksa's own chart uses these four names in this order. Only some funds have it (1,407). |
+| `data/bareksa/nav/<bareksa_id>.csv` | Daily NAV per unit: `date,nav`. 3,673 of the 3,845 files reach back more than a year, the oldest to 2001. See "Bareksa daily NAV". |
 | `data/bareksa/prospectus.csv` | One row per fund: the audited operating expenses in its prospectus. See "Operating expenses from the prospectus". |
 | `data/managers/prospectus.csv` | One row per fund: the same figure from the prospectus on its manager's website, keyed by the fund `id` of `data/funds.csv`. See "Prospectuses on the managers' websites". |
 
@@ -122,7 +122,7 @@ Kontan only serves the last 12 months of NAV per fund. Every run merges that win
 
 The figure is not the "expense ratio" (TER) that Bibit and Makmur show. It includes transaction costs (brokerage) and sometimes tax, so it is usually higher than the fee caps. There is one value per calendar year, it is published once a year (the prospectus is updated by the end of March to May), and `year` tells how old it is. Treat a year older than the last closed one as stale: the fund may not have updated its prospectus.
 
-Bareksa's list of all funds holds 3,812 funds. 3,656 of them have AUM data, and 1,850 are matched to a Bibit fund (1,729 of those are not buyable in the Bibit app). In a sample of 175 IDs outside the list, 39 still answered with AUM data, but they have no fund page, so there is no name to match or show. The scraper ignores them.
+Bareksa's list of all funds holds 3,845 funds. 3,684 of them have AUM data, and 1,889 are matched to a Bibit fund (1,768 of those are not buyable in the Bibit app). In a sample of 175 IDs outside the list, 39 still answered with AUM data, but they have no fund page, so there is no name to match or show. The scraper ignores them.
 
 ### Makmur (`data/makmur/`)
 
@@ -131,7 +131,7 @@ Bareksa's list of all funds holds 3,812 funds. 3,656 of them have AUM data, and 
 | `data/makmur/funds.csv` | One row per fund in Makmur's sitemap: `makmur_id`, name, manager, `category`, `route_category` (the folder in the fund's web address), `url` (the end of the address), currency, `last_price`, `as_of`, `last_aum`, `inception_date`, and `bibit_symbol`. `bibit_symbol` is the matching Bibit fund, or empty when there is no confident match. |
 | `data/makmur/funds/<makmur_id>.json` | The fund record from Makmur's page, as it is, plus `routeCategory`. |
 
-A fund page is `https://www.makmur.id/id/reksadana/<route_category>/<url>`. 128 of the 141 funds are matched to a Bibit fund; the rest are not in Bibit under a name or NAV that matches.
+A fund page is `https://www.makmur.id/id/reksadana/<route_category>/<url>`. 129 of the 144 funds are matched to a Bibit fund; the rest are not in Bibit under a name or NAV that matches.
 
 **Makmur scales its numbers, and the data keeps them as they are.** Checked against the matching Bibit funds:
 
@@ -174,7 +174,7 @@ Source: Bank Indonesia (Sumber: Bank Indonesia). The date in `bi-rate.csv` is th
 
 ## The website
 
-An [Astro](https://astro.build/) site builds from `data/` into static files. It is served by Cloudflare Workers as static assets, plus one small Worker (`src/worker.js`) for the home page's language choice and the per-fund CSV files. The site has one page per fund of `data/funds.csv` (4,510), in two languages, and a read-only API (see [Get the data](#get-the-data)).
+An [Astro](https://astro.build/) site builds from `data/` into static files. It is served by Cloudflare Workers as static assets, plus one small Worker (`src/worker.js`) for the home page's language choice and the per-fund CSV files. The site has one page per fund of `data/funds.csv` (4,584), in two languages, and a read-only API (see [Get the data](#get-the-data)).
 
 **Every page.** A header with the language switcher and a theme toggle that cycles System, Light, and Dark. The choice is kept in the browser (`localStorage`), and System follows the operating system. The footer says that some links include the owner's referral codes and credits the sources.
 
@@ -250,9 +250,9 @@ data/funds.csv: 4510 funds, 4796 published IDs, checks passed.
 
 ### Redirects, the Worker, and the limits
 
-A retired fund ID redirects to the fund that holds its record: `npm run build` writes `dist/_redirects` (`scripts/write-redirects.js`) with the page with and without the trailing slash, in both languages, and the JSON file. Both slash forms are needed: Cloudflare adds the slash itself only when the page exists, and a retired page does not (`wrangler dev` answers 404 for `/funds/RD2944` without its own rule). Each retired ID costs five lines (four for one with no current fund). The build fails above 2,000 lines, Cloudflare's limit for static redirects, and warns above 1,800.
+A retired fund ID redirects to the fund that holds its record. `src/worker.js` sends its page, with or without the trailing slash and in both languages, to `/funds/<current>/`; `npm run build` writes `dist/_redirects` (`scripts/write-redirects.js`) with the JSON redirect, and for an ID with no current fund the explorer search by its old name. The page redirects live in the Worker because each one would cost four static lines and there are now more than 500 retired IDs, while a JSON redirect costs one. The build fails above 2,000 lines, Cloudflare's limit for static redirects, and warns above 1,800.
 
-The per-fund CSV files are not built: they would add two files per fund, and Cloudflare's free plan allows 20,000 files per deployment. `src/worker.js` runs only for `/`, `/csv/nav/*` and `/csv/aum/*` (`run_worker_first` in `wrangler.toml`; the free plan allows 100,000 Worker requests a day, and static assets are free). It reads `/api/funds/<id>.json` through the `ASSETS` binding, resolves a retired ID with `/fund-ids.json`, converts `history` to CSV, and sends the same headers `public/_headers` gives the other CSV files. It answers `GET` and `HEAD` only, and 404 as text. `src/worker.test.js` tests it with a fake `ASSETS` binding.
+The per-fund CSV files are not built: they would add two files per fund, and Cloudflare's free plan allows 20,000 files per deployment. `src/worker.js` runs for `/`, `/funds/*`, `/en/funds/*`, `/csv/nav/*` and `/csv/aum/*` (`run_worker_first` in `wrangler.toml`; the free plan allows 100,000 Worker requests a day, and static assets are free). For a fund page it asks the `ASSETS` binding first and reads `/fund-ids.json` only when the page is missing, so a live page costs the same one asset fetch; a retired ID gets a 301. For a CSV it reads `/api/funds/<id>.json` through `ASSETS`, resolves a retired ID with `/fund-ids.json`, converts `history` to CSV, and sends the same headers `public/_headers` gives the other CSV files. It answers `GET` and `HEAD` only, and 404 as text. `src/worker.test.js` tests it with a fake `ASSETS` binding.
 
 The build fails if `dist/` has more than 19,000 files or a file over 24 MiB, because the free plan allows 20,000 files and 25 MiB per file. That is why the download page has one zip per source, and Bareksa's daily NAV is split into several zips by size (see `src/lib/archives.js`).
 

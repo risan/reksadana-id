@@ -6,9 +6,10 @@ import { SOURCE_ID_COLUMNS, recordKeyOfId } from './link-funds.js';
 // URL prefixes of the HTML pages, one per language. The default language has none.
 const PAGE_PREFIXES = ['', '/en'];
 
-// Cloudflare redirects /funds/X to /funds/X/ only when that page exists, so a retired ID needs both forms.
-// An ID with no current fund (its record carried another fund's NAV) sends its page to the explorer searched by
-// its old name, as a temporary redirect, and its JSON is simply gone.
+// A retired fund page is redirected by the Worker (`src/worker.js`), which can resolve it through
+// `/fund-ids.json`; spending four static lines per retired ID would hit Cloudflare's 2,000-line limit.
+// An ID with no current fund (its record carried another fund's NAV) sends its page to the explorer searched
+// by its old name, as a temporary redirect, and its JSON is simply gone.
 export const buildRedirects = (retiredIds) => retiredIds.flatMap(({ id, current_id, name }) => {
   if (current_id === '') {
     // The explorer searches word by word, so punctuation such as "(USD)" would match nothing.
@@ -20,13 +21,7 @@ export const buildRedirects = (retiredIds) => retiredIds.flatMap(({ id, current_
     ]);
   }
 
-  return [
-    ...PAGE_PREFIXES.flatMap((prefix) => [
-      `${prefix}/funds/${id} ${prefix}/funds/${current_id}/ 301`,
-      `${prefix}/funds/${id}/ ${prefix}/funds/${current_id}/ 301`,
-    ]),
-    `/api/funds/${id}.json /api/funds/${current_id}.json 301`,
-  ];
+  return [`/api/funds/${id}.json /api/funds/${current_id}.json 301`];
 });
 
 const nameOfRecord = async (id) => {

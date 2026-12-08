@@ -275,7 +275,13 @@ const MANAGER_ALIASES = {
   'bnp paribas investment partners': 'bnp paribas asset management',
   'grow investment indonesia': 'grow investments indonesia',
   'mega capital investama': 'mega asset management',
-  'danareksa investment management': 'bri manajemen investasi',
+  // On 2026-10-01 Mandiri MI, BRI MI, BNI AM, and PNM IM merged into Danareksa Investment Management
+  // Indonesia; the sources still carry the old names.
+  'danareksa investment management': 'danareksa investment management indonesia',
+  'mandiri manajemen investasi': 'danareksa investment management indonesia',
+  'bri manajemen investasi': 'danareksa investment management indonesia',
+  'bni asset management': 'danareksa investment management indonesia',
+  'pnm investment management': 'danareksa investment management indonesia',
   'rhb asset management indonesia': 'allianz global investors asset management indonesia',
   'anargya aset manajemen': 'anargya asset management',
   'narada aset manajemen': 'narada kapital indonesia',
@@ -293,9 +299,12 @@ export const normalizeName = (name) => name
   .trim();
 
 // Bibit writes "Name, PT" and Kontan writes "PT. Name", so "pt" and "tbk" are dropped wherever they appear.
+// Bareksa writes "Danareksa Investment Management Indonesia d/h BNI AM, PT": the part after "d/h" (formerly)
+// names the company it absorbed, so it is not part of the manager's name.
 export const normalizeManager = (manager) => {
   const normalized = (manager ?? '')
     .toLowerCase()
+    .replace(/\bd\s*\/\s*h\b.*$/, '')
     .replace(/[^a-z0-9]+/g, ' ')
     .replace(/\b(pt|tbk|persero)\b/g, ' ')
     .replace(/\s+/g, ' ')

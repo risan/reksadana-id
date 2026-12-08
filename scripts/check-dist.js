@@ -45,7 +45,7 @@ if (redirectCount > MAX_REDIRECTS) {
 }
 
 if (redirectCount > WARN_REDIRECTS) {
-  console.warn(`Close to the redirect limit: ${redirectCount} of ${MAX_REDIRECTS}. Each retired ID costs up to five lines.`);
+  console.warn(`Close to the redirect limit: ${redirectCount} of ${MAX_REDIRECTS}. Each retired ID costs one line (four for one with no current fund).`);
 }
 
 // Cloudflare serves the nearest 404.html up the path, one per language.

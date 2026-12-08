@@ -1,10 +1,23 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { HttpError, createTextFetcher, matchBibitSymbols, mergeRowsByDate, reportFailures, stopAfterForbidden, withRetries } from './lib.js';
+import { HttpError, createTextFetcher, isSameManager, matchBibitSymbols, mergeRowsByDate, normalizeManager, reportFailures, stopAfterForbidden, withRetries } from './lib.js';
 
 const bibitRows = [['RD1', 'Alpha Fund', '', 'AAA Asset Management, PT']];
 
 const matchOne = (fund, rows = bibitRows, aliases = {}) => matchBibitSymbols('source', [[1, fund]], rows, aliases).get(1);
+
+test('the "d/h" part of a manager is the company it absorbed, not part of its name', () => {
+  assert.equal(normalizeManager('Danareksa Investment Management Indonesia d/h BNI AM, PT'), 'danareksa investment management indonesia');
+  assert.equal(normalizeManager('Danareksa Investment Management Indonesia d/h Mandiri MI, PT'), 'danareksa investment management indonesia');
+});
+
+test('the managers merged into Danareksa on 2026-10-01 are the same company', () => {
+  for (const old of ['PT. BNI Asset Management', 'PT. Mandiri Manajemen Investasi', 'PT BRI MANAJEMEN INVESTASI', 'PNM Investment Management, PT']) {
+    assert.equal(isSameManager(old, 'PT Danareksa Investment Management Indonesia'), true, old);
+  }
+
+  assert.equal(isSameManager('PT Bank Negara Indonesia', 'PT Danareksa Investment Management Indonesia'), false);
+});
 
 test('a manager that only contains the other manager does not match', () => {
   const funds = [[1, { name: 'Reksa Dana Alpha Fund', manager: 'PT. AAA Asset Management Capital' }]];
