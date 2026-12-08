@@ -176,6 +176,39 @@ test('pickAumHistory drops single Bibit figures that are far off Bareksa for the
   assert.deepEqual(history.points.map((point) => point.date), ['2018-08-01', '2018-10-01']);
 });
 
+test('pickAumHistory keeps Bibit and appends the Bareksa months after its last one', () => {
+  const fund = {
+    aum: [{ date: '2026-01-01', aum: 1e12 }, { date: '2026-02-01', aum: 1.1e12 }, { date: '2026-03-01', aum: 1.2e12 }],
+    bareksa: {
+      aum: [
+        { date: '2026-03-01', aum_idr: 1.2e12, aum_usd: null },
+        { date: '2026-04-01', aum_idr: 1.25e12, aum_usd: null },
+        { date: '2026-05-01', aum_idr: 1.3e12, aum_usd: null },
+      ],
+      units: [],
+      nav: [],
+    },
+  };
+  const history = pickAumHistory(fund);
+
+  assert.equal(history.source, 'bibit');
+  assert.deepEqual(history.points.map((point) => point.date), ['2026-01-01', '2026-02-01', '2026-03-01', '2026-04-01', '2026-05-01']);
+  assert.deepEqual(history.points.map((point) => point.source), ['bibit', 'bibit', 'bibit', 'bareksa', 'bareksa']);
+});
+
+test('pickAumHistory does not append a Bareksa tail whose first month is a unit error', () => {
+  const fund = {
+    aum: [{ date: '2026-01-01', aum: 1e12 }, { date: '2026-02-01', aum: 1.1e12 }],
+    bareksa: {
+      aum: [{ date: '2026-03-01', aum_idr: 1e9, aum_usd: null }, { date: '2026-04-01', aum_idr: 1.1e9, aum_usd: null }],
+      units: [],
+      nav: [],
+    },
+  };
+
+  assert.deepEqual(pickAumHistory(fund).points.map((point) => point.date), ['2026-01-01', '2026-02-01']);
+});
+
 test('pickAumHistory switches to Bareksa when Bibit is off by more than tenfold for the same month', () => {
   const fund = {
     fund: { currency: 'USD' },

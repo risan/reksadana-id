@@ -408,6 +408,20 @@ function hasUnitError(bibitPoint, bareksaByMonth) {
   return sameMonth !== undefined && isFarOff(bibitPoint.value, sameMonth);
 }
 
+// Bibit sometimes stops updating a fund's AUM before Bareksa does. The Bibit history stays the better series, so
+// the Bareksa months after its last one are appended; a first month more than tenfold off that last figure is a
+// unit error and is not trusted for the gap.
+function extendAumWithBareksa(bibit, bareksa) {
+  if (bibit.length === 0 || bareksa.length === 0) {
+    return bibit;
+  }
+
+  const last = bibit.at(-1);
+  const newer = bareksa.filter((point) => point.date > last.date);
+
+  return newer.length > 0 && !isFarOff(newer[0].value, last.value) ? [...bibit, ...newer] : bibit;
+}
+
 // Every point knows its currency: Bareksa's column names it, and Bibit's figure is in the currency of the fund
 // (null when no source states it, which the pages then show without a currency).
 export function pickAumHistory(fund) {
@@ -419,7 +433,9 @@ export function pickAumHistory(fund) {
   const latestIsWrong = bibitAll.length > 0 && hasUnitError(bibitAll.at(-1), bareksaByMonth);
 
   if ((bibit.length > 1 && !latestIsWrong) || bareksa.length === 0) {
-    return { points: bibit, source: bibit.length > 0 ? 'bibit' : null };
+    const points = latestIsWrong ? bibit : extendAumWithBareksa(bibit, bareksa);
+
+    return { points, source: points.length > 0 ? 'bibit' : null };
   }
 
   return { points: bareksa, source: 'bareksa' };
