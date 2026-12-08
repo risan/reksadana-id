@@ -1599,7 +1599,6 @@ KTN1377,Valbury Capital Protected II,,PT. Valbury Capital Management,Terproteksi
 KTN14277,CIMB-Principal CPF XVIII,,PT. CIMB Principal Asset Management,Terproteksi,,,,,,14277,,
 KTN14466,Premier Terproteksi IX,,PT. Indo Premier Investment Management,Terproteksi,,,,,,14466,,
 KTN14471,CIMB- Pricipal CPF XIX,,PT. CIMB Principal Asset Management,Terproteksi,,,,,,14471,,
-KTN14675,EASTSPRING SYARIAH EQUITY ISLAMIC ASIA PACIFIC USD KELAS A,,PT. Eastspring Investments Indonesia,Reksadana Global,USD,true,,,,14675,,
 KTN15173,BAHANA CORE PROTECTED FUND USD 1 RESTRUKTURISASI,,PT. Bahana TCW Investment Management,Terproteksi,USD,,,,,15173,,
 KTN15232,INSIGHT TERPROTEKSI 35,,PT. Insight Investments Management,Terproteksi,,,,,,15232,,
 KTN15282,BAHANA CORE PROTECTED FUND USD 2 RESTRUKTURISASI,,PT. Bahana TCW Investment Management,Terproteksi,USD,,,,,15282,,REKSA DANA TERPROTEKSI BAHANA CORE PROTECTED FUND USD 2 RESTRUKTURISASI
@@ -1613,14 +1612,10 @@ KTN15524,AVRIST DANA TERPROTEKSI SUKUK BERKAH SYARIAH 2,,PT. Avrist Asset Manage
 KTN15729,BRI BALANCED REGULAR INCOME FUND,,PT BRI MANAJEMEN INVESTASI,Campuran,,,,,,15729,,REKSA DANA BRI BALANCED REGULAR INCOME FUND
 KTN15853,SYARIAH INDEKS SIMAS ETF JII,,PT. Sinarmas Asset Management,,,true,,,,15853,,Reksa Dana Syariah Indeks Simas ETF JII
 KTN16148,DEMINA PROTEKSI IV,,PT Shinhan Asset Management Indonesia.,Terproteksi,,,,,,16148,,
-KTN16401,BATAVIA TECHNOLOGY SHARIA EQUITY USD,,PT. Batavia Prosperindo Aset Manajemen,Reksadana Global,USD,true,,,,16401,,
-KTN16416,EASTSPRING SYARIAH GREATER CHINA EQUITY USD KELAS A,,PT. Eastspring Investments Indonesia,Reksadana Global,USD,true,,,,16416,,
-KTN16510,LIF BOND PLUS,,PT. Corpus Kapital Manajemen,Obligasi,,,,,,16510,,
 KTN16648,BAHANA USD NADHIRA SUKUK KELAS G,,PT. Bahana TCW Investment Management,Obligasi,USD,,,,,16648,,
 KTN16948,Axa Bond Income Kelas A,,"BNP Paribas Asset Management, PT",Obligasi,IDR,,2025-04-15,,5036,16948,,
 KTN16975,BNI AM TEAKWOOD KELAS I1,,PT. BNI Asset Management,Obligasi,,,,,,16975,,
 KTN16982,AXA BUMN Titans Equity,,"BNP Paribas Asset Management, PT",Saham,IDR,,2025-06-23,,5067,16982,,
-KTN16989,INDO ARTHABUANA GOLDEN COMPASS,,PT. Indo Premier Investment Management,Campuran,,,,,,16989,,
 KTN17046,SYAILENDRA RUSSEL IDEALRATINGS TOP 200 ISLAMIC TECHNOLOGY INDEX SHARIA USD KELAS A,,PT. Syailendra Capital,Reksadana Global,USD,true,,,,17046,,
 KTN17047,SYAILENDRA RUSSEL IDEALRATINGS TOP 200 ISLAMIC TECHNOLOGY INDEX SHARIA USD KELAS B,,PT. Syailendra Capital,Reksadana Global,USD,true,,,,17047,,
 KTN17085,EASTSPRING IDR FIXED INCOME KELAS D,,PT. Eastspring Investments Indonesia,Obligasi,,,,,,17085,,
@@ -1855,7 +1850,7 @@ RD530,Corfina Dana Kas Syariah,,"Corfina Capital, PT",Pasar Uang,IDR,true,2017-1
 RD532,Corfina Grow-2-prosper Rotasi Strategis,,"Corfina Capital, PT",Saham,IDR,false,2013-11-14,RD532,494,,,Corfina Grow 2 Prosper Rotasi Strategis
 RD533,Corfina Kombinasi Strategis,,"Corfina Capital, PT",Campuran,IDR,false,2018-01-26,RD533,,,,
 RD534,Corpus Balanced Fund I,,"LiF Manajemen Investasi, PT",Campuran,IDR,false,2017-08-01,RD534,2716,,,
-RD535,LIF Bond Plus,Corpus Bond Plus,"LiF Manajemen Investasi, PT",Obligasi,IDR,false,2007-03-27,RD535,441,,,REKSA DANA LIF BOND PLUS
+RD535,LIF Bond Plus,Corpus Bond Plus,"LiF Manajemen Investasi, PT",Obligasi,IDR,false,2007-03-27,RD535,441,16510,,REKSA DANA LIF BOND PLUS
 RD536,Corpus Theologika Fixed Income Fund,,"Corpus Kapital Manajemen, PT",Obligasi,IDR,false,2018-01-26,RD536,,,,
 RD537,Dana Berbunga Tiga,BNI-AM Dana Berbunga Tiga,"Danareksa Investment Management Indonesia d/h BNI AM, PT",Obligasi,IDR,false,2006-12-05,RD537,407,118,,
 RD538,Bahana Dana Ekuitas Andalan Kelas G,Dana Ekuitas Andalan,"Bahana TCW Investment Management, PT",Saham,IDR,false,2005-12-01,RD538,39,19,,REKSA DANA BAHANA DANA EKUITAS ANDALAN Kelas G
@@ -1948,7 +1943,6 @@ RD689,HPAM Saham Dinamis,,"Henan Putihrai Asset Management, PT",Saham,IDR,false,
 RD690,Henan Smart Beta Ekuitas Kelas A,Hpam Smart Beta Ekuitas,"Henan Putihrai Asset Management, PT",Saham,IDR,false,2017-12-15,RD690,2994,15061,,REKSA DANA HENAN SMART BETA EKUITAS KELAS A
 RD691,Hpam Smart Protected Iv,,"Henan Putihrai Asset Management, PT",Terproteksi,IDR,false,2015-02-24,RD691,1826,,,REKSA DANA TERPROTEKSI HPAM SMART PROTECTED IV
 RD697,HPAM Syariah Ekuitas,,"Henan Putihrai Asset Management, PT",Saham,IDR,true,2014-08-28,RD697,1708,1214,,REKSA DANA HPAM SYARIAH EKUITAS
-RD699,Henan Ultima Ekuitas Kelas A,Hpam Ultima Ekuitas,"Henan Putihrai Asset Management, PT",Saham,IDR,false,2009-12-07,RD699,63,529,,REKSA DANA HENAN ULTIMA EKUITAS KELAS A
 RD700,Henan Ultima Money Market,Hpam Ultima Money Market,"Henan Putihrai Asset Management, PT",Pasar Uang,IDR,false,2015-08-12,RD700,1987,16791,,REKSA DANA HENAN ULTIMA MONEY MARKET
 RD702,I AM Bond Fund,,"Indoasia Aset Manajemen, PT",Obligasi,IDR,false,2016-03-02,RD702,2190,14346,,I AM BOND FUND
 RD703,I AM BUMN Balanced Plus Fund,,"Indoasia Aset Manajemen, PT",Campuran,IDR,false,2014-04-02,RD703,539,1135,,REKSA DANA I AM BUMN BALANCED PLUS FUND
@@ -2672,7 +2666,7 @@ RD3157,Pan Arcadia Ekuitas Syariah Progresif,,"Pan Arcadia Capital, PT",Saham,ID
 RD3158,Terproteksi Lautandhana Proteksi Dollar Iii,,"Lautandhana Investment Management, PT",Terproteksi,USD,false,2019-04-11,RD3158 RD9472,,,,
 RD3159,Terproteksi Star Capital Protected Fund Iii Proteksi,,"Surya Timur Alam Raya, PT",Terproteksi,IDR,false,2019-04-11,RD3159,,,,
 RD3160,Rhb Balance Fund,RHB Balanced Fund,"Allianz Global Investors Asset Management Indonesia, PT",Campuran,IDR,false,2016-09-05,RD3160 RD9474,2354,,,
-RD3161,Hpam Ultima Ekuitas 1,,"Henan Putihrai Asset Management, PT",Saham,IDR,false,2019-04-12,RD3161,,,,REKSA DANA HPAM ULTIMA EKUITAS 1
+RD3161,Henan Ultima Ekuitas Kelas A,Hpam Ultima Ekuitas 1|Hpam Ultima Ekuitas,"Henan Putihrai Asset Management, PT",Saham,IDR,false,2009-12-07,RD3161 RD699,63,529,,REKSA DANA HENAN ULTIMA EKUITAS KELAS A
 RD3162,Mandiri Seri 175,,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",Terproteksi,IDR,false,2019-04-22,RD3162,3756,,,
 RD3163,Pan Arcadia Dana Saham Bertumbuh,,"Pan Arcadia Capital, PT",Saham,IDR,false,2016-11-02,RD3163,2410,15671,,REKSA DANA PAN ARCADIA DANA SAHAM BERTUMBUH
 RD3164,Pan Arcadia Dana Saham Syariah,,"Pan Arcadia Capital, PT",Saham,IDR,true,2016-11-18,RD3164,2438,15764,,
@@ -3018,7 +3012,7 @@ RD3519,Jasa Capital Pendapatan 1,,,Terproteksi,IDR,false,2020-01-02,RD3519,,,,
 RD3520,Setiabudi Dana Ekuitas Alpha,,"Setiabudi Investment Management, PT",Saham,IDR,false,2020-01-02,RD3520,4068,,,
 RD3521,Gemilang Pendapatan Tetap Indonesia,,"Gemilang Indonesia Manajemen Investasi, PT",Obligasi,IDR,false,2020-01-02,RD3521,4067,,,REKSA DANA GEMILANG PENDAPATAN TETAP INDONESIA
 RD3522,Jasa Capital Pendapatan Terproteksi 1,,"Jasa Capital Asset Management, PT",Terproteksi,IDR,false,2020-01-02,RD3522,,16958,,
-RD3523,Eastspring Syariah Equity Islamic Asia Pacific USD Kelas A,,"Eastspring Investments Indonesia, PT",Reksadana Global,USD,true,2016-10-28,RD3523,2633,,6a61c79f108cb3346a2961a9,
+RD3523,Eastspring Syariah Equity Islamic Asia Pacific USD Kelas A,,"Eastspring Investments Indonesia, PT",Reksadana Global,USD,true,2016-10-28,RD3523,2633,14675,6a61c79f108cb3346a2961a9,
 RD3524,Pnm Multi Ekspor I,,"Danareksa Investment Management Indonesia d/h PNM IM, PT",Penyertaan Terbatas,IDR,false,2019-08-21,RD3524,3895,,,
 RD3525,Penyertaan Terbatas Danareksa Bumn Fund 2018 Properti 4,,"Danareksa Investment Management, PT",Penyertaan Terbatas,IDR,false,2019-09-09,RD3525,,,,
 RD3527,Pnm Multi Ekspor 1,,,Penyertaan Terbatas,IDR,false,,RD3527,,,,
@@ -3188,7 +3182,7 @@ RD3698,Insight ETF FTSE Indonesia Low Volatility Factor Index,,"Insight Investme
 RD3699,Avrist Proteksi Sukuk Berkah Syariah 4,,"Avrist Asset Management, PT",Terproteksi,IDR,true,2020-06-11,RD3699,4164,,,
 RD3700,Bahana Premier Fixed Income Fund,,"Bahana TCW Investment Management, PT",Obligasi,IDR,false,2020-06-15,RD3700,4165,16054,,REKSA DANA BAHANA PREMIER FIXED INCOME FUND
 RD3701,BNI AM Utama,,"Danareksa Investment Management Indonesia d/h BNI AM, PT",Obligasi,IDR,false,2020-06-15,RD3701,4167,,,REKSA DANA PENDAPATAN TETAP BNI AM UTAMA
-RD3702,Eastspring Syariah Greater China Equity USD Kelas A,,"Eastspring Investments Indonesia, PT",Reksadana Global,USD,true,2020-06-15,RD3702,4166,,640142d64c3ab277e00dee60,
+RD3702,Eastspring Syariah Greater China Equity USD Kelas A,,"Eastspring Investments Indonesia, PT",Reksadana Global,USD,true,2020-06-15,RD3702,4166,16416,640142d64c3ab277e00dee60,
 RD3703,BNI AM Proteksi Jasmine,,"Danareksa Investment Management Indonesia d/h BNI AM, PT",Terproteksi,IDR,false,2020-06-17,RD3703,4168,16055,,REKSA DANA TERPROTEKSI BNI AM PROTEKSI JASMINE
 RD3704,Bahana Himaya Syariah 1,,"Bahana TCW Investment Management, PT",Terproteksi,IDR,true,2020-06-18,RD3704,4169,,,
 RD3705,Trimegah Terproteksi Futura 20,,"Trimegah Asset Management, PT",Terproteksi,IDR,false,2020-06-18,RD3705,4170,,,REKSA DANA TERPROTEKSI TRIMEGAH TERPROTEKSI FUTURA 20
@@ -3607,7 +3601,7 @@ RD4179,BNI AM Short Duration Bonds Index Kelas I1,,"Danareksa Investment Managem
 RD4180,UOBAM Sustainable Equity Indonesia D,,"UOB Asset Management Indonesia, PT",Saham,IDR,false,2022-02-11,RD4180,4507,16367,,REKSA DANA SAHAM UOBAM SUSTAINABLE EQUITY INDONESIA D
 RD4181,Avrist Ada Kas Permata,,"Avrist Asset Management, PT",Saham,IDR,false,2022-02-16,RD4181,4508,,,REKSA DANA AVRIST ADA KAS PERMATA
 RD4182,Reksa Dana Syariah Bahana Mes Syariah Fund Kelas A,Bahana Mes Syariah Fund Kelas A,"Bahana TCW Investment Management, PT",Obligasi,IDR,true,2022-02-17,RD4182,4509,16369,,REKSA DANA SYARIAH BAHANA MES SYARIAH FUND KELAS A
-RD4183,Batavia Technology Sharia Equity USD,,"Batavia Prosperindo Aset Manajemen, PT",Reksadana Global,USD,true,2022-02-16,RD4183,4515,,6a607f7c108cb3346a291d0f,
+RD4183,Batavia Technology Sharia Equity USD,,"Batavia Prosperindo Aset Manajemen, PT",Reksadana Global,USD,true,2022-02-16,RD4183,4515,16401,6a607f7c108cb3346a291d0f,
 RD4184,Reksa Dana Manulife Obligasi Negara Indonesia II Kelas D1,,"Manulife Aset Manajemen Indonesia, PT",Obligasi,IDR,false,2022-02-21,RD4184,4510,16370,,REKSA DANA MANULIFE OBLIGASI NEGARA INDONESIA II KELAS D1
 RD4185,BNI AM Proteksi Peterseli (Restrukturisasi),Bni-am Proteksi Peterseli,"Danareksa Investment Management Indonesia d/h BNI AM, PT",Terproteksi,IDR,false,2022-02-23,RD4185,4512,16371,,REKSA DANA TERPROTEKSI BNI AM PROTEKSI PETERSELI (RESTRUKTURISASI)
 RD4187,Trimegah Prima Campuran,,"Trimegah Asset Management, PT",Campuran,IDR,false,2022-02-24,RD4187,4513,16372,,REKSA DANA TRIMEGAH PRIMA CAMPURAN
@@ -4284,7 +4278,7 @@ RD9518,Rdpt Kisi Data Center Infrastructure Equity Usd,,"Kisi Asset Management, 
 RD9519,Sucorinvest Proteksi 51,,"Sucorinvest Asset Management, PT",Terproteksi,IDR,false,2025-06-26,RD9519,5070,16984,,REKSA DANA TERPROTEKSI SUCORINVEST PROTEKSI 51
 RD9523,Reksa Dana Allianz Indo Asia Equity Fund Kelas B1,,"Allianz Global Investors Asset Management Indonesia, PT",Saham,IDR,false,2025-07-07,RD9523,5071,16988,,REKSA DANA ALLIANZ INDO ASIA EQUITY FUND KELAS B1
 RD9524,Panin Sustainable Development Goals 1,Rdt Panin Sustainable Development Goals 1,"Panin Asset Management, PT",Terproteksi,IDR,false,2025-07-07,RD9524,5072,16985,,REKSA DANA TERPROTEKSI PANIN SUSTAINABLE DEVELOPMENT GOALS 1
-RD9525,Indo Arthabuana Golden Compass,,"Indo Arthabuana Investama,PT",Campuran,IDR,false,2025-07-08,RD9525,5074,,,REKSA DANA CAMPURAN INDO ARTHABUANA GOLDEN COMPASS
+RD9525,Indo Arthabuana Golden Compass,,"Indo Arthabuana Investama,PT",Campuran,IDR,false,2025-07-08,RD9525,5074,16989,,REKSA DANA CAMPURAN INDO ARTHABUANA GOLDEN COMPASS
 RD9526,Eastspring Syariah Berkah Proteksi 4,Rdst Eastspring Syariah Berkah Proteksi 4,"Eastspring Investments Indonesia, PT",Terproteksi,IDR,false,2025-07-08,RD9526,5073,16990,,
 RD9527,BNI AM Proteksi LILY,,"Danareksa Investment Management Indonesia d/h BNI AM, PT",Terproteksi,IDR,false,2025-07-09,RD9527,5076,16991,,REKSA DANA TERPROTEKSI BNI AM PROTEKSI LILY
 RD9528,Trimegah Terproteksi Optima 6,,"Trimegah Asset Management, PT",Terproteksi,IDR,false,2025-07-09,RD9528,5075,16992,,REKSA DANA TERPROTEKSI TRIMEGAH TERPROTEKSI OPTIMA 6
