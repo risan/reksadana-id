@@ -16,7 +16,9 @@ const ASSETS = {
   '/en/funds/RD1983/': '<html>live en</html>',
 };
 
-// What the build writes to dist/_redirects. The platform follows these before the Worker sees the answer.
+// What the build writes to dist/_redirects: the JSON redirects and the search redirects for IDs with no fund.
+// For /api/* the platform applies them before any Worker; for /funds/* the Worker runs first, and its ASSETS
+// fetch applies them too (verified with `wrangler dev`), so the fall-through keeps a no-fund ID's search.
 const REDIRECTS = new Map(buildRedirects([{ id: 'RD1352', current_id: 'RD1983' }]).map((line) => line.split(' ')));
 
 const fakeAssets = (files, status = 200) => ({
@@ -76,13 +78,24 @@ test('a retired fund page goes to the live fund page in the same language, with 
   }
 });
 
-test('a live fund page is a static asset, and an unknown or unlinked one keeps the 404 page', async () => {
+test('a live fund page is a static asset, and an unknown one keeps the 404 page', async () => {
   const live = await call('/funds/RD1983/');
 
   assert.equal(live.status, 200);
   assert.equal(await live.text(), '<html>live</html>');
   assert.equal((await call('/funds/NOPE/')).status, 404);
-  assert.equal((await call('/funds/KTN14438/')).status, 404);
+});
+
+test('the Worker returns the ASSETS answer unchanged, so a no-fund ID keeps its search redirect', async () => {
+  const assets = {
+    fetch: async (url) => (new URL(url.url ?? url).pathname === '/funds/KTN14438/'
+      ? new Response(null, { status: 302, headers: { Location: '/?q=Syariah' } })
+      : new Response('Not found', { status: 404 })),
+  };
+  const response = await worker.fetch(new Request('https://example.test/funds/KTN14438/'), { ASSETS: assets });
+
+  assert.equal(response.status, 302);
+  assert.equal(response.headers.get('Location'), '/?q=Syariah');
 });
 
 test('a retired ID serves the CSV of the fund that replaced it, through the redirect or the registry', async () => {
