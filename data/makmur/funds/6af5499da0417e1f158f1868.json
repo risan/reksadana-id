@@ -19,9 +19,6 @@
       "instrument": "APPLE INC."
     },
     {
-      "instrument": "ADVANCED MICRO DEVICES"
-    },
-    {
       "instrument": "NVIDIA CORP"
     },
     {
@@ -29,50 +26,53 @@
     },
     {
       "instrument": "ELI LILLY & CO"
+    },
+    {
+      "instrument": "PROCTER & GAMBLE"
     }
   ],
   "assetAllocations": [
     {
       "asset": "Saham",
-      "weight": 8573
+      "weight": 8334
     },
     {
       "asset": "Pasar Uang",
-      "weight": 1427
+      "weight": 1666
     }
   ],
-  "portfolioAsof": 20261030,
-  "return1d": -5,
-  "return5d": 9,
-  "return1m": -238,
-  "return3m": 28,
-  "returnytd": 3738,
-  "return1y": 3765,
-  "return3y": 8977,
+  "portfolioAsof": 20261130,
+  "return1d": -48,
+  "return5d": -130,
+  "return1m": -265,
+  "return3m": -461,
+  "returnytd": 3565,
+  "return1y": 3520,
+  "return3y": 8710,
   "return5y": null,
   "return10y": null,
-  "returnsi": 9851,
+  "returnsi": 9602,
   "drawdownytd": -2911,
   "drawdown1y": -2911,
   "drawdown3y": -2911,
   "drawdown5y": null,
   "drawdownsi": -2911,
-  "cagr1y": 3765,
-  "cagr3y": 2381,
+  "cagr1y": 3520,
+  "cagr3y": 2322,
   "cagr5y": null,
   "cagr10y": null,
-  "cagrsi": 2103,
+  "cagrsi": 2057,
   "rating": 0,
   "description": "REKSA DANA SYARIAH PANIN GLOBAL SHARIA EQUITY FUND (untuk selanjutnya disebut “PANIN GLOBAL SHARIA EQUITY FUND”) adalah Reksa Dana Syariah Berbasis Efek Syariah Luar Negeri berbentuk Kontrak Investasi Kolektif berdasarkan Undang-Undang No. 8 tahun 1995 tentang Pasar Modal sebagaimana diubah dengan Undang-Undang Nomor 4 tahun 2023 tentang Pengembangan dan Penguatan Sektor Keuangan beserta peraturan pelaksanaannya. PANIN GLOBAL SHARIA EQUITY FUND bertujuan untuk memberikan potensi tingkat pertumbuhan investasi jangka panjang dalam denominasi Dollar Amerika Serikat melalui investasi sesuai dengan Kebijakan Investasi dan Prinsip Syariah di Pasar Modal.",
   "isSyariah": true,
-  "lastPrice": 199,
+  "lastPrice": 196,
   "expenseRatio": 444,
   "minFirstBuy": 10500,
   "minNextBuy": 550,
-  "asof": 20261203,
+  "asof": 20261207,
   "url": "panin-global-sharia-equity-fund-a7f3f1795931",
   "currency": "USD",
-  "lastAum": 22030000,
+  "lastAum": 22850000,
   "factsheet": "https://cache.makmur.id/files/products/6af5499da0417e1f158f1868/factsheet.pdf",
   "prospectus": "https://cache.makmur.id/files/products/6af5499da0417e1f158f1868/prospectus.pdf",
   "inceptionDate": 20230505,

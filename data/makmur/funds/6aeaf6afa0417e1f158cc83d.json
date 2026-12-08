@@ -22,36 +22,36 @@
       "instrument": "DEPOSITO BANK JAGO"
     },
     {
-      "instrument": "DEPOSITO BANK KEB HANA INDONESIA"
-    },
-    {
-      "instrument": "DEPOSITO BANK MASPION INDONESIA"
-    },
-    {
       "instrument": "DEPOSITO BANK MEGA"
+    },
+    {
+      "instrument": "DEPOSITO BANK DANAMON INDONESIA"
+    },
+    {
+      "instrument": "DEPOSITO BANK CIMB NIAGA TBK"
     }
   ],
   "assetAllocations": [
     {
       "asset": "Obligasi",
-      "weight": 1084
+      "weight": 972
     },
     {
       "asset": "Pasar Uang",
-      "weight": 8916
+      "weight": 9028
     }
   ],
-  "portfolioAsof": 20261030,
+  "portfolioAsof": 20261130,
   "return1d": 1,
-  "return5d": 4,
+  "return5d": 2,
   "return1m": 16,
-  "return3m": 38,
-  "returnytd": 170,
+  "return3m": 36,
+  "returnytd": 171,
   "return1y": 184,
   "return3y": null,
   "return5y": null,
   "return10y": null,
-  "returnsi": 207,
+  "returnsi": 208,
   "drawdownytd": -5,
   "drawdown1y": -5,
   "drawdown3y": null,
@@ -69,10 +69,10 @@
   "expenseRatio": 22,
   "minFirstBuy": 1050,
   "minNextBuy": 1050,
-  "asof": 20261204,
+  "asof": 20261207,
   "url": "panin-dana-likuid-us-dollar-01863bf13b13",
   "currency": "USD",
-  "lastAum": 11090000,
+  "lastAum": 12370000,
   "factsheet": "https://cache.makmur.id/files/products/6aeaf6afa0417e1f158cc83d/factsheet.pdf",
   "prospectus": "https://cache.makmur.id/files/products/6aeaf6afa0417e1f158cc83d/prospectus.pdf",
   "inceptionDate": 20251010,

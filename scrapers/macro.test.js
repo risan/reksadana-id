@@ -31,6 +31,15 @@ test('inflation rows are months, and the placeholder month before the series sta
   ]);
 });
 
+test('a row with attributes is still a row, and a decimal comma is a dot', () => {
+  const html = '<table><tr class="table-header"><td>Tanggal</td><td>Rate</td></tr>'
+    + '<tr class=\'table-body-om\'><td>1</td><td class="text-center">18 November 2026</td><td class="text-center">6,00 %</td><td>Lihat</td></tr>'
+    + '<tr class=\'table-body-om\'><td>1</td><td class="text-center">November 2026</td><td class="text-center">3,01 %</td><td>Lihat</td></tr></table>';
+
+  assert.deepEqual(parseBiRateRows(html), [['2026-11-18', '6']]);
+  assert.deepEqual(parseInflationRows(html), [['2026-11', '3.01']]);
+});
+
 test('the next page is the link with the next number, else the "..." link after the current number', () => {
   const firstWindow = readFixture('bi-rate.html');
 

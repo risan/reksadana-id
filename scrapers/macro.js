@@ -73,24 +73,29 @@ const fetchJisdorRows = async (startDate, endDate) => {
 };
 
 // The cells of every table row that has data cells, as text.
-export const parseTableRows = (html) => [...html.matchAll(/<tr>(.*?)<\/tr>/gs)]
+export const parseTableRows = (html) => [...html.matchAll(/<tr[^>]*>(.*?)<\/tr>/gs)]
   .map((row) => [...row[1].matchAll(/<td[^>]*>(.*?)<\/td>/gs)].map((cell) => decodeHtml(cell[1].replace(/<[^>]*>/g, ''))))
   .filter((cells) => cells.length > 0);
 
 const toMonthNumber = (name) => INDONESIAN_MONTHS.indexOf(name.toLowerCase()) + 1;
 
 const toPercentText = (text) => {
-  const percent = Number(text.replace('%', '').trim());
+  const percent = Number(text.replace('%', '').trim().replace(',', '.'));
 
   return Number.isFinite(percent) && /\d/.test(text) ? String(percent) : null;
 };
 
+// BI adds columns now and then (a row number, a "Lihat" link), so the date and the percentage are found
+// by their content instead of their position in the row.
+const findCell = (cells, test) => cells.find((cell) => test(cell.trim())) ?? '';
+
 // The rows of the BI-Rate page: ["23 September 2026", "5.75 %", ...]. BI lists the day of the
 // Board of Governors' decision, which is not always the day the rate took effect.
-export const parseBiRateRows = (html) => parseTableRows(html).flatMap(([dateText, rateText]) => {
-  const [day, monthName, year] = (dateText ?? '').split(' ');
+export const parseBiRateRows = (html) => parseTableRows(html).flatMap((cells) => {
+  const dateText = findCell(cells, (cell) => /^\d{1,2}\s+[A-Za-z]+\s+\d{4}$/.test(cell));
+  const [day, monthName, year] = dateText.split(' ');
   const month = toMonthNumber(monthName ?? '');
-  const rate = toPercentText(rateText ?? '');
+  const rate = toPercentText(findCell(cells, (cell) => cell.includes('%')));
 
   if (!/^\d{1,2}$/.test(day) || !/^\d{4}$/.test(year) || month === 0 || rate === null) {
     return [];
@@ -100,10 +105,11 @@ export const parseBiRateRows = (html) => parseTableRows(html).flatMap(([dateText
 });
 
 // The rows of the inflation page: ["Agustus 2026", "3.19 %"].
-export const parseInflationRows = (html) => parseTableRows(html).flatMap(([monthText, rateText]) => {
-  const [monthName, year] = (monthText ?? '').split(' ');
+export const parseInflationRows = (html) => parseTableRows(html).flatMap((cells) => {
+  const monthText = findCell(cells, (cell) => /^[A-Za-z]+\s+\d{4}$/.test(cell));
+  const [monthName, year] = monthText.split(' ');
   const month = toMonthNumber(monthName ?? '');
-  const percent = toPercentText(rateText ?? '');
+  const percent = toPercentText(findCell(cells, (cell) => cell.includes('%')));
 
   if (!/^\d{4}$/.test(year) || month === 0 || percent === null) {
     return [];
