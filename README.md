@@ -54,14 +54,14 @@ Conventions: returns and ratios are fractions (`0.0106` is 1.06%), dates are ISO
 
 ### One record per fund (`data/funds.csv`)
 
-The same fund appears in several sources, and Bibit lists some funds under more than one symbol or under a stale name. `scripts/link-funds.js` joins the records of all four sources into one fund each (4,568 funds today). It writes:
+The same fund appears in several sources, and Bibit lists some funds under more than one symbol or under a stale name. `scripts/link-funds.js` joins the records of all four sources into one fund each (4,549 funds today). It writes:
 
 | File | Content |
 |---|---|
 | `data/funds.csv` | One row per fund: `id`, `name`, `other_names` (separated by `\|`), `manager`, `type` (Bibit's labels), `currency` and `sharia` (empty when no source says), `launch_date`, the source IDs of `bibit`, `bareksa`, `kontan`, and `makmur` (space-separated, the best record first), and `ojk`, the fund's name in the OJK files (empty when there is no confident match). |
 | `data/fund-ids.csv` | Every fund ID ever published: `id`, `first_published`, `current_id`. A retired ID points at the fund that now holds its record (never at another retired ID: the linker follows chains to the live fund). IDs are only added, never removed. |
 
-A fund keeps its ID: the Bibit symbol of the group, or `BRK<id>`, `KTN<id>`, `MKR<id>` for a fund Bibit does not list. Of the 5,179 IDs ever published, 607 are retired and redirect to a live fund, and 4 belong to an excluded record and have no fund (see "Aliases"). 2,946 funds have a Bibit record, 3,845 a Bareksa record, 1,657 a Kontan record, 144 a Makmur record, and 2,116 an OJK name.
+A fund keeps its ID: the Bibit symbol of the group, or `BRK<id>`, `KTN<id>`, `MKR<id>` for a fund Bibit does not list. Of the 5,179 IDs ever published, 626 are retired and redirect to a live fund, and 4 belong to an excluded record and have no fund (see "Aliases"). 2,927 funds have a Bibit record, 3,845 a Bareksa record, 1,657 a Kontan record, 144 a Makmur record, and 2,116 an OJK name.
 
 Fund types (`type` column), in Bibit's labels: `Pasar Uang` (money market), `Obligasi` (fixed income), `Saham` (equity), `Campuran` (balanced), `Terproteksi` (capital protected), `Reksadana Global` (global), `Penyertaan Terbatas` (private placement), `Dana Investasi Real Estate` (DIRE), and `Benchmark` (Bibit's label for its gold ETFs, which the site calls "ETF Emas" and "Gold ETFs"). Funds with no Bibit label, such as index funds, ETFs and DPLK, can have an empty type.
 
@@ -174,7 +174,7 @@ Source: Bank Indonesia (Sumber: Bank Indonesia). The date in `bi-rate.csv` is th
 
 ## The website
 
-An [Astro](https://astro.build/) site builds from `data/` into static files. It is served by Cloudflare Workers as static assets, plus one small Worker (`src/worker.js`) for the home page's language choice and the per-fund CSV files. The site has one page per fund of `data/funds.csv` (4,568), in two languages, and a read-only API (see [Get the data](#get-the-data)).
+An [Astro](https://astro.build/) site builds from `data/` into static files. It is served by Cloudflare Workers as static assets, plus one small Worker (`src/worker.js`) for the home page's language choice and the per-fund CSV files. The site has one page per fund of `data/funds.csv` (4,549), in two languages, and a read-only API (see [Get the data](#get-the-data)).
 
 **Every page.** A header with the language switcher and a theme toggle that cycles System, Light, and Dark. The choice is kept in the browser (`localStorage`), and System follows the operating system. The footer says that some links include the owner's referral codes and credits the sources.
 
@@ -279,7 +279,7 @@ You can also start the workflow by hand from the Actions tab. The `sources` inpu
 
 | Task | When | How |
 |---|---|---|
-| Refresh Kontan | From home, at least every few months, because Kontan serves only the last 12 months | `scripts/home-refresh.sh` runs Kontan and OJK, relinks, checks, and pushes one data commit; cron it monthly, e.g. `17 3 1 * * cd /path/to/reksadana-id && scripts/home-refresh.sh >> "$HOME/reksadana-home.log" 2>&1`. By hand: `npm run scrape:kontan`, then `npm run link`, commit `data/`, push. After a long gap, or to find funds past a gap in the IDs, use `npm run scrape:kontan:full` (about 30 minutes) first. |
+| Refresh Kontan | From home, at least every few months, because Kontan serves only the last 12 months | `scripts/home-refresh.sh` runs Kontan and OJK, relinks, checks, and pushes one data commit; cron it monthly on the 20th, after OJK publishes the month, e.g. `17 3 20 * * cd /path/to/reksadana-id && scripts/home-refresh.sh >> "$HOME/reksadana-home.log" 2>&1`. By hand: `npm run scrape:kontan`, then `npm run link`, commit `data/`, push. After a long gap, or to find funds past a gap in the IDs, use `npm run scrape:kontan:full` (about 30 minutes) first. |
 | Load Bareksa's daily NAV from launch | For a fund that CI started with only a year, or to fill a gap longer than a year (CI asks for at most the last year) | `npm run sync:bareksa-nav` with a browser logged in to Bareksa, see [Bareksa daily NAV](#bareksa-daily-nav) |
 | Anything else that failed | When the job summary shows a failed source | Run the same `npm run scrape:<source>` locally, then `npm run link`, commit `data/`, push. |
 
