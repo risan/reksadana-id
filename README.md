@@ -54,14 +54,14 @@ Conventions: returns and ratios are fractions (`0.0106` is 1.06%), dates are ISO
 
 ### One record per fund (`data/funds.csv`)
 
-The same fund appears in several sources, and Bibit lists some funds under more than one symbol or under a stale name. `scripts/link-funds.js` joins the records of all four sources into one fund each (4,583 funds today). It writes:
+The same fund appears in several sources, and Bibit lists some funds under more than one symbol or under a stale name. `scripts/link-funds.js` joins the records of all four sources into one fund each (4,575 funds today). It writes:
 
 | File | Content |
 |---|---|
 | `data/funds.csv` | One row per fund: `id`, `name`, `other_names` (separated by `\|`), `manager`, `type` (Bibit's labels), `currency` and `sharia` (empty when no source says), `launch_date`, the source IDs of `bibit`, `bareksa`, `kontan`, and `makmur` (space-separated, the best record first), and `ojk`, the fund's name in the OJK files (empty when there is no confident match). |
 | `data/fund-ids.csv` | Every fund ID ever published: `id`, `first_published`, `current_id`. A retired ID points at the fund that now holds its record (never at another retired ID: the linker follows chains to the live fund). IDs are only added, never removed. |
 
-A fund keeps its ID: the Bibit symbol of the group, or `BRK<id>`, `KTN<id>`, `MKR<id>` for a fund Bibit does not list. Of the 5,174 IDs ever published, 591 are retired and redirect to a live fund, and 4 belong to an excluded record and have no fund (see "Aliases"). 2,947 funds have a Bibit record, 3,845 a Bareksa record, 1,657 a Kontan record, 144 a Makmur record, and 2,116 an OJK name.
+A fund keeps its ID: the Bibit symbol of the group, or `BRK<id>`, `KTN<id>`, `MKR<id>` for a fund Bibit does not list. Of the 5,178 IDs ever published, 603 are retired and redirect to a live fund, and 4 belong to an excluded record and have no fund (see "Aliases"). 2,947 funds have a Bibit record, 3,845 a Bareksa record, 1,657 a Kontan record, 144 a Makmur record, and 2,116 an OJK name.
 
 Fund types (`type` column), in Bibit's labels: `Pasar Uang` (money market), `Obligasi` (fixed income), `Saham` (equity), `Campuran` (balanced), `Terproteksi` (capital protected), `Reksadana Global` (global), `Penyertaan Terbatas` (private placement), `Dana Investasi Real Estate` (DIRE), and `Benchmark` (Bibit's label for its gold ETFs, which the site calls "ETF Emas" and "Gold ETFs"). Funds with no Bibit label, such as index funds, ETFs and DPLK, can have an empty type.
 
@@ -174,7 +174,7 @@ Source: Bank Indonesia (Sumber: Bank Indonesia). The date in `bi-rate.csv` is th
 
 ## The website
 
-An [Astro](https://astro.build/) site builds from `data/` into static files. It is served by Cloudflare Workers as static assets, plus one small Worker (`src/worker.js`) for the home page's language choice and the per-fund CSV files. The site has one page per fund of `data/funds.csv` (4,583), in two languages, and a read-only API (see [Get the data](#get-the-data)).
+An [Astro](https://astro.build/) site builds from `data/` into static files. It is served by Cloudflare Workers as static assets, plus one small Worker (`src/worker.js`) for the home page's language choice and the per-fund CSV files. The site has one page per fund of `data/funds.csv` (4,575), in two languages, and a read-only API (see [Get the data](#get-the-data)).
 
 **Every page.** A header with the language switcher and a theme toggle that cycles System, Light, and Dark. The choice is kept in the browser (`localStorage`), and System follows the operating system. The footer says that some links include the owner's referral codes and credits the sources.
 
