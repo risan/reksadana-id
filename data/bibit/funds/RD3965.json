@@ -19,6 +19,7 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -60,15 +61,15 @@
   "asset": [
     {
       "name": "Kas",
-      "percentage": -0.02
+      "percentage": 0
     },
     {
       "name": "Deposito",
-      "percentage": 0.25
+      "percentage": 0.17
     },
     {
       "name": "Pendapatan Tetap",
-      "percentage": 99.77
+      "percentage": 99.83
     }
   ],
   "investment_manager": {
@@ -146,9 +147,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "first_date": "2021-06-09",
-    "value": 1013.82
+    "value": 1011.21
   },
   "trade": null
 }

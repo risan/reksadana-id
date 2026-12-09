@@ -19,6 +19,7 @@
   },
   "released_date": "2008-05-21",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,39 +62,39 @@
   "asset": [
     {
       "name": "Obligasi",
-      "percentage": 98.2
+      "percentage": 98.25
     },
     {
       "name": "Lainnya",
-      "percentage": 1.8
+      "percentage": 1.75
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "Obligasi Berkelanjutan I Petrindo Jaya Kreasi Tahap II Tahun 2025 Seri A",
+      "name": "Obligasi Berkelanjutan I Bumi Tahap III Tahun 2025",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
       "serie_id": null
     },
     {
-      "symbol": "FR0104",
-      "name": "Obligasi FR",
+      "symbol": "",
+      "name": "Obligasi Berkelanjutan I Petrindo Jaya Kreasi Tahap II Tahun 2025 Seri A",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 8733,
-      "product_type": "FR",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
       "serie_id": null
     },
     {
       "symbol": "",
       "name": "Obligasi Berkelanjutan IV Lontar Papyrus Pulp & Paper Industry Tahap II Tahun 2026 Seri B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -103,27 +104,7 @@
       "symbol": "",
       "name": "Obligasi Berkelanjutan III Provident Investasi Bersama Tahap II Tahun 2026 Seri C",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "Obligasi Berkelanjutan III Provident Investasi Bersama Tahap II Tahun 2026 Seri B",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "Sukuk Mudharabah Berkelanjutan I Merdeka Battery Materials Tahap II Tahun 2025 Seri B",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -133,7 +114,7 @@
       "symbol": "",
       "name": "Obligasi Berkelanjutan I Bumi Tahap IV Tahun 2026",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -141,9 +122,9 @@
     },
     {
       "symbol": "",
-      "name": "Obligasi Berkelanjutan II Oki Pulp & Paper Mills Tahap I Tahun 2025 Seri B",
+      "name": "Obligasi Berkelanjutan III Provident Investasi Bersama Tahap II Tahun 2026 Seri B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -153,7 +134,27 @@
       "symbol": "",
       "name": "Obligasi Berkelanjutan III Lontar Papyrus Pulp & Paper Industry Tahap III Tahun 2025 Seri B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "FR0104",
+      "name": "Obligasi FR",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 8733,
+      "product_type": "FR",
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "Obligasi Berkelanjutan II Oki Pulp & Paper Mills Tahap I Tahun 2025 Seri B",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -163,7 +164,7 @@
       "symbol": "",
       "name": "Obligasi Berkelanjutan II Oki Pulp & Paper Mills Tahap IV Tahun 2026 Seri A",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -196,8 +197,8 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 2432860000000,
-    "date": "2026-10-01"
+    "value": 2324510000000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -208,40 +209,40 @@
     "percentage": 0.073
   },
   "cagr": {
-    "1y": 0.014441601053659214,
-    "3y": 0.05144106230247858,
-    "5y": 0.04776594051675698,
-    "10y": 0.056887951653531,
-    "all": 0.06998698578189222
+    "1y": 0.013415144733992745,
+    "3y": 0.05114415004434458,
+    "5y": 0.04740835202215421,
+    "10y": 0.05651377448492001,
+    "all": 0.06993509288424193
   },
   "cagr_adjusted": {
-    "1y": 0.014441601053659214,
-    "3y": 0.05144106230247858,
-    "5y": 0.04776594051675698,
-    "10y": 0.056887951653531,
-    "all": 0.06999767251165201
+    "1y": 0.013415144733992745,
+    "3y": 0.05114415004434458,
+    "5y": 0.04740835202215421,
+    "10y": 0.05651377448492001,
+    "all": 0.06994576985767886
   },
   "simplereturn": {
-    "1d": -0.00027325670759825726,
-    "1m": -0.0009017491658108723,
-    "3m": 0.0037208504801098385,
-    "ytd": 0.010640991701292624,
-    "1y": 0.014441601053659214,
-    "3y": 0.1623978580388079,
-    "5y": 0.26276165069138324,
-    "10y": 0.7389595118147272,
-    "all": 2.509398443651304
+    "1d": -0.0007146477156897424,
+    "1m": -0.001615752448519192,
+    "3m": 0.0022760113543554006,
+    "ytd": 0.009918739425190948,
+    "1y": 0.013415144733992745,
+    "3y": 0.16141340136932358,
+    "5y": 0.2606083027433965,
+    "10y": 0.7328127553456261,
+    "all": 2.5068904600701036
   },
   "changesvalue": {
-    "1d": -0.9600000000000364,
-    "1m": -3.1700000000000728,
-    "3m": 13.019999999999982,
-    "ytd": 36.98000000000002,
-    "1y": 50,
-    "3y": 490.6899999999996,
-    "5y": 730.8399999999997,
-    "10y": 1492.495,
-    "all": 2511.4159999999997
+    "1d": -2.5099999999997635,
+    "1m": -5.679999999999836,
+    "3m": 7.970000000000255,
+    "ytd": 34.470000000000255,
+    "1y": 46.460000000000036,
+    "3y": 487.7800000000002,
+    "5y": 725.5700000000002,
+    "10y": 1484.269,
+    "all": 2508.906
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -263,9 +264,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "first_date": "2008-05-22",
-    "value": 3512.22
+    "value": 3509.71
   },
   "trade": null
 }

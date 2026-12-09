@@ -61,15 +61,15 @@
   "asset": [
     {
       "name": "Money Market",
-      "percentage": 67.08
+      "percentage": 67.86
     },
     {
       "name": "Equities",
-      "percentage": 10.48
+      "percentage": 10.17
     },
     {
       "name": "Bonds",
-      "percentage": 22.45
+      "percentage": 21.97
     }
   ],
   "holding": [
@@ -204,9 +204,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "first_date": "2018-01-26",
-    "value": 1232.18
+    "value": 1231.92
   },
   "trade": null
 }

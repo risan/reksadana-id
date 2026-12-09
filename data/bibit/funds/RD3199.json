@@ -59,16 +59,16 @@
   },
   "asset": [
     {
+      "name": "Inst. Pasar Uang & Kas",
+      "percentage": 0.93
+    },
+    {
       "name": "Efek Ekuitas",
-      "percentage": 98.79
+      "percentage": 99.07
     },
     {
       "name": "Efek Obligasi",
       "percentage": 0
-    },
-    {
-      "name": "Inst. Pasar Uang & Kas",
-      "percentage": 1.21
     }
   ],
   "investment_manager": {
@@ -151,9 +151,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "first_date": "2019-05-27",
-    "value": 383.990071
+    "value": 383.750911
   },
   "trade": null
 }

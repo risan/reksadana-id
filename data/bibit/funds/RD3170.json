@@ -61,25 +61,55 @@
   "asset": [
     {
       "name": "Saham",
-      "percentage": 71.17
+      "percentage": 79.17
     },
     {
       "name": "Obligasi",
-      "percentage": 20.05
+      "percentage": 19.59
     },
     {
       "name": "Lainnya",
-      "percentage": 8.78
+      "percentage": 1.24
     }
   ],
   "holding": [
     {
-      "symbol": "PTBA",
-      "name": "Bukit Asam Tbk.",
+      "symbol": "BMRI",
+      "name": "Bank Mandiri (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
-      "company_id": 5051,
+      "company_id": 4331,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
+      "symbol": "BBRI",
+      "name": "Bank Rakyat Indonesia (Persero) Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 4327,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
+      "symbol": "INCO",
+      "name": "Vale Indonesia Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 4470,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
+      "symbol": "BBCA",
+      "name": "Bank Central Asia Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 4320,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -87,59 +117,9 @@
       "symbol": "ANTM",
       "name": "Aneka Tambang Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4396,
-      "product_type": "Saham",
-      "serie_id": null
-    },
-    {
-      "symbol": "AADI",
-      "name": "Adaro Andalan Indonesia Tbk.",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 8951,
-      "product_type": "Saham",
-      "serie_id": null
-    },
-    {
-      "symbol": "MEDC",
-      "name": "Medco Energi Internasional Tbk",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 4403,
-      "product_type": "Saham",
-      "serie_id": null
-    },
-    {
-      "symbol": "TINS",
-      "name": "Timah Tbk.",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 4493,
-      "product_type": "Saham",
-      "serie_id": null
-    },
-    {
-      "symbol": "ADRO",
-      "name": "Alamtri Resources Indonesia Tbk.",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 5007,
-      "product_type": "Saham",
-      "serie_id": null
-    },
-    {
-      "symbol": "ESSA",
-      "name": "ESSA Industries Indonesia Tbk.",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 4788,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -147,7 +127,7 @@
       "symbol": "WINS",
       "name": "Wintermar Offshore Marine Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4397,
       "product_type": "Saham",
@@ -157,19 +137,39 @@
       "symbol": "",
       "name": "Obligasi Berkelanjutan I Merdeka Battery Materials Tahap I Tahun 2025 Seri B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
       "serie_id": null
     },
     {
-      "symbol": "INCO",
-      "name": "Vale Indonesia Tbk.",
+      "symbol": "TINS",
+      "name": "Timah Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
-      "company_id": 4470,
+      "company_id": 4493,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
+      "symbol": "ESSA",
+      "name": "ESSA Industries Indonesia Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 4788,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
+      "symbol": "BBNI",
+      "name": "Bank Negara Indonesia (Persero) Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 4338,
       "product_type": "Saham",
       "serie_id": null
     }
@@ -200,8 +200,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 1067910000000,
-    "date": "2026-10-01"
+    "value": 1038700000000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -212,40 +212,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.34694245518975886,
-    "3y": -0.06015011873986176,
-    "5y": -0.029620420261275315,
+    "1y": -0.35283774229388376,
+    "3y": -0.06311215247299362,
+    "5y": -0.02976490344038596,
     "10y": null,
-    "all": 0.04632713615910533
+    "all": 0.04602240183622075
   },
   "cagr_adjusted": {
-    "1y": -0.34694245518975886,
-    "3y": -0.06015011873986176,
-    "5y": -0.029620420261275315,
+    "1y": -0.35283774229388376,
+    "3y": -0.06311215247299362,
+    "5y": -0.02976490344038596,
     "10y": null,
-    "all": 0.04634416866300639
+    "all": 0.046039313776751856
   },
   "simplereturn": {
-    "1d": -0.009813749062436483,
-    "1m": 0.0002478367393181635,
-    "3m": -0.22663316032674163,
-    "ytd": -0.36113447848543234,
-    "1y": -0.34694245518975886,
-    "3y": -0.16981387120851488,
-    "5y": -0.13958446273138703,
+    "1d": -0.002095471374869984,
+    "1m": -0.001848153970344657,
+    "3m": -0.23873584385986713,
+    "ytd": -0.36247320289815743,
+    "1y": -0.35283774229388376,
+    "3y": -0.1776384108278397,
+    "5y": -0.14022482327036745,
     "10y": null,
-    "all": 0.4124005119385672
+    "all": 0.4094408670959484
   },
   "changesvalue": {
-    "1d": -14,
-    "1m": 0.34999999999990905,
-    "3m": -413.95000000000005,
-    "ytd": -798.49,
-    "1y": -750.4400000000003,
-    "3y": -288.94000000000005,
-    "5y": -229.16000000000008,
+    "1d": -2.9600000000000364,
+    "1m": -2.6100000000001273,
+    "3m": -442.0600000000002,
+    "ytd": -801.45,
+    "1y": -768.53,
+    "3y": -304.49,
+    "5y": -229.9000000000001,
     "10y": null,
-    "all": 412.44999999999993
+    "all": 409.4899999999999
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -263,9 +263,9 @@
     "all": -0.43664183628219577
   },
   "nav": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "first_date": "2019-04-26",
-    "value": 1412.57
+    "value": 1409.61
   },
   "trade": null
 }

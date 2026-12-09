@@ -19,6 +19,7 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -60,11 +61,11 @@
   "asset": [
     {
       "name": "Fixed Income",
-      "percentage": 94.75
+      "percentage": 97.55
     },
     {
       "name": "Cash",
-      "percentage": 5.25
+      "percentage": 2.45
     }
   ],
   "investment_manager": {
@@ -142,9 +143,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "first_date": "2023-05-25",
-    "value": 958.5
+    "value": 955.59
   },
   "trade": null
 }

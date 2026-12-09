@@ -61,19 +61,19 @@
   "asset": [
     {
       "name": "Obligasi",
-      "percentage": 98.95
+      "percentage": 98.52
     },
     {
       "name": "Lainnya",
-      "percentage": 1.15
+      "percentage": 1.48
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "Sukuk Mudharabah Berkelanjutan II Oki Pulp & Paper Mills Tahap II Tahun 2025 Seri A ",
+      "name": "Sukuk Mudharabah  Berkelanjutan II Lontar Papyrus Pulp & Paper Industry Tahap II Tahun 2026 Seri B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -81,9 +81,9 @@
     },
     {
       "symbol": "",
-      "name": "Sukuk Mudharabah Berkelanjutan II Lontar Papyrus Pulp & Paper Industry Tahap II Tahun 2026 Seri B",
+      "name": "Sukuk Mudharabah Berkelanjutan II Oki Pulp & Paper Mills Tahap II Tahun 2025 Seri A",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -93,7 +93,7 @@
       "symbol": "",
       "name": "Sukuk Mudharabah Berkelanjutan I Merdeka Battery Materials Tahap II Tahun 2025 Seri B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -103,7 +103,7 @@
       "symbol": "",
       "name": "Sukuk Mudharabah Berkelanjutan I Merdeka Battery Materials Tahap I Tahun 2025 Seri B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -113,7 +113,27 @@
       "symbol": "",
       "name": "Sukuk Mudharabah Berkelanjutan IV Indah Kiat Pulp & Paper Tahap IV Tahun 2025 Seri B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "Sukuk Mudharabah Berkelanjutan V Indah Kiat Pulp & Paper Tahap II Tahun 2026 Seri A",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "Sukuk Mudharabah Berkelanjutan I Tower Bersama Infrastructure Tahap I I Tahun 2025 Seri A",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -123,37 +143,7 @@
       "symbol": "",
       "name": "Sukuk Mudharabah Berkelanjutan I Pindo Deli Pulp And Paper Mills Tahap III Tahun 2025",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "Sukuk Mudharabah Berkelanjutan I Merdeka Battery Materials Tahap IV Tahun 2026 Seri A ",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "Sukuk Ijarah Berkelanjutan I Tower Bersama Infrastructure Tahap I I Tahun 2025 Seri A",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "Sukuk Mudharabah Berkelanjutan II Oki Pulp & Paper Mills Tahap I Tahun 2025 Seri A ",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -163,7 +153,17 @@
       "symbol": "",
       "name": "Sukuk Mudharabah Berkelanjutan IV Indah Kiat Pulp & Paper Tahap II Tahun 2024 Seri B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "Sukuk Mudharabah Berkelanjutan III Pegadaian Tahap V Tahun 2025 Seri B",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -196,8 +196,8 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 4619870000000,
-    "date": "2026-10-01"
+    "value": 4200250000000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -208,40 +208,40 @@
     "percentage": 0.073
   },
   "cagr": {
-    "1y": 0.02960006093360046,
-    "3y": 0.06771479649982348,
-    "5y": 0.060350909210027615,
+    "1y": 0.028370812899690234,
+    "3y": 0.06692990956852785,
+    "5y": 0.05990125909154753,
     "10y": null,
-    "all": 0.06500258789573077
+    "all": 0.06481080955926699
   },
   "cagr_adjusted": {
-    "1y": 0.02960006093360046,
-    "3y": 0.06771479649982348,
-    "5y": 0.060350909210027615,
+    "1y": 0.028370812899690234,
+    "3y": 0.06692990956852785,
+    "5y": 0.05990125909154753,
     "10y": null,
-    "all": 0.06502880827791158
+    "all": 0.06483694003746088
   },
   "simplereturn": {
-    "1d": -0.0009690700323873314,
-    "1m": -0.001984041946516246,
-    "3m": -0.0012587955250772387,
-    "ytd": 0.02524016754696423,
-    "1y": 0.02960006093360046,
-    "3y": 0.2172107627219262,
-    "5y": 0.34044211863377716,
+    "1d": -0.0010899575181184673,
+    "1m": -0.0030718369431989023,
+    "3m": -0.0028966690812001206,
+    "ytd": 0.02412269931846933,
+    "1y": 0.028370812899690234,
+    "3y": 0.21452838716939926,
+    "5y": 0.33760240310081535,
     "10y": null,
-    "all": 0.5550858687493259
+    "all": 0.5533908912153627
   },
   "changesvalue": {
-    "1d": -1.5066000000001623,
-    "1m": -3.0877000000000407,
-    "3m": -1.957600000000184,
-    "ytd": 38.23739999999998,
-    "1y": 44.65249999999992,
-    "3y": 277.1642999999999,
-    "5y": 394.4726999999998,
+    "1d": -1.6928999999997814,
+    "1m": -4.780599999999822,
+    "3m": -4.507199999999784,
+    "ytd": 36.5445000000002,
+    "1y": 42.80260000000021,
+    "3y": 274.0471,
+    "5y": 391.58550000000014,
     "10y": null,
-    "all": 554.4054999999998
+    "all": 552.7126000000001
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -263,9 +263,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "first_date": "2019-12-06",
-    "value": 1553.1798
+    "value": 1551.4869
   },
   "trade": null
 }

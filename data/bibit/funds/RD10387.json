@@ -22,7 +22,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18372,
+    "exchange_rate": 18377,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -59,12 +59,12 @@
   },
   "asset": [
     {
-      "name": "Pasar Uang & Kas",
-      "percentage": 10.1
+      "name": "Ekuitas SNP 500 ESG Sharia",
+      "percentage": 89.6
     },
     {
-      "name": "Ekuitas SNP 500 ESG Sharia",
-      "percentage": 89.9
+      "name": "Pasar Uang & Kas",
+      "percentage": 10.4
     }
   ],
   "investment_manager": {
@@ -141,9 +141,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "first_date": "2026-03-05",
-    "value": 1.04103
+    "value": 1.033568
   },
   "trade": null
 }

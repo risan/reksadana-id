@@ -62,29 +62,19 @@
   "asset": [
     {
       "name": "Obligasi",
-      "percentage": 94.96
+      "percentage": 94.39
     },
     {
-      "name": "Saham dan/atau Pasar Uang",
-      "percentage": 5.04
+      "name": "Lainnya",
+      "percentage": 5.61
     }
   ],
   "holding": [
     {
-      "symbol": "FR0104",
-      "name": "Obligasi FR",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 8733,
-      "product_type": "FR",
-      "serie_id": null
-    },
-    {
       "symbol": "",
       "name": "Obligasi Berkelanjutan I Bumi Tahap V Tahun 2026 Seri B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -94,7 +84,7 @@
       "symbol": "",
       "name": "Obligasi Berkelanjutan I Petrindo Jaya Kreasi Tahap II Tahun 2025 Seri A",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -102,9 +92,9 @@
     },
     {
       "symbol": "",
-      "name": "Obligasi Berkelanjutan I Merdeka Battery Materials. Tahap IV Tahun 2026 Seri B",
+      "name": "Obliqasi Berkelanjutan I Merdeka Battery Materials Tahap IV Tahun 2026 Seri B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -114,17 +104,27 @@
       "symbol": "",
       "name": "Obligasi Berkelanjutan II Oki Pulp & Paper Mills Tahap IV Tahun 2026 Seri A",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
       "serie_id": null
     },
     {
-      "symbol": "",
-      "name": "Obligasi Berkelanjutan I Pindo Deli Pulp And Paper Mills Tahap 11 Tahun 2025 Seri B",
+      "symbol": "FR0104",
+      "name": "Obligasi FR",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 8733,
+      "product_type": "FR",
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "Obligasi Berkelanjutan I Pindo Deli Pulp And Paper Mills Tahap II Tahun 2025 Seri B",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -134,7 +134,7 @@
       "symbol": "",
       "name": "Obligasi Berkelanjutan II Provident Investasi Bersama Tahap V Tahun 2025 Seri B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -144,7 +144,7 @@
       "symbol": "",
       "name": "Obligasi Berkelanjutan V Indah Kiat Pulp & Paper Tahap V Tahun 2025 Seri A",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -152,9 +152,9 @@
     },
     {
       "symbol": "",
-      "name": "Obligasi Berkelanjutan I Bumi Tahap III Tahun 2025",
+      "name": "Obligasi Berkelanjutan II Trimegah Sekuritas Indonesia Tahap II Tahun 2025 Seri B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -162,9 +162,9 @@
     },
     {
       "symbol": "",
-      "name": "Obligasi Berkelanjutan II Trimegah Sekuritas Indonesia Tahap 11 Tahun 2025 Seri B",
+      "name": "Obligasi Berkelanjutan IV Lontar Papyrus Pulp & Paper Industry Tahap II Tahun 2026 Seri B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -197,8 +197,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 6481640000000,
-    "date": "2026-10-01"
+    "value": 5967180000000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -209,40 +209,40 @@
     "percentage": 0.073
   },
   "cagr": {
-    "1y": -0.01974406620422431,
-    "3y": 0.010755581863915564,
-    "5y": 0.014266867351648393,
+    "1y": -0.02086734787321376,
+    "3y": 0.010428829395801031,
+    "5y": 0.014047870063236045,
     "10y": null,
-    "all": 0.02183313254894159
+    "all": 0.021710599126411267
   },
   "cagr_adjusted": {
-    "1y": 0.020243719115561998,
-    "3y": 0.0521327303990593,
-    "5y": 0.05581946358800405,
+    "1y": 0.019074615182524512,
+    "3y": 0.05179260171452804,
+    "5y": 0.05559149439466693,
     "10y": null,
-    "all": 0.0620340521622702
+    "all": 0.061891783780745335
   },
   "simplereturn": {
-    "1d": -0.00020520244248667385,
-    "1m": -0.0007139380833165454,
-    "3m": 0.0021144922222362528,
-    "ytd": 0.016454367273623705,
-    "1y": 0.020243719115561998,
-    "3y": 0.1646933433934048,
-    "5y": 0.31204375627452663,
+    "1d": -0.0008462939977095241,
+    "1m": -0.0015596278795114715,
+    "3m": 0.0008765680383933105,
+    "ytd": 0.015594148043654776,
+    "1y": 0.019074615182524512,
+    "3y": 0.1635641582070424,
+    "5y": 0.3106279061643076,
     "10y": null,
-    "all": 0.575039778507515
+    "all": 0.573706831796811
   },
   "changesvalue": {
-    "1d": -0.2416000000000622,
-    "1m": -0.8410000000001219,
-    "3m": 2.508622999999943,
-    "ytd": 19.63457029950291,
-    "1y": 24.309504101426,
-    "3y": 187.7426214733389,
-    "5y": 342.199664880897,
+    "1d": -0.9962000000000444,
+    "1m": -1.8372000000001663,
+    "3m": 1.0403610000000754,
+    "ytd": 18.608092972059012,
+    "1y": 22.91246590647893,
+    "3y": 186.47840089198894,
+    "5y": 340.726383508842,
     "10y": null,
-    "all": 575.0397785075149
+    "all": 573.706831796811
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -260,9 +260,9 @@
     "all": -0.035327533750169726
   },
   "nav": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "first_date": "2019-05-23",
-    "value": 1177.1323
+    "value": 1176.1361
   },
   "trade": null
 }

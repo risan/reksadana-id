@@ -60,16 +60,16 @@
   },
   "asset": [
     {
-      "name": "Inst. Pasar Uang & Kas",
-      "percentage": 18.96
+      "name": "Instrumen Pasar Uang & Kas",
+      "percentage": 18.92
     },
     {
       "name": "Efek Obligasi",
-      "percentage": 25.47
+      "percentage": 25.1
     },
     {
       "name": "Efek Ekuitas",
-      "percentage": 55.57
+      "percentage": 56.98
     }
   ],
   "holding": [
@@ -214,9 +214,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "first_date": "2011-12-12",
-    "value": 1306.5118
+    "value": 1308.2177
   },
   "trade": null
 }

@@ -60,12 +60,12 @@
   },
   "asset": [
     {
-      "name": "Likuiditas",
-      "percentage": 1.83
+      "name": "Obligasi",
+      "percentage": 97.26
     },
     {
-      "name": "Obligasi",
-      "percentage": 98.17
+      "name": "Likuiditas",
+      "percentage": 2.75
     }
   ],
   "holding": [
@@ -73,7 +73,7 @@
       "symbol": "",
       "name": "OBLIGASI BERKELANJUTAN III SINAR MAS MULTIARTHA TAHAP IV TAHUN 2025",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -83,7 +83,7 @@
       "symbol": "",
       "name": "OBLIGASI BERKELANJUTAN V SMART TAHAP II TAHUN 2026 SERI B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -91,19 +91,9 @@
     },
     {
       "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN IV BUMI SERPONG DAMAI TAHAP 11 TAHUN 2025 SERI C",
+      "name": "OBL BKLIT IV BUMI SERPONG DAMAI THP II TH 2025 SR C",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN I DIAN SWASTATIKA SENTOSA TAHAP IV TAHUN 2025",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -113,7 +103,17 @@
       "symbol": "",
       "name": "OBLIGASI BERKELANJUTAN III PROVIDENT INVESTASI BERSAMA TAHAP II TAHUN 2026 SERI C",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "OBLIGASI BERKELANJUTAN I DIAN SWASTATIKA SENTOSA TAHAP IV TAHUN 2025",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -123,7 +123,7 @@
       "symbol": "",
       "name": "OBLIGASI BERKELANJUTAN I MERDEKA BATTERY MATERIALS TAHAP II TAHUN 2025 SERI B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -133,17 +133,7 @@
       "symbol": "",
       "name": "OBLIGASI BERKELANJUTAN I MERDEKA BATTERY MATERIALS TAHAP IV TAHUN 2026 SERI C",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN II SINAR MAS MULTIARTHA TAHAP III TAHUN 2022 SERI B",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -153,7 +143,7 @@
       "symbol": "",
       "name": "OBLIGASI BERKELANJUTAN V MERDEKA COPPER GOLD TAHAP IV TAHUN 2026 SERI B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -161,9 +151,19 @@
     },
     {
       "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN VI INDAH KIAT PULP & PAPER TAHAP II TAHUN 2026 SERI A",
+      "name": "OBLIGASI BERKELANJUTAN II SINAR MAS MULTIARTHA TAHAP III TAHUN 2022 SERI B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "OBLIGASI BERKELANJUTAN I MEDCO POWER INDONESIA TAHAP I TAHUN 2025 SERI B",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -196,8 +196,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 3555420000000,
-    "date": "2026-10-01"
+    "value": 3252810000000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -208,60 +208,60 @@
     "percentage": 0.0807
   },
   "cagr": {
-    "1y": -0.05308525618229698,
-    "3y": 0.028345009924057196,
-    "5y": 0.030855129943499815,
+    "1y": -0.0546015823892696,
+    "3y": 0.027847715616356572,
+    "5y": 0.029837773616455454,
     "10y": null,
-    "all": 0.031368092663215386
+    "all": 0.031203126776063295
   },
   "cagr_adjusted": {
-    "1y": -0.05308525618229698,
-    "3y": 0.028345009924057196,
-    "5y": 0.030855129943499815,
+    "1y": -0.0546015823892696,
+    "3y": 0.027847715616356572,
+    "5y": 0.029837773616455454,
     "10y": null,
-    "all": 0.03137793361419039
+    "all": 0.031212912171000973
   },
   "simplereturn": {
-    "1d": -0.0007505715545806924,
-    "1m": -0.010500159281969235,
-    "3m": -0.01986203567165523,
-    "ytd": -0.055234795299916706,
-    "1y": -0.05308525618229698,
-    "3y": 0.08746812203803978,
-    "5y": 0.16409435289801522,
+    "1d": -0.0013339828795337905,
+    "1m": -0.011820135128788434,
+    "3m": -0.02180016321667544,
+    "ytd": -0.056495095908165816,
+    "1y": -0.0546015823892696,
+    "3y": 0.08589122841582131,
+    "5y": 0.15836142571257117,
     "10y": null,
-    "all": 0.31521266251959723
+    "all": 0.31345819134485
   },
   "changesvalue": {
-    "1d": -2.566899999999805,
-    "1m": -36.26359999999977,
-    "3m": -69.2511999999997,
-    "ytd": -199.79269999999997,
-    "1y": -191.58159999999998,
-    "3y": 274.8679000000002,
-    "5y": 481.72170000000006,
+    "1d": -4.558700000000044,
+    "1m": -40.822299999999814,
+    "3m": -76.05769999999984,
+    "ytd": -204.3514,
+    "1y": -197.10669999999982,
+    "3y": 269.9439000000002,
+    "5y": 466.56950000000006,
     "10y": null,
-    "all": 819.0274
+    "all": 814.4686999999999
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
-    "1y": -0.06116733363829585,
-    "3y": -0.06116733363829585,
-    "5y": -0.06116733363829585,
+    "1y": -0.06241972034196941,
+    "3y": -0.06241972034196941,
+    "5y": -0.06241972034196941,
     "10y": -0.11800297483062994,
     "all": -0.11800297483062994
   },
   "maxdrawdown_adjusted": {
-    "1y": -0.06116733363829585,
-    "3y": -0.06116733363829585,
-    "5y": -0.06116733363829585,
+    "1y": -0.06241972034196941,
+    "3y": -0.06241972034196941,
+    "5y": -0.06241972034196941,
     "10y": -0.11800297483062994,
     "all": -0.11800297483062994
   },
   "nav": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "first_date": "2018-01-26",
-    "value": 3417.3602
+    "value": 3412.8015
   },
   "trade": null
 }

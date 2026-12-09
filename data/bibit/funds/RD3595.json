@@ -19,7 +19,6 @@
   },
   "released_date": "2020-03-17",
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,19 +60,19 @@
   "asset": [
     {
       "name": "Sukuk",
-      "percentage": 14.91
+      "percentage": 14.36
     },
     {
       "name": "Likuiditas",
-      "percentage": 85.09
+      "percentage": 85.64
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "BANK SYARIAH INDONESIA-TD",
+      "name": "BANK SYARIAH NASIONAL - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -81,9 +80,9 @@
     },
     {
       "symbol": "",
-      "name": "BANK SYARIAH NASIONAL-TD",
+      "name": "BANK ALADIN SYARIAH TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -91,9 +90,9 @@
     },
     {
       "symbol": "",
-      "name": "BANK ALADIN SYARIAH-TD",
+      "name": "BPD RIAU KEPRI SYARIAH TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -101,9 +100,9 @@
     },
     {
       "symbol": "",
-      "name": "BPD NUSA TENGGARA BARAT UNIT USAHA SYARIAH-TD",
+      "name": "BANK SYARIAH INDONESIA - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -111,9 +110,9 @@
     },
     {
       "symbol": "",
-      "name": "BPD RIAU KEPRI SYARIAH-TD",
+      "name": "BPD JAWA TENGAH UU SYARIAH TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -121,9 +120,9 @@
     },
     {
       "symbol": "",
-      "name": "BPD SUMATERA UTARA SYARIAH - TD",
+      "name": "BPD NUSA TENGGARA BARAT UNIT USAHA SYARIAH - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -131,9 +130,9 @@
     },
     {
       "symbol": "",
-      "name": "SUKUK JARAH BERKELANJUTAN I TOWER BERSAMA INFRASTRUCTURE TAHAP V TAHUN 2026 SERI A",
+      "name": "BPD SUMATERA UTARA SYARIAH TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -141,29 +140,29 @@
     },
     {
       "symbol": "",
-      "name": "BPD SUMSEL BABEL SYARIAH-TD",
+      "name": "BPD SUMSEL BABEL SYARIAH - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
       "serie_id": null
     },
     {
-      "symbol": "PBS003",
-      "name": "FR Syariah",
+      "symbol": "",
+      "name": "BANK DKI SYARIAH - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 6020,
-      "product_type": "FR",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
       "serie_id": null
     },
     {
       "symbol": "",
-      "name": "SUKUK MUDHARABAH BERKELANJUTAN I DIAN SWASTATIKA SENTOSA TAHAP II TAHUN 2024 SERI B",
+      "name": "SUKUK IJARAH BERKELANJUTAN I TOWER BERSAMA INFRASTRUCTURE TAHAP V TAHUN 2026 SERI A",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -192,8 +191,8 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 2107340000000,
-    "date": "2026-10-01"
+    "value": 2175320000000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -204,40 +203,40 @@
     "percentage": 0.054
   },
   "cagr": {
-    "1y": 0.04854299760134895,
-    "3y": 0.051097034237342465,
-    "5y": 0.044211401752394686,
+    "1y": 0.04832034186681433,
+    "3y": 0.05110164265781392,
+    "5y": 0.044226079065073476,
     "10y": null,
-    "all": 0.04261875194025899
+    "all": 0.04262208610020757
   },
   "cagr_adjusted": {
-    "1y": 0.04854299760134895,
-    "3y": 0.051097034237342465,
-    "5y": 0.044211401752394686,
+    "1y": 0.04832034186681433,
+    "3y": 0.05110164265781392,
+    "5y": 0.044226079065073476,
     "10y": null,
-    "all": 0.042636462427357635
+    "all": 0.04263979079509239
   },
   "simplereturn": {
-    "1d": 0.00037763494784859297,
-    "1m": 0.004527666545322218,
-    "3m": 0.013358121600220318,
-    "ytd": 0.045257974399848466,
-    "1y": 0.04854299760134895,
-    "3y": 0.16125723303524464,
-    "5y": 0.24148693867221538,
+    "1d": 0.00013589726167029248,
+    "1m": 0.004664179104477695,
+    "3m": 0.013356282271944853,
+    "ytd": 0.045400022096308223,
+    "1y": 0.04832034186681433,
+    "3y": 0.16127250731981002,
+    "5y": 0.24157419209717323,
     "10y": null,
-    "all": 0.32453
+    "all": 0.32471000000000005
   },
   "changesvalue": {
-    "1d": 0.5,
-    "1m": 5.970000000000027,
+    "1d": 0.18000000000006366,
+    "1m": 6.150000000000091,
     "3m": 17.460000000000036,
-    "ytd": 57.34999999999991,
-    "1y": 61.319999999999936,
-    "3y": 183.93000000000006,
-    "5y": 257.6399999999999,
+    "ytd": 57.52999999999997,
+    "1y": 61.059999999999945,
+    "3y": 183.97000000000003,
+    "5y": 257.75,
     "10y": null,
-    "all": 324.53
+    "all": 324.71000000000004
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -259,12 +258,12 @@
     "quota_limit": 3
   },
   "nav": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "first_date": "2020-03-16",
-    "value": 1324.53
+    "value": 1324.71
   },
   "trade": {
-    "total_trades": 3142,
+    "total_trades": 2696,
     "period": "1d"
   }
 }

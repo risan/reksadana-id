@@ -23,7 +23,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18372,
+    "exchange_rate": 18377,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -62,11 +62,11 @@
   "asset": [
     {
       "name": "Obligasi",
-      "percentage": 33.19
+      "percentage": 31.06
     },
     {
       "name": "Likuiditas",
-      "percentage": 66.81
+      "percentage": 68.94
     }
   ],
   "holding": [
@@ -74,7 +74,7 @@
       "symbol": "",
       "name": "PERUSAHAN PENERBIT SBSN 4.4% 06JUNE27",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -82,9 +82,9 @@
     },
     {
       "symbol": "",
-      "name": "BANK JAGO CCY USD TD",
+      "name": "BANK JAGO - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -92,9 +92,9 @@
     },
     {
       "symbol": "",
-      "name": "BANK NATIONALNOBU USD CCY-TD",
+      "name": "BANK NATIONALNOBU - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -102,9 +102,9 @@
     },
     {
       "symbol": "",
-      "name": "BANK CAPITAL INDONESIA-USD C-TD",
+      "name": "BANK CAPITAL INDONESIA - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -112,9 +112,9 @@
     },
     {
       "symbol": "",
-      "name": "BANK ALLO INDONESIA - USD CC - TD",
+      "name": "ALLO BANK INDONESIA - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -122,9 +122,9 @@
     },
     {
       "symbol": "",
-      "name": "BPD SULSELBAR CCY USD TD",
+      "name": "BPD SULAWESI SELATAN & SULAWESI BARAT - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -132,9 +132,9 @@
     },
     {
       "symbol": "",
-      "name": "BPD RIALI KEPRI SYARIAH - USD - TD",
+      "name": "BPD RIAU KEPRI SYARIAH - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -144,7 +144,7 @@
       "symbol": "",
       "name": "BANK VICTORIA INTERNASIONAL - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -154,7 +154,7 @@
       "symbol": "",
       "name": "INDON 3.85 07/18/27",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -162,9 +162,9 @@
     },
     {
       "symbol": "",
-      "name": "BANK MANDIRI CCY USD - TD",
+      "name": "BANK CHINATRUST INDONESIA - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -199,8 +199,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 56050000,
-    "date": "2026-10-01"
+    "value": 59880000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -211,40 +211,40 @@
     "percentage": 0.025
   },
   "cagr": {
-    "1y": 0.0263654539488567,
-    "3y": 0.028771153677196404,
-    "5y": 0.023131534991140956,
-    "10y": 0.015170901659922409,
-    "all": 0.0005836200525670687
+    "1y": 0.02620138943366168,
+    "3y": 0.028768545324749706,
+    "5y": 0.023144518736110786,
+    "10y": 0.01517695397124208,
+    "all": 0.0005894711455305401
   },
   "cagr_adjusted": {
-    "1y": 0.0263654539488567,
-    "3y": 0.028771153677196404,
-    "5y": 0.023131534991140956,
-    "10y": 0.015170901659922409,
-    "all": 0.000583750246671233
+    "1y": 0.02620138943366168,
+    "3y": 0.028768545324749706,
+    "5y": 0.023144518736110786,
+    "10y": 0.01517695397124208,
+    "all": 0.0005894711455305401
   },
   "simplereturn": {
-    "1d": 0.00023337570509252004,
-    "1m": 0.0026779358987760737,
-    "3m": 0.006493474048588244,
-    "ytd": 0.024415423265086167,
-    "1y": 0.0263654539488567,
-    "3y": 0.08882061504832817,
-    "5y": 0.12113356159809086,
-    "10y": 0.16249637872270184,
-    "all": 0.0071950000000000625
+    "1d": 0.00007347137346780386,
+    "1m": 0.0027516040238724226,
+    "3m": 0.006499028243393878,
+    "ytd": 0.02449068847323499,
+    "1y": 0.02620138943366168,
+    "3y": 0.08881233326271087,
+    "5y": 0.12120470045559739,
+    "10y": 0.16256568704056562,
+    "all": 0.00726899999999997
   },
   "changesvalue": {
-    "1d": 0.00023499999999998522,
-    "1m": 0.002690000000000081,
-    "3m": 0.006498000000000115,
-    "ytd": 0.024005000000000054,
-    "1y": 0.025873000000000035,
-    "3y": 0.08216200000000007,
-    "5y": 0.10882300000000011,
-    "10y": 0.14078800000000002,
-    "all": 0.0071950000000000625
+    "1d": 0.00007399999999990747,
+    "1m": 0.0027639999999999887,
+    "3m": 0.006504000000000065,
+    "ytd": 0.02407899999999996,
+    "1y": 0.02571800000000002,
+    "3y": 0.08216099999999993,
+    "5y": 0.10888799999999998,
+    "10y": 0.14084999999999992,
+    "all": 0.00726899999999997
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -262,9 +262,9 @@
     "all": -0.1413086714399363
   },
   "nav": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "first_date": "2014-08-28",
-    "value": 1.007195
+    "value": 1.007269
   },
   "trade": null
 }

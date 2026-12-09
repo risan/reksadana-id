@@ -19,6 +19,7 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -59,20 +60,20 @@
   },
   "asset": [
     {
-      "name": "Saham",
-      "percentage": 87.54
+      "name": "Pendapatan Tetap",
+      "percentage": 7.54
     },
     {
       "name": "Deposito",
-      "percentage": 4.15
+      "percentage": 4.44
+    },
+    {
+      "name": "Saham",
+      "percentage": 87.74
     },
     {
       "name": "Kas",
-      "percentage": 0.16
-    },
-    {
-      "name": "Pendapatan Tetap",
-      "percentage": 8.14
+      "percentage": 0.28
     }
   ],
   "investment_manager": {
@@ -150,9 +151,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "first_date": "2023-03-31",
-    "value": 739.32
+    "value": 737.14
   },
   "trade": null
 }

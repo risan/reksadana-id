@@ -22,7 +22,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18372,
+    "exchange_rate": 18377,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -60,16 +60,16 @@
   },
   "asset": [
     {
-      "name": "Efek Ekuitas",
-      "percentage": 12.8
-    },
-    {
       "name": "Inst. Pasar Uang & Kas",
-      "percentage": 20.14
+      "percentage": 24.23
     },
     {
       "name": "Efek Obligasi",
-      "percentage": 67.06
+      "percentage": 63.21
+    },
+    {
+      "name": "Efek Ekuitas",
+      "percentage": 12.56
     }
   ],
   "holding": [
@@ -204,9 +204,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "first_date": "2007-12-14",
-    "value": 1.7155
+    "value": 1.7154
   },
   "trade": null
 }

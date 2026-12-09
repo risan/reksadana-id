@@ -61,15 +61,15 @@
   "asset": [
     {
       "name": "Saham",
-      "percentage": 20.72
+      "percentage": 28.2
     },
     {
       "name": "Obligasi",
-      "percentage": 37.92
+      "percentage": 37.62
     },
     {
       "name": "Lainnya",
-      "percentage": 41.36
+      "percentage": 34.18
     }
   ],
   "holding": [
@@ -204,9 +204,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "first_date": "2013-05-02",
-    "value": 1532.21
+    "value": 1530.25
   },
   "trade": null
 }

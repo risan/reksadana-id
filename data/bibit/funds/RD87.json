@@ -60,16 +60,16 @@
   },
   "asset": [
     {
-      "name": "Kas",
-      "percentage": 1.26
+      "name": "Deposito",
+      "percentage": 2.12
     },
     {
-      "name": "Deposito",
+      "name": "Kas",
       "percentage": 2.06
     },
     {
       "name": "Obligasi",
-      "percentage": 96.68
+      "percentage": 95.82
     }
   ],
   "holding": [
@@ -254,9 +254,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "first_date": "2011-09-09",
-    "value": 2151.1817
+    "value": 2147.0706
   },
   "trade": null
 }

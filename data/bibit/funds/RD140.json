@@ -19,6 +19,7 @@
   },
   "released_date": "2017-08-29",
   "is_top_product": 1,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,19 +62,19 @@
   "asset": [
     {
       "name": "Obligasi",
-      "percentage": 2.17
+      "percentage": 0.4
     },
     {
       "name": "Likuiditas",
-      "percentage": 97.83
+      "percentage": 99.6
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "BANK SYARIAH NASIONAL-TD",
+      "name": "BANK MANDIRI TASPEN POS - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -81,9 +82,9 @@
     },
     {
       "symbol": "",
-      "name": "BANK NATIONALNOBU TD",
+      "name": "BANK NATIONALNOBU - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -91,9 +92,9 @@
     },
     {
       "symbol": "",
-      "name": "BANK MANDIRI TASPEN POS-TD",
+      "name": "BANK PEMBANGUNAN DAERAH JAWA TENGAH-TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -101,9 +102,9 @@
     },
     {
       "symbol": "",
-      "name": "SEABANK TD",
+      "name": "BPD SUMATERA BARAT - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -111,9 +112,9 @@
     },
     {
       "symbol": "",
-      "name": "BPD JAWA TENGAH-TD",
+      "name": "SEABANK - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -121,9 +122,9 @@
     },
     {
       "symbol": "",
-      "name": "BANK BENGKULU TD",
+      "name": "BANK SYARIAH NASIONAL - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -131,9 +132,9 @@
     },
     {
       "symbol": "",
-      "name": "BPD SULAWESI TENGAH-TD",
+      "name": "BANK RAKYAT INDONESIA - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -141,9 +142,9 @@
     },
     {
       "symbol": "",
-      "name": "BANK WOORI SAUDARA INDONESIA TD",
+      "name": "BANK VICTORIA INTERNASIONAL - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -151,9 +152,9 @@
     },
     {
       "symbol": "",
-      "name": "BANK CAPITAL INDONESIA-TD",
+      "name": "BANK WOORI SAUDARA INDONESIA - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -161,9 +162,9 @@
     },
     {
       "symbol": "",
-      "name": "BANK SAHABAT SAMPOERNA-TD",
+      "name": "BANK BENGKULU - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -196,8 +197,8 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 2314400000000,
-    "date": "2026-10-01"
+    "value": 2428430000000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -208,40 +209,40 @@
     "percentage": 0.054
   },
   "cagr": {
-    "1y": 0.049352761594966044,
-    "3y": 0.051539716519800605,
-    "5y": 0.04555787388058108,
+    "1y": 0.049037571041182115,
+    "3y": 0.051544326909376714,
+    "5y": 0.045570166579489424,
     "10y": null,
-    "all": 0.05011647864622182
+    "all": 0.050117849147423676
   },
   "cagr_adjusted": {
-    "1y": 0.049352761594966044,
-    "3y": 0.051539716519800605,
-    "5y": 0.04555787388058108,
+    "1y": 0.049037571041182115,
+    "3y": 0.051544326909376714,
+    "5y": 0.045570166579489424,
     "10y": null,
-    "all": 0.05013164468618436
+    "all": 0.050133011134062544
   },
   "simplereturn": {
-    "1d": 0.00043213563975141867,
-    "1m": 0.004620234585391403,
-    "3m": 0.013513426513098281,
-    "ytd": 0.04578367677733941,
-    "1y": 0.049352761594966044,
-    "3y": 0.1627250838294163,
-    "5y": 0.24951186602111264,
+    "1d": 0.00014610039002449504,
+    "1m": 0.004767009993490889,
+    "3m": 0.013511425812680944,
+    "ytd": 0.04593646618039782,
+    "1y": 0.049037571041182115,
+    "3y": 0.1627403775145484,
+    "5y": 0.2495853207514227,
     "10y": null,
-    "all": 0.5742442575574245
+    "all": 0.5744742552574476
   },
   "changesvalue": {
-    "1d": 0.6800000000000637,
-    "1m": 7.240000000000009,
+    "1d": 0.2300000000000182,
+    "1m": 7.470000000000027,
     "3m": 20.99000000000001,
-    "ytd": 68.92000000000007,
-    "1y": 74.03999999999996,
-    "3y": 220.31999999999994,
-    "5y": 314.3599999999999,
+    "ytd": 69.15000000000009,
+    "1y": 73.59999999999991,
+    "3y": 220.37000000000012,
+    "5y": 314.48,
     "10y": null,
-    "all": 574.25
+    "all": 574.48
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -263,12 +264,12 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "first_date": "2017-08-30",
-    "value": 1574.26
+    "value": 1574.49
   },
   "trade": {
-    "total_trades": 5904,
+    "total_trades": 5222,
     "period": "1d"
   }
 }

@@ -19,6 +19,7 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,11 +62,11 @@
   "asset": [
     {
       "name": "Saham",
-      "percentage": 84.78
+      "percentage": 92.84
     },
     {
       "name": "Kas dan/atau pasar uang",
-      "percentage": 15.22
+      "percentage": 7.16
     }
   ],
   "investment_manager": {
@@ -147,9 +148,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "first_date": "2019-12-16",
-    "value": 1102.89
+    "value": 1102.37
   },
   "trade": null
 }

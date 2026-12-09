@@ -61,19 +61,19 @@
   "asset": [
     {
       "name": "Likuiditas",
-      "percentage": 76.63
+      "percentage": 82.31
     },
     {
       "name": "Obligasi",
-      "percentage": 23.37
+      "percentage": 17.69
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "BANK BRI-TD",
+      "name": "BANK PEMBANGUNAN DAERAH JAWA TENGAH - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -81,9 +81,9 @@
     },
     {
       "symbol": "",
-      "name": "BANK NATIONALNOBU TD",
+      "name": "BANK MANDIRI TASPEN POS - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -91,9 +91,9 @@
     },
     {
       "symbol": "",
-      "name": "BANK BENGKULU-TD",
+      "name": "BANK RAKYAT INDONESIA - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -101,9 +101,9 @@
     },
     {
       "symbol": "",
-      "name": "BANK SYARIAH NASIONAL-TO",
+      "name": "BANK SYARIAH NASIONAL - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -111,9 +111,9 @@
     },
     {
       "symbol": "",
-      "name": "BPD JAWA TENGAH-TD",
+      "name": "BANK NATIONALNOBU - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -121,9 +121,9 @@
     },
     {
       "symbol": "",
-      "name": "BANK MANDIRI TASPEN POS-TD",
+      "name": "BANK JAGO - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -131,29 +131,9 @@
     },
     {
       "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN VI PEGADAIAN TAHAP IV TAHUN 2025 SERI A",
+      "name": "BANK SYARIAH INDONESIA - TD",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "BANK CAPITAL INDONESIA TD",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "BANK JAGO-TD",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -163,7 +143,27 @@
       "symbol": "",
       "name": "OBLIGASI BERKELANJUTAN IV INDAH KIAT PULP & PAPER TAHAP V TAHUN 2024 SERI B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "REPUBLIK INDONESIA SERI FR0042",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "BANK BENGKULU - TD",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -196,8 +196,8 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 4357810000000,
-    "date": "2026-10-01"
+    "value": 4142620000000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -208,40 +208,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": 0.04159335163003064,
-    "3y": 0.045517143160388684,
-    "5y": 0.03924826757986821,
-    "10y": 0.045433396362790424,
-    "all": 0.031760300320310186
+    "1y": 0.04142797798850184,
+    "3y": 0.04551910441315776,
+    "5y": 0.03926290694107859,
+    "10y": 0.04542648454764686,
+    "all": 0.031761781974584125
   },
   "cagr_adjusted": {
-    "1y": 0.04159335163003064,
-    "3y": 0.045517143160388684,
-    "5y": 0.03924826757986821,
-    "10y": 0.045433396362790424,
-    "all": 0.031764202517400975
+    "1y": 0.04142797798850184,
+    "3y": 0.04551910441315776,
+    "5y": 0.03926290694107859,
+    "10y": 0.04542648454764686,
+    "all": 0.03176568388451728
   },
   "simplereturn": {
-    "1d": 0.00034487345607536746,
-    "1m": 0.004377763927225331,
-    "3m": 0.012637836705584382,
-    "ytd": 0.03871594833098868,
-    "1y": 0.04159335163003064,
-    "3y": 0.14286116333262044,
-    "5y": 0.2122621513991796,
-    "10y": 0.5594221375687385,
-    "all": 1.03043
+    "1d": 0.00011820156321573627,
+    "1m": 0.00449648294898064,
+    "3m": 0.012631274497092893,
+    "ytd": 0.03883872617981843,
+    "1y": 0.04142797798850184,
+    "3y": 0.1428675949167615,
+    "5y": 0.21234753640320236,
+    "10y": 0.5593190404521302,
+    "all": 1.0306700000000002
   },
   "changesvalue": {
-    "1d": 0.7000000000000455,
-    "1m": 8.850000000000136,
-    "3m": 25.340000000000146,
-    "ytd": 75.68000000000006,
-    "1y": 81.08000000000015,
-    "3y": 253.81000000000017,
-    "5y": 355.52,
+    "1d": 0.2400000000000091,
+    "1m": 9.090000000000146,
+    "3m": 25.330000000000155,
+    "ytd": 75.92000000000007,
+    "1y": 80.77999999999997,
+    "3y": 253.85000000000014,
+    "5y": 355.68000000000006,
     "10y": 728.3900000000001,
-    "all": 1030.43
+    "all": 1030.67
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -263,9 +263,9 @@
     "quota_limit": 3
   },
   "nav": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "first_date": "2004-04-19",
-    "value": 2030.43
+    "value": 2030.67
   },
   "trade": null
 }
