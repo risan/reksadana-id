@@ -19,7 +19,6 @@
   },
   "released_date": "2017-04-12",
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,20 +60,30 @@
   },
   "asset": [
     {
-      "name": "Deposito",
-      "percentage": 52.61
+      "name": "Pendapatan Tetap",
+      "percentage": 52.44
     },
     {
-      "name": "Pendapatan Tetap",
-      "percentage": 47.39
+      "name": "Deposito",
+      "percentage": 47.56
     }
   ],
   "holding": [
     {
       "symbol": "",
+      "name": "Bank Deposito Bank Aladin sy",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
       "name": "Bank Deposito Bank Allo",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -84,7 +93,7 @@
       "symbol": "",
       "name": "Bank Deposito Bank BJB sy",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -92,9 +101,9 @@
     },
     {
       "symbol": "",
-      "name": "Bank Deposito Bank Mantap",
+      "name": "Bank Deposito Bank Mega sy",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -104,7 +113,7 @@
       "symbol": "",
       "name": "Bank Deposito Bank Nagari",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -114,7 +123,7 @@
       "symbol": "",
       "name": "Bank Deposito Bank Riau sy",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -124,17 +133,7 @@
       "symbol": "",
       "name": "Bank Deposito Bank Sulutgo",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "Bank Deposito Bank Sumselbabel sy",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -144,7 +143,7 @@
       "symbol": "",
       "name": "Bank Deposito Bank Sumut",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -154,7 +153,7 @@
       "symbol": "",
       "name": "Obligasi Subordinasi Berkelanjutan II Bank BJB Tahap I Tahun 2020 Seri B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -164,7 +163,7 @@
       "symbol": "",
       "name": "Sukuk Wakalah Berkelanjutan I Bank Aladin Syariah Tahap I Tahun 2025",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -197,8 +196,8 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 536807250000,
-    "date": "2026-10-01"
+    "value": 526047120000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -209,40 +208,40 @@
     "percentage": 0.0393
   },
   "cagr": {
-    "1y": 0.048760882389166316,
-    "3y": 0.0529312865485132,
-    "5y": 0.04701352269885395,
+    "1y": 0.04858842743817071,
+    "3y": 0.052948641497889026,
+    "5y": 0.04700433521400105,
     "10y": null,
-    "all": 0.05080663890066295
+    "all": 0.050797253792292496
   },
   "cagr_adjusted": {
-    "1y": 0.048760882389166316,
-    "3y": 0.0529312865485132,
-    "5y": 0.04701352269885395,
+    "1y": 0.04858842743817071,
+    "3y": 0.052948641497889026,
+    "5y": 0.04700433521400105,
     "10y": null,
-    "all": 0.05082140814146041
+    "all": 0.05081201605275143
   },
   "simplereturn": {
-    "1d": 0.00007417801487252795,
-    "1m": 0.0046760892245019114,
-    "3m": 0.01346187576737079,
-    "ytd": 0.04554825284191888,
-    "1y": 0.048760882389166316,
-    "3y": 0.16734732163472632,
-    "5y": 0.2582341092385345,
+    "1d": 0.00004944834193532088,
+    "1m": 0.004208174285448285,
+    "3m": 0.013340598635876777,
+    "ytd": 0.04559995346943535,
+    "1y": 0.04858842743817071,
+    "3y": 0.16740504502424391,
+    "5y": 0.25817890553918166,
     "10y": null,
-    "all": 0.6142663287501744
+    "all": 0.6143461515435733
   },
   "changesvalue": {
-    "1d": 0.11999999999989086,
-    "1m": 7.529999999999973,
-    "3m": 21.49000000000001,
-    "ytd": 70.48000000000002,
-    "1y": 75.2199999999998,
-    "3y": 231.92999999999984,
-    "5y": 332.03999999999996,
+    "1d": 0.08000000000015461,
+    "1m": 6.779999999999973,
+    "3m": 21.299999999999955,
+    "ytd": 70.56000000000017,
+    "1y": 74.97000000000003,
+    "3y": 232.01,
+    "5y": 332,
     "10y": null,
-    "all": 615.6299999999999
+    "all": 615.71
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -264,9 +263,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "first_date": "2017-04-13",
-    "value": 1617.85
+    "value": 1617.93
   },
   "trade": null
 }

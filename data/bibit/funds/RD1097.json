@@ -19,7 +19,6 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,16 +60,16 @@
   },
   "asset": [
     {
+      "name": "Obligasi Korporasi",
+      "percentage": 89.64
+    },
+    {
       "name": "Deposito",
-      "percentage": 21.2
+      "percentage": 9.01
     },
     {
       "name": "Kas",
-      "percentage": 1.27
-    },
-    {
-      "name": "Obligasi Korporasi",
-      "percentage": 77.53
+      "percentage": 1.35
     }
   ],
   "holding": [
@@ -205,9 +204,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "first_date": "2004-09-24",
-    "value": 2107.494
+    "value": 2107.862
   },
   "trade": null
 }

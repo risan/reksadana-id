@@ -62,7 +62,7 @@
   "asset": [
     {
       "name": "Saham",
-      "percentage": 98.21
+      "percentage": 98.81
     }
   ],
   "holding": [
@@ -70,7 +70,7 @@
       "symbol": "BJBR",
       "name": "Bank Pembangunan Daerah Jawa Barat dan Banten Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4693,
       "product_type": "Saham",
@@ -80,7 +80,7 @@
       "symbol": "BNGA",
       "name": "Bank CIMB Niaga Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4744,
       "product_type": "Saham",
@@ -90,7 +90,7 @@
       "symbol": "BBCA",
       "name": "Bank Central Asia Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4320,
       "product_type": "Saham",
@@ -100,7 +100,7 @@
       "symbol": "BDMN",
       "name": "Bank Danamon Indonesia Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4880,
       "product_type": "Saham",
@@ -110,7 +110,7 @@
       "symbol": "BMRI",
       "name": "Bank Mandiri (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4331,
       "product_type": "Saham",
@@ -120,7 +120,7 @@
       "symbol": "BBNI",
       "name": "Bank Negara Indonesia (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4338,
       "product_type": "Saham",
@@ -130,7 +130,7 @@
       "symbol": "PNBN",
       "name": "Bank Pan Indonesia Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4533,
       "product_type": "Saham",
@@ -140,7 +140,7 @@
       "symbol": "BBRI",
       "name": "Bank Rakyat Indonesia (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4327,
       "product_type": "Saham",
@@ -150,7 +150,7 @@
       "symbol": "BRIS",
       "name": "Bank Syariah Indonesia Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4342,
       "product_type": "Saham",
@@ -160,7 +160,7 @@
       "symbol": "BBTN",
       "name": "Bank Tabungan Negara (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4346,
       "product_type": "Saham",
@@ -189,8 +189,8 @@
   "index": true,
   "is_instant_redemption": false,
   "aum": {
-    "value": 200957334463,
-    "date": "2026-10-01"
+    "value": 211166631790,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -201,40 +201,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.1648013680274626,
+    "1y": -0.16790592001652327,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": -0.14592064771126756
+    "all": -0.1505994727762291
   },
   "cagr_adjusted": {
-    "1y": -0.1648013680274626,
+    "1y": -0.16790592001652327,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": -0.14605810087031634
+    "all": -0.15074078918017175
   },
   "simplereturn": {
-    "1d": -0.006391571020829434,
-    "1m": 0.09969082904862736,
-    "3m": -0.10340434276320298,
-    "ytd": -0.1689058769746533,
-    "1y": -0.1648013680274626,
+    "1d": -0.015096184699069481,
+    "1m": 0.07310048611573561,
+    "3m": -0.10815485084952126,
+    "ytd": -0.18145222735815514,
+    "1y": -0.16790592001652327,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": -0.34553
+    "all": -0.35541
   },
   "changesvalue": {
-    "1d": -4.209999999999923,
-    "1m": 59.33000000000004,
-    "3m": -75.48000000000002,
-    "ytd": -133.01,
-    "1y": -129.14,
+    "1d": -9.879999999999995,
+    "1m": 43.91000000000008,
+    "3m": -78.16999999999996,
+    "ytd": -142.89,
+    "1y": -130.06999999999994,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": -345.53
+    "all": -355.40999999999997
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -252,9 +252,9 @@
     "all": -0.480829510703364
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "first_date": "2024-04-02",
-    "value": 654.47
+    "value": 644.59
   },
   "trade": null
 }

@@ -19,7 +19,6 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -62,11 +61,11 @@
   "asset": [
     {
       "name": "Money Market Sharia",
-      "percentage": 19.84
+      "percentage": 18.04
     },
     {
       "name": "Bonds Sharia",
-      "percentage": 80.16
+      "percentage": 81.96
     }
   ],
   "investment_manager": {
@@ -148,9 +147,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "first_date": "2019-12-13",
-    "value": 1349.8863
+    "value": 1348.8931
   },
   "trade": null
 }

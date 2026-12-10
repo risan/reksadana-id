@@ -19,6 +19,7 @@
   },
   "released_date": "2022-07-15",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -60,7 +61,7 @@
   "asset": [
     {
       "name": "Saham",
-      "percentage": 97.95
+      "percentage": 99.62
     }
   ],
   "holding": [
@@ -68,9 +69,19 @@
       "symbol": "BBCA",
       "name": "Bank Central Asia Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4320,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
+      "symbol": "BMRI",
+      "name": "Bank Mandiri (Persero) Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 4331,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -78,7 +89,7 @@
       "symbol": "BBNI",
       "name": "Bank Negara Indonesia (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4338,
       "product_type": "Saham",
@@ -88,39 +99,9 @@
       "symbol": "BBRI",
       "name": "Bank Rakyat Indonesia (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4327,
-      "product_type": "Saham",
-      "serie_id": null
-    },
-    {
-      "symbol": "BMRI",
-      "name": "Bank Mandiri (Persero) Tbk.",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 4331,
-      "product_type": "Saham",
-      "serie_id": null
-    },
-    {
-      "symbol": "BRMS",
-      "name": "Bumi Resources Minerals Tbk.",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 4633,
-      "product_type": "Saham",
-      "serie_id": null
-    },
-    {
-      "symbol": "BRPT",
-      "name": "Barito Pacific Tbk.",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 4586,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -128,7 +109,7 @@
       "symbol": "TLKM",
       "name": "PT Telkom Indonesia (Persero) Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4623,
       "product_type": "Saham",
@@ -157,8 +138,8 @@
   "index": true,
   "is_instant_redemption": true,
   "aum": {
-    "value": 80330118792,
-    "date": "2026-10-30"
+    "value": 87705487537,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -169,40 +150,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.3290131375237758,
-    "3y": -0.16788673883751193,
+    "1y": -0.3322746944298447,
+    "3y": -0.1723263048705449,
     "5y": null,
     "10y": null,
-    "all": -0.11266388602154098
+    "all": -0.115934393805455
   },
   "cagr_adjusted": {
-    "1y": -0.3290131375237758,
-    "3y": -0.16788673883751193,
+    "1y": -0.3322746944298447,
+    "3y": -0.1723263048705449,
     "5y": null,
     "10y": null,
-    "all": -0.11273222395627325
+    "all": -0.11600453790202347
   },
   "simplereturn": {
-    "1d": -0.0033508541392903712,
-    "1m": 0.09719534908952832,
-    "3m": -0.15140835221392412,
-    "ytd": -0.3241400819818214,
-    "1y": -0.3290131375237758,
-    "3y": -0.4238343936948058,
+    "1d": -0.01592062759575441,
+    "1m": 0.0671837858125861,
+    "3m": -0.15666224117962768,
+    "ytd": -0.334900196043486,
+    "1y": -0.3322746944298447,
+    "3y": -0.4330073117462728,
     "5y": null,
     "10y": null,
-    "all": -0.39865213082259665
+    "all": -0.40822596630327057
   },
   "changesvalue": {
-    "1d": -2.0399999999999636,
-    "1m": 53.75,
-    "3m": -108.25999999999999,
-    "ytd": -291,
-    "1y": -297.52,
-    "3y": -446.3399999999999,
+    "1d": -9.659999999999968,
+    "1m": 37.59000000000003,
+    "3m": -110.91999999999996,
+    "ytd": -300.65999999999997,
+    "1y": -297.13,
+    "3y": -455.9999999999999,
     "5y": null,
     "10y": null,
-    "all": -402.24
+    "all": -411.9
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -220,12 +201,13 @@
     "all": -0.5510855071074352
   },
   "instant_redemption": {
-    "type": 2
+    "type": 2,
+    "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "first_date": "2022-09-08",
-    "value": 606.76
+    "value": 597.1
   },
   "trade": null
 }

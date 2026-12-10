@@ -23,7 +23,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18377,
+    "exchange_rate": 18317,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -67,9 +67,9 @@
   "holding": [
     {
       "symbol": "",
-      "name": "TD PT Bank KB Bukopin",
+      "name": "TD PT Bank Mega Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -77,9 +77,9 @@
     },
     {
       "symbol": "",
-      "name": "TD PT Bank Mega Tbk",
+      "name": "TD PT Bank KB Bukopin",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -89,7 +89,17 @@
       "symbol": "",
       "name": "TD PT Bank Tabungan Negara (Persero) Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "TD PT Bank Negara Indonesia (Persero) Tbk",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -99,7 +109,7 @@
       "symbol": "",
       "name": "TD PT Bank Maybank Indonesia Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -109,37 +119,7 @@
       "symbol": "",
       "name": "TD PT Bank Rakyat Indonesia (Persero) Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "TD PT Bank Mandiri (Persero) Tbk",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "TD PT Bank CTBC Indonesia",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "TD PT Bank Pembangunan Daerah Jawa Barat",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -149,7 +129,7 @@
       "symbol": "",
       "name": "TD PT Allo Bank Indonesia Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -157,9 +137,29 @@
     },
     {
       "symbol": "",
-      "name": "TD PT Bank CIMB Niaga, Tbk",
+      "name": "TD PT Bank Victoria International",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "TD PT Bank Pembangunan Daerah Jawa Barat",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "INDON 3.85 07/18/27",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -190,8 +190,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 255187937.46,
-    "date": "2026-10-01"
+    "value": 271550881.38,
+    "date": "2026-11-30"
   },
   "shareholders": [],
   "expenseratio": {
@@ -202,36 +202,36 @@
     "percentage": 0.0437
   },
   "cagr": {
-    "1y": 0.025280346252213315,
+    "1y": 0.02517950231139965,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.025740637998599825
+    "all": 0.025696898794084877
   },
   "cagr_adjusted": {
-    "1y": 0.025280346252213315,
+    "1y": 0.02517950231139965,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.025740637998599825
+    "all": 0.025696898794084877
   },
   "simplereturn": {
-    "1d": 0.00019192016121283295,
-    "1m": 0.002597152751057985,
-    "3m": 0.0068585780525503015,
+    "1d": 0,
+    "1m": 0.002307914222521301,
+    "3m": 0.006761325219742931,
     "ytd": 0.02376976721343671,
-    "1y": 0.025280346252213315,
+    "1y": 0.02517950231139965,
     "3y": null,
     "5y": null,
     "10y": null,
     "all": 0.042300000000000004
   },
   "changesvalue": {
-    "1d": 0.00019999999999997797,
-    "1m": 0.0026999999999999247,
-    "3m": 0.007100000000000106,
+    "1d": 0,
+    "1m": 0.0023999999999999577,
+    "3m": 0.006999999999999895,
     "ytd": 0.0242,
-    "1y": 0.025700000000000056,
+    "1y": 0.025600000000000067,
     "3y": null,
     "5y": null,
     "10y": null,
@@ -253,7 +253,7 @@
     "all": -0.00009969095803030736
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "first_date": "2025-04-23",
     "value": 1.0423
   },

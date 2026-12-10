@@ -18,11 +18,10 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18377,
+    "exchange_rate": 18381,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -60,11 +59,11 @@
   "asset": [
     {
       "name": "Pasar Uang Syariah",
-      "percentage": 4.32
+      "percentage": 0.16
     },
     {
       "name": "Efek Syariah Bersifat Ekuitas Luar Negeri",
-      "percentage": 95.68
+      "percentage": 99.84
     }
   ],
   "investment_manager": {
@@ -142,9 +141,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "first_date": "2020-11-11",
-    "value": 0.8054
+    "value": 0.8181
   },
   "trade": null
 }

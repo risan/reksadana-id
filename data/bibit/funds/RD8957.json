@@ -19,7 +19,6 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,11 +60,11 @@
   "asset": [
     {
       "name": "Obligasi",
-      "percentage": 88
+      "percentage": 89
     },
     {
       "name": "Pasar Uang",
-      "percentage": 12
+      "percentage": 11
     }
   ],
   "investment_manager": {
@@ -142,9 +141,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "first_date": "2024-11-18",
-    "value": 1127.3556
+    "value": 1127.5379
   },
   "trade": null
 }

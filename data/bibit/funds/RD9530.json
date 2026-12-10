@@ -19,10 +19,11 @@
   },
   "released_date": "2025-07-10",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18377,
+    "exchange_rate": 18317,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -60,19 +61,23 @@
   "asset": [
     {
       "name": "Obligasi",
-      "percentage": 30.16
+      "percentage": 52.83
     },
     {
       "name": "Deposito",
-      "percentage": 61.68
+      "percentage": 42.26
+    },
+    {
+      "name": "Reksa Dana",
+      "percentage": 2.37
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "ALLO USD",
+      "name": "Bank CTBC Indonesia",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -80,9 +85,9 @@
     },
     {
       "symbol": "",
-      "name": "OBLIGASI USD BERKELANJUTAN II INDAH KIAT PULP & PAPER TAHAP IV TAHUN 2025 SERI A",
+      "name": "Bank DBS Indonesia",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -90,9 +95,9 @@
     },
     {
       "symbol": "",
-      "name": "PT Bank CTBC Indonesia",
+      "name": "Bank Mega Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -100,9 +105,9 @@
     },
     {
       "symbol": "",
-      "name": "PT Bank DBS Indonesia",
+      "name": "Bank Pembangunan Daerah Jawa Barat dan Banten, Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -110,9 +115,9 @@
     },
     {
       "symbol": "",
-      "name": "PT Bank Rakyat Indonesia Tbk",
+      "name": "Bank Sulselbar",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -120,9 +125,9 @@
     },
     {
       "symbol": "",
-      "name": "PT Perusahaan Listrik Negara 4,125% 17/27",
+      "name": "Bank Sumsel Babel",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -130,9 +135,19 @@
     },
     {
       "symbol": "",
-      "name": "PT. BANK MEGA TBK",
+      "name": "Perusahaan Listrik Negara",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": " ",
+      "name": "US71567RAH93",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -140,9 +155,9 @@
     },
     {
       "symbol": "",
-      "name": "Perusahaan Penerbit SBSN Indonesia III 27",
+      "name": "US71567RAU05",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -150,19 +165,9 @@
     },
     {
       "symbol": "",
-      "name": "Rep Of Indonesia Seri Reg 2027",
+      "name": "USY20721BQ18",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "Republic of Indonesia 4.15 29/03/2027",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -193,8 +198,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 127441942,
-    "date": "2026-10-01"
+    "value": 63409769,
+    "date": "2026-11-30"
   },
   "shareholders": [],
   "expenseratio": {
@@ -205,40 +210,40 @@
     "percentage": 0.0444
   },
   "cagr": {
-    "1y": 0.03085331626372545,
+    "1y": 0.03090366434508418,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.032803847448667156
+    "all": 0.032841683662927945
   },
   "cagr_adjusted": {
-    "1y": 0.03085331626372545,
+    "1y": 0.03090366434508418,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.03286845432389862
+    "all": 0.03290624112165519
   },
   "simplereturn": {
-    "1d": 0.00011560594233661625,
-    "1m": 0.003358651018522396,
-    "3m": 0.007423005446232089,
-    "ytd": 0.028802701592374857,
-    "1y": 0.03085331626372545,
+    "1d": 0.00014043065400559662,
+    "1m": 0.0033149075965912544,
+    "3m": 0.007467519657571975,
+    "ytd": 0.028947177028602056,
+    "1y": 0.03090366434508418,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.046780000000000044
+    "all": 0.04692699999999994
   },
   "changesvalue": {
-    "1d": 0.00012100000000003774,
-    "1m": 0.0035039999999999516,
-    "3m": 0.007713000000000081,
-    "ytd": 0.029306000000000054,
-    "1y": 0.03133000000000008,
+    "1d": 0.0001469999999998972,
+    "1m": 0.003458999999999879,
+    "3m": 0.007759999999999989,
+    "ytd": 0.02945299999999995,
+    "1y": 0.031383999999999856,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.046780000000000044
+    "all": 0.04692699999999994
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -256,9 +261,9 @@
     "all": -0.00002875935038382238
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "first_date": "2025-07-10",
-    "value": 1.04678
+    "value": 1.046927
   },
   "trade": null
 }

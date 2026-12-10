@@ -61,24 +61,34 @@
   },
   "asset": [
     {
-      "name": "Saham",
-      "percentage": 0
-    },
-    {
       "name": "Obligasi",
-      "percentage": 92.62
+      "percentage": 92.94
     },
     {
       "name": "Deposito",
-      "percentage": 6.56
+      "percentage": 6.27
+    },
+    {
+      "name": "Saham",
+      "percentage": 0
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "Bank DKI",
+      "name": "Bank Mandiri (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "Bank Maybank Indonesia Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -88,17 +98,7 @@
       "symbol": "",
       "name": "Bank Tabungan Negara (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "Bumi Serpong Damai",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -108,7 +108,7 @@
       "symbol": "",
       "name": "Energi Mega Persada Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -118,7 +118,7 @@
       "symbol": "",
       "name": "FR0047",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -128,7 +128,7 @@
       "symbol": "",
       "name": "Indah Kiat Pulp & Paper Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -138,7 +138,7 @@
       "symbol": "",
       "name": "Mayora Indah Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -148,7 +148,7 @@
       "symbol": "",
       "name": "OKI Pulp & Paper Mills",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -158,7 +158,7 @@
       "symbol": "",
       "name": "Pindo Deli Pulp And Paper Mills",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -168,7 +168,7 @@
       "symbol": "",
       "name": "Tower Bersama Infrastructure Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -197,8 +197,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 1001666881865,
-    "date": "2026-10-01"
+    "value": 965243864052,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -209,40 +209,40 @@
     "percentage": 0.049
   },
   "cagr": {
-    "1y": -0.01621988049310885,
-    "3y": 0.025098013654892393,
-    "5y": 0.010006259783499116,
-    "10y": 0.020459059535178126,
-    "all": 0.017782112671886452
+    "1y": -0.01710586971346717,
+    "3y": 0.024665283458404907,
+    "5y": 0.009587807121378633,
+    "10y": 0.02061027039236385,
+    "all": 0.017652614949233092
   },
   "cagr_adjusted": {
-    "1y": -0.01621988049310885,
-    "3y": 0.025098013654892393,
-    "5y": 0.010006259783499116,
-    "10y": 0.030945121851323032,
-    "all": 0.02791092449270627
+    "1y": -0.01710586971346717,
+    "3y": 0.024665283458404907,
+    "5y": 0.009587807121378633,
+    "10y": 0.03109788652534884,
+    "all": 0.02777740439953824
   },
   "simplereturn": {
-    "1d": -0.0011947616083269885,
-    "1m": -0.005241045744586725,
-    "3m": -0.015710077997889038,
-    "ytd": -0.020550542200652222,
-    "1y": -0.01621988049310885,
-    "3y": 0.07719958132998594,
-    "5y": 0.05104262028277895,
-    "10y": 0.3562991203211143,
-    "all": 0.3288788407723724
+    "1d": -0.0012658717869309388,
+    "1m": -0.00701650398743725,
+    "3m": -0.017439026248038614,
+    "ytd": -0.021790399636005264,
+    "1y": -0.01710586971346717,
+    "3y": 0.07583598477108655,
+    "5y": 0.04886715208579795,
+    "10y": 0.3583102148200943,
+    "all": 0.32719665053958913
   },
   "changesvalue": {
-    "1d": -3.0900000000001455,
-    "1m": -13.610000000000127,
-    "3m": -41.23000000000002,
-    "ytd": -54.20000000000027,
-    "1y": -42.590000000000146,
-    "3y": 185.12999999999965,
-    "5y": 125.44999999999982,
-    "10y": 751.6521872206258,
-    "all": 708.1221872206261
+    "1d": -3.269999999999982,
+    "1m": -18.230000000000018,
+    "3m": -45.789999999999964,
+    "ytd": -57.470000000000255,
+    "1y": -44.90000000000009,
+    "3y": 181.85999999999967,
+    "5y": 120.19999999999982,
+    "10y": 753.8201961428108,
+    "all": 704.5001961428111
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -260,9 +260,9 @@
     "all": -0.05400128618553446
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "first_date": "2016-08-12",
-    "value": 2583.2
+    "value": 2579.93
   },
   "trade": null
 }

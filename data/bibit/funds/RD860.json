@@ -60,16 +60,16 @@
   },
   "asset": [
     {
+      "name": "Sukuk",
+      "percentage": 93.55
+    },
+    {
       "name": "Saham Syariah",
       "percentage": 0
     },
     {
-      "name": "Sukuk",
-      "percentage": 96.01
-    },
-    {
       "name": "Deposito Syariah",
-      "percentage": 2.65
+      "percentage": 5.32
     }
   ],
   "holding": [
@@ -77,7 +77,7 @@
       "symbol": "",
       "name": "Bumi Serpong Damai",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -87,7 +87,7 @@
       "symbol": "",
       "name": "Indah Kiat Pulp & Paper Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -97,7 +97,7 @@
       "symbol": "",
       "name": "Lontar Papyrus Pulp & Paper Industry",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -107,7 +107,7 @@
       "symbol": "",
       "name": "OKI Pulp & Paper Mills",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -117,7 +117,7 @@
       "symbol": "",
       "name": "PBS029",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -127,27 +127,27 @@
       "symbol": "PBS030",
       "name": "FR Syariah",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 6385,
       "product_type": "FR",
       "serie_id": null
     },
     {
-      "symbol": "",
-      "name": "PBSG001",
+      "symbol": "PBS033",
+      "name": "FR Syariah",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 6023,
+      "product_type": "FR",
       "serie_id": null
     },
     {
       "symbol": "",
       "name": "Samudera Indonesia Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -157,7 +157,7 @@
       "symbol": "",
       "name": "Smart Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -167,7 +167,7 @@
       "symbol": "",
       "name": "Tower Bersama Infrastructure Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -200,8 +200,8 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 592768486447,
-    "date": "2026-10-01"
+    "value": 577294720962,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -212,40 +212,40 @@
     "percentage": 0.057
   },
   "cagr": {
-    "1y": -0.011449798992417715,
-    "3y": 0.03613743622674437,
-    "5y": 0.03213427512608891,
-    "10y": 0.04015241887785992,
-    "all": 0.09015118637611752
+    "1y": -0.011797488126111588,
+    "3y": 0.03570685200885726,
+    "5y": 0.03177219731531533,
+    "10y": 0.03997676977920883,
+    "all": 0.09006053288051907
   },
   "cagr_adjusted": {
-    "1y": -0.011449798992417715,
-    "3y": 0.03613743622674437,
-    "5y": 0.03213427512608891,
-    "10y": 0.04015241887785992,
-    "all": 0.09016564305741737
+    "1y": -0.011797488126111588,
+    "3y": 0.03570685200885726,
+    "5y": 0.03177219731531533,
+    "10y": 0.03997676977920883,
+    "all": 0.09007497221425531
   },
   "simplereturn": {
-    "1d": -0.0011183813037498602,
-    "1m": -0.003897036201415238,
-    "3m": -0.011120608653415909,
-    "ytd": -0.017192967663055003,
-    "1y": -0.011449798992417715,
-    "3y": 0.11237724396598625,
-    "5y": 0.17133467997226304,
-    "10y": 0.48241511209749977,
-    "all": 3.6622866228662287
+    "1d": -0.0012461820927278655,
+    "1m": -0.00583081042073208,
+    "3m": -0.013033285854783472,
+    "ytd": -0.018417724187360318,
+    "1y": -0.011797488126111588,
+    "3y": 0.11099101936419786,
+    "5y": 0.16928157095146013,
+    "10y": 0.4799136796740422,
+    "all": 3.656476564765648
   },
   "changesvalue": {
-    "1d": -5.220000000000255,
-    "1m": -18.23999999999978,
-    "3m": -52.43000000000029,
-    "ytd": -81.5600000000004,
-    "1y": -54,
-    "3y": 471,
-    "5y": 681.9599999999996,
-    "10y": 1517.2099999999996,
-    "all": 3662.25
+    "1d": -5.809999999999491,
+    "1m": -27.30999999999949,
+    "3m": -61.48999999999978,
+    "ytd": -87.36999999999989,
+    "1y": -55.590000000000146,
+    "3y": 465.1900000000005,
+    "5y": 674.1300000000001,
+    "10y": 1510.0100000000002,
+    "all": 3656.4400000000005
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -267,9 +267,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "first_date": "2009-02-11",
-    "value": 4662.24
+    "value": 4656.43
   },
   "trade": null
 }

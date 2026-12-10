@@ -61,20 +61,40 @@
   },
   "asset": [
     {
-      "name": "Pasar Uang",
-      "percentage": 3.47
+      "name": "Deposito",
+      "percentage": 3.42
     },
     {
-      "name": "Efek Utang",
-      "percentage": 95.17
+      "name": "Obligasi",
+      "percentage": 95.38
     }
   ],
   "holding": [
     {
       "symbol": "",
+      "name": "BUMI SERPONG DAMAI",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "CHANDRA ASRI PACIFIC Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
       "name": "FR0052",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -82,9 +102,9 @@
     },
     {
       "symbol": "",
-      "name": "PT Bumi Serpong Damai",
+      "name": "INDAH KIAT PULP & PAPER Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -92,9 +112,9 @@
     },
     {
       "symbol": "",
-      "name": "PT Chandra Asri Pacific Tbk",
+      "name": "MERDEKA COPPER GOLD Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -102,9 +122,9 @@
     },
     {
       "symbol": "",
-      "name": "PT Indah Kiat Pulp & Paper Tbk",
+      "name": "OKI PULP & PAPER MILLS",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -112,9 +132,9 @@
     },
     {
       "symbol": "",
-      "name": "PT Merdeka Copper Gold Tbk",
+      "name": "PINDO DELI PULP AND PAPER MILLS",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -122,9 +142,9 @@
     },
     {
       "symbol": "",
-      "name": "PT Oki Pulp & Paper Mills",
+      "name": "SARANA MULTI INFRASTRUKTUR (PERSERO)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -132,9 +152,9 @@
     },
     {
       "symbol": "",
-      "name": "PT Pindo Deli Pulp And Paper Mills",
+      "name": "SINAR MAS AGRO RESOURCES AND TECHNOLOGY Tbk. (PT. SMART TBK)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -142,29 +162,9 @@
     },
     {
       "symbol": "",
-      "name": "PT Sarana Multi Infrastruktur (Persero)",
+      "name": "WAHANA INTI SELARAS",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "PT Summarecon Agung Tbk",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "PT Wahana Inti Selaras",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -197,8 +197,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 204014236873,
-    "date": "2026-10-01"
+    "value": 199044577488,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -209,40 +209,40 @@
     "percentage": 0.0794
   },
   "cagr": {
-    "1y": -0.04908274198505924,
-    "3y": 0.020995694751112293,
-    "5y": 0.025128583157523865,
-    "10y": 0.04855357900613555,
-    "all": 0.04757277368318591
+    "1y": -0.05059866777071498,
+    "3y": 0.02038369891857772,
+    "5y": 0.023979993199271687,
+    "10y": 0.04859762190863637,
+    "all": 0.047430799033940874
   },
   "cagr_adjusted": {
-    "1y": -0.0023554850928768634,
-    "3y": 0.03745262534219518,
-    "5y": 0.035010989024444106,
-    "10y": 0.05359557006202076,
-    "all": 0.05112568502464643
+    "1y": -0.003945902168935644,
+    "3y": 0.036830765047949576,
+    "5y": 0.03385132647263789,
+    "10y": 0.0536398247457075,
+    "all": 0.050982515227726566
   },
   "simplereturn": {
-    "1d": -0.0013692261810782647,
-    "1m": -0.004410750511220751,
-    "3m": -0.004319299339855864,
-    "ytd": -0.008071232179935106,
-    "1y": -0.0023554850928768634,
-    "3y": 0.11661850822720066,
-    "5y": 0.18774935777728263,
-    "10y": 0.6855411485467588,
-    "all": 1.0305545662427953
+    "1d": -0.0017971546953746698,
+    "1m": -0.007158386134535677,
+    "3m": -0.0065161046470739725,
+    "ytd": -0.009853881622500227,
+    "1y": -0.003945902168935644,
+    "3y": 0.11461177203219775,
+    "5y": 0.18111027194358997,
+    "10y": 0.6862492683731194,
+    "all": 1.026905345569857
   },
   "changesvalue": {
-    "1d": -2.6537000000000717,
-    "1m": -8.574599999999919,
-    "3m": -8.496718766926051,
-    "ytd": -16.522433757204908,
-    "1y": -4.794233757204893,
-    "3y": 212.0690662427951,
-    "5y": 320.97286624279513,
-    "10y": 825.864566242795,
-    "all": 1030.554566242795
+    "1d": -3.47829999999999,
+    "1m": -13.929499999999962,
+    "3m": -12.823425481930144,
+    "ytd": -20.171654430143008,
+    "1y": -8.029654430142955,
+    "3y": 208.419845569857,
+    "5y": 310.80364556985705,
+    "10y": 824.885345569857,
+    "all": 1026.905345569857
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -260,9 +260,9 @@
     "all": -0.14757660542078888
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "first_date": "2012-09-27",
-    "value": 1935.4483
+    "value": 1931.97
   },
   "trade": null
 }

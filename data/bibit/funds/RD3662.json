@@ -60,12 +60,12 @@
   },
   "asset": [
     {
-      "name": "Pasar Uang",
-      "percentage": 1.31
+      "name": "Obligasi Pemerintah",
+      "percentage": 96.44
     },
     {
-      "name": "Obligasi Pemerintah",
-      "percentage": 98.69
+      "name": "Pasar Uang",
+      "percentage": 3.56
     }
   ],
   "holding": [
@@ -73,7 +73,7 @@
       "symbol": "",
       "name": "INDOGB 5 7/8 03/15/31",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -83,7 +83,7 @@
       "symbol": "",
       "name": "INDOGB 6 1/2 02/15/31",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -93,7 +93,7 @@
       "symbol": "",
       "name": "INDOGB 6 3/8 04/15/32",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -103,7 +103,7 @@
       "symbol": "",
       "name": "INDOGB 6 3/4 07/15/35",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -111,9 +111,9 @@
     },
     {
       "symbol": "",
-      "name": "INDOGB 7 1/8 08/15/40",
+      "name": "INDOGB 7 02/15/33",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -123,17 +123,7 @@
       "symbol": "",
       "name": "INDOGB 7 09/15/30",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "INDOGB 6 1/2 07/15/30",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -143,7 +133,7 @@
       "symbol": "",
       "name": "INDOGB 9 03/15/29",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -153,7 +143,7 @@
       "symbol": "",
       "name": "INDOGB 6 1/2 04/15/36",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -163,7 +153,17 @@
       "symbol": "",
       "name": "INDOGB 6 5/8 02/15/34",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "INDOGB 7 1/8 08/15/45",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -192,8 +192,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 10033811875182.2,
-    "date": "2026-10-01"
+    "value": 9558529777728.29,
+    "date": "2026-11-30"
   },
   "shareholders": [],
   "expenseratio": {
@@ -204,60 +204,60 @@
     "percentage": 0.0835
   },
   "cagr": {
-    "1y": -0.11428768374433462,
-    "3y": -0.04348322737991783,
-    "5y": -0.0232065521950926,
+    "1y": -0.1108367341633959,
+    "3y": -0.04402012745885964,
+    "5y": -0.023984318924965553,
     "10y": null,
-    "all": 0.004134129846461887
+    "all": 0.003879349273365529
   },
   "cagr_adjusted": {
-    "1y": -0.04937383886013702,
-    "3y": 0.020383641599167612,
-    "5y": 0.029624375822270732,
+    "1y": -0.04566996922638955,
+    "3y": 0.019810892564955607,
+    "5y": 0.028804542739257588,
     "10y": null,
-    "all": 0.04453671102250367
+    "all": 0.044254673736431105
   },
   "simplereturn": {
-    "1d": -0.0018033919350770589,
-    "1m": -0.01163055803852242,
-    "3m": -0.02977848793005733,
-    "ytd": -0.05486058286049711,
-    "1y": -0.04937383886013702,
-    "3y": 0.062405872589268885,
-    "5y": 0.1571617738984481,
+    "1d": 0.0036710646087290133,
+    "1m": -0.009184336021522355,
+    "3m": -0.03690172017671289,
+    "ytd": -0.05645123133380403,
+    "1y": -0.04566996922638955,
+    "3y": 0.06061786729753971,
+    "5y": 0.15256218414978195,
     "10y": null,
-    "all": 0.337667439008867
+    "all": 0.33541617466514495
   },
   "changesvalue": {
-    "1d": -1.8670877382239723,
-    "1m": -12.225809998933983,
-    "3m": -32.229257486701044,
-    "ytd": -63.68765064275112,
-    "1y": -57.30228990429782,
-    "3y": 73.30193794335514,
-    "5y": 181.67743900886694,
+    "1d": 3.7736341538968645,
+    "1m": -9.61434663404998,
+    "3m": -39.95349243532701,
+    "ytd": -65.53423445541307,
+    "1y": -52.70908158325301,
+    "3y": 71.20174692769001,
+    "5y": 176.76617466514494,
     "10y": null,
-    "all": 337.66743900886695
+    "all": 335.41617466514504
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
-    "1y": -0.11651812188979893,
-    "3y": -0.13773550086399255,
-    "5y": -0.15484921235241877,
-    "10y": -0.15484921235241877,
-    "all": -0.15484921235241877
+    "1y": -0.11800500210569742,
+    "3y": -0.13918667270622587,
+    "5y": -0.15627158220146675,
+    "10y": -0.15627158220146675,
+    "all": -0.15627158220146675
   },
   "maxdrawdown_adjusted": {
-    "1y": -0.056980731272400886,
-    "3y": -0.05698073127240055,
-    "5y": -0.056980731272400775,
-    "10y": -0.056980731272400775,
-    "all": -0.056980731272400775
+    "1y": -0.05856781158341007,
+    "3y": -0.058567811583409735,
+    "5y": -0.05856781158341007,
+    "10y": -0.05856781158341007,
+    "all": -0.05856781158341007
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "first_date": "2020-04-06",
-    "value": 1027.94
+    "value": 1026.21
   },
   "trade": null
 }

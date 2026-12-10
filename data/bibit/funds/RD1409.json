@@ -19,6 +19,7 @@
   },
   "released_date": "2016-12-01",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,19 +62,19 @@
   "asset": [
     {
       "name": "Deposito",
-      "percentage": 2.86
+      "percentage": 3.04
     },
     {
       "name": "Obligasi",
-      "percentage": 95.94
+      "percentage": 96
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "Bank Pan Indonesia",
+      "name": "Bank Pan Indonesia Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -81,9 +82,9 @@
     },
     {
       "symbol": "",
-      "name": "Energi Mega Persada",
+      "name": "Energi Mega Persada Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -93,7 +94,7 @@
       "symbol": "FR0108",
       "name": "Obligasi FR",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 9548,
       "product_type": "FR",
@@ -103,7 +104,7 @@
       "symbol": "FR0110",
       "name": "Obligasi FR",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 10929,
       "product_type": "FR",
@@ -111,9 +112,9 @@
     },
     {
       "symbol": "",
-      "name": "Indah Kiat Pulp & Paper",
+      "name": "Indah Kiat Pulp & Paper Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -121,9 +122,9 @@
     },
     {
       "symbol": "",
-      "name": "Indonesian Paradise Property",
+      "name": "Indonesian Paradise Property Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -131,9 +132,9 @@
     },
     {
       "symbol": "",
-      "name": "Mayora Indah",
+      "name": "Mayora Indah Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -143,7 +144,7 @@
       "symbol": "",
       "name": "OKI Pulp & Paper Mills",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -153,7 +154,7 @@
       "symbol": "",
       "name": "Pindo Deli Pulp & Paper Mills",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -161,9 +162,9 @@
     },
     {
       "symbol": "",
-      "name": "Telkom Indonesia (Persero)",
+      "name": "Telkom Indonesia (Persero) Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -196,8 +197,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 160721919242,
-    "date": "2026-10-01"
+    "value": 157977317191,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -208,48 +209,48 @@
     "percentage": 0.0756
   },
   "cagr": {
-    "1y": -0.07147880679966401,
-    "3y": -0.011815063756707822,
-    "5y": -0.009226011692826552,
+    "1y": -0.07194822182760474,
+    "3y": -0.012104267576435679,
+    "5y": -0.009540015560827508,
     "10y": null,
-    "all": 0.005840868227641627
+    "all": 0.005739564270242026
   },
   "cagr_adjusted": {
-    "1y": -0.012806629835342642,
-    "3y": 0.03754500851759479,
-    "5y": 0.03808903671794561,
+    "1y": -0.013305706654301641,
+    "3y": 0.037241358898381094,
+    "5y": 0.037760037393472334,
     "10y": null,
-    "all": 0.05165007745058969
+    "all": 0.051529668356130376
   },
   "simplereturn": {
-    "1d": 0.0037283469410387404,
-    "1m": -0.004900339496160866,
-    "3m": -0.008654989090045473,
-    "ytd": -0.016612458516634843,
-    "1y": -0.012806629835342642,
-    "3y": 0.11691683302921696,
-    "5y": 0.20551612079002024,
+    "1d": -0.000877727979403442,
+    "1m": -0.006474650221636624,
+    "3m": -0.010033548743538012,
+    "ytd": -0.017475605276391137,
+    "1y": -0.013305706654301641,
+    "3y": 0.11593648387420052,
+    "5y": 0.20360702311637446,
     "10y": null,
-    "all": 0.5632377149711123
+    "all": 0.5618656174902237
   },
   "changesvalue": {
-    "1d": 4.4253807890700045,
-    "1m": -5.8669192109298365,
-    "3m": -10.505675886681956,
-    "ytd": -21.291279379290017,
-    "1y": -16.350279379290214,
-    "3y": 143.62978058943304,
-    "5y": 255.18494858837107,
+    "1d": -1.040499999999838,
+    "1m": -7.757227280806092,
+    "3m": -12.185266348751838,
+    "ytd": -22.397527367141947,
+    "1y": -16.981127367142108,
+    "3y": 142.42544302410693,
+    "5y": 252.99320965819902,
     "10y": null,
-    "all": 634.0582114236929
+    "all": 632.513588875333
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
-    "1y": -0.07740989868643922,
-    "3y": -0.08671425312574577,
-    "5y": -0.08671425312574577,
-    "10y": -0.08671425312574577,
-    "all": -0.08671425312574577
+    "1y": -0.07821968183188277,
+    "3y": -0.08751586957896762,
+    "5y": -0.08751586957896762,
+    "10y": -0.08751586957896762,
+    "all": -0.08751586957896762
   },
   "maxdrawdown_adjusted": {
     "1y": -0.034236453229402386,
@@ -259,9 +260,9 @@
     "all": -0.034236453229402164
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "first_date": "2018-01-26",
-    "value": 1185.447
+    "value": 1184.4065
   },
   "trade": null
 }

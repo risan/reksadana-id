@@ -19,7 +19,6 @@
   },
   "released_date": "2018-08-31",
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -70,7 +69,7 @@
       "symbol": "",
       "name": "TD Bank DKI Syariah",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -80,7 +79,7 @@
       "symbol": "",
       "name": "TD PT Bank Syariah Nasional",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -90,7 +89,7 @@
       "symbol": "",
       "name": "TD PT Bank Muamalat Indonesia Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -100,17 +99,7 @@
       "symbol": "",
       "name": "INDOIS 6 01/15/27",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "TD PT Bank Aladin Syariah Tbk",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -120,7 +109,17 @@
       "symbol": "",
       "name": "PPGDIJ 7.3 09/18/27",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "TD PT Bank Aladin Syariah Tbk",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -130,7 +129,7 @@
       "symbol": "",
       "name": "ADMFIJ 7.1 10/16/27",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -140,7 +139,17 @@
       "symbol": "",
       "name": "BUSAUT 7.1 10/18/27",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "BKBRIS 7 11/21/27",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -150,17 +159,7 @@
       "symbol": "",
       "name": "SMIPIJ 5 12/07/26",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "BALIIJ 8 1/4 07/18/27",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -193,8 +192,8 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 256526597875.91,
-    "date": "2026-10-01"
+    "value": 260324142872.89,
+    "date": "2026-11-30"
   },
   "shareholders": [],
   "expenseratio": {
@@ -205,40 +204,40 @@
     "percentage": 0.0704
   },
   "cagr": {
-    "1y": 0.041041161318423836,
-    "3y": 0.043295791292357944,
-    "5y": 0.03628469150502456,
+    "1y": 0.04104435583789523,
+    "3y": 0.043333420352374086,
+    "5y": 0.0362910366219964,
     "10y": null,
-    "all": 0.04015490120683518
+    "all": 0.040154943757880535
   },
   "cagr_adjusted": {
-    "1y": 0.041041161318423836,
-    "3y": 0.043295791292357944,
-    "5y": 0.03628469150502456,
+    "1y": 0.04104435583789523,
+    "3y": 0.043333420352374086,
+    "5y": 0.0362910366219964,
     "10y": null,
-    "all": 0.04016847005933921
+    "all": 0.040168508130518976
   },
   "simplereturn": {
-    "1d": 0.0000865725911176618,
-    "1m": 0.004368900384724039,
-    "3m": 0.012748485888996797,
-    "ytd": 0.03870102428461175,
-    "1y": 0.041041161318423836,
-    "3y": 0.13559210957467727,
-    "5y": 0.19507569226525057,
+    "1d": 0.00010820637119124399,
+    "1m": 0.004128370597310083,
+    "3m": 0.012717497699016755,
+    "ytd": 0.03881341835320229,
+    "1y": 0.04104435583789523,
+    "3y": 0.13571498787600755,
+    "5y": 0.19511227964311906,
     "10y": null,
-    "all": 0.38491048593350374
+    "all": 0.3850603420716112
   },
   "changesvalue": {
-    "1d": 0.12000000000011823,
-    "1m": 6.029999999999973,
-    "3m": 17.450000000000045,
-    "ytd": 51.65000000000009,
-    "1y": 54.65000000000009,
-    "3y": 165.51999999999998,
-    "5y": 226.27999999999997,
+    "1d": 0.15000000000009095,
+    "1m": 5.7000000000000455,
+    "3m": 17.410000000000082,
+    "ytd": 51.80000000000018,
+    "1y": 54.66000000000008,
+    "3y": 165.67000000000007,
+    "5y": 226.34000000000015,
     "10y": null,
-    "all": 385.28
+    "all": 385.43000000000006
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -260,9 +259,9 @@
     "quota_limit": 3
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "first_date": "2018-09-03",
-    "value": 1386.24
+    "value": 1386.39
   },
   "trade": null
 }

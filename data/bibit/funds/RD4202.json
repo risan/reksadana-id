@@ -23,7 +23,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18377,
+    "exchange_rate": 18317,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -60,12 +60,12 @@
   },
   "asset": [
     {
-      "name": "Deposito",
-      "percentage": 70.57
+      "name": "Deposit",
+      "percentage": 81.2
     },
     {
-      "name": "Obligasi",
-      "percentage": 28.92
+      "name": "Bonds",
+      "percentage": 21.02
     }
   ],
   "holding": [
@@ -73,7 +73,7 @@
       "symbol": "",
       "name": "Bank Mandiri (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -83,7 +83,7 @@
       "symbol": "",
       "name": "Bank Maybank Indonesia Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -93,7 +93,7 @@
       "symbol": "",
       "name": "Bank Mega Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -101,9 +101,19 @@
     },
     {
       "symbol": "",
-      "name": "Bank Pembangunan Daerah Jawa Barat dan Banten Tbk.",
+      "name": "Bank Negara Indonesia (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "Bank OCBC NISP Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -113,7 +123,7 @@
       "symbol": "",
       "name": "Bank Rakyat Indonesia (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -123,7 +133,7 @@
       "symbol": "",
       "name": "Bank Syariah Indonesia",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -131,9 +141,9 @@
     },
     {
       "symbol": "",
-      "name": "Bank UOB Buana Tbk.",
+      "name": "Bank Tabungan Negara (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -143,7 +153,7 @@
       "symbol": "",
       "name": "Bank Woori Saudara Indonesia 1906 Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -153,17 +163,7 @@
       "symbol": "",
       "name": "Pemerintah RI",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "Perusahaan Listrik Negara",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -194,8 +194,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 368239150,
-    "date": "2026-10-01"
+    "value": 625420168,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -206,40 +206,40 @@
     "percentage": 0.037
   },
   "cagr": {
-    "1y": 0.02518569621708644,
-    "3y": 0.02918261331303529,
+    "1y": 0.025182119205298115,
+    "3y": 0.029205083285650302,
     "5y": null,
     "10y": null,
-    "all": 0.02335476961563776
+    "all": 0.023355259197904932
   },
   "cagr_adjusted": {
-    "1y": 0.02518569621708644,
-    "3y": 0.02918261331303529,
+    "1y": 0.025182119205298115,
+    "3y": 0.029205083285650302,
     "5y": null,
     "10y": null,
-    "all": 0.02336856153202671
+    "all": 0.023369043359849462
   },
   "simplereturn": {
-    "1d": 0.00011665731912513522,
-    "1m": 0.0023662753153685934,
-    "3m": 0.0060452713827667814,
-    "ytd": 0.02352207565121245,
-    "1y": 0.02518569621708644,
-    "3y": 0.09012756733916172,
+    "1d": 0.0000654999304623427,
+    "1m": 0.0021975769106961085,
+    "3m": 0.006065759330166953,
+    "ytd": 0.02358911627599447,
+    "1y": 0.025182119205298115,
+    "3y": 0.0901989706190176,
     "5y": null,
     "10y": null,
-    "all": 0.11450500000000008
+    "all": 0.11457800000000007
   },
   "changesvalue": {
-    "1d": 0.00013000000000018552,
-    "1m": 0.00263100000000005,
-    "3m": 0.006697000000000175,
-    "ytd": 0.025613000000000108,
-    "1y": 0.027380000000000182,
-    "3y": 0.09214300000000009,
+    "1d": 0.00007299999999998974,
+    "1m": 0.0024440000000001127,
+    "3m": 0.006720000000000059,
+    "ytd": 0.025686000000000098,
+    "1y": 0.027378000000000124,
+    "3y": 0.09221600000000008,
     "5y": null,
     "10y": null,
-    "all": 0.11450500000000008
+    "all": 0.11457800000000007
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -257,9 +257,9 @@
     "all": -0.0009000000000000119
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "first_date": "2022-03-31",
-    "value": 1.114505
+    "value": 1.114578
   },
   "trade": null
 }

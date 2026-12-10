@@ -19,6 +19,7 @@
   },
   "released_date": "2009-01-23",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -67,39 +68,9 @@
   "holding": [
     {
       "symbol": "",
-      "name": "PT Bank KB Bukopin",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "PT Bank Rakyat Indonesia (Persero) Tbk",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "PT Bank Victoria International",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
       "name": "INDOGB 5 1/8 04/15/27",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -107,9 +78,9 @@
     },
     {
       "symbol": "",
-      "name": "PT Bank Aladin Syariah Tbk",
+      "name": "TD PT Bank Victoria International",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -119,7 +90,7 @@
       "symbol": "",
       "name": "IMASIJ 4.95 03/04/27",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -129,7 +100,7 @@
       "symbol": "",
       "name": "ASIIIJ 7.15 09/28/27",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -139,7 +110,17 @@
       "symbol": "",
       "name": "BUSAUT 7.1 10/18/27",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "TD PT Bank KB Bukopin",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -149,7 +130,7 @@
       "symbol": "",
       "name": "MDKAIJ 8 1/4 10/27/27",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -159,7 +140,27 @@
       "symbol": "",
       "name": "WOMFIJ 4.95 03/13/27",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "PPGDIJ 7.3 09/18/27",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "BMRIIJ 4.85 12/29/26",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -192,8 +193,8 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 5323333208961.6,
-    "date": "2026-10-01"
+    "value": 4618699326091.06,
+    "date": "2026-11-30"
   },
   "shareholders": [],
   "expenseratio": {
@@ -204,40 +205,40 @@
     "percentage": 0.0719
   },
   "cagr": {
-    "1y": 0.039483913566704665,
-    "3y": 0.04536982197980688,
-    "5y": 0.0390857125814823,
-    "10y": 0.04387529945402746,
-    "all": 0.03812746313053217
+    "1y": 0.03936131697759615,
+    "3y": 0.045376961959774365,
+    "5y": 0.03907320773888978,
+    "10y": 0.043865937563208446,
+    "all": 0.03812270047472199
   },
   "cagr_adjusted": {
-    "1y": 0.039483913566704665,
-    "3y": 0.04536982197980688,
-    "5y": 0.0390857125814823,
-    "10y": 0.04387529945402746,
-    "all": 0.03813341735505027
+    "1y": 0.03936131697759615,
+    "3y": 0.045376961959774365,
+    "5y": 0.03907320773888978,
+    "10y": 0.043865937563208446,
+    "all": 0.03812865302948909
   },
   "simplereturn": {
-    "1d": 0.0001024626907728532,
-    "1m": 0.004120116042219735,
-    "3m": 0.012179566948730791,
-    "ytd": 0.037224970378360034,
-    "1y": 0.039483913566704665,
-    "3y": 0.14237811836168612,
-    "5y": 0.2113143623028333,
-    "10y": 0.5363360196436442,
-    "all": 0.9521300000000001
+    "1d": 0.000020490438649156673,
+    "1m": 0.0037328205418245552,
+    "3m": 0.012042883656308678,
+    "ytd": 0.03724622357298091,
+    "1y": 0.03936131697759615,
+    "3y": 0.14240152619043456,
+    "5y": 0.2112414764442736,
+    "10y": 0.5361982404507468,
+    "all": 0.9521700000000002
   },
   "changesvalue": {
-    "1d": 0.20000000000004547,
-    "1m": 8.010000000000218,
-    "3m": 23.49000000000001,
-    "ytd": 70.06000000000017,
-    "1y": 74.15000000000009,
-    "3y": 243.30000000000018,
-    "5y": 340.5500000000002,
-    "10y": 681.49,
-    "all": 952.1300000000001
+    "1d": 0.03999999999996362,
+    "1m": 7.259999999999991,
+    "3m": 23.230000000000018,
+    "ytd": 70.10000000000014,
+    "1y": 73.93000000000006,
+    "3y": 243.34000000000015,
+    "5y": 340.46000000000004,
+    "10y": 681.3900000000001,
+    "all": 952.1700000000001
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -259,9 +260,9 @@
     "quota_limit": 3
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "first_date": "2009-01-27",
-    "value": 1952.13
+    "value": 1952.17
   },
   "trade": null
 }

@@ -19,6 +19,7 @@
   },
   "released_date": "2017-08-18",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -60,30 +61,20 @@
   },
   "asset": [
     {
-      "name": "Pasar Uang",
-      "percentage": 0.91
+      "name": "Ekuitas",
+      "percentage": 99
     },
     {
-      "name": "Ekuitas",
-      "percentage": 99.09
+      "name": "Pasar Uang",
+      "percentage": 1
     }
   ],
   "holding": [
     {
-      "symbol": "ANTM",
-      "name": "Aneka Tambang Tbk.",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 4396,
-      "product_type": "Saham",
-      "serie_id": null
-    },
-    {
       "symbol": "ASII",
       "name": "Astra International Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4547,
       "product_type": "Saham",
@@ -93,7 +84,7 @@
       "symbol": "BBCA",
       "name": "Bank Central Asia Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4320,
       "product_type": "Saham",
@@ -103,7 +94,7 @@
       "symbol": "BMRI",
       "name": "Bank Mandiri (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4331,
       "product_type": "Saham",
@@ -113,7 +104,7 @@
       "symbol": "BBNI",
       "name": "Bank Negara Indonesia (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4338,
       "product_type": "Saham",
@@ -123,19 +114,19 @@
       "symbol": "BBRI",
       "name": "Bank Rakyat Indonesia (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4327,
       "product_type": "Saham",
       "serie_id": null
     },
     {
-      "symbol": "BRPT",
-      "name": "Barito Pacific Tbk.",
+      "symbol": "BUMI",
+      "name": "Bumi Resources Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
-      "company_id": 4586,
+      "company_id": 4498,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -143,9 +134,19 @@
       "symbol": "INDF",
       "name": "Indofood Sukses Makmur Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4919,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
+      "symbol": "MDKA",
+      "name": "Merdeka Copper Gold Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 4563,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -153,7 +154,7 @@
       "symbol": "TLKM",
       "name": "PT Telkom Indonesia (Persero) Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4623,
       "product_type": "Saham",
@@ -163,7 +164,7 @@
       "symbol": "UNTR",
       "name": "United Tractors Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4571,
       "product_type": "Saham",
@@ -196,8 +197,8 @@
   "index": true,
   "is_instant_redemption": true,
   "aum": {
-    "value": 55469310000,
-    "date": "2026-10-01"
+    "value": 60993690000,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -208,40 +209,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.24936960708167977,
-    "3y": -0.09222070135828997,
-    "5y": -0.05327304739180816,
+    "1y": -0.2544622720536116,
+    "3y": -0.09709771276759449,
+    "5y": -0.05800575784429007,
     "10y": null,
-    "all": -0.04682168026623934
+    "all": -0.04854136536264719
   },
   "cagr_adjusted": {
-    "1y": -0.24936960708167977,
-    "3y": -0.09222070135828997,
-    "5y": -0.05327304739180816,
+    "1y": -0.2544622720536116,
+    "3y": -0.09709771276759449,
+    "5y": -0.05800575784429007,
     "10y": null,
-    "all": -0.04683579629069734
+    "all": -0.04855598201294842
   },
   "simplereturn": {
-    "1d": -0.00022673487607516307,
-    "1m": 0.0838326113005805,
-    "3m": -0.14654327708219927,
-    "ytd": -0.24404513163393227,
-    "1y": -0.24936960708167977,
-    "3y": -0.2519324363011738,
-    "5y": -0.23945711698503724,
+    "1d": -0.01603095632946372,
+    "1m": 0.05742574257425748,
+    "3m": -0.15536142306148015,
+    "ytd": -0.25616381111575426,
+    "1y": -0.2544622720536116,
+    "3y": -0.263924674746318,
+    "5y": -0.258277862660669,
     "10y": null,
-    "all": -0.3465805949690661
+    "all": -0.35705553291594117
   },
   "changesvalue": {
-    "1d": -0.15999999999996817,
-    "1m": 54.569999999999936,
-    "3m": -121.13999999999999,
-    "ytd": -227.76,
-    "1y": -234.38,
-    "3y": -237.60000000000002,
-    "5y": -222.13,
+    "1d": -11.309999999999945,
+    "1m": 37.700000000000045,
+    "3m": -127.68999999999994,
+    "ytd": -239.06999999999994,
+    "1y": -236.93999999999994,
+    "3y": -248.90999999999997,
+    "5y": -241.7299999999999,
     "10y": null,
-    "all": -374.21000000000004
+    "all": -385.52
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -263,9 +264,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "first_date": "2018-01-26",
-    "value": 705.51
+    "value": 694.2
   },
   "trade": null
 }

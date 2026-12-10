@@ -61,20 +61,20 @@
   },
   "asset": [
     {
-      "name": "Obligasi",
-      "percentage": 59.17
+      "name": "Deposito",
+      "percentage": 36.53
     },
     {
-      "name": "Deposito",
-      "percentage": 39.97
+      "name": "Obligasi",
+      "percentage": 60.95
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "BPD JAMBI, PT",
+      "name": "ADIRA DINAMIKA MULTI FINANCE Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -82,9 +82,9 @@
     },
     {
       "symbol": "",
-      "name": "BPD RIAU",
+      "name": "BANK RAKYAT INDONESIA (PERSERO) Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -92,9 +92,9 @@
     },
     {
       "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN I WAHANA INTI SELARAS TAHAP III TAHUN 2026 SERI A",
+      "name": "Bank DKI Syariah",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -102,9 +102,9 @@
     },
     {
       "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN V MERDEKA COPPER GOLD TAHAP III TAHUN 2026",
+      "name": "Bank Pembangunan Daerah Jawa Barat dan Banten Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -112,9 +112,9 @@
     },
     {
       "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN V MERDEKA COPPER GOLD TAHAP IV TAHUN 2026 SERI A",
+      "name": "Bank Riau Kepri",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -122,9 +122,9 @@
     },
     {
       "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN VII ADIRA FINANCE TAHAP III TAHUN 2026 SERI A",
+      "name": "Bank Seabank Indonesia",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -132,9 +132,9 @@
     },
     {
       "symbol": "",
-      "name": "OBLIGASI BERWAWASAN SOSIAL BERKELANJUTAN I BANK BRI TAHAP II TAHUN 2026 SERI A",
+      "name": "Bank Sulselbar",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -142,9 +142,9 @@
     },
     {
       "symbol": "",
-      "name": "PT. BANK JABAR BANTEN",
+      "name": "MERDEKA COPPER GOLD Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -152,9 +152,9 @@
     },
     {
       "symbol": "",
-      "name": "PT. BANK NAGARI",
+      "name": "WAHANA INTI SELARAS",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -162,9 +162,9 @@
     },
     {
       "symbol": "",
-      "name": "PT. BANK SEABANK INDONESIA",
+      "name": "WAHANA OTTOMITRA MULTIARTHA Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -197,8 +197,8 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 2218944390523,
-    "date": "2026-10-01"
+    "value": 2113333222522,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -209,40 +209,40 @@
     "percentage": 0.0709
   },
   "cagr": {
-    "1y": 0.04205527953551269,
-    "3y": 0.04962963169970891,
-    "5y": 0.04304218562544038,
-    "10y": 0.04418081358506387,
-    "all": 0.03965335754185739
+    "1y": 0.041888784460592854,
+    "3y": 0.049616260942786816,
+    "5y": 0.04300659176577759,
+    "10y": 0.044160094117826176,
+    "all": 0.03964441111838313
   },
   "cagr_adjusted": {
-    "1y": 0.04205527953551269,
-    "3y": 0.04962963169970891,
-    "5y": 0.04304218562544038,
-    "10y": 0.04418081358506387,
-    "all": 0.03965994429479047
+    "1y": 0.041888784460592854,
+    "3y": 0.049616260942786816,
+    "5y": 0.04300659176577759,
+    "10y": 0.044160094117826176,
+    "all": 0.03965099528439331
   },
   "simplereturn": {
-    "1d": -0.00010252049123127271,
-    "1m": 0.0040714232539666995,
-    "3m": 0.012991037024521424,
-    "ytd": 0.0392751316344262,
-    "1y": 0.04205527953551269,
-    "3y": 0.15640043888991806,
-    "5y": 0.23455194681027436,
-    "10y": 0.5408383871562132,
-    "all": 0.9233206999999999
+    "1d": -0.00003821515569402134,
+    "1m": 0.0036046326864316303,
+    "3m": 0.012763337940120856,
+    "ytd": 0.039235415573461774,
+    "1y": 0.041888784460592854,
+    "3y": 0.15635624686710137,
+    "5y": 0.2343413154936711,
+    "10y": 0.5405326690323045,
+    "all": 0.9232472
   },
   "changesvalue": {
-    "1d": -0.1972000000000662,
-    "1m": 7.798900000000003,
-    "3m": 24.665500000000065,
-    "ytd": 72.68399999999997,
-    "1y": 77.6214,
-    "3y": 260.1246000000001,
-    "5y": 365.4107999999999,
-    "10y": 675.0907,
-    "all": 923.3207
+    "1d": -0.07349999999996726,
+    "1m": 6.907699999999977,
+    "3m": 24.23770000000013,
+    "ytd": 72.6105,
+    "1y": 77.32349999999997,
+    "3y": 260.05110000000013,
+    "5y": 365.1310000000001,
+    "10y": 674.8172,
+    "all": 923.2472
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -264,9 +264,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "first_date": "2010-02-17",
-    "value": 1923.3207
+    "value": 1923.2472
   },
   "trade": null
 }

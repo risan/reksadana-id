@@ -61,32 +61,22 @@
   "asset": [
     {
       "name": "Efek Syariah Bersifat Ekuitas",
-      "percentage": 81.62
+      "percentage": 86.02
     },
     {
       "name": "Pasar Uang Syariah",
-      "percentage": 18.38
+      "percentage": 13.98
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "TD PT Bank Syariah Nasional",
+      "name": "TD PT Bank CIMB Niaga, Tbk.",
       "annualDividend": 0,
       "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "TLKM",
-      "name": "PT Telkom Indonesia (Persero) Tbk",
-      "annualDividend": 0,
-      "date": "2026-11-30",
-      "clickable": 1,
-      "company_id": 4623,
-      "product_type": "Saham",
       "serie_id": null
     },
     {
@@ -100,22 +90,22 @@
       "serie_id": null
     },
     {
+      "symbol": "TLKM",
+      "name": "PT Telkom Indonesia (Persero) Tbk",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 4623,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
       "symbol": "UNTR",
       "name": "United Tractors Tbk.",
       "annualDividend": 0,
       "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4571,
-      "product_type": "Saham",
-      "serie_id": null
-    },
-    {
-      "symbol": "TAPG",
-      "name": "Triputra Agro Persada Tbk",
-      "annualDividend": 0,
-      "date": "2026-11-30",
-      "clickable": 1,
-      "company_id": 4961,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -140,22 +130,32 @@
       "serie_id": null
     },
     {
-      "symbol": "TINS",
-      "name": "Timah Tbk.",
-      "annualDividend": 0,
-      "date": "2026-11-30",
-      "clickable": 1,
-      "company_id": 4493,
-      "product_type": "Saham",
-      "serie_id": null
-    },
-    {
       "symbol": "CMRY",
       "name": "Cisarua Mountain Dairy Tbk.",
       "annualDividend": 0,
       "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4898,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
+      "symbol": "TAPG",
+      "name": "Triputra Agro Persada Tbk",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 4961,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
+      "symbol": "MYOR",
+      "name": "Mayora Indah Tbk",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 4987,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -196,8 +196,8 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 161641508074,
-    "date": "2026-10-01"
+    "value": 163406229731,
+    "date": "2026-11-30"
   },
   "shareholders": [],
   "expenseratio": {
@@ -208,40 +208,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.23038870208473428,
-    "3y": -0.048424766474225445,
-    "5y": -0.04336552939457605,
-    "10y": -0.030306190141627498,
-    "all": 0.06052253211746961
+    "1y": -0.229291942683153,
+    "3y": -0.05245517242342834,
+    "5y": -0.04702629957781812,
+    "10y": -0.031619009593298886,
+    "all": 0.05975855335714475
   },
   "cagr_adjusted": {
-    "1y": -0.23038870208473428,
-    "3y": -0.048424766474225445,
-    "5y": -0.04336552939457605,
-    "10y": -0.030306190141627498,
-    "all": 0.06053207698365304
+    "1y": -0.229291942683153,
+    "3y": -0.05245517242342834,
+    "5y": -0.04702629957781812,
+    "10y": -0.031619009593298886,
+    "all": 0.05976797293264213
   },
   "simplereturn": {
-    "1d": 0.0022560157500726152,
-    "1m": 0.017975385250363907,
-    "3m": -0.17592789948787668,
-    "ytd": -0.23297194116921616,
-    "1y": -0.23038870208473428,
-    "3y": -0.1383529794423597,
-    "5y": -0.1988199450017082,
-    "10y": -0.2649003219399645,
-    "all": 1.861287515876429
+    "1d": -0.012652785884803786,
+    "1m": 0.00529904553122118,
+    "3m": -0.19200075513146153,
+    "ytd": -0.24267698296523876,
+    "1y": -0.229291942683153,
+    "3y": -0.14925521470175462,
+    "5y": -0.21403252014423724,
+    "10y": -0.2747920517560074,
+    "all": 1.8250842575831827
   },
   "changesvalue": {
-    "1d": 6.440000000000055,
-    "1m": 50.51999999999998,
-    "3m": -610.79,
-    "ytd": -868.9899999999998,
-    "1y": -856.4699999999998,
-    "3y": -459.3899999999999,
-    "5y": -709.9899999999998,
-    "10y": -1031,
-    "all": 1861.1200000000003
+    "1d": -36.20000000000027,
+    "1m": 14.889999999999873,
+    "3m": -671.25,
+    "ytd": -905.19,
+    "1y": -840.4099999999999,
+    "3y": -495.59000000000015,
+    "5y": -769.25,
+    "10y": -1070.37,
+    "all": 1824.92
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -263,9 +263,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "first_date": "2009-01-22",
-    "value": 2861.03
+    "value": 2824.83
   },
   "trade": null
 }

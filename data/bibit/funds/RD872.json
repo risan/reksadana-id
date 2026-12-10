@@ -59,44 +59,24 @@
   },
   "asset": [
     {
-      "name": "Saham syariah",
-      "percentage": 37.08
-    },
-    {
-      "name": "Deposito Syariah",
-      "percentage": 9.73
+      "name": "Saham Syariah",
+      "percentage": 36.55
     },
     {
       "name": "Sukuk",
-      "percentage": 52.84
+      "percentage": 54.23
+    },
+    {
+      "name": "Deposito Syariah",
+      "percentage": 9.9
     }
   ],
   "holding": [
     {
-      "symbol": "AADI",
-      "name": "Adaro Andalan Indonesia Tbk.",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 8951,
-      "product_type": "Saham",
-      "serie_id": null
-    },
-    {
-      "symbol": "ADRO",
-      "name": "Alamtri Resources Indonesia Tbk.",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 5007,
-      "product_type": "Saham",
-      "serie_id": null
-    },
-    {
       "symbol": "ANTM",
       "name": "Aneka Tambang Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4396,
       "product_type": "Saham",
@@ -104,9 +84,19 @@
     },
     {
       "symbol": "",
+      "name": "Bank DKI (Unit Usaha Syariah)",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
       "name": "Bank Pembangunan Daerah Riau Kepri Syariah",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -116,17 +106,27 @@
       "symbol": "",
       "name": "Bank Syariah Indonesia Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
       "serie_id": null
     },
     {
+      "symbol": "ICBP",
+      "name": "Indofood CBP Sukses Makmur Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 4891,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
       "symbol": "",
       "name": "Oki pulp & Paper mills",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -136,37 +136,37 @@
       "symbol": "",
       "name": "Pemerintah RI",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "PGAS",
+      "name": "Perusahaan Gas Negara Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 5027,
+      "product_type": "Saham",
       "serie_id": null
     },
     {
       "symbol": "",
       "name": "Sarana Multi Infrastruktur (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
       "serie_id": null
     },
     {
-      "symbol": "TLKM",
-      "name": "PT Telkom Indonesia (Persero) Tbk",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 4623,
-      "product_type": "Saham",
-      "serie_id": null
-    },
-    {
       "symbol": "TINS",
       "name": "Timah Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4493,
       "product_type": "Saham",
@@ -199,8 +199,8 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 466369671811,
-    "date": "2026-10-01"
+    "value": 453938391853,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -211,40 +211,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.1600734427714845,
-    "3y": 0.02009666831254653,
-    "5y": 0.01897819485430774,
+    "1y": -0.16600370965316258,
+    "3y": 0.01744633363299042,
+    "5y": 0.017029912033697858,
     "10y": null,
-    "all": 0.024670406223884944
+    "all": 0.02376219961700321
   },
   "cagr_adjusted": {
-    "1y": -0.1600734427714845,
-    "3y": 0.02009666831254653,
-    "5y": 0.01897819485430774,
+    "1y": -0.16600370965316258,
+    "3y": 0.01744633363299042,
+    "5y": 0.017029912033697858,
     "10y": null,
-    "all": 0.024678118497687418
+    "all": 0.02376962240114855
   },
   "simplereturn": {
-    "1d": -0.0005831085126067892,
-    "1m": 0.0015062665884100213,
-    "3m": -0.115326558234498,
-    "ytd": -0.17295467998044112,
-    "1y": -0.1600734427714845,
-    "3y": 0.061509749732997054,
-    "5y": 0.09856169827284145,
+    "1d": -0.007774130142776392,
+    "1m": -0.008039072849398865,
+    "3m": -0.13110022639898444,
+    "ytd": -0.17938423793224734,
+    "1y": -0.16600370965316258,
+    "3y": 0.05325743479074685,
+    "5y": 0.08809955098547162,
     "10y": null,
-    "all": 0.24143459127797873
+    "all": 0.23178351720163937
   },
   "changesvalue": {
-    "1d": -2.25,
-    "1m": 5.800000000000182,
-    "3m": -502.72000000000025,
-    "ytd": -806.46,
-    "1y": -734.9499999999998,
-    "3y": 223.46000000000004,
-    "5y": 345.99000000000024,
+    "1d": -29.980000000000018,
+    "1m": -31.009999999999764,
+    "3m": -577.3299999999995,
+    "ytd": -836.44,
+    "1y": -761.6299999999997,
+    "3y": 193.48000000000002,
+    "5y": 309.80999999999995,
     "10y": null,
-    "all": 749.9900000000002
+    "all": 720.0100000000002
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -266,9 +266,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "first_date": "2018-01-26",
-    "value": 3856.38
+    "value": 3826.4
   },
   "trade": null
 }

@@ -61,20 +61,40 @@
   },
   "asset": [
     {
-      "name": "Obligasi",
-      "percentage": 49.61
+      "name": "Deposito",
+      "percentage": 45.7
     },
     {
-      "name": "Deposito",
-      "percentage": 50.91
+      "name": "Obligasi",
+      "percentage": 53.58
     }
   ],
   "holding": [
     {
       "symbol": "",
+      "name": "ADIRA DINAMIKA MULTI FINANCE Tbk",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "BUSSAN AUTO FINANCE",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
       "name": "Bank DKI Syariah",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -82,9 +102,9 @@
     },
     {
       "symbol": "",
-      "name": "PT Adira Dinamika Multi Finance Tbk",
+      "name": "Bank Riau Kepri",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -92,9 +112,9 @@
     },
     {
       "symbol": "",
-      "name": "PT Bussan Auto Finance",
+      "name": "Bank Syariah Nasional",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -102,9 +122,29 @@
     },
     {
       "symbol": "",
-      "name": "PT CIMB Niaga Auto Finance",
+      "name": "CIMB NIAGA AUTO FINANCE",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "PBS003",
+      "name": "FR Syariah",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 6020,
+      "product_type": "FR",
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "PEGADAIAN (PERSERO)",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -112,9 +152,9 @@
     },
     {
       "symbol": "",
-      "name": "PT Sarana Multi Infrastruktur (Persero) SKSMFPO2CN2",
+      "name": "SARANA MULTI INFRASTRUKTUR (PERSERO)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -122,49 +162,9 @@
     },
     {
       "symbol": "",
-      "name": "PT Sarana Multi Infrastruktur (Persero) SMSMIIO3ACN2",
+      "name": "SARANA MULTIGRIYA FINANSIAL (PERSERO)",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "PT Tower Bersama Infrastructure",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "PT. BPD Jawa Tengah UUS",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "PT. BPD Riau",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "PT. Bank Syariah Nasional",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -197,8 +197,8 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 1109876788110,
-    "date": "2026-10-01"
+    "value": 1135767421714,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -209,40 +209,40 @@
     "percentage": 0.065
   },
   "cagr": {
-    "1y": 0.03977655331324326,
-    "3y": 0.04914252346467274,
-    "5y": 0.04326009141703491,
+    "1y": 0.03967823200055243,
+    "3y": 0.04915790453190372,
+    "5y": 0.043234998799625224,
     "10y": null,
-    "all": 0.04558370568066206
+    "all": 0.04557395991161739
   },
   "cagr_adjusted": {
-    "1y": 0.03977655331324326,
-    "3y": 0.04914252346467274,
-    "5y": 0.04326009141703491,
+    "1y": 0.03967823200055243,
+    "3y": 0.04915790453190372,
+    "5y": 0.043234998799625224,
     "10y": null,
-    "all": 0.045598946866576506
+    "all": 0.04558919278710816
   },
   "simplereturn": {
-    "1d": -0.00003517097187588636,
-    "1m": 0.0045492822547015255,
-    "3m": 0.013393859517266904,
-    "ytd": 0.03691065270807625,
-    "1y": 0.03977655331324326,
-    "3y": 0.15479121181685884,
-    "5y": 0.2358420597543458,
+    "1d": 0.00004398246868442257,
+    "1m": 0.004133982899979127,
+    "3m": 0.013269864870896653,
+    "ytd": 0.03695625859838758,
+    "1y": 0.03967823200055243,
+    "3y": 0.15484200238516954,
+    "5y": 0.23569344379300516,
     "10y": null,
-    "all": 0.4529233744146961
+    "all": 0.452987277571512
   },
   "changesvalue": {
-    "1d": -0.05110000000013315,
-    "1m": 6.579500000000053,
-    "3m": 19.202099999999973,
-    "ytd": 51.71679999999992,
-    "1y": 55.578700000000026,
-    "3y": 194.74399999999991,
-    "5y": 277.25509999999986,
+    "1d": 0.06390000000010332,
+    "1m": 5.981600000000071,
+    "3m": 19.027500000000146,
+    "ytd": 51.780700000000024,
+    "1y": 55.44900000000007,
+    "3y": 194.80790000000002,
+    "5y": 277.1259,
     "10y": null,
-    "all": 452.90099999999995
+    "all": 452.96490000000006
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -264,9 +264,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "first_date": "2018-07-25",
-    "value": 1452.8516
+    "value": 1452.9155
   },
   "trade": null
 }

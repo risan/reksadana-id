@@ -19,7 +19,6 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,11 +60,11 @@
   "asset": [
     {
       "name": "Obligasi",
-      "percentage": 78.93
+      "percentage": 94.38
     },
     {
       "name": "Likuiditas",
-      "percentage": 21.07
+      "percentage": 5.62
     }
   ],
   "investment_manager": {
@@ -143,9 +142,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "first_date": "2020-07-01",
-    "value": 2863.47
+    "value": 2861.1
   },
   "trade": null
 }

@@ -19,6 +19,7 @@
   },
   "released_date": "2008-02-06",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -60,20 +61,20 @@
   },
   "asset": [
     {
-      "name": "Obligasi",
-      "percentage": 53.29
+      "name": "Deposito",
+      "percentage": 43.5
     },
     {
-      "name": "Deposito",
-      "percentage": 45.29
+      "name": "Obligasi",
+      "percentage": 55.4
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "BPD BENGKULU",
+      "name": "BANK RAKYAT INDONESIA (PERSERO) Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -81,9 +82,9 @@
     },
     {
       "symbol": "",
-      "name": "BPD JAMBI, PT",
+      "name": "Bank Nagari",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -91,9 +92,9 @@
     },
     {
       "symbol": "",
-      "name": "BPD RIAU",
+      "name": "Bank Pembangunan Daerah Bengkulu",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -101,9 +102,9 @@
     },
     {
       "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN V MERDEKA COPPER GOLD TAHAP III TAHUN 2026",
+      "name": "Bank Pembangunan Daerah Jambi",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -111,9 +112,9 @@
     },
     {
       "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN V MERDEKA COPPER GOLD TAHAP IV TAHUN 2026 SERI A",
+      "name": "Bank Pembangunan Daerah Jawa Barat dan Banten Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -121,9 +122,9 @@
     },
     {
       "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN VII ADIRA FINANCE TAHAP III TAHUN 2026 SERI A",
+      "name": "Bank Seabank Indonesia",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -131,9 +132,9 @@
     },
     {
       "symbol": "",
-      "name": "PT. BANK JABAR BANTEN",
+      "name": "Bank Sulselbar",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -141,9 +142,9 @@
     },
     {
       "symbol": "",
-      "name": "PT. BANK JAGO TBK",
+      "name": "MERDEKA COPPER GOLD Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -151,9 +152,9 @@
     },
     {
       "symbol": "",
-      "name": "PT. BANK NAGARI",
+      "name": "WAHANA INTI SELARAS",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -161,9 +162,9 @@
     },
     {
       "symbol": "",
-      "name": "PT. BANK SEABANK INDONESIA",
+      "name": "WAHANA OTTOMITRA MULTIARTHA Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -196,8 +197,8 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 2526016818257,
-    "date": "2026-10-01"
+    "value": 2367590703508,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -208,40 +209,40 @@
     "percentage": 0.0699
   },
   "cagr": {
-    "1y": 0.039380871797175976,
-    "3y": 0.045131446452127744,
-    "5y": 0.0384342365339696,
-    "10y": 0.04359428408119359,
-    "all": 0.03574606598291896
+    "1y": 0.03928679262114665,
+    "3y": 0.04514253457148465,
+    "5y": 0.03842166221484966,
+    "10y": 0.04359042964418003,
+    "all": 0.035742527459591056
   },
   "cagr_adjusted": {
-    "1y": 0.039380871797175976,
-    "3y": 0.045131446452127744,
-    "5y": 0.0384342365339696,
-    "10y": 0.04359428408119359,
-    "all": 0.035751354957923365
+    "1y": 0.03928679262114665,
+    "3y": 0.04514253457148465,
+    "5y": 0.03842166221484966,
+    "10y": 0.04359042964418003,
+    "all": 0.035747815133271965
   },
   "simplereturn": {
-    "1d": -0.000010936007180273322,
-    "1m": 0.004521704830922957,
-    "3m": 0.013297652828056394,
-    "ytd": 0.03688434010964636,
-    "1y": 0.039380871797175976,
-    "3y": 0.1415968076049876,
-    "5y": 0.2075218292812142,
-    "10y": 0.5322051487959505,
-    "all": 0.9385291
+    "1d": 0.00003182825576364401,
+    "1m": 0.00411926005807417,
+    "3m": 0.013139413369322783,
+    "ytd": 0.03691734232962074,
+    "1y": 0.03928679262114665,
+    "3y": 0.14163314264015892,
+    "5y": 0.20744872211381882,
+    "10y": 0.5321485588914987,
+    "all": 0.9385907999999998
   },
   "changesvalue": {
-    "1d": -0.021200000000135333,
-    "1m": 8.725999999999885,
-    "3m": 25.439599999999928,
-    "ytd": 68.95789999999988,
-    "1y": 73.44849999999997,
-    "3y": 240.44349999999986,
-    "5y": 333.15100000000007,
-    "10y": 673.3400999999999,
-    "all": 938.5291
+    "1d": 0.06169999999997344,
+    "1m": 7.952800000000025,
+    "3m": 25.141599999999926,
+    "ytd": 69.01959999999985,
+    "1y": 73.28199999999993,
+    "3y": 240.50519999999983,
+    "5y": 333.0644,
+    "10y": 673.3147999999999,
+    "all": 938.5908
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -259,12 +260,13 @@
     "all": -0.0022257438435925314
   },
   "instant_redemption": {
-    "type": 1
+    "type": 1,
+    "quota_limit": 3
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "first_date": "2008-02-08",
-    "value": 1938.5291
+    "value": 1938.5908
   },
   "trade": null
 }
