@@ -19,10 +19,11 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18376,
+    "exchange_rate": 18347,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -61,11 +62,11 @@
   "asset": [
     {
       "name": "Deposito",
-      "percentage": 8.81
+      "percentage": 2.51
     },
     {
       "name": "Obligasi",
-      "percentage": 88.32
+      "percentage": 88.78
     }
   ],
   "holding": [
@@ -97,8 +98,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 9426622.17737,
-    "date": "2026-10-01"
+    "value": 9563499.46533,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -160,9 +161,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2018-01-26",
-    "value": 1.4319
+    "value": 1.434573
   },
   "trade": null
 }

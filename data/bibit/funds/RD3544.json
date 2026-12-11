@@ -59,15 +59,15 @@
   "asset": [
     {
       "name": "Sukuk",
-      "percentage": 71.71
+      "percentage": 71.02
     },
     {
       "name": "Saham Syariah",
-      "percentage": 17.66
+      "percentage": 23.41
     },
     {
       "name": "Deposito Syariah & kas",
-      "percentage": 10.63
+      "percentage": 5.57
     }
   ],
   "investment_manager": {
@@ -82,8 +82,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 16610496682.62,
-    "date": "2026-10-01"
+    "value": 16684682854.87,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -145,9 +145,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2020-02-06",
-    "value": 1332.0616
+    "value": 1336.2114
   },
   "trade": null
 }

@@ -19,10 +19,11 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18376,
+    "exchange_rate": 18347,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -60,11 +61,11 @@
   "asset": [
     {
       "name": "Saham",
-      "percentage": 95.48
+      "percentage": 96.24
     },
     {
       "name": "Pasar Uang",
-      "percentage": 4.52
+      "percentage": 3.76
     }
   ],
   "investment_manager": {
@@ -79,8 +80,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 14733602.58799,
-    "date": "2026-10-01"
+    "value": 13480160.36867,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -142,9 +143,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-10",
     "first_date": "2021-11-29",
-    "value": 0.4248
+    "value": 0.4244
   },
   "trade": null
 }

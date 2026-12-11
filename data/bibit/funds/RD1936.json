@@ -19,6 +19,7 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,7 +62,7 @@
   "asset": [
     {
       "name": "Saham",
-      "percentage": 98.06
+      "percentage": 98.38
     },
     {
       "name": "Obligasi",
@@ -69,7 +70,7 @@
     },
     {
       "name": "Kas",
-      "percentage": 1.94
+      "percentage": 1.62
     },
     {
       "name": "Deposito",
@@ -87,8 +88,8 @@
   "index": true,
   "is_instant_redemption": false,
   "aum": {
-    "value": 30471735568.76,
-    "date": "2026-10-01"
+    "value": 33020611329.46,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -150,9 +151,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2018-12-18",
-    "value": 595.3601
+    "value": 599.9727
   },
   "trade": null
 }

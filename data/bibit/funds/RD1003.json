@@ -23,7 +23,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18317,
+    "exchange_rate": 18347,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -61,12 +61,12 @@
   },
   "asset": [
     {
-      "name": "Pasar Uang",
-      "percentage": 16.15
-    },
-    {
       "name": "Obligasi Pemerintah",
       "percentage": 83.85
+    },
+    {
+      "name": "Pasar Uang",
+      "percentage": 16.15
     }
   ],
   "holding": [
@@ -74,17 +74,7 @@
       "symbol": "",
       "name": "INDON 5.03 05/29/31",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "INDOIS 5.4 11/15/28",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -94,7 +84,7 @@
       "symbol": "",
       "name": "INDON 4.55 01/11/28",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -104,7 +94,7 @@
       "symbol": "",
       "name": "INDOIS 5 05/25/30",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -112,9 +102,9 @@
     },
     {
       "symbol": "",
-      "name": "TD Hongkong & Shanghai Banking Corp Ltd",
+      "name": "INDOIS 5.4 11/15/28",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -124,7 +114,7 @@
       "symbol": "",
       "name": "INDON 4.3 04/16/31",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -134,7 +124,7 @@
       "symbol": "",
       "name": "INDOIS 4.4 03/01/28",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -142,9 +132,9 @@
     },
     {
       "symbol": "",
-      "name": "INDOON 4.35 02/21/31",
+      "name": "INDON 4.35 02/21/31",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -154,7 +144,7 @@
       "symbol": "",
       "name": "INDOIS 4.55 07/23/30",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -164,7 +154,17 @@
       "symbol": "",
       "name": "INDON 4.85 01/11/33",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "INDON 5.6 01/15/35",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -199,8 +199,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 86899512.18,
-    "date": "2026-10-01"
+    "value": 77571293.76,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -211,40 +211,40 @@
     "percentage": 0.0445
   },
   "cagr": {
-    "1y": -0.01048755103674659,
-    "3y": 0.02350075567581489,
-    "5y": 0.002116938022098891,
-    "10y": 0.009759730717177284,
-    "all": 0.01712713406035693
+    "1y": -0.009690077680788,
+    "3y": 0.02366634389350364,
+    "5y": 0.0022142120423771505,
+    "10y": 0.0098087374754261,
+    "all": 0.017161278927446455
   },
   "cagr_adjusted": {
-    "1y": -0.01048755103674659,
-    "3y": 0.02350075567581489,
-    "5y": 0.002116938022098891,
-    "10y": 0.009759730717177284,
-    "all": 0.017130755994500424
+    "1y": -0.009690077680788,
+    "3y": 0.02366634389350364,
+    "5y": 0.0022142120423771505,
+    "10y": 0.0098087374754261,
+    "all": 0.017161278927446455
   },
   "simplereturn": {
-    "1d": 0.00048567265662935455,
-    "1m": -0.0030650104855621807,
-    "3m": -0.0040290088638196275,
-    "ytd": -0.013724864347271049,
-    "1y": -0.01048755103674659,
-    "3y": 0.07217210270645369,
-    "5y": 0.01062959934587071,
-    "10y": 0.10199714693295303,
-    "all": 0.24848484848484853
+    "1d": 0.0004854368932039055,
+    "1m": -0.002661504960077443,
+    "3m": -0.002902757619738794,
+    "ytd": -0.013246090009575662,
+    "1y": -0.009690077680788,
+    "3y": 0.07269257460097145,
+    "5y": 0.01112019623875704,
+    "10y": 0.10253209700427957,
+    "all": 0.24909090909090903
   },
   "changesvalue": {
     "1d": 0.0005999999999999339,
-    "1m": -0.0038000000000000256,
-    "3m": -0.0050000000000001155,
-    "ytd": -0.017200000000000104,
-    "1y": -0.013100000000000112,
-    "3y": 0.08319999999999994,
-    "5y": 0.0129999999999999,
-    "10y": 0.11440000000000006,
-    "all": 0.246
+    "1m": -0.0033000000000000806,
+    "3m": -0.0036000000000000476,
+    "ytd": -0.01660000000000017,
+    "1y": -0.0121,
+    "3y": 0.08379999999999987,
+    "5y": 0.013599999999999834,
+    "10y": 0.11499999999999999,
+    "all": 0.24659999999999993
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -262,9 +262,9 @@
     "all": -0.1164200824642252
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2013-11-18",
-    "value": 1.236
+    "value": 1.2366
   },
   "trade": null
 }

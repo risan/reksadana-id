@@ -59,15 +59,15 @@
   "asset": [
     {
       "name": "Money Market",
-      "percentage": 25.08
+      "percentage": 20.19
     },
     {
       "name": "Equity",
-      "percentage": 31.67
+      "percentage": 23.29
     },
     {
       "name": "Bonds",
-      "percentage": 43.25
+      "percentage": 56.52
     }
   ],
   "investment_manager": {
@@ -81,8 +81,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 19840339441.08,
-    "date": "2026-10-01"
+    "value": 15123354753.53,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -144,9 +144,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2022-10-07",
-    "value": 900.5519
+    "value": 903.9702
   },
   "trade": null
 }

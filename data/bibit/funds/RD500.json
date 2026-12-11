@@ -19,6 +19,7 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,15 +62,15 @@
   "asset": [
     {
       "name": "Pasar Uang",
-      "percentage": 6.85
+      "percentage": 6.22
     },
     {
       "name": "Kas/Setara Kas",
-      "percentage": 1.65
+      "percentage": 7.16
     },
     {
       "name": "Efek Saham",
-      "percentage": 91.5
+      "percentage": 86.62
     }
   ],
   "investment_manager": {
@@ -89,8 +90,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 29183680794.59,
-    "date": "2026-10-01"
+    "value": 32155065823.19,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -152,9 +153,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2015-03-04",
-    "value": 766.75
+    "value": 772.75
   },
   "trade": null
 }

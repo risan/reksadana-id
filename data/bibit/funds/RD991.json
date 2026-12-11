@@ -19,10 +19,11 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18381,
+    "exchange_rate": 18347,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -137,8 +138,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 20342623.58226,
-    "date": "2026-10-01"
+    "value": 19677710.34172,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -200,9 +201,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2018-01-26",
-    "value": 0.6764
+    "value": 0.6824
   },
   "trade": null
 }

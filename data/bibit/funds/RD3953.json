@@ -23,7 +23,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18317,
+    "exchange_rate": 18347,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -79,8 +79,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 957792.66859,
-    "date": "2026-10-01"
+    "value": 945001.69226,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -142,9 +142,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-10",
     "first_date": "2021-05-25",
-    "value": 0.975
+    "value": 0.9513
   },
   "trade": null
 }

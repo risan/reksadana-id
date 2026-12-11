@@ -19,7 +19,6 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -62,15 +61,15 @@
   "asset": [
     {
       "name": "Kas & Setara Kas",
-      "percentage": 3.29
+      "percentage": 0.47
     },
     {
       "name": "Sukuk & Efek Syariah",
-      "percentage": 20.85
+      "percentage": 15.88
     },
     {
       "name": "Deposito Syariah",
-      "percentage": 78.35
+      "percentage": 83.65
     }
   ],
   "holding": [
@@ -137,8 +136,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 200642747875.4,
-    "date": "2026-10-01"
+    "value": 201556217877.53,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -200,9 +199,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2018-01-26",
-    "value": 1483.8669
+    "value": 1484.0833
   },
   "trade": null
 }

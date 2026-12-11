@@ -19,6 +19,7 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -60,15 +61,15 @@
   "asset": [
     {
       "name": "Reksa Dana",
-      "percentage": 8.18
+      "percentage": 5.59
     },
     {
       "name": "Saham",
-      "percentage": 86.92
+      "percentage": 90.31
     },
     {
       "name": "Pasar Uang",
-      "percentage": 4.9
+      "percentage": 4.1
     }
   ],
   "investment_manager": {
@@ -83,8 +84,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 5976057521.47,
-    "date": "2026-10-01"
+    "value": 6005179488.86,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -146,9 +147,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2021-12-16",
-    "value": 753.98
+    "value": 761.35
   },
   "trade": null
 }

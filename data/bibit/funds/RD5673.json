@@ -19,10 +19,11 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18376,
+    "exchange_rate": 18347,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -60,11 +61,11 @@
   "asset": [
     {
       "name": "Pasar Uang",
-      "percentage": 31.88
+      "percentage": 15.39
     },
     {
       "name": "Obligasi Pemerintah",
-      "percentage": 68.12
+      "percentage": 84.61
     }
   ],
   "investment_manager": {
@@ -79,8 +80,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 11608021.14523,
-    "date": "2026-10-01"
+    "value": 9772752.9946,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -142,9 +143,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2022-10-19",
-    "value": 1.0496
+    "value": 1.0502
   },
   "trade": null
 }

@@ -19,6 +19,7 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -60,11 +61,11 @@
   "asset": [
     {
       "name": "Saham",
-      "percentage": 95.97
+      "percentage": 97.07
     },
     {
       "name": "Kas & Lainnya",
-      "percentage": 4.03
+      "percentage": 2.93
     }
   ],
   "investment_manager": {
@@ -78,8 +79,8 @@
   "index": true,
   "is_instant_redemption": false,
   "aum": {
-    "value": 91238445292.75,
-    "date": "2026-10-01"
+    "value": 93881742880.14,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -141,9 +142,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2024-01-15",
-    "value": 645.25
+    "value": 649.32
   },
   "trade": null
 }

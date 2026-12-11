@@ -18,10 +18,11 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18376,
+    "exchange_rate": 18347,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -60,15 +61,15 @@
   "asset": [
     {
       "name": "Saham",
-      "percentage": 1.49
+      "percentage": 1.95
     },
     {
       "name": "Pasar Uang",
-      "percentage": 33.86
+      "percentage": 17.78
     },
     {
       "name": "Obligasi Pemerintah",
-      "percentage": 64.65
+      "percentage": 80.27
     }
   ],
   "holding": [
@@ -140,8 +141,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 24819896.2812,
-    "date": "2026-10-01"
+    "value": 21685260.55457,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -203,9 +204,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2010-12-14",
-    "value": 1.2409
+    "value": 1.2422
   },
   "trade": null
 }

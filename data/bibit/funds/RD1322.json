@@ -19,6 +19,7 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,7 +62,7 @@
   "asset": [
     {
       "name": "Saham",
-      "percentage": 95.15
+      "percentage": 95.71
     },
     {
       "name": "Deposito",
@@ -73,7 +74,7 @@
     },
     {
       "name": "Kas",
-      "percentage": 4.85
+      "percentage": 4.29
     }
   ],
   "investment_manager": {
@@ -93,8 +94,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 20982937974.54,
-    "date": "2026-10-01"
+    "value": 22432466459.27,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -156,9 +157,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2014-11-21",
-    "value": 356.7066
+    "value": 360.5156
   },
   "trade": null
 }

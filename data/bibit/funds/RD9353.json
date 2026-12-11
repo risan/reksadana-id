@@ -59,11 +59,11 @@
   "asset": [
     {
       "name": "Saham",
-      "percentage": 97.99
+      "percentage": 97.74
     },
     {
       "name": "Pasar Uang",
-      "percentage": 2.01
+      "percentage": 2.26
     }
   ],
   "investment_manager": {
@@ -77,8 +77,8 @@
   "index": true,
   "is_instant_redemption": false,
   "aum": {
-    "value": 450570929720,
-    "date": "2026-10-01"
+    "value": 460535197801,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -140,9 +140,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2025-04-25",
-    "value": 802.33
+    "value": 809.18
   },
   "trade": null
 }

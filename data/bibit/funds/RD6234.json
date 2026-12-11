@@ -18,10 +18,11 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18376,
+    "exchange_rate": 18347,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -59,11 +60,11 @@
   "asset": [
     {
       "name": "Saham Syariah Luar/Dalam Negeri",
-      "percentage": 95.83
+      "percentage": 94.7
     },
     {
       "name": "Kas dan/atau Pasar Uang",
-      "percentage": 4.17
+      "percentage": 5.3
     }
   ],
   "investment_manager": {
@@ -77,8 +78,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 9390167.86906,
-    "date": "2026-10-01"
+    "value": 8676810.64668,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -140,9 +141,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-08",
+    "date": "2026-12-10",
     "first_date": "2023-10-02",
-    "value": 1.3197
+    "value": 1.2845
   },
   "trade": null
 }

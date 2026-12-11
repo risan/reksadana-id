@@ -18,10 +18,11 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18381,
+    "exchange_rate": 18347,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -59,15 +60,15 @@
   "asset": [
     {
       "name": "Deposito",
-      "percentage": 8.35
+      "percentage": 6.46
     },
     {
       "name": "Saham",
-      "percentage": 94.23
+      "percentage": 95.02
     },
     {
       "name": "Kas&Setara",
-      "percentage": -2.58
+      "percentage": -1.48
     }
   ],
   "investment_manager": {
@@ -81,8 +82,8 @@
   "index": true,
   "is_instant_redemption": false,
   "aum": {
-    "value": 17025405.29461,
-    "date": "2026-10-01"
+    "value": 14276356.12783,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -144,9 +145,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2025-11-05",
-    "value": 0.9496
+    "value": 0.9176
   },
   "trade": null
 }

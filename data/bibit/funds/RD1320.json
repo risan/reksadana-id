@@ -60,12 +60,12 @@
   },
   "asset": [
     {
-      "name": "Deposito",
-      "percentage": 1.02
+      "name": "Saham",
+      "percentage": 98.77
     },
     {
-      "name": "Saham",
-      "percentage": 97.46
+      "name": "Deposito",
+      "percentage": 1.1
     },
     {
       "name": "Obligasi",
@@ -73,7 +73,7 @@
     },
     {
       "name": "Kas",
-      "percentage": 1.52
+      "percentage": 0.13
     }
   ],
   "holding": [
@@ -145,8 +145,8 @@
   "index": true,
   "is_instant_redemption": false,
   "aum": {
-    "value": 1566675823745.94,
-    "date": "2026-10-01"
+    "value": 1719807469037.13,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -208,9 +208,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2012-10-31",
-    "value": 414.8975
+    "value": 418.7
   },
   "trade": null
 }

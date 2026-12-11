@@ -19,6 +19,7 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,11 +62,11 @@
   "asset": [
     {
       "name": "Kas/Setara Kas",
-      "percentage": 4.31
+      "percentage": 4.19
     },
     {
       "name": "Efek Saham",
-      "percentage": 95.69
+      "percentage": 95.81
     }
   ],
   "holding": [
@@ -137,8 +138,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 44976201722.94,
-    "date": "2026-10-01"
+    "value": 41897889159.18,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -200,9 +201,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2000-01-04",
-    "value": 15631.82
+    "value": 15709.31
   },
   "trade": null
 }

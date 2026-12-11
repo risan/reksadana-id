@@ -61,19 +61,19 @@
   "asset": [
     {
       "name": "Kas/Setara Kas",
-      "percentage": 0.72
+      "percentage": 1.34
     },
     {
       "name": "Surat Utang Korporasi",
-      "percentage": 43.53
+      "percentage": 43.42
     },
     {
       "name": "Saham",
-      "percentage": 51.12
+      "percentage": 51.44
     },
     {
       "name": "Deposito",
-      "percentage": 4.63
+      "percentage": 3.8
     }
   ],
   "investment_manager": {
@@ -93,8 +93,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 104726518380.97,
-    "date": "2026-10-01"
+    "value": 105193111643.21,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -156,9 +156,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2005-03-22",
-    "value": 5630.6029
+    "value": 5622.4212
   },
   "trade": null
 }

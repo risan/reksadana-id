@@ -19,10 +19,11 @@
   },
   "released_date": "2025-11-07",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18317,
+    "exchange_rate": 18347,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -60,15 +61,15 @@
   "asset": [
     {
       "name": "Reksadana",
-      "percentage": 5.72
+      "percentage": 4.79
     },
     {
       "name": "Pasar Uang",
-      "percentage": 47.2
+      "percentage": 49.54
     },
     {
       "name": "Obligasi Pemerintah",
-      "percentage": 47.08
+      "percentage": 45.67
     }
   ],
   "holding": [
@@ -197,8 +198,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 61671907.47,
-    "date": "2026-10-01"
+    "value": 73833620.69496,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -209,40 +210,40 @@
     "percentage": 0.0374
   },
   "cagr": {
-    "1y": 0.0239544864756962,
+    "1y": 0.02405429683601157,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.023727243728357328
+    "all": 0.02375835795313086
   },
   "cagr_adjusted": {
-    "1y": 0.0239544864756962,
+    "1y": 0.02405429683601157,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.02378771537447677
+    "all": 0.02375835795313086
   },
   "simplereturn": {
-    "1d": 0,
-    "1m": 0.002051181871459251,
-    "3m": 0.005488581789669711,
-    "ytd": 0.02252566530449518,
-    "1y": 0.0239544864756962,
+    "1d": 0.00009747538746474049,
+    "1m": 0.0021488571986716387,
+    "3m": 0.005488043904351203,
+    "ytd": 0.022625336389913153,
+    "1y": 0.02405429683601157,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.025900000000000034
+    "all": 0.026000000000000023
   },
   "changesvalue": {
-    "1d": 0,
-    "1m": 0.0020999999999999908,
+    "1d": 0.00009999999999998899,
+    "1m": 0.0021999999999999797,
     "3m": 0.005600000000000049,
-    "ytd": 0.022599999999999953,
-    "1y": 0.02400000000000002,
+    "ytd": 0.022699999999999942,
+    "1y": 0.02410000000000001,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.025900000000000034
+    "all": 0.026000000000000023
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -260,9 +261,9 @@
     "all": -0.00029776674937964653
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2025-11-07",
-    "value": 1.0259
+    "value": 1.026
   },
   "trade": null
 }

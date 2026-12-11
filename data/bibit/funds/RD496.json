@@ -19,6 +19,7 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,15 +62,15 @@
   "asset": [
     {
       "name": "Pasar Uang",
-      "percentage": 6.76
+      "percentage": 5.93
     },
     {
       "name": "Kas/Setara Kas",
-      "percentage": 2.47
+      "percentage": 1.11
     },
     {
       "name": "Surat Utang",
-      "percentage": 90.77
+      "percentage": 92.96
     }
   ],
   "investment_manager": {
@@ -89,8 +90,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 340160030902.84,
-    "date": "2026-10-01"
+    "value": 328848914205.4,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -152,9 +153,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2015-06-08",
-    "value": 1880.58
+    "value": 1880.68
   },
   "trade": null
 }

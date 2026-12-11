@@ -18,6 +18,7 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -60,15 +61,15 @@
   "asset": [
     {
       "name": "Deposito",
-      "percentage": 11.91
+      "percentage": 4.75
     },
     {
       "name": "Efek Utang",
-      "percentage": 60.53
+      "percentage": 65
     },
     {
       "name": "Efek Ekuitas",
-      "percentage": 25.71
+      "percentage": 25.96
     }
   ],
   "holding": [
@@ -140,8 +141,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 20990777807.71,
-    "date": "2026-10-01"
+    "value": 21073795441.74,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -203,9 +204,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2004-08-19",
-    "value": 3588.1
+    "value": 3598.86
   },
   "trade": null
 }

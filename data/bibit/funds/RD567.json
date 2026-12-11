@@ -19,6 +19,7 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,11 +62,11 @@
   "asset": [
     {
       "name": "Pasar Uang",
-      "percentage": 13.99
+      "percentage": 13.59
     },
     {
       "name": "Efek Ekuitas",
-      "percentage": 86.01
+      "percentage": 88.36
     }
   ],
   "holding": [
@@ -137,8 +138,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 71208995249.39,
-    "date": "2026-10-01"
+    "value": 69923201745.18,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -200,9 +201,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2010-03-03",
-    "value": 979.8178
+    "value": 989.3263
   },
   "trade": null
 }

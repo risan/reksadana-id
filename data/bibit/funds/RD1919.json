@@ -19,6 +19,7 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -60,12 +61,16 @@
   },
   "asset": [
     {
+      "name": "Surat Utang",
+      "percentage": 2.35
+    },
+    {
       "name": "Kas/Setara Kas",
-      "percentage": 5.55
+      "percentage": 4.73
     },
     {
       "name": "Efek Saham",
-      "percentage": 94.45
+      "percentage": 92.92
     }
   ],
   "holding": [
@@ -131,8 +136,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 16317889227.36,
-    "date": "2026-10-01"
+    "value": 17817179295.45,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -194,9 +199,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2018-12-05",
-    "value": 2833.52
+    "value": 2843.71
   },
   "trade": null
 }

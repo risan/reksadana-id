@@ -19,6 +19,7 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,11 +62,11 @@
   "asset": [
     {
       "name": "Cash & Money Market",
-      "percentage": 2.21
+      "percentage": 1.58
     },
     {
       "name": "Equity",
-      "percentage": 97.79
+      "percentage": 98.42
     }
   ],
   "holding": [
@@ -137,8 +138,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 16667776717.01,
-    "date": "2026-10-01"
+    "value": 17234621708.04,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -200,9 +201,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2016-08-18",
-    "value": 382.150832
+    "value": 384.513292
   },
   "trade": null
 }

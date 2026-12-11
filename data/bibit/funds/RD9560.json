@@ -19,6 +19,7 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -60,11 +61,11 @@
   "asset": [
     {
       "name": "Surat Utang",
-      "percentage": 88.3
+      "percentage": 97.32
     },
     {
       "name": "Pasar Uang",
-      "percentage": 9.87
+      "percentage": 0
     }
   ],
   "investment_manager": {
@@ -78,8 +79,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 18376790303.02,
-    "date": "2026-10-01"
+    "value": 14835538509.27,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -141,9 +142,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2025-08-25",
-    "value": 1072.6713
+    "value": 1072.3763
   },
   "trade": null
 }

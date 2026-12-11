@@ -59,12 +59,12 @@
   },
   "asset": [
     {
-      "name": "Saham",
-      "percentage": 98.29
+      "name": "Deposito dan Kas",
+      "percentage": 1.49
     },
     {
-      "name": "Deposito dan Kas",
-      "percentage": 1.71
+      "name": "Saham",
+      "percentage": 98.51
     }
   ],
   "holding": [
@@ -136,8 +136,8 @@
   "index": true,
   "is_instant_redemption": false,
   "aum": {
-    "value": 10240646823.79,
-    "date": "2026-10-01"
+    "value": 5030020042.56,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -199,9 +199,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2019-07-25",
-    "value": 136.2751
+    "value": 137.52
   },
   "trade": null
 }

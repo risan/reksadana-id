@@ -62,15 +62,15 @@
   "asset": [
     {
       "name": "Obligasi",
-      "percentage": 67.49
+      "percentage": 59.77
     },
     {
       "name": "Kas/Setara Kas",
-      "percentage": 3.86
+      "percentage": 3.3
     },
     {
       "name": "Deposito",
-      "percentage": 28.65
+      "percentage": 36.93
     }
   ],
   "holding": [
@@ -142,8 +142,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 915390190070.08,
-    "date": "2026-10-01"
+    "value": 1250629512533.46,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -205,9 +205,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2017-10-06",
-    "value": 1564.1584
+    "value": 1564.3758
   },
   "trade": null
 }

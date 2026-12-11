@@ -19,6 +19,7 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,11 +62,11 @@
   "asset": [
     {
       "name": "Pasar Uang & Lainnya",
-      "percentage": 10.26
+      "percentage": 7.19
     },
     {
       "name": "Saham",
-      "percentage": 89.74
+      "percentage": 92.81
     }
   ],
   "holding": [
@@ -137,8 +138,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 23198874842,
-    "date": "2026-10-01"
+    "value": 23646090826,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -200,9 +201,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2007-04-24",
-    "value": 2310.8
+    "value": 2337.1
   },
   "trade": null
 }

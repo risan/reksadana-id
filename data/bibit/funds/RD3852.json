@@ -19,6 +19,7 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -60,11 +61,11 @@
   "asset": [
     {
       "name": "Money Market",
-      "percentage": 1.84
+      "percentage": 1.78
     },
     {
       "name": "Equity",
-      "percentage": 98.16
+      "percentage": 98.22
     }
   ],
   "investment_manager": {
@@ -78,8 +79,8 @@
   "index": true,
   "is_instant_redemption": false,
   "aum": {
-    "value": 103882040112.85,
-    "date": "2026-10-01"
+    "value": 115890630742.35,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -141,9 +142,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2020-11-23",
-    "value": 796.876993
+    "value": 805.581274
   },
   "trade": null
 }

@@ -19,10 +19,11 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18376,
+    "exchange_rate": 18347,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -61,11 +62,11 @@
   "asset": [
     {
       "name": "Obligasi",
-      "percentage": 97.58
+      "percentage": 97.77
     },
     {
       "name": "Kas/Setara Kas",
-      "percentage": 2.42
+      "percentage": 2.23
     }
   ],
   "holding": [
@@ -137,8 +138,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 11639037.46542,
-    "date": "2026-10-01"
+    "value": 13863582.257,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -200,9 +201,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2014-06-24",
-    "value": 1.2507
+    "value": 1.251
   },
   "trade": null
 }

@@ -62,15 +62,15 @@
   "asset": [
     {
       "name": "Deposito",
-      "percentage": 16.42
+      "percentage": 11.89
     },
     {
       "name": "Kas&Setara",
-      "percentage": 4.39
+      "percentage": 7.22
     },
     {
       "name": "Saham",
-      "percentage": 79.19
+      "percentage": 80.89
     }
   ],
   "holding": [
@@ -142,8 +142,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 182672567100.47,
-    "date": "2026-10-01"
+    "value": 159759924734.65,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -205,9 +205,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2007-06-08",
-    "value": 3531.41
+    "value": 3556.54
   },
   "trade": null
 }

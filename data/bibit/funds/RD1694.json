@@ -19,7 +19,6 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -62,15 +61,15 @@
   "asset": [
     {
       "name": "Deposito",
-      "percentage": 11.48
+      "percentage": 21.75
     },
     {
       "name": "Kas&Setara",
-      "percentage": 4.43
+      "percentage": 1.46
     },
     {
       "name": "Obligasi",
-      "percentage": 84.09
+      "percentage": 76.79
     }
   ],
   "holding": [
@@ -142,8 +141,8 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 3310713257197.94,
-    "date": "2026-10-01"
+    "value": 3746380761587.12,
+    "date": "2026-11-01"
   },
   "shareholders": [],
   "expenseratio": {
@@ -205,9 +204,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "first_date": "2015-06-15",
-    "value": 1850.631
+    "value": 1850.9087
   },
   "trade": null
 }
