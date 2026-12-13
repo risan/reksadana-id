@@ -19,6 +19,7 @@
   },
   "released_date": "2018-10-01",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -60,12 +61,12 @@
   },
   "asset": [
     {
-      "name": "Deposito Syariah dan Setara Kas",
-      "percentage": 31.07
+      "name": "Sukuk (dgn. jangka waktu <= 1 thn &/ sisa jatuh tempo <= 1 thn)",
+      "percentage": 69.46
     },
     {
-      "name": "Sukuk (dgn. sisa jt. tempo dan/atau jk. waktu < 1 tahun)",
-      "percentage": 68.93
+      "name": "Deposito Syariah dan Setara Kas",
+      "percentage": 30.54
     }
   ],
   "holding": [
@@ -73,7 +74,7 @@
       "symbol": "PBS003",
       "name": "FR Syariah",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 6020,
       "product_type": "FR",
@@ -81,9 +82,9 @@
     },
     {
       "symbol": "",
-      "name": "SUKUK IJARAH BERKELANJUTAN I BALI TOWERINDO SENTRA TAHAP III TAHUN 2025 SERI A",
+      "name": "SUKUK IJARAH BERKELANJUTAN I SOLUSI SINERGI DIGITAL TAHAP I TAHUN 2026 SERI A",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -93,17 +94,7 @@
       "symbol": "",
       "name": "SUKUK IJARAH BERKELANJUTAN I TOWER BERSAMA INFRASTRUCTURE TAHAP V TAHUN 2026 SERI A",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "SUKUK IJARAH BERKELANJUTAN II MORATELINDO TAHAP II TAHUN 2024 SERI A",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -113,7 +104,7 @@
       "symbol": "",
       "name": "SUKUK MUDHARABAH BERKELANJUTAN II INDAH KIAT PULP & PAPER TAHAP I TAHUN 2022 SERI C",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -121,9 +112,9 @@
     },
     {
       "symbol": "",
-      "name": "SUKUK MUDHARABAH BERWAWASAN SOSIAL BERKELANJUTAN I PEGADAIAN TAHAP III TAHUN 2025 SERI A",
+      "name": "SUKUK MUSYARAKAH BERKELANJUTAN II SARANA MULTIGRIYA FINANSIAL TAHAP III TAHUN 2026",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -133,7 +124,7 @@
       "symbol": "",
       "name": "TD CIMB NIAGA SYARIAH",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -143,7 +134,7 @@
       "symbol": "",
       "name": "TD PT BANK ALADIN SYARIAH",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -153,7 +144,17 @@
       "symbol": "",
       "name": "TD PT BANK PANIN DUBAI SYARIAH Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "TD PT BPD SUMATERA SELATAN DAN BANGKA BELITUNG",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -163,7 +164,7 @@
       "symbol": "",
       "name": "TD PT. BANK SYARIAH INDONESIA",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -192,7 +193,7 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 6533656148453,
+    "value": 6500000000000,
     "date": "2026-11-01"
   },
   "shareholders": [],
@@ -208,7 +209,7 @@
     "3y": 0.047680775739440406,
     "5y": 0.04380814688351653,
     "10y": null,
-    "all": 0.05167739399739846
+    "all": 0.05165969533342474
   },
   "cagr_adjusted": {
     "1y": 0.04030798659611512,

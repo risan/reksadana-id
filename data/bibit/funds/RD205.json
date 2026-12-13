@@ -60,34 +60,24 @@
   },
   "asset": [
     {
-      "name": "Obligasi Pemerintah",
-      "percentage": 3.58
+      "name": "Pasar Uang",
+      "percentage": 59.1
     },
     {
       "name": "Obligasi Korporasi",
       "percentage": 37.32
     },
     {
-      "name": "Pasar Uang",
-      "percentage": 59.1
+      "name": "Obligasi Pemerintah",
+      "percentage": 3.58
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN VI INDOMOBIL FINANCE DENGAN TINGKAT BUNGA TETAP TAHAP II TAHUN 2026 SERI A",
+      "name": "OBLIGASI BERKELANJUTAN VI INDOMOBIL FINANCE DENGAN TINGKAT BUNGA TETAP TAHAP II TAHUN 2026 SERI A (OBLIGASI)",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN VI PEGADAIAN TAHAP IV TAHUN 2025 SERI A",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -97,7 +87,7 @@
       "symbol": "",
       "name": "PT BANK JAKARTA",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -107,7 +97,7 @@
       "symbol": "",
       "name": "PT BANK NAGARI",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -117,7 +107,7 @@
       "symbol": "",
       "name": "PT BANK SEABANK INDONESIA",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -127,7 +117,7 @@
       "symbol": "",
       "name": "PT BPD RIAU KEPRI SYARIAH",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -137,7 +127,7 @@
       "symbol": "",
       "name": "PT BPD SUMATERA UTARA",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -147,7 +137,17 @@
       "symbol": "",
       "name": "PT. BANK RAKYAT INDONESIA (PERSERO), TBK",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "PT. BPD KALIMANTAN BARAT",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -157,7 +157,7 @@
       "symbol": "",
       "name": "PT. BPD SULAWESI TENGAH",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -167,7 +167,7 @@
       "symbol": "",
       "name": "PT. BPD SUMATERA SELATAN DAN BANGKA BELITUNG",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -216,7 +216,7 @@
     "3y": 0.04377642598578646,
     "5y": 0.03832398314393681,
     "10y": 0.04303339524892036,
-    "all": 0.03447874085257263
+    "all": 0.03447384810333243
   },
   "cagr_adjusted": {
     "1y": 0.038575287472907505,

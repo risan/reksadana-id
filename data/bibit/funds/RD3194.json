@@ -18,6 +18,7 @@
   },
   "released_date": "2019-05-23",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -59,16 +60,16 @@
   },
   "asset": [
     {
+      "name": "Efek Ekuitas Syariah",
+      "percentage": 19.26
+    },
+    {
       "name": "Sukuk",
-      "percentage": 72.75
+      "percentage": 79.7
     },
     {
       "name": "Kas &/ Inst. Psr. Uang Syariah",
-      "percentage": 9.88
-    },
-    {
-      "name": "Efek Ekuitas Syariah",
-      "percentage": 17.37
+      "percentage": 1.04
     }
   ],
   "holding": [
@@ -76,7 +77,7 @@
       "symbol": "",
       "name": "SUKUK IJARAH BERKELANJUTAN I BALI TOWERINDO SENTRA TAHAP III TAHUN 2025 SERI B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -84,9 +85,19 @@
     },
     {
       "symbol": "",
-      "name": "SUKUK IJARAH BERKELANJUTAN I PETROSEA TAHAP I TAHUN 2024 SERI D",
+      "name": "SUKUK IJARAH BERKELANJUTAN I SAMUDERA INDONESIA TAHAP II TAHUN 2025",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "SUKUK IJARAH BERKELANJUTAN II BUMI SERPONG DAMAI TAHAP II TAHUN 2025 SERI B",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -96,7 +107,17 @@
       "symbol": "",
       "name": "SUKUK MUDHARABAH BERKELANJUTAN I DIAN SWASTATIKA SENTOSA TAHAP III TAHUN 2024 SERI C",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "SUKUK MUDHARABAH BERKELANJUTAN I DIAN SWASTATIKA SENTOSA TAHAP IV TAHUN 2025 SERI B",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -106,7 +127,7 @@
       "symbol": "",
       "name": "SUKUK MUDHARABAH BERKELANJUTAN I LONTAR PAPYRUS PULP & PAPER INDUSTRY TAHAP I TAHUN 2024",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -116,7 +137,7 @@
       "symbol": "",
       "name": "SUKUK MUDHARABAH BERKELANJUTAN I MERDEKA BATTERY MATERIALS TAHAP III TAHUN 2025 SERI B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -124,9 +145,9 @@
     },
     {
       "symbol": "",
-      "name": "SUKUK MUDHARABAH BERKELANJUTAN I PINDO DELI PULP AND PAPER MILLS TAHAP III TAHUN 2025",
+      "name": "SUKUK MUDHARABAH BERKELANJUTAN II LONTAR PAPYRUS PULP & PAPER INDUSTRY TAHAP II TAHUN 2026 SERI B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -134,9 +155,9 @@
     },
     {
       "symbol": "",
-      "name": "SUKUK MUDHARABAH BERKELANJUTAN II OKI PULP & PAPER MILLS TAHAP I TAHUN 2025 SERI A",
+      "name": "SUKUK MUDHARABAH BERKELANJUTAN II OKI PULP & PAPER MILLS TAHAP IV TAHUN 2026 SERI A",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -146,27 +167,7 @@
       "symbol": "",
       "name": "SUKUK MUDHARABAH BERKELANJUTAN IV INDAH KIAT PULP & PAPER TAHAP I TAHUN 2024 SERI B",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "SUKUK MUDHARABAH BERKELANJUTAN IV INDAH KIAT PULP & PAPER TAHAP II TAHUN 2024 SERI B",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "TD PT. BANK SYARIAH INDONESIA",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -199,7 +200,7 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 615408415840,
+    "value": 615410000000,
     "date": "2026-11-01"
   },
   "shareholders": [],
@@ -215,7 +216,7 @@
     "3y": 0.06050813896596097,
     "5y": 0.01816581042442844,
     "10y": null,
-    "all": 0.030629348422328784
+    "all": 0.03061808264703636
   },
   "cagr_adjusted": {
     "1y": 0.03371998254727471,

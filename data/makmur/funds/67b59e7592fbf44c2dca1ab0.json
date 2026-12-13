@@ -19,9 +19,6 @@
       "instrument": "Obligasi Berkelanjutan I Petrindo Jaya Kreasi Tahap II Tahun 2025 Seri A"
     },
     {
-      "instrument": "Obligasi Negara Republik Indonesia Seri FR0104"
-    },
-    {
       "instrument": "Obligasi Berkelanjutan IV Lontar Papyrus Pulp & Paper Industry Tahap II Tahun 2026 Seri B"
     },
     {
@@ -29,50 +26,53 @@
     },
     {
       "instrument": "Obligasi Berkelanjutan III Provident Investasi Bersama Tahap II Tahun 2026 Seri B"
+    },
+    {
+      "instrument": "Obligasi Berkelanjutan I Bumi Tahap III Tahun 2025"
     }
   ],
   "assetAllocations": [
     {
       "asset": "Obligasi",
-      "weight": 9820
+      "weight": 9825
     },
     {
       "asset": "Pasar Uang",
-      "weight": 180
+      "weight": 175
     }
   ],
-  "portfolioAsof": 20261030,
-  "return1d": -3,
-  "return5d": -19,
-  "return1m": -9,
-  "return3m": 37,
-  "returnytd": 106,
-  "return1y": 144,
-  "return3y": 1624,
-  "return5y": 2628,
-  "return10y": 7390,
-  "returnsi": 25122,
+  "portfolioAsof": 20261130,
+  "return1d": -12,
+  "return5d": -42,
+  "return1m": -65,
+  "return3m": -12,
+  "returnytd": 67,
+  "return1y": 98,
+  "return3y": 1573,
+  "return5y": 2549,
+  "return10y": 7265,
+  "returnsi": 24985,
   "drawdownytd": -291,
   "drawdown1y": -291,
   "drawdown3y": -291,
   "drawdown5y": -291,
   "drawdownsi": -3140,
-  "cagr1y": 144,
-  "cagr3y": 514,
-  "cagr5y": 478,
-  "cagr10y": 569,
-  "cagrsi": 700,
+  "cagr1y": 98,
+  "cagr3y": 499,
+  "cagr5y": 465,
+  "cagr10y": 561,
+  "cagrsi": 697,
   "rating": 0,
   "description": "REKSA DANA TRIM DANA TETAP 2 (selanjutnya disebut “TRIM DANA TETAP 2”) adalah Reksa Dana berbentuk Kontrak  Investasi Kolektif berdasarkan Undang-Undang No. 8 tahun 1995 tentang Pasar Modal beserta peraturan  pelaksanaannya.  TRIM DANA TETAP 2 bertujuan untuk mempertahankan investasi awal dan untuk memperoleh pendapatan yang  optimal berupa kupon bunga dan apresiasi nilai pokok dari Efek bersifat utang.   Kebijakan investasi TRIM DANA TETAP 2 adalah sebesar minimum 80% (delapan puluh persen) dan maksimum 100%  (seratus persen) pada Efek bersifat utang serta minimum 0% (nol persen) dan maksimum 20% (dua puluh persen)  pada instrumen pasar uang antara lain Sertifikat Bank Indonesia (SBI), Surat Perbendaharaan Negara (SPN) dan  deposito sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia.",
   "isSyariah": false,
-  "lastPrice": 351222,
+  "lastPrice": 349854,
   "expenseRatio": 204,
   "minFirstBuy": 100000,
   "minNextBuy": 100000,
-  "asof": 20261207,
+  "asof": 20261211,
   "url": "trim-dana-tetap-2-kelas-a-a0d2e88d8b25",
   "currency": "IDR",
-  "lastAum": 2432860000000,
+  "lastAum": 2324510000000,
   "factsheet": "https://cache.makmur.id/files/products/67b59e7592fbf44c2dca1ab0/factsheet.pdf",
   "prospectus": "https://cache.makmur.id/files/products/67b59e7592fbf44c2dca1ab0/prospectus.pdf",
   "inceptionDate": 20080521,

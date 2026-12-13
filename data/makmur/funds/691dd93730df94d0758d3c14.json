@@ -16,60 +16,60 @@
   },
   "topHoldings": [
     {
-      "instrument": "PBS003"
-    },
-    {
-      "instrument": "PBS030"
+      "instrument": "SISMAR01ACN2"
     },
     {
       "instrument": "SMINKP04CN5"
     },
     {
-      "instrument": "SMLPPI02ACN4"
+      "instrument": "SMLPPI02BCN2"
     },
     {
-      "instrument": "SMLPPI02BCN2"
+      "instrument": "SMLPPI02CCN2"
+    },
+    {
+      "instrument": "SMMBMA01ACN4"
     }
   ],
   "assetAllocations": [
     {
       "asset": "Obligasi",
-      "weight": 9710
+      "weight": 9866
     },
     {
       "asset": "Pasar Uang",
-      "weight": 290
+      "weight": 134
     }
   ],
   "portfolioAsof": 20261030,
-  "return1d": -2,
-  "return5d": -10,
-  "return1m": -36,
-  "return3m": 2,
-  "returnytd": 424,
-  "return1y": 463,
+  "return1d": -12,
+  "return5d": -35,
+  "return1m": -76,
+  "return3m": -41,
+  "returnytd": 390,
+  "return1y": 420,
   "return3y": null,
   "return5y": null,
   "return10y": null,
-  "returnsi": 2042,
+  "returnsi": 2002,
   "drawdownytd": -115,
   "drawdown1y": -115,
   "drawdown3y": null,
   "drawdown5y": null,
   "drawdownsi": -115,
-  "cagr1y": 463,
+  "cagr1y": 420,
   "cagr3y": null,
   "cagr5y": null,
   "cagr10y": null,
-  "cagrsi": 671,
+  "cagrsi": 656,
   "rating": 0,
   "description": "REKSA DANA SYARIAH SYAILENDRA SHARIA FIXED INCOME FUND (untuk selanjutnya disebut “SYAILENDRA SHARIA  FIXED INCOME FUND”) adalah Reksa Dana berbentuk Kontrak Investasi Kolektif berdasarkan Undang-Undang No. 8 tahun  1995 tentang Pasar Modal sebagaimana terakhir diubah dengan Undang-Undang Nomor 4 tahun 2023 tentang  Pengembangan dan Penguatan Sektor Keuangan (selanjutnya disebut “Undang-Undang Pasar Modal”) beserta peraturan  pelaksanaannya.  SYAILENDRA SHARIA FIXED INCOME FUND bertujuan untuk memberikan hasil investasi yang optimum untuk jangka  menengah dan panjang sesuai dengan Prinsip Syariah di Pasar Modal melalui investasi sesuai dengan Kebijakan Investasi.",
   "isSyariah": true,
-  "lastPrice": 120423,
+  "lastPrice": 120024,
   "expenseRatio": 208,
   "minFirstBuy": 10000,
   "minNextBuy": 10000,
-  "asof": 20261207,
+  "asof": 20261211,
   "url": "syailendra-sharia-fixed-income-fund-kelas-a-00e2ae32e7b6",
   "currency": "IDR",
   "lastAum": 2880000000000,

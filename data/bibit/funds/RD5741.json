@@ -19,6 +19,7 @@
   },
   "released_date": "2022-12-20",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -59,30 +60,20 @@
   },
   "asset": [
     {
-      "name": "Efek Ekuitas non IDX30 &/ Efek Hutang &/ Inst. Psr. Uang &/Deposit",
-      "percentage": 3.1
+      "name": "Efek Ekuitas (IDX30)",
+      "percentage": 97.43
     },
     {
-      "name": "Efek Ekuitas (IDX30)",
-      "percentage": 96.9
+      "name": "Efek Ekuitas non IDX30 &/ Efek Hutang &/ Inst. Psr. Uang &/ Deposit",
+      "percentage": 2.57
     }
   ],
   "holding": [
     {
-      "symbol": "ANTM",
-      "name": "Aneka Tambang Tbk.",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 4396,
-      "product_type": "Saham",
-      "serie_id": null
-    },
-    {
       "symbol": "ASII",
       "name": "Astra International Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4547,
       "product_type": "Saham",
@@ -92,7 +83,7 @@
       "symbol": "BBCA",
       "name": "Bank Central Asia Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4320,
       "product_type": "Saham",
@@ -102,7 +93,7 @@
       "symbol": "BMRI",
       "name": "Bank Mandiri (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4331,
       "product_type": "Saham",
@@ -112,7 +103,7 @@
       "symbol": "BBNI",
       "name": "Bank Negara Indonesia (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4338,
       "product_type": "Saham",
@@ -122,19 +113,19 @@
       "symbol": "BBRI",
       "name": "Bank Rakyat Indonesia (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4327,
       "product_type": "Saham",
       "serie_id": null
     },
     {
-      "symbol": "BRPT",
-      "name": "Barito Pacific Tbk.",
+      "symbol": "BUMI",
+      "name": "Bumi Resources Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
-      "company_id": 4586,
+      "company_id": 4498,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -142,9 +133,19 @@
       "symbol": "INDF",
       "name": "Indofood Sukses Makmur Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4919,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
+      "symbol": "MDKA",
+      "name": "Merdeka Copper Gold Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 4563,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -152,7 +153,7 @@
       "symbol": "TLKM",
       "name": "PT Telkom Indonesia (Persero) Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4623,
       "product_type": "Saham",
@@ -162,7 +163,7 @@
       "symbol": "UNTR",
       "name": "United Tractors Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4571,
       "product_type": "Saham",
@@ -191,7 +192,7 @@
   "index": true,
   "is_instant_redemption": true,
   "aum": {
-    "value": 29069675463.24,
+    "value": 29070000000,
     "date": "2026-11-01"
   },
   "shareholders": [],
@@ -207,7 +208,7 @@
     "3y": -0.10553972044206528,
     "5y": null,
     "10y": null,
-    "all": -0.07580468198481238
+    "all": -0.07575453883277627
   },
   "cagr_adjusted": {
     "1y": -0.25675455397530467,

@@ -61,19 +61,19 @@
   "asset": [
     {
       "name": "Obligasi &/ Sukuk",
-      "percentage": 99.44
+      "percentage": 99.59
     },
     {
       "name": "Inst. Psr. Uang Dalam Negeri &/ Deposito",
-      "percentage": 0.56
+      "percentage": 0.41
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN I MERDEKA BATTERY MATERIALS TAHAP III TAHUN 2025 SERI B",
+      "name": "OBLIGASI BERKELANJUTAN I PINDO DELI PULP AND PAPER MILLS TAHAP II TAHUN 2025 SERI C",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -81,9 +81,19 @@
     },
     {
       "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN I OKI PULP & PAPER MILLS TAHAP VI TAHUN 2024 SERI B",
+      "name": "OBLIGASI BERKELANJUTAN I PINDO DELI PULP AND PAPER MILLS TAHAP III TAHUN 2025",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "OBLIGASI BERKELANJUTAN I TBS ENERGI UTAMA TAHAP I 2025 SERI B",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -93,27 +103,7 @@
       "symbol": "",
       "name": "OBLIGASI BERKELANJUTAN I TBS ENERGI UTAMA TAHAP III TAHUN 2026",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN III BUMA TAHUN 2025 SERI B",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN III LONTAR PAPYRUS PULP & PAPER INDUSTRY TAHAP I TAHUN 2024 SERI B",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -123,17 +113,7 @@
       "symbol": "",
       "name": "OBLIGASI BERKELANJUTAN III SINAR MAS MULTIARTHA TAHAP I TAHUN 2024",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN V INDAH KIAT PULP & PAPER TAHAP II TAHUN 2024 SERI B",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -143,7 +123,7 @@
       "symbol": "",
       "name": "SUKUK IJARAH BERKELANJUTAN I BALI TOWERINDO SENTRA TAHAP III TAHUN 2025 SERI B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -151,9 +131,9 @@
     },
     {
       "symbol": "",
-      "name": "SUKUK MUDHARABAH BERKELANJUTAN I PINDO DELI PULP AND PAPER MILLS TAHAP III TAHUN 2025",
+      "name": "SUKUK IJARAH BERKELANJUTAN I SAMUDERA INDONESIA TAHAP II TAHUN 2025",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -161,9 +141,29 @@
     },
     {
       "symbol": "",
-      "name": "SUKUK MUDHARABAH BERKELANJUTAN II OKI PULP & PAPER MILLS TAHAP II TAHUN 2025 SERI A",
+      "name": "SUKUK IJARAH I SINERGI INTI ANDALAN PRIMA TAHUN 2026 SERI B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "SUKUK MUDHARABAH BERKELANJUTAN I DIAN SWASTATIKA SENTOSA TAHAP III TAHUN 2024 SERI C",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "SUKUK MUDHARABAH BERKELANJUTAN I LONTAR PAPYRUS PULP & PAPER INDUSTRY TAHAP I TAHUN 2024",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -192,7 +192,7 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 3811365627.25,
+    "value": 3810000000,
     "date": "2026-11-01"
   },
   "shareholders": [],
@@ -204,11 +204,11 @@
     "percentage": 0.0815
   },
   "cagr": {
-    "1y": -0.05040374149821181,
+    "1y": -0.05018925624784032,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": -0.05040374149821181
+    "all": -0.05018925624784032
   },
   "cagr_adjusted": {
     "1y": -0.0020918891217234226,

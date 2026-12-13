@@ -61,11 +61,11 @@
   "asset": [
     {
       "name": "Efek Ekuitas Syariah",
-      "percentage": 93.32
+      "percentage": 95.31
     },
     {
-      "name": "SBSN &/ Sukuk Korporasi &/ Inst. Psr. Uang Syariah Dlm Negeri &/ Deposito Syariah",
-      "percentage": 6.68
+      "name": "SBSN &/ Sukuk Korporasi $8/lnst$. Psr. Uang Syariah Dim Negeri &/ Deposito Syariah",
+      "percentage": 4.69
     }
   ],
   "holding": [
@@ -73,9 +73,19 @@
       "symbol": "ANTM",
       "name": "Aneka Tambang Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4396,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
+      "symbol": "BRIS",
+      "name": "Bank Syariah Indonesia Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 4342,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -83,19 +93,9 @@
       "symbol": "KBLI",
       "name": "KMI Wire & Cable Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4687,
-      "product_type": "Saham",
-      "serie_id": null
-    },
-    {
-      "symbol": "INKP",
-      "name": "Indah Kiat Pulp & Paper Tbk.",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 4514,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -103,7 +103,7 @@
       "symbol": "ICBP",
       "name": "Indofood CBP Sukses Makmur Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4891,
       "product_type": "Saham",
@@ -113,7 +113,7 @@
       "symbol": "KLBF",
       "name": "Kalbe Farma Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4973,
       "product_type": "Saham",
@@ -123,7 +123,7 @@
       "symbol": "MYOH",
       "name": "Samindo Resources Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4277,
       "product_type": "Saham",
@@ -133,7 +133,7 @@
       "symbol": "JSMR",
       "name": "Jasa Marga (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4729,
       "product_type": "Saham",
@@ -143,7 +143,7 @@
       "symbol": "SMGR",
       "name": "Semen Indonesia (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4424,
       "product_type": "Saham",
@@ -153,7 +153,7 @@
       "symbol": "PTBA",
       "name": "Bukit Asam Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 5051,
       "product_type": "Saham",
@@ -163,7 +163,7 @@
       "symbol": "TINS",
       "name": "Timah Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4493,
       "product_type": "Saham",
@@ -196,7 +196,7 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 894924132082,
+    "value": 894920000000,
     "date": "2026-11-01"
   },
   "shareholders": [],
@@ -212,7 +212,7 @@
     "3y": -0.011423393888331912,
     "5y": -0.04468889161737444,
     "10y": 0.036879553568885726,
-    "all": 0.0365990710900721
+    "all": 0.036591275974462434
   },
   "cagr_adjusted": {
     "1y": -0.25110577530645783,

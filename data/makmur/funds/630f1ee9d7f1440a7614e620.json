@@ -16,9 +16,6 @@
   },
   "topHoldings": [
     {
-      "instrument": "BANK MEGA SYARIAH"
-    },
-    {
       "instrument": "FR0101"
     },
     {
@@ -30,43 +27,39 @@
   ],
   "assetAllocations": [
     {
-      "asset": "Pasar Uang",
-      "weight": 151
-    },
-    {
       "asset": "Obligasi",
-      "weight": 9694
+      "weight": 9779
     }
   ],
-  "portfolioAsof": 20261030,
-  "return1d": -11,
-  "return5d": -42,
-  "return1m": -84,
-  "return3m": -135,
-  "returnytd": -306,
-  "return1y": -254,
-  "return3y": 1124,
-  "return5y": 1960,
+  "portfolioAsof": 20261130,
+  "return1d": -27,
+  "return5d": -30,
+  "return1m": -130,
+  "return3m": -134,
+  "returnytd": -324,
+  "return1y": -286,
+  "return3y": 1126,
+  "return5y": 1937,
   "return10y": null,
-  "returnsi": 1960,
+  "returnsi": 1937,
   "drawdownytd": -474,
   "drawdown1y": -474,
   "drawdown3y": -478,
   "drawdown5y": -478,
   "drawdownsi": -478,
-  "cagr1y": -254,
-  "cagr3y": 361,
-  "cagr5y": 364,
+  "cagr1y": -286,
+  "cagr3y": 362,
+  "cagr5y": 360,
   "cagr10y": null,
-  "cagrsi": 357,
+  "cagrsi": 352,
   "rating": 0,
   "description": "REKSA DANA INDEKS BNI-AM SHORT DURATION BONDS INDEX adalah Reksa Dana Berbentuk Kontrak Investasi Kolektif berdasarkan Undang-Undang Nomor 8 tahun 1995 tentang Pasar Modal beserta peraturan pelaksanaannya. REKSA DANA INDEKS BNI-AM SHORT DURATION BONDS INDEX bertujuan untuk memperoleh pertambahan nilai investasi yang setara dengan kinerja BNI-AM Short Duration Bonds Index. REKSA DANA INDEKS BNI-AM SHORT DURATION BONDS INDEX akan melakukan investasi dengan komposisi portofolio investasi yaitu minimum 80% (delapan puluh persen) dan maksimum 100% (seratus persen) dari Nilai Aktiva Bersih pada Efek bersifat utang yang diterbitkan oleh Pemerintah Republik Indonesia yang ditawarkan melalui Penawaran Umum dan diperdagangkan di Bursa Efek Indonesia yang berasal dari kumpulan Efek yang terdaftar di BNI-AM Short Duration Bonds Index; dan minimum 0% (nol persen) dan maksimum 20% (dua puluh persen) dari Nilai Aktiva Bersih pada Efek bersifat utang yang diperdagangkan baik di dalam maupun di luar negeri dan/atau instrumen pasar uang dalam negeri yang mempunyai jatuh tempo tidak lebih dari 1 (satu) tahun dan/atau deposito; sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia. Investasi pada Efek yang terdaftar dalam REKSA DANA INDEKS BNI-AM SHORT DURATION BONDS INDEX tersebut akan berjumlah sekurang-kurangnya 80% (delapan puluh persen) dari keseluruhan Efek yang terdaftar dalam BNI-AM Short Duration Bonds Index. Sedangkan porsi tiap-tiap Efek akan ditentukan secara prorata mengikuti bobot (weighting) masing-masing Efek terhadap BNI-AM Short Duration Bonds Index, dimana pembobotan atas masing-masing Efek adalah paling kurang 80% (delapan puluh persen) dan paling banyak 120% (seratus dua puluh persen) dari bobot masing-masing Efek yang bersangkutan dalam BNI-AM Short Duration Bonds Index.",
   "isSyariah": false,
-  "lastPrice": 103256,
+  "lastPrice": 103060,
   "expenseRatio": 10,
   "minFirstBuy": 10000,
   "minNextBuy": 10000,
-  "asof": 20261207,
+  "asof": 20261211,
   "url": "bni-am-short-duration-bonds-index-kelas-r1-ba64947584ca",
   "currency": "IDR",
   "lastAum": 192655669122,

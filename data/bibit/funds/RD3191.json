@@ -18,6 +18,7 @@
   },
   "released_date": "2019-05-22",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -59,34 +60,24 @@
   },
   "asset": [
     {
-      "name": "Equity",
-      "percentage": 46.96
+      "name": "Ekuitas",
+      "percentage": 61.32
     },
     {
-      "name": "Money Market",
-      "percentage": 50.75
+      "name": "Obligasi",
+      "percentage": 2.3
     },
     {
-      "name": "Bonds",
-      "percentage": 2.29
+      "name": "Pasar Uang",
+      "percentage": 36.38
     }
   ],
   "holding": [
     {
-      "symbol": "ADMR",
-      "name": "Alamtri Minerals Indonesia Tbk.",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 4548,
-      "product_type": "Saham",
-      "serie_id": null
-    },
-    {
       "symbol": "AKRA",
       "name": "AKR Corporindo Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4475,
       "product_type": "Saham",
@@ -94,71 +85,81 @@
     },
     {
       "symbol": "",
-      "name": "TD-PT Allo Bank Indonesia, Tbk",
+      "name": "TD - PT Allo Bank Indonesia, Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
       "serie_id": null
     },
     {
-      "symbol": "ARCI",
-      "name": "Archi Indonesia Tbk",
+      "symbol": "",
+      "name": "TD - PT Bank BJB Syariah",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "BBCA",
+      "name": "Bank Central Asia Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": 1,
-      "company_id": 4850,
+      "company_id": 4320,
       "product_type": "Saham",
       "serie_id": null
     },
     {
       "symbol": "",
-      "name": "TD-PT Bank BJB Syariah",
+      "name": "TD - PT Bank Hibank Indonesia",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
       "serie_id": null
     },
     {
-      "symbol": "",
-      "name": "TD-PT Bank Hibank Indonesia",
+      "symbol": "BMRI",
+      "name": "Bank Mandiri (Persero) Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "TD-PT Bank Ina Perdana, Tbk",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "TD-PT Bank Panin Dubai Syariah, Tbk",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "MEDC",
-      "name": "Medco Energi Internasional Tbk",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
-      "company_id": 4403,
+      "company_id": 4331,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
+      "symbol": "BBRI",
+      "name": "Bank Rakyat Indonesia (Persero) Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 4327,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "TD - Deutsche Bank, AG",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "TLKM",
+      "name": "PT Telkom Indonesia (Persero) Tbk",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 4623,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -166,7 +167,7 @@
       "symbol": "WINS",
       "name": "Wintermar Offshore Marine Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4397,
       "product_type": "Saham",
@@ -199,7 +200,7 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 79666625692.48,
+    "value": 79666625692,
     "date": "2026-11-01"
   },
   "shareholders": [],
@@ -215,7 +216,7 @@
     "3y": -0.045001595628548885,
     "5y": -0.04824452970834159,
     "10y": null,
-    "all": 0.057688114636909704
+    "all": 0.05766662953488777
   },
   "cagr_adjusted": {
     "1y": -0.2934733357376019,

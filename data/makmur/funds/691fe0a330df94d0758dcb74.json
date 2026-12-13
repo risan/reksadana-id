@@ -16,12 +16,6 @@
   },
   "topHoldings": [
     {
-      "instrument": "BANK BUKOPIN SYARIAH Tbk, PT"
-    },
-    {
-      "instrument": "BANK JABAR SYARIAH, PT"
-    },
-    {
       "instrument": "BRIS"
     },
     {
@@ -29,50 +23,56 @@
     },
     {
       "instrument": "MEDCO POWER INDONESIA, PT"
+    },
+    {
+      "instrument": "MERDEKA BATTERY MATERIALS Tbk, PT"
+    },
+    {
+      "instrument": "PETRINDO JAYA KREASI Tbk, PT"
     }
   ],
   "assetAllocations": [
     {
       "asset": "Obligasi",
-      "weight": 8571
+      "weight": 9817
     },
     {
       "asset": "Pasar Uang",
-      "weight": 1429
+      "weight": 183
     }
   ],
-  "portfolioAsof": 20261030,
-  "return1d": 1,
-  "return5d": -2,
-  "return1m": 25,
-  "return3m": 91,
-  "returnytd": 514,
-  "return1y": 583,
-  "return3y": 3146,
-  "return5y": 4951,
-  "return10y": 12434,
-  "returnsi": 13168,
+  "portfolioAsof": 20261130,
+  "return1d": -4,
+  "return5d": -18,
+  "return1m": -5,
+  "return3m": 67,
+  "returnytd": 494,
+  "return1y": 545,
+  "return3y": 3111,
+  "return5y": 4864,
+  "return10y": 12350,
+  "returnsi": 13124,
   "drawdownytd": -115,
   "drawdown1y": -115,
   "drawdown3y": -115,
   "drawdown5y": -144,
   "drawdownsi": -1584,
-  "cagr1y": 583,
-  "cagr3y": 955,
-  "cagr5y": 838,
-  "cagr10y": 842,
-  "cagrsi": 859,
+  "cagr1y": 545,
+  "cagr3y": 945,
+  "cagr5y": 825,
+  "cagr10y": 837,
+  "cagrsi": 856,
   "rating": 0,
   "description": "REKSA DANA SYARIAH PENDAPATAN TETAP INSIGHT ELITE FUND adalah Reksa Dana berbentuk Kontrak Investasi Kolektif berdasarkan Undang-Undang Pasar Modal. REKSA DANA SYARIAH PENDAPATAN TETAP INSIGHT ELITE FUND bertujuan untuk mendapatkan pengembalian investasi yang optimal dan meningkat dalam jangka panjang serta memberikan kesempatan kepada Pemegang Unit Penyertaan untuk berpartisipasi dalam Kegiatan Sosial Kemanusiaan dan/atau Sosial Keagamaan.",
   "isSyariah": true,
-  "lastPrice": 231684,
+  "lastPrice": 231239,
   "expenseRatio": 65,
   "minFirstBuy": 50000000,
   "minNextBuy": 50000000,
-  "asof": 20261207,
+  "asof": 20261211,
   "url": "insight-elite-fund-f520ee40bd4b",
   "currency": "IDR",
-  "lastAum": 188505933898,
+  "lastAum": 158877103390,
   "factsheet": "https://cache.makmur.id/files/products/691fe0a330df94d0758dcb74/factsheet.pdf",
   "prospectus": "https://cache.makmur.id/files/products/691fe0a330df94d0758dcb74/prospectus.pdf",
   "inceptionDate": 20160929,

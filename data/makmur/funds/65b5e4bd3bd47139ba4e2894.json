@@ -16,9 +16,6 @@
   },
   "topHoldings": [
     {
-      "instrument": "Bank Deposito Bank Allo"
-    },
-    {
       "instrument": "Obligasi Berkelanjutan I Medco Power Indonesia Tahap I Tahun 2025 Seri A"
     },
     {
@@ -28,51 +25,54 @@
       "instrument": "Obligasi Berkelanjutan II Trimegah Sekuritas Indonesia Tahap II Tahun 2025 Seri B"
     },
     {
-      "instrument": "Obligasi Berkelanjutan IV Maybank Finance Tahap II Tahun 2025 Seri B"
+      "instrument": "Obligasi Berkelanjutan III Mayora Indah Tahap III Tahun 2025 Seri A"
+    },
+    {
+      "instrument": "Obligasi Berkelanjutan I Merdeka Battery Materials Tahap III Tahun 2025 Seri A"
     }
   ],
   "assetAllocations": [
     {
       "asset": "Obligasi",
-      "weight": 9096
+      "weight": 9766
     },
     {
       "asset": "Pasar Uang",
-      "weight": 904
+      "weight": 234
     }
   ],
-  "portfolioAsof": 20261030,
-  "return1d": -13,
-  "return5d": -31,
-  "return1m": -41,
-  "return3m": 3,
-  "returnytd": 119,
-  "return1y": 158,
+  "portfolioAsof": 20261130,
+  "return1d": -15,
+  "return5d": -44,
+  "return1m": -78,
+  "return3m": -37,
+  "returnytd": 87,
+  "return1y": 116,
   "return3y": null,
   "return5y": null,
   "return10y": null,
-  "returnsi": 1890,
+  "returnsi": 1853,
   "drawdownytd": -142,
   "drawdown1y": -142,
   "drawdown3y": null,
   "drawdown5y": null,
   "drawdownsi": -142,
-  "cagr1y": 158,
+  "cagr1y": 116,
   "cagr3y": null,
   "cagr5y": null,
   "cagr10y": null,
-  "cagrsi": 624,
+  "cagrsi": 609,
   "rating": 0,
   "description": "Reksa Dana Avrist Emerald Stable Fund merupakan produk investasi terstruktur yang dibentuk sesuai dengan UU No. 8 tahun 1995 dan UU No. 4 tahun 2023 tentang Pasar Modal dan Sektor Keuangan.   Manajer Investasi juga memastikan bahwa investasi pada Efek luar negeri tidak melanggar hukum dan peraturan yang berlaku, menjadikannya pilihan investasi yang aman dan terpercayatable Fund mengalokasikan portofolio investasinya dengan komposisi minimum 80% pada Efek bersifat utang dan maksimum 20% pada Efek ekuitas atau instrumen pasar uang, yang diperdagangkan baik domestik maupun internasional.   Dengan strategi investasi yang hati-hati dan kepatuhan terhadap regulasi di Indonesia, reksa dana ini mengupayakan kinerja stabil dengan risiko yang terkontrol. Manajer Investasi juga memastikan bahwa investasi pada Efek luar negeri tidak melanggar hukum dan peraturan yang berlaku, menjadikannya pilihan investasi yang aman dan terpercaya.",
   "isSyariah": false,
-  "lastPrice": 118901,
+  "lastPrice": 118531,
   "expenseRatio": 209,
   "minFirstBuy": 10000,
   "minNextBuy": 10000,
-  "asof": 20261207,
+  "asof": 20261211,
   "url": "avrist-emerald-stable-fund-77604828d7c4",
   "currency": "IDR",
-  "lastAum": 226413710000,
+  "lastAum": 163460410000,
   "factsheet": "https://cache.makmur.id/files/products/65b5e4bd3bd47139ba4e2894/factsheet.pdf",
   "prospectus": "https://cache.makmur.id/files/products/65b5e4bd3bd47139ba4e2894/prospectus.pdf",
   "inceptionDate": 20240129,

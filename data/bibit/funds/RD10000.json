@@ -60,34 +60,24 @@
   },
   "asset": [
     {
-      "name": "Reksadana",
-      "percentage": 4.79
-    },
-    {
       "name": "Pasar Uang",
       "percentage": 49.54
     },
     {
       "name": "Obligasi Pemerintah",
       "percentage": 45.67
+    },
+    {
+      "name": "Reksadana",
+      "percentage": 4.79
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "HSBC GLF-USD LIQUIDITY-C (REKSADANA)",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
       "name": "PERUSAHAAN PENERBIT SBSN INDOIS 4.15 03/29/27",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -97,7 +87,7 @@
       "symbol": "",
       "name": "PERUSAHAAN PENERBIT SBSN INDOIS 4.4 PCT 06/06/27",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -107,7 +97,7 @@
       "symbol": "",
       "name": "PT ALLO BANK INDONESIA TBK (PASAR UANG)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -115,9 +105,29 @@
     },
     {
       "symbol": "",
-      "name": "PT. BANK HSBC INDONESIA, TBK. (PASAR UANG)",
+      "name": "PT BANK JAGO TBK (PASAR UANG)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "PT BANK QNB INDONESIA TBK PUSAT (PASAR UANG)",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "PT. BANK HSBC INDONESIA (PASAR UANG)",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -127,7 +137,7 @@
       "symbol": "",
       "name": "PT. BANK MEGA, TBK (PASAR UANG)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -137,7 +147,7 @@
       "symbol": "",
       "name": "PT. BANK VICTORIA INTERNATIONAL TBK (PASAR UANG)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -145,9 +155,9 @@
     },
     {
       "symbol": "",
-      "name": "REPUBLIC OF INDONESIA 3.85 PCT 18.07.2027",
+      "name": "REPUBLIC OF INDONESIA 3.85 PCT 18.07.2027 (OBLIGASI)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -155,19 +165,9 @@
     },
     {
       "symbol": "",
-      "name": "REPUBLIC OF INDONESIA 4.15 09/20/27",
+      "name": "REPUBLIC OF INDONESIA 4.15 09/20/27 (OBLIGASI)",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "REPUBLIC OF INDONESIA 4.350PCT 08.01.2027",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -198,7 +198,7 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 73833620.69496,
+    "value": 73765395.25,
     "date": "2026-11-01"
   },
   "shareholders": [],
@@ -214,7 +214,7 @@
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.023789308670758125
+    "all": 0.023729285351223206
   },
   "cagr_adjusted": {
     "1y": 0.024051896207584855,

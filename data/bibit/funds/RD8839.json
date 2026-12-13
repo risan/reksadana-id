@@ -61,19 +61,19 @@
   "asset": [
     {
       "name": "Obligasi dengan jatuh tempo < 1 tahun",
-      "percentage": 11.34
+      "percentage": 96.28
     },
     {
       "name": "Deposito dan Setara Kas",
-      "percentage": 88.66
+      "percentage": 3.72
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "INDOIS415 032927",
+      "name": "INDOIS415032927",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -83,7 +83,7 @@
       "symbol": "",
       "name": "INDON27",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -93,7 +93,7 @@
       "symbol": "",
       "name": "OBLIGASI BERKELANJUTAN I MERDEKA BATTERY MATERIALS TAHAP IV TAHUN 2026 SERI A",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -103,7 +103,7 @@
       "symbol": "",
       "name": "OBLIGASI BERKELANJUTAN I OKI PULP & PAPER MILLS TAHAP IV TAHUN 2024 SERI B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -111,9 +111,19 @@
     },
     {
       "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN III CHANDRA ASRI PETROCHEMICAL TAHAP V TAHUN 2022 SERI A",
+      "name": "OBLIGASI BERKELANJUTAN II LONTAR PAPYRUS PULP & PAPER INDUSTRY TAHAP III TAHUN 2024 SERI B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "OBLIGASI BERKELANJUTAN IV LAUTAN LUAS TAHAP I TAHUN 2024",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -123,7 +133,17 @@
       "symbol": "",
       "name": "OBLIGASI BERKELANJUTAN VI FEDERAL INTERNATIONAL FINANCE TAHAP III TAHUN 2024 SERI B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "OBLIGASI II PINDO DELI PULP AND PAPER MILLS TAHUN 2022 SERI C",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -133,27 +153,7 @@
       "symbol": "",
       "name": "OBLIGASI III WAHANA INTI SELARAS TAHUN 2024 SERI B",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "OBLIGASI SUBORDINASI BERKELANJUTAN II BANK UOB INDONESIA TAHAP II TAHUN 2019",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "Republic Of Indonesia ROI 27",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -163,7 +163,7 @@
       "symbol": "",
       "name": "SN10627",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -194,7 +194,7 @@
   "index": false,
   "is_instant_redemption": false,
   "aum": {
-    "value": 23353662.13948,
+    "value": 23330000,
     "date": "2026-11-01"
   },
   "shareholders": [],
@@ -210,7 +210,7 @@
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.041341119303427876
+    "all": 0.04128799203782041
   },
   "cagr_adjusted": {
     "1y": 0.0366432504271883,

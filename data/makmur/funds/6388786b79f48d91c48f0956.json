@@ -16,9 +16,6 @@
   },
   "topHoldings": [
     {
-      "instrument": "ADARO ANDALAN INDONESIA Tbk"
-    },
-    {
       "instrument": "AMMAN MINERAL INTERNASIONAL Tbk"
     },
     {
@@ -29,47 +26,50 @@
     },
     {
       "instrument": "BANK MANDIRI ( PERSERO ) Tbk"
+    },
+    {
+      "instrument": "BANK NEGARA INDONESIA (PERSERO) Tbk"
     }
   ],
   "assetAllocations": [
     {
       "asset": "Saham",
-      "weight": 7996
+      "weight": 8774
     },
     {
       "asset": "Pasar Uang",
-      "weight": 715
+      "weight": 677
     }
   ],
-  "portfolioAsof": 20261030,
-  "return1d": -25,
-  "return5d": -79,
-  "return1m": 415,
-  "return3m": -1664,
-  "returnytd": -2778,
-  "return1y": -2453,
-  "return3y": -3014,
-  "return5y": -3024,
-  "return10y": -3293,
-  "returnsi": 49371,
+  "portfolioAsof": 20261130,
+  "return1d": -201,
+  "return5d": -285,
+  "return1m": 33,
+  "return3m": -1854,
+  "returnytd": -2967,
+  "return1y": -2767,
+  "return3y": -3142,
+  "return5y": -3155,
+  "return10y": -3520,
+  "returnsi": 47819,
   "drawdownytd": -3716,
   "drawdown1y": -3716,
   "drawdown3y": -3914,
   "drawdown5y": -4194,
   "drawdownsi": -6380,
-  "cagr1y": -2453,
-  "cagr3y": -1127,
-  "cagr5y": -695,
-  "cagr10y": -392,
-  "cagrsi": 602,
+  "cagr1y": -2767,
+  "cagr3y": -1181,
+  "cagr5y": -730,
+  "cagr10y": -425,
+  "cagrsi": 593,
   "rating": 0,
   "description": "Reksa Dana DANAREKSA MAWAR (“DANAREKSA MAWAR ”) adalah Reksa Dana terbuka berbentuk Kontrak Investasi Kolektif (“KIK”) berdasarkan Undang-undang Nomor 8 tahun 1995 tentang Pasar Modal dan peraturan pelaksanaannya. DANAREKSA MAWAR bertujuan untuk mendapatkan pertumbuhan nilai investasi yang optimal dalam jangka panjang dari investasi yang dilakukan pemodal. Kekayaan DANAREKSA MAWAR akan diinvestasikan minimum 80% (Delapan Puluh per Seratus) hingga maksimum 100% (Seratus per Seratus) ke dalam Efek Ekuitas, maksimum 20% (Dua Puluh per Seratus) dalam Efek Utang serta maksimum 20% (Dua Puluh per Seratus) pada Instrumen Pasar Uang.",
   "isSyariah": false,
-  "lastPrice": 593708,
+  "lastPrice": 578193,
   "expenseRatio": 402,
   "minFirstBuy": 10000,
   "minNextBuy": 10000,
-  "asof": 20261207,
+  "asof": 20261211,
   "url": "bri-mawar-6b9e55548609",
   "currency": "IDR",
   "lastAum": 13989347160,

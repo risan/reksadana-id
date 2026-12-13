@@ -16,9 +16,6 @@
   },
   "topHoldings": [
     {
-      "instrument": "BANK CIMB NIAGA SYARIAH"
-    },
-    {
       "instrument": "BANK DANAMON INDONESIA UNIT USAHA SYARIAH"
     },
     {
@@ -29,6 +26,9 @@
     },
     {
       "instrument": "PT BANK BTPN SYARIAH"
+    },
+    {
+      "instrument": "BANK PANIN DUBAI SYARIAH"
     }
   ],
   "assetAllocations": [
@@ -37,38 +37,38 @@
       "weight": 10000
     }
   ],
-  "portfolioAsof": 20261030,
-  "return1d": 5,
-  "return5d": 5,
-  "return1m": 38,
+  "portfolioAsof": 20261130,
+  "return1d": 0,
+  "return5d": 9,
+  "return1m": 34,
   "return3m": 111,
-  "returnytd": 341,
-  "return1y": 363,
-  "return3y": 1026,
-  "return5y": 1425,
+  "returnytd": 346,
+  "return1y": 362,
+  "return3y": 1027,
+  "return5y": 1430,
   "return10y": null,
-  "returnsi": 2441,
+  "returnsi": 2447,
   "drawdownytd": -11,
   "drawdown1y": -11,
   "drawdown3y": -21,
   "drawdown5y": -21,
   "drawdownsi": -35,
-  "cagr1y": 363,
+  "cagr1y": 362,
   "cagr3y": 331,
-  "cagr5y": 270,
+  "cagr5y": 271,
   "cagr10y": null,
   "cagrsi": 278,
   "rating": 0,
   "description": "REKSA DANA SYARIAH EASTSPRING SYARIAH MONEY MARKET KHAZANAH (selanjutnya disebut “EASTSPRING SYARIAH MONEY MARKET KHAZANAH”) adalah Reksa Dana Syariah berbentuk Kontrak Investasi Kolektif berdasarkan Undang-Undang Nomor 8 tahun 1995 tentang Pasar Modal beserta peraturan pelaksanaannya. EASTSPRING SYARIAH MONEY MARKET KHAZANAH bertujuan untuk memberikan potensi imbal hasil yang relatif stabil melalui investasi sesuai dengan Kebijakan Investasi. EASTSPRING SYARIAH MONEY MARKET KHAZANAH akan melakukan investasi dengan komposisi portofolio investasi sebesar 100% (seratus persen) dari Nilai Aktiva Bersih pada instrumen pasar uang Syariah dalam negeri dan/atau Efek Syariah Berpendapatan Tetap yang diterbitkan dengan jangka waktu tidak lebih dari 1 (satu) tahun dan/atau sisa jatuh temponya tidak lebih dari 1 (satu) tahun, yang diperdagangkan di Indonesia dan/atau deposito Syariah; sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia.",
   "isSyariah": true,
-  "lastPrice": 124414,
+  "lastPrice": 124472,
   "expenseRatio": 154,
   "minFirstBuy": 10000,
   "minNextBuy": 10000,
-  "asof": 20261207,
+  "asof": 20261211,
   "url": "eastspring-syariah-money-market-khazanah-kelas-a-a183b14b80ce",
   "currency": "IDR",
-  "lastAum": 54420000000,
+  "lastAum": 59630000000,
   "factsheet": "https://cache.makmur.id/files/products/615e929506b6703faa18b0ff/factsheet.pdf",
   "prospectus": "https://cache.makmur.id/files/products/615e929506b6703faa18b0ff/prospectus.pdf",
   "inceptionDate": 20181226,

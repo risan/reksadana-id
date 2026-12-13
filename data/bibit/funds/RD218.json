@@ -19,6 +19,7 @@
   },
   "released_date": "2007-07-19",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -60,12 +61,12 @@
   },
   "asset": [
     {
-      "name": "Saham",
-      "percentage": 89.82
-    },
-    {
       "name": "Pasar Uang",
       "percentage": 10.18
+    },
+    {
+      "name": "Saham",
+      "percentage": 89.82
     }
   ],
   "holding": [
@@ -73,7 +74,7 @@
       "symbol": "AADI",
       "name": "Adaro Andalan Indonesia Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 8951,
       "product_type": "Saham",
@@ -83,7 +84,7 @@
       "symbol": "ADRO",
       "name": "Alamtri Resources Indonesia Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 5007,
       "product_type": "Saham",
@@ -93,7 +94,7 @@
       "symbol": "ANTM",
       "name": "Aneka Tambang Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4396,
       "product_type": "Saham",
@@ -103,7 +104,7 @@
       "symbol": "ICBP",
       "name": "Indofood CBP Sukses Makmur Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4891,
       "product_type": "Saham",
@@ -113,7 +114,7 @@
       "symbol": "INDF",
       "name": "Indofood Sukses Makmur Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4919,
       "product_type": "Saham",
@@ -123,9 +124,19 @@
       "symbol": "KLBF",
       "name": "Kalbe Farma Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4973,
+      "product_type": "Saham",
+      "serie_id": null
+    },
+    {
+      "symbol": "MAPA",
+      "name": "Map Aktif Adiperkasa Tbk.",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": 1,
+      "company_id": 5049,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -133,19 +144,9 @@
       "symbol": "MDKA",
       "name": "Merdeka Copper Gold Tbk.",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4563,
-      "product_type": "Saham",
-      "serie_id": null
-    },
-    {
-      "symbol": "EXCL",
-      "name": "XLSMART Telecom Sejahtera Tbk.",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": 1,
-      "company_id": 4785,
       "product_type": "Saham",
       "serie_id": null
     },
@@ -153,7 +154,7 @@
       "symbol": "",
       "name": "PT. BANK DKI UNIT USAHA SYARIAH",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -163,7 +164,7 @@
       "symbol": "TLKM",
       "name": "PT Telkom Indonesia (Persero) Tbk",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 4623,
       "product_type": "Saham",
@@ -196,7 +197,7 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 18686175641.89,
+    "value": 18686175639.28,
     "date": "2026-11-01"
   },
   "shareholders": [],
@@ -212,7 +213,7 @@
     "3y": -0.08157381551875453,
     "5y": -0.05919340752989466,
     "10y": -0.040636584342495174,
-    "all": 0.013348883632873676
+    "all": 0.013346987277583544
   },
   "cagr_adjusted": {
     "1y": -0.21450693341608407,

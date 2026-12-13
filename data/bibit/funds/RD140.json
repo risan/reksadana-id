@@ -19,6 +19,7 @@
   },
   "released_date": "2017-08-29",
   "is_top_product": 1,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -212,7 +213,7 @@
     "3y": 0.0515626009968444,
     "5y": 0.04562959566819669,
     "10y": null,
-    "all": 0.05012337650859888
+    "all": 0.05010823538081732
   },
   "cagr_adjusted": {
     "1y": 0.04911918478803834,
@@ -259,7 +260,8 @@
     "all": -0.0035484831723610055
   },
   "instant_redemption": {
-    "type": 2
+    "type": 2,
+    "quota_limit": null
   },
   "nav": {
     "date": "2026-12-11",
@@ -267,7 +269,7 @@
     "value": 1575.2
   },
   "trade": {
-    "total_trades": 6149,
+    "total_trades": 4009,
     "period": "1d"
   }
 }

@@ -19,57 +19,57 @@
       "instrument": "Sukuk Wakalah I Metrohealth Care Indonesia Thn 2025 sr B"
     },
     {
-      "instrument": "Deposito Bank Aladin Syariah Tbk"
-    },
-    {
       "instrument": "Surat Berharga Syariah Negara seri PBS030"
     },
     {
-      "instrument": "Sukuk Mudharabah Bkljt IV Pegadaian Thp II Thn 2026 seri A"
+      "instrument": "Sukuk Mudharabah Berlandaskan Bkljt I Bank BSI Thp III Thn 2026 seri A"
     },
     {
-      "instrument": "Sukuk Wakalah Bkljt I Medco Power Indonesia Thp IV Thn 2025 seri B"
+      "instrument": "Sukuk Ijarah Bkljt I Samudera Indonesia Thp III Thn 2026"
+    },
+    {
+      "instrument": "Sukuk Mudharabah Bkljt IV Pegadaian Thp II Thn 2026 seri A"
     }
   ],
   "assetAllocations": [
     {
-      "asset": "Pasar Uang",
-      "weight": 2000
+      "asset": "Obligasi",
+      "weight": 8500
     },
     {
-      "asset": "Obligasi",
-      "weight": 8000
+      "asset": "Pasar Uang",
+      "weight": 1500
     }
   ],
-  "portfolioAsof": 20261030,
-  "return1d": 5,
-  "return5d": 8,
-  "return1m": 49,
+  "portfolioAsof": 20261130,
+  "return1d": 2,
+  "return5d": 11,
+  "return1m": 48,
   "return3m": 145,
-  "returnytd": 604,
-  "return1y": 646,
-  "return3y": 2352,
+  "returnytd": 611,
+  "return1y": 643,
+  "return3y": 2353,
   "return5y": null,
   "return10y": null,
-  "returnsi": 2577,
+  "returnsi": 2585,
   "drawdownytd": 0,
   "drawdown1y": 0,
   "drawdown3y": 0,
   "drawdown5y": null,
   "drawdownsi": 0,
-  "cagr1y": 646,
-  "cagr3y": 729,
+  "cagr1y": 643,
+  "cagr3y": 730,
   "cagr5y": null,
   "cagr10y": null,
-  "cagrsi": 707,
+  "cagrsi": 706,
   "rating": 0,
   "description": "Capital Sharia Fixed Income adalah Reksa Dana Syariah yang mengedepankan investasi pada efek berpendapatan tetap Syariah, beroperasi di bawah kerangka Undang-Undang Pasar Modal Indonesia. Produk ini bertujuan untuk menghasilkan pendapatan investasi menengah, dengan menanamkan setidaknya 80% dari nilai aktiva bersihnya pada efek syariah berpendapatan tetap, baik yang diperdagangkan di dalam maupun luar negeri. Pilihan investasi ini dirancang untuk mematuhi ketentuan Syariah sambil meminimalkan risiko investasi, mencerminkan komitmen pada keamanan dan pertumbuhan yang berkelanjutan. Selain itu, Capital Sharia Fixed Income juga mengalokasikan hingga 20% dari nilai aktiva bersihnya pada efek syariah ekuitas dan/atau instrumen pasar uang Syariah dan deposito Syariah, memungkinkan fleksibilitas dan peluang pertumbuhan. Kesesuaian dengan regulasi internasional dan domestik menjadi prioritas dalam pengelolaan dana ini, memastikan bahwa investasi dilakukan dengan tata kelola yang baik dan sesuai dengan prinsip-prinsip Syariah.",
   "isSyariah": true,
-  "lastPrice": 125772,
+  "lastPrice": 125852,
   "expenseRatio": 121,
   "minFirstBuy": 100000,
   "minNextBuy": 100000,
-  "asof": 20261207,
+  "asof": 20261211,
   "url": "capital-sharia-fixed-income-06360d10abf8",
   "currency": "IDR",
   "lastAum": 689142786609,

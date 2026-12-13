@@ -60,12 +60,12 @@
   },
   "asset": [
     {
-      "name": "Sukuk (<1 tahun)",
-      "percentage": 49.08
+      "name": "Deposito Syariah dan Kas",
+      "percentage": 32.26
     },
     {
-      "name": "Deposito Syariah dan Kas",
-      "percentage": 50.92
+      "name": "Sukuk (<1 tahun)",
+      "percentage": 67.74
     }
   ],
   "holding": [
@@ -73,7 +73,7 @@
       "symbol": "",
       "name": "Bank BJB Syariah",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -81,9 +81,9 @@
     },
     {
       "symbol": "",
-      "name": "Bank Riau Kepri",
+      "name": "Bank Riau Kepri Syariah",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -91,9 +91,9 @@
     },
     {
       "symbol": "",
-      "name": "Bank Sumsel Babel Syariah",
+      "name": "BPD Sumsel Babel UUS",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -101,9 +101,9 @@
     },
     {
       "symbol": "",
-      "name": "Bank Sumut Syariah",
+      "name": "BPD Sumut UUS",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -111,9 +111,9 @@
     },
     {
       "symbol": "",
-      "name": "PT Dian Swastatika Sentosa 2024 seri B",
+      "name": "PT Pegadaian (Persero) Tahap II 2026 seri A",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -121,19 +121,9 @@
     },
     {
       "symbol": "",
-      "name": "PT Indah Kiat Pulp & Paper 2022 seri C",
+      "name": "PT Pegadaian (Persero) Tahap III 2026",
       "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "PT Pegadaian (Persero) 2026 seri A",
-      "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -143,7 +133,7 @@
       "symbol": "",
       "name": "PT Permodalan Nasional Madani 2026 seri A",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -153,7 +143,7 @@
       "symbol": "",
       "name": "PT Sarana Multigriya Finansial II 2026",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -163,7 +153,17 @@
       "symbol": "",
       "name": "PT Sarana Multi Infrastruktur 2025",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "PT Tower Bersama Infrastructure 2026 seri A",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -196,7 +196,7 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 2885486891793.44,
+    "value": 2885490000000,
     "date": "2026-11-01"
   },
   "shareholders": [],
@@ -212,7 +212,7 @@
     "3y": 0.05035775538570797,
     "5y": 0.04715900636613313,
     "10y": null,
-    "all": 0.047423871860991174
+    "all": 0.0474089805838096
   },
   "cagr_adjusted": {
     "1y": 0.04670276425798581,
@@ -268,7 +268,7 @@
     "value": 1512.1853
   },
   "trade": {
-    "total_trades": 11868,
+    "total_trades": 7901,
     "period": "1d"
   }
 }

@@ -60,24 +60,24 @@
   },
   "asset": [
     {
-      "name": "Inst. Psr. Uang termasuk Setara Kas",
-      "percentage": 1.78
-    },
-    {
       "name": "Obligasi &/ Sukuk Pemerintah RI & BUMN Infrastruktur",
-      "percentage": 28.82
+      "percentage": 47.56
     },
     {
       "name": "Obligasi &/ Sukuk Korporasi",
-      "percentage": 69.4
+      "percentage": 50.13
+    },
+    {
+      "name": "Inst. Psr. Uang termasuk Setara Kas",
+      "percentage": 2.41
     }
   ],
   "holding": [
     {
       "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN I RMK ENERGY TAHAP I TAHUN 2025 SERI B",
+      "name": "OBLIGASI BERKELANJUTAN I BRI FINANCE TAHAP I TAHUN 2025 SERI B",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -85,9 +85,9 @@
     },
     {
       "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN I TBS ENERGI UTAMA TAHAP II TAHUN 2026 SERI B",
+      "name": "OBLIGASI BERKELANJUTAN I PINDO DELI PULP AND PAPER MILLS TAHAP II TAHUN 2025 SERI C",
       "annualDividend": 0,
-      "date": "2025-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -97,7 +97,7 @@
       "symbol": "",
       "name": "OBLIGASI BERKELANJUTAN I TBS ENERGI UTAMA TAHAP II TAHUN 2026 SERI C",
       "annualDividend": 0,
-      "date": "2025-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -107,17 +107,7 @@
       "symbol": "",
       "name": "OBLIGASI BERKELANJUTAN II SINAR MAS MULTIARTHA TAHAP IV TAHUN 2023",
       "annualDividend": 0,
-      "date": "2025-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "OBLIGASI BERKELANJUTAN III BUMA TAHUN 2025 SERI B",
-      "annualDividend": 0,
-      "date": "2025-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -127,7 +117,47 @@
       "symbol": "",
       "name": "OBLIGASI BERKELANJUTAN III LONTAR PAPYRUS PULP & PAPER INDUSTRY TAHAP I TAHUN 2024 SERI B",
       "annualDividend": 0,
-      "date": "2025-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "OBLIGASI BERKELANJUTAN III SINAR MAS MULTIARTHA TAHAP I TAHUN 2024",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "OBLIGASI BERKELANJUTAN IV BUMI SERPONG DAMAI TAHAP II TAHUN 2025 SERI D",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "OBLIGASI BERKELANJUTAN IV LONTAR PAPYRUS PULP & PAPER INDUSTRY TAHAP I TAHUN 2025 SERI B",
+      "annualDividend": 0,
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "OBLIGASI BERKELANJUTAN IV MAYBANK FINANCE TAHAP II TAHUN 2025 SERI B",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -137,40 +167,10 @@
       "symbol": "PBS003",
       "name": "FR Syariah",
       "annualDividend": 0,
-      "date": "2025-10-30",
+      "date": "2026-11-30",
       "clickable": 1,
       "company_id": 6020,
       "product_type": "FR",
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "SUKUK IJARAH BERKELANJUTAN II BUMI SERPONG DAMAI TAHAP II TAHUN 2025 SERI B",
-      "annualDividend": 0,
-      "date": "2025-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "Sukuk Mudharabah Berkelanjutan I Pindo Deli Pulp And Paper Mills Tahap III Tahun 2025",
-      "annualDividend": 0,
-      "date": "2025-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
-      "name": "SUKUK MUDHARABAH BERKELANJUTAN II OKI PULP & PAPER MILLS TAHAP II TAHUN 2025 SERIA",
-      "annualDividend": 0,
-      "date": "2025-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
       "serie_id": null
     }
   ],
@@ -200,7 +200,7 @@
   "index": false,
   "is_instant_redemption": true,
   "aum": {
-    "value": 307530358879,
+    "value": 307530000000,
     "date": "2026-11-01"
   },
   "shareholders": [],
@@ -216,7 +216,7 @@
     "3y": 0.01416303982362832,
     "5y": 0.005434440590005085,
     "10y": 0.04833176478323886,
-    "all": 0.048200293738258404
+    "all": 0.04818680087968552
   },
   "cagr_adjusted": {
     "1y": -0.0430995339945035,

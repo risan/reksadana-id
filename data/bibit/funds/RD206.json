@@ -19,7 +19,6 @@
   },
   "released_date": "2014-01-13",
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -68,19 +67,9 @@
   "holding": [
     {
       "symbol": "",
-      "name": "PT ALLO BANK INDONESIA (PASAR UANG)",
-      "annualDividend": 0,
-      "date": "2026-10-30",
-      "clickable": null,
-      "company_id": null,
-      "product_type": null,
-      "serie_id": null
-    },
-    {
-      "symbol": "",
       "name": "PT BANK ALADIN SYARIAH (PASAR UANG)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -90,7 +79,7 @@
       "symbol": "",
       "name": "PT BANK JAKARTA (PASAR UANG)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -98,9 +87,9 @@
     },
     {
       "symbol": "",
-      "name": "PT BANK RAYA INDONESIA TBK (PASAR UANG)",
+      "name": "PT BANK TABUNGAN NEGARA (PERSERO) TBK (PASAR UANG)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -108,9 +97,9 @@
     },
     {
       "symbol": "",
-      "name": "PT BANK SMBC INDONESIA, TBK. (PASAR UANG)",
+      "name": "PT. BANK JABAR BANTEN SYARIAH (PASAR UANG)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -118,9 +107,19 @@
     },
     {
       "symbol": "",
-      "name": "PT. BANK BCA SYARIAH KCU JATINEGARA (PASAR UANG)",
+      "name": "PT. BANK JAGO TBK (PASAR UANG)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
+      "clickable": null,
+      "company_id": null,
+      "product_type": null,
+      "serie_id": null
+    },
+    {
+      "symbol": "",
+      "name": "PT. BANK MAYBANK INDONESIA, TBK (PASAR UANG)",
+      "annualDividend": 0,
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -130,7 +129,7 @@
       "symbol": "",
       "name": "PT. BANK MEGA SYARIAH (PASAR UANG)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -140,7 +139,7 @@
       "symbol": "",
       "name": "PT. BANK MEGA, TBK (PASAR UANG)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -148,9 +147,9 @@
     },
     {
       "symbol": "",
-      "name": "PT. BANK RAKYAT INDONESIA (PERSERO), TBK (PASAR UANG)",
+      "name": "PT. BANK TABUNGAN PENSIUNAN NASIONAL SYARIAH (PASAR UANG)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -160,7 +159,7 @@
       "symbol": "",
       "name": "PT. BANK VICTORIA INTERNATIONAL TBK (PASAR UANG)",
       "annualDividend": 0,
-      "date": "2026-10-30",
+      "date": "2026-11-30",
       "clickable": null,
       "company_id": null,
       "product_type": null,
@@ -209,7 +208,7 @@
     "3y": 0.033973248258139854,
     "5y": 0.02822125488196847,
     "10y": 0.02678896167458178,
-    "all": 0.02824792808189014
+    "all": 0.02824185319076622
   },
   "cagr_adjusted": {
     "1y": 0.03196767944461665,
@@ -256,8 +255,7 @@
     "all": -0.00030764632977942075
   },
   "instant_redemption": {
-    "type": 2,
-    "quota_limit": null
+    "type": 2
   },
   "nav": {
     "date": "2026-12-11",
