@@ -28,7 +28,7 @@ RD45,Ashmore Dana Terproteksi Nusantara II,Terproteksi,PT Ashmore Asset Manageme
 RD46,Ashmore Dana USD Equity Nusantara,Saham,"Ashmore Asset Management Indonesia, PT",USD,false,false,false,0,1,2015-05-19,2026-12-11,0.6458,3007933.50008,
 RD47,Ashmore Dana USD Nusantara,Obligasi,"Ashmore Asset Management Indonesia, PT",USD,false,false,false,0,1,2014-03-11,2026-12-11,1.1377,78849026.9363,
 RD56,Aurora Berimbang,Campuran,"Aurora Asset Management, PT",IDR,false,false,false,0,1,2018-03-23,2024-05-08,389.7611,604.58,
-RD59,Aurora Dana Ekuitas,Saham,"Aurora Asset Management, PT",IDR,false,false,false,0,1,2018-01-26,2026-12-10,29.7642,483271170.95,
+RD59,Aurora Dana Ekuitas,Saham,"Aurora Asset Management, PT",IDR,false,false,false,0,1,2018-01-26,2026-12-11,29.7642,483271170.95,
 RD60,Aurora Equity,Saham,"Aurora Asset Management, PT",IDR,false,false,false,0,1,2018-04-27,2026-12-11,25.9818,10032731941.3,
 RD61,Aurora Likuid,Pasar Uang,"Aurora Asset Management,PT",IDR,false,false,false,0,1,2018-02-19,2020-05-18,1076.5743,213487.49,
 RD63,Aurora Sharia Equity,Saham,"Aurora Asset Management, PT",IDR,true,false,false,0,1,2018-06-29,2026-11-04,197.2074,283942194871.65,
@@ -62,7 +62,7 @@ RD137,Bahana Income Stream,Obligasi,PT Bahana TCW Investment Management,IDR,fals
 RD138,Bahana Investasi Prima,Obligasi,PT Bahana TCW Investment Management,IDR,false,false,false,0,1,2012-12-14,2024-10-23,2237.912,,
 RD139,Bahana Kombinasi Arjuna,Campuran,"Bahana TCW Investment Management, PT",IDR,false,false,false,0,1,2005-03-30,2018-12-14,3561.104,10314099745.09,
 RD140,Bahana Likuid Plus,Pasar Uang,PT Bahana TCW Investment Management,IDR,false,false,false,1,1,2017-08-30,2026-12-11,1575.2,2428430000000,0.0109
-RD142,Bahana Liquid USD,Pasar Uang,PT Bahana TCW Investment Management,USD,false,false,false,1,1,2014-08-28,2026-12-10,1.007422,59880000,0.0072
+RD142,Bahana Liquid USD,Pasar Uang,PT Bahana TCW Investment Management,USD,false,false,false,1,1,2014-08-28,2026-12-11,1.007498,59880000,0.0072
 RD159,Bahana Prime Income Fund,Obligasi,PT Bahana TCW Investment Management,IDR,false,false,false,0,1,2015-08-04,2026-12-11,2423.35,1790486880526.07,
 RD160,Bahana Primera Plus Protected Fund 100,Terproteksi,"Bahana TCW Investment Management, PT",IDR,false,false,false,0,1,2018-08-27,2018-10-19,999.62,40675439444.92,
 RD167,Bahana Primera Plus Protected Fund 97,Terproteksi,PT Bahana TCW Investment Management,IDR,false,false,false,0,1,2018-01-26,2020-10-26,1000.48,,
@@ -183,7 +183,7 @@ RD416,BNP Paribas Maxi Saham,Saham,PT BNP Paribas Asset Management,IDR,false,fal
 RD421,BNP Paribas Obligasi Plus,Obligasi,PT BNP Paribas Asset Management,IDR,false,false,false,0,1,2008-08-26,2023-08-29,2209.87,,
 RD423,BNP Paribas Pesona,Saham,PT BNP Paribas Asset Management,IDR,false,false,false,1,1,2000-01-05,2026-12-11,18160.31,194690000000,0.0285
 RD424,BNP Paribas Pesona Syariah,Saham,PT BNP Paribas Asset Management,IDR,true,false,false,1,1,2007-05-08,2026-12-11,1983.41,169350000000,0.0192
-RD426,BNP Paribas Prima USD Kelas RK1,Obligasi,PT BNP Paribas Asset Management,USD,false,false,false,1,1,2010-08-10,2026-12-10,1.3346,131740000,0.0122
+RD426,BNP Paribas Prima USD Kelas RK1,Obligasi,PT BNP Paribas Asset Management,USD,false,false,false,1,1,2010-08-10,2026-12-11,1.3359,131740000,0.0122
 RD428,BNP Paribas Proxima,Obligasi,PT BNP Paribas Asset Management,IDR,false,false,false,0,1,2014-09-25,2026-12-11,2237.14,341367567586.8,
 RD429,BNP Paribas Rupiah Plus,Pasar Uang,PT BNP Paribas Asset Management,IDR,false,false,false,1,1,2003-10-16,2026-12-11,2647.74,495890000000,0.007
 RD430,BNP Paribas Selaras IV,Terproteksi,PT BNP Paribas Asset Management,IDR,false,false,false,0,1,2018-01-26,2019-08-27,1000,105552731,
@@ -712,7 +712,7 @@ RD1561,Schroder Money Market Fund,Pasar Uang,PT Schroder Investment Management I
 RD1562,Schroder Prestasi Gebyar Indonesia II,Obligasi,PT Schroder Investment Management Indonesia,IDR,false,false,false,0,1,2008-05-15,2026-12-11,3522.5044,197942721273.62,0.0136
 RD1563,Schroder Providence Fund,Campuran,PT Schroder Investment Management Indonesia,IDR,false,false,false,0,1,2009-02-27,2020-01-21,4087.69,192786545612.68,
 RD1564,Schroder Syariah Balanced Fund,Campuran,PT Schroder Investment Management Indonesia,IDR,true,false,false,1,1,2009-05-12,2026-12-11,2696.4,159485333746,0.0247
-RD1565,Schroder USD Bond Fund Kelas A,Obligasi,PT Schroder Investment Management Indonesia,USD,false,false,false,1,1,2007-10-02,2026-12-10,1.7105,29835054,0.0129
+RD1565,Schroder USD Bond Fund Kelas A,Obligasi,PT Schroder Investment Management Indonesia,USD,false,false,false,1,1,2007-10-02,2026-12-11,1.7121,29835054,0.0129
 RD1567,Semesta Dana Maxima,Campuran,"Semesta Aset Manajemen, PT",IDR,false,false,false,0,1,2004-11-12,2026-12-11,10097.6749,5783794421.05,
 RD1568,Semesta Dana Saham,Saham,"Semesta Aset Manajemen, PT",IDR,false,false,false,0,1,2014-03-21,2026-12-11,1185.7979,9112226059.5,
 RD1570,Sentra Dana Ekuitas,Saham,"Anugerah Sentra Investama, PT",IDR,false,false,false,0,1,2018-01-26,2023-05-05,8907.7035,583850305.69,
@@ -774,16 +774,16 @@ RD1715,Syailendra Sharia Money Market Fund,Pasar Uang,"Syailendra Capital, PT",I
 RD1719,Asia Raya Syariah Taktis Berimbang,Campuran,"Asia Raya Kapital, PT",IDR,true,false,false,0,1,2018-01-26,2021-03-08,1074.1031,47.87,
 RD1720,Avrist Sukuk Income Fund,Obligasi,PT Avrist Asset Management,IDR,true,false,false,0,1,2018-01-26,2026-12-11,977.65,125733472129.19,
 RD1721,Bahana MES Syariah Fund Kelas G,Obligasi,PT Bahana TCW Investment Management,IDR,true,false,false,1,1,2018-01-26,2026-12-11,1592.39,211050000000,0.016
-RD1725,BNP Paribas Cakra Syariah USD Kelas RK1,Reksadana Global,PT BNP Paribas Asset Management,USD,true,false,false,1,1,2018-01-26,2026-12-10,2.1773,76370000,0.0266
+RD1725,BNP Paribas Cakra Syariah USD Kelas RK1,Reksadana Global,PT BNP Paribas Asset Management,USD,true,false,false,1,1,2018-01-26,2026-12-11,2.1899,76370000,0.0266
 RD1726,Capital Sharia Equity,Saham,"Capital Asset Management, PT",IDR,true,false,false,0,1,2018-01-26,2026-12-11,724.46,35391375525,
 RD1727,Principal Islamic Asia Pacific Equity Syariah (USD),Reksadana Global,PT Principal Asset Management,USD,true,false,false,0,1,2016-06-02,2026-12-10,1.043876,2311281.81392,
 RD1729,Corfina Investa Saham Syariah,Saham,"Corfina Capital, PT",IDR,true,false,false,0,1,2018-01-26,2024-10-02,207.5009,,
 RD1731,Eastspring Syariah Equity Islamic Asia Pacific Usd,Reksadana Global,PT Eastspring Investments Indonesia,USD,true,false,false,0,1,2016-11-01,2020-01-02,1.10352,37665163.20592,
 RD1734,Mandiri Global Sharia Equity Dollar,Reksadana Global,PT Danareksa Investment Management Indonesia,USD,true,false,false,0,1,2018-01-26,2026-12-10,1.613533,30359474.93218,
-RD1735,Manulife Saham Syariah Asia Pasifik Dollar AS,Reksadana Global,PT Manulife Aset Manajemen Indonesia,USD,true,false,false,1,1,2016-08-12,2026-12-10,1.7779,370405829.69,0.0363
+RD1735,Manulife Saham Syariah Asia Pasifik Dollar AS,Reksadana Global,PT Manulife Aset Manajemen Indonesia,USD,true,false,false,1,1,2016-08-12,2026-12-11,1.703,370405829.69,0.0363
 RD1740,PNM Sukuk Negara Syariah,Obligasi,"PNM Investment Management, PT",IDR,true,false,false,0,1,2018-01-26,2025-08-01,1067.1228,1067586746.21,
 RD1741,Premier ETF JII,Saham,"Indo Premier Investment Management, PT",IDR,true,true,false,0,1,2013-05-02,2026-12-11,418.5098,23095884244.53,
-RD1743,Schroder Global Sharia Equity Fund USD,Reksadana Global,PT Schroder Investment Management Indonesia,USD,true,false,false,1,1,2016-02-23,2026-12-10,2.0183,28174603,0.0198
+RD1743,Schroder Global Sharia Equity Fund USD,Reksadana Global,PT Schroder Investment Management Indonesia,USD,true,false,false,1,1,2016-02-23,2026-12-11,2.0152,28174603,0.0198
 RD1747,Terprokteksi Avrist Protected Fund I,Terproteksi,PT Avrist Asset Management,IDR,false,false,false,0,1,2018-01-26,2019-10-14,1000.28,2434626781.47,
 RD1753,Tf Super Maxxi,Saham,"Treasure Fund Investama, PT",IDR,false,false,false,0,1,2018-01-26,2026-11-18,138.3093,124172765387.13,
 RD1754,TRAM Alpha,Campuran,PT Trimegah Asset Management,IDR,false,false,false,0,1,2013-05-02,2026-12-11,1520.95,112956331076,0.0446
@@ -1123,7 +1123,7 @@ RD3108,Penyertaan Terbatas Mnc Dana Multisektor I,Penyertaan Terbatas,,IDR,,,,0,
 RD3126,Terproteksi Bni-am Proteksi Syariah Kinanthi,Terproteksi,,IDR,,,,0,1,,,,,
 RD3146,Terproteksi Trimegah Terproteksi 2,Terproteksi,,IDR,,,,0,1,,,,,
 RD3150,Prospera Proteksi V,Terproteksi,"Prospera Asset Management, PT",IDR,false,false,false,0,1,2019-04-15,2021-04-12,1000.2434,,
-RD3151,Asia Raya Saham Amanah Syariah,Saham,"Asia Raya Kapital, PT",IDR,true,false,false,0,1,2019-04-15,2026-12-10,443.3505,78123388885.85,
+RD3151,Asia Raya Saham Amanah Syariah,Saham,"Asia Raya Kapital, PT",IDR,true,false,false,0,1,2019-04-15,2026-12-11,443.3505,78123388885.85,
 RD3152,Pnm Falah,Pasar Uang,"Danareksa Investment Management Indonesia, PT",IDR,true,false,false,0,1,2019-04-16,2026-12-11,1331.1996,2201596740.93,
 RD3153,Bahana Progressive Protected Fund 172,Terproteksi,PT Bahana TCW Investment Management,IDR,false,false,false,0,1,2019-04-16,2022-02-21,1000.04,,
 RD3154,Etf Phillip Msci Indonesia Equity Index (xpmi),Saham,PT Phillip Asset Management,IDR,false,true,true,0,1,2019-04-12,2022-02-21,931.793953,0.32,
@@ -1483,8 +1483,8 @@ RD3518,Trimegah Terproteksi Dana Berkala 6,Terproteksi,PT Trimegah Asset Managem
 RD3519,Jasa Capital Pendapatan 1,Terproteksi,,IDR,false,false,false,0,1,2020-01-02,2020-01-03,1024.3247,,
 RD3520,Setiabudi Dana Ekuitas Alpha,Saham,"Setiabudi Investment Management, PT",IDR,false,false,false,0,1,2020-01-03,2021-12-08,805.8744,16.29,
 RD3521,Gemilang Pendapatan Tetap Indonesia,Obligasi,"Gemilang Indonesia Manajemen Investasi, PT",IDR,false,false,false,0,1,2020-01-03,2020-01-03,1000.1035,,
-RD3522,Jasa Capital Pendapatan Terproteksi 1,Terproteksi,"Jasa Capital Asset Management, PT",IDR,false,false,false,0,1,2020-01-02,2026-12-10,929.0526,98234151503.42,
-RD3523,Eastspring Syariah Equity Islamic Asia Pacific USD Kelas A,Reksadana Global,PT Eastspring Investments Indonesia,USD,true,false,false,1,1,2016-10-28,2026-12-10,1.84416,6910000,0.0677
+RD3522,Jasa Capital Pendapatan Terproteksi 1,Terproteksi,"Jasa Capital Asset Management, PT",IDR,false,false,false,0,1,2020-01-02,2026-12-11,929.0541,98234151503.42,
+RD3523,Eastspring Syariah Equity Islamic Asia Pacific USD Kelas A,Reksadana Global,PT Eastspring Investments Indonesia,USD,true,false,false,1,1,2016-10-28,2026-12-11,1.778867,6910000,0.0677
 RD3524,Pnm Multi Ekspor I,Penyertaan Terbatas,"PNM Investment Management, PT",IDR,false,false,false,0,1,2019-12-27,2020-03-31,1011.42,,
 RD3525,Penyertaan Terbatas Danareksa Bumn Fund 2018 Properti 4,Penyertaan Terbatas,"Danareksa Investment Management, PT",IDR,false,false,false,0,1,2019-09-09,2019-12-30,1012.5975,,
 RD3526,Penyertaan Terbatas Infrastruktur Tirta Banyubiru Mandiri,Penyertaan Terbatas,PT Danareksa Investment Management Indonesia,IDR,false,false,false,0,1,2020-01-06,2020-07-02,977.86,,
@@ -1492,7 +1492,7 @@ RD3527,Pnm Multi Ekspor 1,Penyertaan Terbatas,,IDR,false,false,false,0,1,,,,,
 RD3528,Schroder Dana Pasar Uang,Pasar Uang,PT Schroder Investment Management Indonesia,IDR,false,false,false,0,1,2020-01-09,2023-08-25,1089.6,0.34,
 RD3529,Bni-am Etf Msci Esg Leaders Indonesia,Saham,PT Danareksa Investment Management Indonesia,IDR,false,true,true,0,1,2020-01-09,2025-09-22,1004.6376,,
 RD3530,Batavia Dana Kas Nusantara,Pasar Uang,PT Batavia Prosperindo Aset Manajemen,IDR,false,false,false,0,1,2020-01-13,2026-12-11,1311.5703,93551532856.67,
-RD3531,BNP Paribas Greater China Equity Syariah USD Kelas RK1,Reksadana Global,PT BNP Paribas Asset Management,USD,true,false,false,1,1,2020-01-16,2026-12-10,0.745,197850000,0.0264
+RD3531,BNP Paribas Greater China Equity Syariah USD Kelas RK1,Reksadana Global,PT BNP Paribas Asset Management,USD,true,false,false,1,1,2020-01-16,2026-12-11,0.7285,197850000,0.0264
 RD3532,Rhb Money Market Fund 6,Pasar Uang,"RHB Asset Management Indonesia, PT",IDR,false,false,false,0,1,2020-01-21,2020-05-04,1009.3268,50032666613.09,
 RD3533,Mandiri Pasar Uang Optima 3,Pasar Uang,PT Danareksa Investment Management Indonesia,IDR,false,false,false,0,1,2020-01-21,2026-12-11,1308.4947,12815551555.84,
 RD3534,Simas Cemerlang 13,Terproteksi,PT Sinarmas Asset Management,IDR,false,false,false,0,1,2020-01-22,2021-01-21,1018.7576,,
@@ -1662,7 +1662,7 @@ RD3698,Insight Etf Ftse Indonesia Low Volatility Factor Index,Saham,"Insight Inv
 RD3699,Avrist Proteksi Sukuk Berkah Syariah 4,Terproteksi,PT Avrist Asset Management,IDR,true,false,false,0,1,2020-06-11,2025-03-03,1000.6,17153.96,
 RD3700,Bahana Premier Fixed Income Fund,Obligasi,PT Bahana TCW Investment Management,IDR,false,false,false,0,1,2020-06-15,2026-12-11,1403.16,86802148524.41,
 RD3701,Bni-am Utama,Obligasi,PT Danareksa Investment Management Indonesia,IDR,false,false,false,0,1,2020-06-15,2026-12-11,1383.82,187089893440.75,
-RD3702,Eastspring Syariah Greater China Equity USD Kelas A,Reksadana Global,PT Eastspring Investments Indonesia,USD,true,false,false,1,1,2020-06-15,2026-12-10,0.653332,16840000,0.0438
+RD3702,Eastspring Syariah Greater China Equity USD Kelas A,Reksadana Global,PT Eastspring Investments Indonesia,USD,true,false,false,1,1,2020-06-15,2026-12-11,0.634258,16840000,0.0438
 RD3703,Bni-am Proteksi Jasmine,Terproteksi,PT Danareksa Investment Management Indonesia,IDR,false,false,false,0,1,2020-06-17,2026-12-11,1062.3746,212084468304.52,
 RD3704,Bahana Himaya Syariah 1,Terproteksi,PT Bahana TCW Investment Management,IDR,true,false,false,0,1,2020-06-18,2023-03-10,1000.18,,
 RD3705,Trimegah Terproteksi Futura 20,Terproteksi,PT Trimegah Asset Management,IDR,false,false,false,0,1,2020-06-18,2022-08-29,1035.4861,0.01,
@@ -1733,7 +1733,7 @@ RD3769,Fwd Asset Idx30 Index Equity Fund,Saham,"Ashmore Asset Management Indones
 RD3770,Bni-am Proteksi Albasia,Terproteksi,PT Danareksa Investment Management Indonesia,IDR,false,false,false,0,1,2020-08-10,2023-08-14,1002.72,,
 RD3771,Star Viii,Terproteksi,"Surya Timur Alam Raya, PT",IDR,false,false,false,0,1,2020-08-11,2022-07-04,1020.6516,48325990587.99,
 RD3772,Bahana Progressive Protected Fund 200,Terproteksi,PT Bahana TCW Investment Management,IDR,false,false,false,0,1,2020-08-12,2026-12-11,1021.79,51048261102,
-RD3773,Bni-am Proteksi Flamboyan,Terproteksi,PT Danareksa Investment Management Indonesia,IDR,false,false,false,0,1,2020-08-12,2026-12-10,1039.843,52386500636.03,
+RD3773,Bni-am Proteksi Flamboyan,Terproteksi,PT Danareksa Investment Management Indonesia,IDR,false,false,false,0,1,2020-08-12,2026-12-11,1038.5945,52386500636.03,
 RD3774,Penyertaan Terbatas Shinhan Manufaktur I,Penyertaan Terbatas,"Shinhan Asset Management Indonesia, PT",IDR,false,false,false,0,1,2020-08-18,2024-12-30,1009.8755,,
 RD3775,Rhb Indo-asia Equity Fund,Saham,"Allianz Global Investors Asset Management Indonesia, PT",IDR,false,false,false,0,1,2020-08-11,2026-12-11,951.09,16482526700.18,
 RD3776,Fwd Asset Money Market Fund,Pasar Uang,PT FWD Asset Management,IDR,false,false,false,0,1,2020-08-11,2023-09-25,1489.1,,
@@ -1897,7 +1897,7 @@ RD3933,Ashmore Dana Usd Nusantara - Total Return*,Obligasi,,USD,false,false,fals
 RD3934,Ashmore Saham Sejahtera Nusantara - Total Return*,Saham,,IDR,false,false,false,0,1,2021-04-09,2021-04-09,1009.114326,,
 RD3935,Ashmore Saham Sejahtera Nusantara Ii - Total Return*,Saham,,IDR,false,false,false,0,1,2021-04-09,2021-04-09,1028.267879,,
 RD3936,Bahana Investasi Kas,Pasar Uang,PT Bahana TCW Investment Management,IDR,false,false,false,0,1,2021-04-15,2023-02-21,1997.74,998232212.91,
-RD3937,Eastspring Syariah Fixed Income USD Kelas A,Obligasi,PT Eastspring Investments Indonesia,USD,true,false,false,1,1,2021-04-15,2026-12-10,0.934602,9360000,0.0182
+RD3937,Eastspring Syariah Fixed Income USD Kelas A,Obligasi,PT Eastspring Investments Indonesia,USD,true,false,false,1,1,2021-04-15,2026-12-11,0.934912,9360000,0.0182
 RD3938,Star Sharia Money Market,Pasar Uang,"Surya Timur Alam Raya, PT",IDR,true,false,false,0,1,2021-04-16,2026-12-11,1288.9785,14849957129.03,
 RD3939,Bahana Protected Fund 216,Terproteksi,PT Bahana TCW Investment Management,IDR,false,false,false,0,1,2021-04-22,2024-02-27,1000.06,,
 RD3940,Trimegah Terproteksi Futura 23,Terproteksi,PT Trimegah Asset Management,IDR,false,false,false,0,1,2021-04-22,2024-03-27,975.9415,,
@@ -1979,7 +1979,7 @@ RD4015,Danareksa Proteksi 78,Terproteksi,PT Danareksa Investment Management Indo
 RD4016,Syailendra Capital Protected Fund 45,Terproteksi,"Syailendra Capital, PT",IDR,false,false,false,0,1,2021-09-15,2026-12-11,1008.9212,3059093726485.73,
 RD4017,Ashmore Dana Obligasi Providentia Nusantara,Obligasi,"Ashmore Asset Management Indonesia, PT",IDR,false,false,false,0,1,2021-09-20,2026-12-11,946.29,23880458779,
 RD4018,Bnp Paribas Idx Growth30 Etf,,PT BNP Paribas Asset Management,IDR,false,true,true,0,1,2021-09-20,2024-08-22,590.912252,,
-RD4019,BNP Paribas DJIM Global Technology Titans 50 Syariah USD,Reksadana Global,PT BNP Paribas Asset Management,USD,true,false,true,1,1,2021-09-20,2026-12-10,1.5022,168690000,0.0211
+RD4019,BNP Paribas DJIM Global Technology Titans 50 Syariah USD,Reksadana Global,PT BNP Paribas Asset Management,USD,true,false,true,1,1,2021-09-20,2026-12-11,1.5092,168690000,0.0211
 RD4020,Avrist Proteksi Spirit 14,Terproteksi,PT Avrist Asset Management,IDR,false,false,false,0,1,2021-09-23,2024-06-10,1000.37,,
 RD4021,Principal Index Idx30 Kelas O,,PT Principal Asset Management,IDR,false,false,true,0,1,2021-09-24,2024-02-13,1370.23,,
 RD4022,Star Protected Xiii,Terproteksi,"Surya Timur Alam Raya, PT",IDR,false,false,false,0,1,2021-09-24,2025-03-13,1019.280163,,
@@ -2086,7 +2086,7 @@ RD4179,Bni-am Short Duration Bonds Index Kelas I1,,PT Danareksa Investment Manag
 RD4180,Uobam Sustainable Equity Indonesia D,Saham,"UOB Asset Management Indonesia, PT",IDR,false,false,false,0,1,2022-02-11,2026-12-11,738.52,40940522374.21,
 RD4181,Avrist Ada Kas Permata,Saham,PT Avrist Asset Management,IDR,false,false,false,0,1,2022-02-17,2023-10-13,1009.1027,,
 RD4182,Bahana Mes Syariah Fund Kelas A,Saham,PT Bahana TCW Investment Management,IDR,true,false,false,0,1,2022-02-18,2026-12-11,1135.38,539674460.24,
-RD4183,Batavia Technology Sharia Equity USD,Reksadana Global,PT Batavia Prosperindo Aset Manajemen,USD,true,false,false,1,1,2022-02-16,2026-12-10,1.2638,213932170.75,0.0297
+RD4183,Batavia Technology Sharia Equity USD,Reksadana Global,PT Batavia Prosperindo Aset Manajemen,USD,true,false,false,1,1,2022-02-16,2026-12-11,1.2821,213932170.75,0.0297
 RD4184,Manulife Obligasi Negara Indonesia Ii Kelas D1,Obligasi,PT Manulife Aset Manajemen Indonesia,IDR,false,false,false,0,1,2022-02-22,2026-12-11,1116.8,1575905443.1,
 RD4185,Bni-am Proteksi Peterseli,Terproteksi,PT Danareksa Investment Management Indonesia,IDR,false,false,false,0,1,2022-02-24,2026-12-11,593.2465,11769198808.33,
 RD4187,Trimegah Prima Campuran,Terproteksi,PT Trimegah Asset Management,IDR,false,false,false,0,1,2022-02-25,2026-10-09,1167.2204,,
@@ -2383,10 +2383,10 @@ RD6195,Mega Asset Terproteksi 23,Terproteksi,"Mega Asset Management, PT",IDR,fal
 RD6207,Panin 34,Terproteksi,"Panin Asset Management, PT",IDR,false,false,false,0,1,2023-09-15,2026-08-27,1000.2273,0.01,
 RD6208,Bni Am Proteksi Kamelia,Terproteksi,PT Danareksa Investment Management Indonesia,IDR,false,false,false,0,1,2023-09-18,2026-12-11,1010.4366,832231136045.34,
 RD6209,Danareksa Proteksi 90,Terproteksi,PT Danareksa Investment Management Indonesia,IDR,false,false,false,0,1,2023-09-18,2026-12-11,1014.2174,1032894163094.23,
-RD6215,Gemilang Ekuitas Digital,Penyertaan Terbatas,"Gemilang Indonesia Manajemen Investasi, PT",IDR,false,false,false,0,1,2023-09-15,2026-12-10,1071.852,,
+RD6215,Gemilang Ekuitas Digital,Penyertaan Terbatas,"Gemilang Indonesia Manajemen Investasi, PT",IDR,false,false,false,0,1,2023-09-15,2026-12-11,1071.7363,,
 RD6216,Pnm Pembiayaan Mikro Bumn Seri X,Penyertaan Terbatas,,IDR,false,false,false,0,1,2023-09-21,2023-09-21,1012.37,,
 RD6217,Rdpt Danareksa Ekuitas Energi,Penyertaan Terbatas,PT Danareksa Investment Management Indonesia,IDR,false,false,false,0,1,2023-09-15,2026-03-10,1045.781,,
-RD6218,Penyertaan Terbatas Emco Property Fund,Terproteksi,"Emco Asset Management, PT",IDR,false,false,false,0,1,2023-09-22,2026-12-10,1112.9154,,
+RD6218,Penyertaan Terbatas Emco Property Fund,Terproteksi,"Emco Asset Management, PT",IDR,false,false,false,0,1,2023-09-22,2026-12-11,1112.9154,,
 RD6219,Bahana Salama Syariah 6,Terproteksi,PT Bahana TCW Investment Management,IDR,true,false,false,0,1,2023-09-25,2025-08-15,1000.1644,,
 RD6220,Majoris Usd Money Market Fund Indonesia,Pasar Uang,PT Majoris Asset Management,USD,false,false,false,0,1,2023-09-25,2023-10-27,1.0035,,
 RD6221,Syailendra Capital Protected Fund Syariah 2,Terproteksi,"Syailendra Capital, PT",IDR,true,false,false,0,1,2023-09-26,2025-12-12,1042.2698,,
@@ -2416,7 +2416,7 @@ RD6320,Kisi Idx30 Etf,Saham,"Korea Investment Management Indonesia, PT",IDR,fals
 RD6321,Trimegah Terproteksi Prima 38,Terproteksi,PT Trimegah Asset Management,IDR,false,false,false,0,1,2023-12-04,2026-07-06,1001.459,198114974606.08,
 RD6322,Ashmore Dana Terproteksi Nusantara Iv,Terproteksi,"Ashmore Asset Management Indonesia, PT",IDR,false,false,false,0,1,2023-12-05,2026-12-11,1045.7376,522027129707.45,
 RD6323,Batavia Index PEFINDO I-Grade,Saham,PT Batavia Prosperindo Aset Manajemen,IDR,false,false,true,1,1,2023-12-05,2026-12-11,651.5572,211654449522,0
-RD6324,Schroder Idr Income Plan Vii,Terproteksi,PT Schroder Investment Management Indonesia,IDR,false,false,false,0,1,2023-12-06,2026-12-10,1019.5205,504453345872.51,
+RD6324,Schroder Idr Income Plan Vii,Terproteksi,PT Schroder Investment Management Indonesia,IDR,false,false,false,0,1,2023-12-06,2026-12-11,1019.5205,504453345872.51,
 RD6335,Juara Providentia Balanced Fund,,"Juara Capital Indonesia, PT",IDR,false,false,false,0,1,2023-12-08,2026-12-11,1151.5696,217640879051.29,
 RD6337,Allianz Capital Protected Fund 62,Terproteksi,"Allianz Global Investors Asset Management Indonesia, PT",IDR,false,false,false,0,1,2023-12-12,2026-12-11,1011.3362,505153503569.03,
 RD6338,Bnp Paribas Lumina Proteksi Rupiah,Terproteksi,PT BNP Paribas Asset Management,IDR,false,false,false,0,1,2023-12-13,2026-12-11,1016.21,202896618567.66,
@@ -2549,7 +2549,7 @@ RD8724,Rdt Panin 38,Terproteksi,"Panin Asset Management, PT",IDR,false,false,fal
 RD8727,Syailendra Balanced Optima Fund Kelas A,Campuran,"Syailendra Capital, PT",IDR,false,false,false,0,1,2024-09-02,2026-12-11,942.6511,32490426544.62,
 RD8728,Bri Mi Proteksi 101,Terproteksi,PT Danareksa Investment Management Indonesia,IDR,false,false,false,0,1,2024-09-03,2026-12-11,1023.3613,510835478970.41,
 RD8729,Syailendra Dana Kas Optima,Pasar Uang,"Syailendra Capital, PT",IDR,false,false,false,0,1,2024-09-03,2026-11-18,1000.2754,,
-RD8776,Batavia Proteksi Maxima Usd 1,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",USD,false,false,false,0,1,2024-09-13,2026-12-10,1.0068,5571538.43143,
+RD8776,Batavia Proteksi Maxima Usd 1,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",USD,false,false,false,0,1,2024-09-13,2026-12-11,1.0069,5571538.43143,
 RD8784,Bni-am Dana Likuid Kelas I1,Pasar Uang,"Danareksa Investment Management Indonesia, PT",IDR,false,false,false,0,1,2024-09-17,2026-12-11,1120.97,600422048473,
 RD8790,Bri Mi Proteksi 102,Terproteksi,"BRI Manajemen Investasi, PT",IDR,false,false,false,0,1,2024-09-24,2026-07-15,1021.4352,,
 RD8791,Batavia Proteksi Maxima 57,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",IDR,false,false,false,0,1,2024-09-25,2026-12-11,1023.8162,511116931906.34,
@@ -2671,7 +2671,7 @@ RD9304,Sucorinvest Dana Prioritas Sehat Kelas A,Campuran,"Sucorinvest Asset Mana
 RD9305,Sucorinvest Dana Prioritas Sehat Kelas C,Campuran,"Sucorinvest Asset Management, PT",IDR,false,false,false,0,1,2025-03-24,2026-12-11,906.2119,38976697.77,
 RD9310,Hpam Flexi Indonesia Sehat Kelas E,Campuran,"Henan Putihrai Asset Management, PT",IDR,false,false,false,0,1,2025-03-24,2026-12-11,901.9307,9198753050.27,
 RD9317,Trimegah Terproteksi 31,Terproteksi,"Trimegah Asset Management, PT",IDR,false,false,false,0,1,2025-03-26,2026-12-11,1025.7268,511964312993.26,
-RD9318,Dire Bowsprit Industrial Infrastructure,Dana Investasi Real Estate,"Bowsprit Asset Management, PT",IDR,false,false,false,0,1,2025-04-08,2026-12-10,1035.0654,,
+RD9318,Dire Bowsprit Industrial Infrastructure,Dana Investasi Real Estate,"Bowsprit Asset Management, PT",IDR,false,false,false,0,1,2025-04-08,2026-12-11,1035.1547,,
 RD9319,Foster Balanced Fund,Campuran,"Foster Asset Management, PT",IDR,false,false,false,0,1,2025-04-09,2026-12-11,1117.5901,11218162152.88,
 RD9320,Cipta Proteksi Xxix,Terproteksi,"Ciptadana Asset Management, PT",IDR,false,false,false,0,1,2025-04-14,2026-12-11,1042.74,11808438491.88,
 RD9321,Axa Bond Income Kelas A,Obligasi,"Axa Investment Managers Select Indonesia, PT",IDR,false,false,false,0,1,2025-04-15,2026-06-08,998.5934,,
@@ -2684,7 +2684,7 @@ RD9327,Mandiri Investa 10,Terproteksi,"Danareksa Investment Management Indonesia
 RD9328,Grow Optima Liquid Fund,Pasar Uang,PT Grow Investments Indonesia,IDR,false,false,false,1,1,2025-04-22,2026-12-11,1060.71,373594653907.11,0.0053
 RD9340,Rdt Avrist Sukuk Berkah 8,Terproteksi,"Avrist Asset Management, PT",IDR,true,false,false,0,1,2025-05-07,2026-12-11,1037.7567,46910979170.07,
 RD9348,Hpam Proteksi Prima Syariah Iii,Terproteksi,,IDR,false,false,false,0,1,2025-04-23,2025-04-23,1019.1692,,
-RD9349,Manulife Liquid Fund USD Kelas A,Pasar Uang,PT Manulife Aset Manajemen Indonesia,USD,false,false,false,1,1,2025-04-23,2026-12-10,1.0424,271550881.38,0.0053
+RD9349,Manulife Liquid Fund USD Kelas A,Pasar Uang,PT Manulife Aset Manajemen Indonesia,USD,false,false,false,1,1,2025-04-23,2026-12-11,1.0425,271550881.38,0.0053
 RD9350,Manulife Liquid Fund Usd Kelas I,Pasar Uang,"Manulife Aset Manajemen Indonesia, PT",USD,false,false,false,0,1,2025-04-23,2026-12-11,1.0486,1132954.14842,
 RD9353,Batavia Index Idx Pefindo Prime Bank,,"Batavia Prosperindo Aset Manajemen, PT",IDR,false,false,true,0,1,2025-04-25,2026-12-11,785.85,460535197801,
 RD9354,Hpam Flexi Indonesia Sehat Kelas B,Campuran,"Henan Putihrai Asset Management, PT",IDR,false,false,false,0,1,2025-04-29,2026-12-11,1018.9031,1941162029.4,
@@ -3091,12 +3091,12 @@ RD11181,Batavia Proteksi Maxima 73,Terproteksi,"Batavia Prosperindo Aset Manajem
 RD11182,Henan Optima Usd Money Market,Pasar Uang,"Henan Putihrai Asset Management, PT",USD,false,false,false,0,1,2026-11-17,2026-12-11,0.9998,353807.48335,
 RD11188,Allianz Fixed Income Fund 2 Kelas B1,Obligasi,"Allianz Global Investors Asset Management Indonesia, PT",IDR,false,false,false,0,1,2026-11-19,2026-12-11,987.1158,100425827212.72,
 RD11192,Bahana Progressive Income Fund Kelas Dana Abadi Bernardus,Obligasi,"Bahana TCW Investment Management, PT",IDR,false,false,false,0,1,2026-11-23,2026-12-11,998.31,2000039641.99,
-RD11193,Simas Kas Dolar,Pasar Uang,"Sinarmas Asset Management, PT",USD,false,false,false,0,1,2026-11-24,2026-12-10,0.9996,500404.74553,
+RD11193,Simas Kas Dolar,Pasar Uang,"Sinarmas Asset Management, PT",USD,false,false,false,0,1,2026-11-24,2026-12-11,0.9996,500404.74553,
 RD11194,Bnp Paribas Pasar Uang Sarana Kas Kelas A,Pasar Uang,"BNP Paribas Asset Management, PT",IDR,false,false,false,0,1,2026-11-25,2026-12-11,1001.67,271040927.36,
 RD11195,Trimegah Almamater Fund Kelas Cc Amdg,Obligasi,"Trimegah Asset Management, PT",IDR,false,false,false,0,1,2026-11-25,2026-12-11,990.96,1124842603.01,
-RD11196,Avrist Ada Sukuk Berkah Syariah Build And Share,Obligasi,"Avrist Asset Management, PT",IDR,true,false,false,0,1,2026-11-25,2026-12-10,996.1537,4513343222.61,
-RD11197,Avrist Ada Sukuk Berkah Syariah Build And Share Dividen,Obligasi,"Avrist Asset Management, PT",IDR,true,false,false,0,1,2026-11-25,2026-12-10,991.573,449791787.81,
-RD11198,Star Sharia Protected 2,Terproteksi,"Surya Timur Alam Raya, PT",IDR,true,false,false,0,1,2026-11-26,2026-12-10,996.1866,26281210957.89,
+RD11196,Avrist Ada Sukuk Berkah Syariah Build And Share,Obligasi,"Avrist Asset Management, PT",IDR,true,false,false,0,1,2026-11-25,2026-12-11,994.8614,4513343222.61,
+RD11197,Avrist Ada Sukuk Berkah Syariah Build And Share Dividen,Obligasi,"Avrist Asset Management, PT",IDR,true,false,false,0,1,2026-11-25,2026-12-11,990.2846,449791787.81,
+RD11198,Star Sharia Protected 2,Terproteksi,"Surya Timur Alam Raya, PT",IDR,true,false,false,0,1,2026-11-26,2026-12-11,994.7007,26281210957.89,
 RD11199,Sam Syariah Terproteksi 1,Terproteksi,"Samuel Aset Manajemen, PT",IDR,true,false,false,0,1,2026-11-27,2026-12-11,1021.2386,38976178233.03,
-RD11200,Simas Gemilang 26,Terproteksi,"Sinarmas Asset Management, PT",IDR,false,false,false,0,1,2026-11-30,2026-12-10,997.06,91601000000,
-RD11215,Star Money Market Dollar,Pasar Uang,"Surya Timur Alam Raya, PT",USD,false,false,false,0,1,2026-12-08,2026-12-10,1,,
+RD11200,Simas Gemilang 26,Terproteksi,"Sinarmas Asset Management, PT",IDR,false,false,false,0,1,2026-11-30,2026-12-11,995.61,91601000000,
+RD11215,Star Money Market Dollar,Pasar Uang,"Surya Timur Alam Raya, PT",USD,false,false,false,0,1,2026-12-08,2026-12-11,1,,
