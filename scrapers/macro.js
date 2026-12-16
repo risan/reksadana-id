@@ -4,9 +4,11 @@ import { HttpError, decodeHtml, mergeRowsByDate, readCsvRows, readFormFields, sl
 
 const DATA_DIR = path.join(import.meta.dirname, '..', 'data', 'macro');
 const JISDOR_URL = 'https://www.bi.go.id/biwebservice/wskursbi.asmx/getSubKursJisdor3';
+const KURS_LOKAL_URL = 'https://www.bi.go.id/biwebservice/wskursbi.asmx/getSubKursLokal3';
 const BI_RATE_URL = 'https://www.bi.go.id/id/statistik/indikator/bi-rate.aspx';
 const INFLATION_URL = 'https://www.bi.go.id/id/statistik/indikator/data-inflasi.aspx';
 const JISDOR_FIRST_DATE = '2013-01-01';
+const KURS_LOKAL_FIRST_DATE = '2001-01-01';
 const JISDOR_RECENT_DAYS = 30;
 const REQUEST_DELAY_MS = 1000;
 const REQUEST_TIMEOUT_MS = 60 * 1000;
@@ -17,9 +19,17 @@ const INFLATION_FIRST_MONTH = '2003-01';
 const DAY_IN_MS = 24 * 60 * 60 * 1000;
 const INDONESIAN_MONTHS = ['januari', 'februari', 'maret', 'april', 'mei', 'juni', 'juli', 'agustus', 'september', 'oktober', 'november', 'desember'];
 
+export const FX_CURRENCIES = ['SGD', 'GBP', 'EUR', 'CHF', 'MYR'];
+
 const USD_IDR = { file: 'usd-idr.csv', header: ['date', 'idr_per_usd'] };
 const BI_RATE = { file: 'bi-rate.csv', header: ['date', 'rate'] };
 const INFLATION = { file: 'inflation.csv', header: ['month', 'yoy_percent'] };
+
+const fxSeriesConfig = (currency) => {
+  const code = currency.toLowerCase();
+
+  return { file: `${code}-idr.csv`, header: ['date', `idr_per_${code}`, 'buy', 'sell'] };
+};
 
 let requestCount = 0;
 
@@ -67,6 +77,41 @@ const fetchJisdorRows = async (startDate, endDate) => {
 
   if (rows.length === 0) {
     throw new Error('JISDOR answered without rows');
+  }
+
+  return rows;
+};
+
+const round4 = (value) => Math.round(value * 10000) / 10000;
+
+// Kurs Transaksi BI lists the buy and sell rate per `nil_subkurslokal` units of the foreign currency
+// (1 for these currencies; dividing by it keeps the rate per 1 unit even if BI scales a currency).
+// The mid-rate is the midpoint of buy and sell, matching BI's Kurs Tengah convention.
+export const parseKursLokalRows = (xml) => [...xml.matchAll(/<Table [^>]*>(.*?)<\/Table>/gs)].flatMap((table) => {
+  const field = (name) => table[1].match(new RegExp(`<${name}>([^<]*)</${name}>`))?.[1].trim();
+  const date = field('tgl_subkurslokal')?.slice(0, 10);
+  const unit = Number(field('nil_subkurslokal'));
+  const rawBuy = Number(field('beli_subkurslokal'));
+  const rawSell = Number(field('jual_subkurslokal'));
+
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !(unit > 0) || !(rawBuy > 0) || !(rawSell > 0)) {
+    return [];
+  }
+
+  const buy = round4(rawBuy / unit);
+  const sell = round4(rawSell / unit);
+  const mid = round4((buy + sell) / 2);
+
+  return [[date, String(mid), String(buy), String(sell)]];
+});
+
+const fetchKursLokalRows = async (currency, startDate, endDate) => {
+  const body = new URLSearchParams({ mts: currency, startdate: startDate, enddate: endDate });
+  const xml = await fetchText(KURS_LOKAL_URL, { method: 'POST', body });
+  const rows = parseKursLokalRows(xml);
+
+  if (rows.length === 0) {
+    throw new Error(`Kurs Transaksi BI (${currency}) answered without rows`);
   }
 
   return rows;
@@ -193,16 +238,29 @@ const main = async () => {
 
   await fs.mkdir(DATA_DIR, { recursive: true });
 
+  const todayIso = toIsoDay(today);
   const failures = [
-    await runTask('USD/IDR', () => updateFile(USD_IDR, (isFirstRun) => fetchJisdorRows(isFirstRun ? JISDOR_FIRST_DATE : recentStart, toIsoDay(today)))),
+    await runTask('USD/IDR', () => updateFile(USD_IDR, (isFirstRun) => fetchJisdorRows(isFirstRun ? JISDOR_FIRST_DATE : recentStart, todayIso))),
+  ];
+
+  for (const currency of FX_CURRENCIES) {
+    failures.push(await runTask(`${currency}/IDR`, () => updateFile(
+      fxSeriesConfig(currency),
+      (isFirstRun) => fetchKursLokalRows(currency, isFirstRun ? KURS_LOKAL_FIRST_DATE : recentStart, todayIso),
+    )));
+  }
+
+  failures.push(
     await runTask('BI-Rate', () => updateFile(BI_RATE, (isFirstRun) => fetchPagedRows(BI_RATE_URL, parseBiRateRows, isFirstRun))),
     await runTask('Inflation', () => updateFile(INFLATION, (isFirstRun) => fetchPagedRows(INFLATION_URL, parseInflationRows, isFirstRun))),
-  ].filter(Boolean);
+  );
+
+  const failedTasks = failures.filter(Boolean);
 
   console.log(`${requestCount} requests`);
 
-  if (failures.length > 0) {
-    console.error(`${failures.length} series failed:\n${failures.join('\n')}`);
+  if (failedTasks.length > 0) {
+    console.error(`${failedTasks.length} series failed:\n${failedTasks.join('\n')}`);
     process.exitCode = 1;
   }
 };

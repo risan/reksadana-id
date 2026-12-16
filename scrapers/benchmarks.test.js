@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { SERIES as ASSET_SERIES } from './assets.js';
 import { SERIES, parseIndexRows } from './benchmarks.js';
 
 const DATA_DIR = path.join(import.meta.dirname, '..', 'data', 'benchmarks');
@@ -51,7 +52,7 @@ test('an answer without a login is an error', () => {
 test('benchmarks.json describes every scraped series, starting on the first date of its file', () => {
   const described = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'benchmarks.json'), 'utf8'));
 
-  assert.deepEqual(described.map((series) => series.id).sort(), SERIES.map((series) => series.id).sort());
+  assert.deepEqual(described.map((series) => series.id).sort(), [...SERIES, ...ASSET_SERIES].map((series) => series.id).sort());
 
   for (const series of described) {
     const [, firstRow] = fs.readFileSync(path.join(DATA_DIR, `${series.id}.csv`), 'utf8').split('\n');

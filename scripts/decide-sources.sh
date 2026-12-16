@@ -2,7 +2,7 @@
 # Decides which sources the scrape workflow runs and prints one `name=true|false` line per source.
 # Usage: decide-sources.sh [requested-source] [date]
 #   requested-source: bibit, kontan, kontan-full, makmur, bareksa, bareksa-nav, bareksa-nav-all, bareksa-profiles,
-#     prospectus, benchmarks, macro, ojk, or all. Empty means "by the date".
+#     prospectus, benchmarks, assets, macro, ojk, or all. Empty means "by the date".
 #   date: any `date -d` value, to try another moment than now (UTC).
 set -euo pipefail
 
@@ -23,6 +23,7 @@ bareksa_nav_all=false
 bareksa_profiles=false
 prospectus=false
 benchmarks=false
+assets=false
 macro=false
 ojk=false
 
@@ -37,14 +38,16 @@ case "$requested" in
   bareksa-profiles) bareksa_profiles=true ;;
   prospectus) prospectus=true ;;
   benchmarks) benchmarks=true ;;
+  assets) assets=true ;;
   macro) macro=true ;;
   ojk) ojk=true ;;
-  all) bibit=true; kontan=true; makmur=true; bareksa=true; bareksa_nav=true; bareksa_profiles=true; prospectus=true; benchmarks=true; macro=true; ojk=true ;;
+  all) bibit=true; kontan=true; makmur=true; bareksa=true; bareksa_nav=true; bareksa_profiles=true; prospectus=true; benchmarks=true; assets=true; macro=true; ojk=true ;;
   "")
     # The run starts in the evening UTC, so Saturday here is Sunday morning in Jakarta.
     bibit=true
     bareksa_profiles=true
     benchmarks=true
+    assets=true
     macro=true
 
     # OJK publishes last month's figures from about the 8th. A run when nothing is new asks for two months.
@@ -82,6 +85,6 @@ case "$requested" in
     ;;
 esac
 
-for output in bibit=$bibit kontan=$kontan kontan_full=$kontan_full makmur=$makmur bareksa=$bareksa bareksa_nav=$bareksa_nav bareksa_nav_all=$bareksa_nav_all bareksa_profiles=$bareksa_profiles prospectus=$prospectus benchmarks=$benchmarks macro=$macro ojk=$ojk; do
+for output in bibit=$bibit kontan=$kontan kontan_full=$kontan_full makmur=$makmur bareksa=$bareksa bareksa_nav=$bareksa_nav bareksa_nav_all=$bareksa_nav_all bareksa_profiles=$bareksa_profiles prospectus=$prospectus benchmarks=$benchmarks assets=$assets macro=$macro ojk=$ojk; do
   echo "$output"
 done

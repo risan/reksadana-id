@@ -568,19 +568,90 @@ const BI_RATE_SERIES = {
   currency: 'IDR',
 };
 
+const FX_SERIES = [
+  {
+    id: 'usd-idr',
+    column: 'idr_per_usd',
+    name: { id: 'USD/IDR (Dolar AS)', en: 'USD/IDR (US Dollar)' },
+    description: {
+      id: 'Kurs referensi JISDOR Bank Indonesia, dalam rupiah per 1 dolar AS.',
+      en: 'Bank Indonesia JISDOR reference rate, in Indonesian rupiah per 1 US dollar.',
+    },
+  },
+  {
+    id: 'sgd-idr',
+    column: 'idr_per_sgd',
+    name: { id: 'SGD/IDR (Dolar Singapura)', en: 'SGD/IDR (Singapore Dollar)' },
+    description: {
+      id: 'Kurs tengah Transaksi Bank Indonesia, dalam rupiah per 1 dolar Singapura.',
+      en: 'Bank Indonesia Transaction midpoint rate, in Indonesian rupiah per 1 Singapore dollar.',
+    },
+  },
+  {
+    id: 'gbp-idr',
+    column: 'idr_per_gbp',
+    name: { id: 'GBP/IDR (Pound Sterling)', en: 'GBP/IDR (British Pound)' },
+    description: {
+      id: 'Kurs tengah Transaksi Bank Indonesia, dalam rupiah per 1 pound sterling.',
+      en: 'Bank Indonesia Transaction midpoint rate, in Indonesian rupiah per 1 British pound.',
+    },
+  },
+  {
+    id: 'eur-idr',
+    column: 'idr_per_eur',
+    name: { id: 'EUR/IDR (Euro)', en: 'EUR/IDR (Euro)' },
+    description: {
+      id: 'Kurs tengah Transaksi Bank Indonesia, dalam rupiah per 1 euro.',
+      en: 'Bank Indonesia Transaction midpoint rate, in Indonesian rupiah per 1 euro.',
+    },
+  },
+  {
+    id: 'chf-idr',
+    column: 'idr_per_chf',
+    name: { id: 'CHF/IDR (Franc Swiss)', en: 'CHF/IDR (Swiss Franc)' },
+    description: {
+      id: 'Kurs tengah Transaksi Bank Indonesia, dalam rupiah per 1 franc Swiss.',
+      en: 'Bank Indonesia Transaction midpoint rate, in Indonesian rupiah per 1 Swiss franc.',
+    },
+  },
+  {
+    id: 'myr-idr',
+    column: 'idr_per_myr',
+    name: { id: 'MYR/IDR (Ringgit Malaysia)', en: 'MYR/IDR (Malaysian Ringgit)' },
+    description: {
+      id: 'Kurs tengah Transaksi Bank Indonesia, dalam rupiah per 1 ringgit Malaysia.',
+      en: 'Bank Indonesia Transaction midpoint rate, in Indonesian rupiah per 1 Malaysian ringgit.',
+    },
+  },
+];
+
 let benchmarkSeries = null;
 
 // The series funds are compared with, each as its metadata and points ({ date, value }, oldest first):
-// the stock and fund category indices in data/benchmarks/, and the BI-Rate from data/macro/.
+// the indices, gold, and crypto in data/benchmarks/, and the BI-Rate and exchange rates from data/macro/.
 export function loadBenchmarks() {
   if (benchmarkSeries === null) {
     const toPoints = (rows, valueColumn) => rows.map((row) => ({ date: row.date, value: Number(row[valueColumn]) }));
     const indexMetadata = JSON.parse(readText(BENCHMARKS_DIR, 'benchmarks.json'));
     const biRatePoints = toPoints(readCsvObjects(MACRO_DIR, 'bi-rate.csv'), 'rate');
+    const fxSeries = FX_SERIES.map(({ column, ...metadata }) => {
+      const points = toPoints(readCsvObjects(MACRO_DIR, `${metadata.id}.csv`), column);
+
+      return {
+        ...metadata,
+        kind: 'fx',
+        source: 'Bank Indonesia',
+        publisher: 'Bank Indonesia',
+        currency: 'IDR',
+        start_date: points[0].date,
+        points,
+      };
+    });
 
     benchmarkSeries = [
       ...indexMetadata.map((metadata) => ({ ...metadata, points: toPoints(readCsvObjects(BENCHMARKS_DIR, `${metadata.id}.csv`), 'value') })),
       { ...BI_RATE_SERIES, start_date: biRatePoints[0].date, points: biRatePoints },
+      ...fxSeries,
     ];
   }
 

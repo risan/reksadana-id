@@ -22,6 +22,7 @@ on:
           - bareksa-profiles
           - prospectus
           - benchmarks
+          - assets
           - macro
           - ojk
           - all
@@ -115,12 +116,17 @@ jobs:
         if: (success() || failure()) && steps.decide.outputs.prospectus == 'true'
         run: npm run scrape:prospectus:managers
 
-      # Index levels, Bank Indonesia's rates, and OJK's monthly statistics do not depend on Bibit. They run before
-      # the linker, which reads the OJK files.
+      # Index levels, gold/crypto prices, Bank Indonesia's rates, and OJK's monthly statistics do not depend on
+      # Bibit. They run before the linker, which reads the OJK files.
       - name: Scrape benchmarks
         id: benchmarks
         if: (success() || failure()) && steps.decide.outputs.benchmarks == 'true'
         run: npm run scrape:benchmarks
+
+      - name: Scrape assets
+        id: assets
+        if: (success() || failure()) && steps.decide.outputs.assets == 'true'
+        run: npm run scrape:assets
 
       - name: Scrape macro
         id: macro
@@ -166,6 +172,7 @@ jobs:
             source_row Prospectuses "${{ steps.prospectus.outcome }}" bareksa/prospectus.csv
             source_row "Manager prospectuses" "${{ steps.manager_prospectus.outcome }}" managers
             source_row Benchmarks "${{ steps.benchmarks.outcome }}" benchmarks
+            source_row Assets "${{ steps.assets.outcome }}" benchmarks
             source_row "Bank Indonesia" "${{ steps.macro.outcome }}" macro
             source_row OJK "${{ steps.ojk.outcome }}" ojk
             echo "| Link funds | ${{ steps.link.outcome }} | $(git status --porcelain data | wc -l) (all of data/) |"

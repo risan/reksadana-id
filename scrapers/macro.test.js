@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { findNextPageTarget, parseBiRateRows, parseInflationRows, parseJisdorRows } from './macro.js';
+import { findNextPageTarget, parseBiRateRows, parseInflationRows, parseJisdorRows, parseKursLokalRows } from './macro.js';
 import { readFormFields } from './lib.js';
 
 const readFixture = (name) => fs.readFileSync(path.join(import.meta.dirname, 'fixtures', name), 'utf8');
@@ -11,6 +11,13 @@ test('JISDOR rows are the sell rate per day, and a day without a rate is skipped
   assert.deepEqual(parseJisdorRows(readFixture('jisdor.xml')), [
     ['2026-10-09', '17884'],
     ['2026-10-08', '17890.5'],
+  ]);
+});
+
+test('Kurs Transaksi BI rows compute the midpoint per unit, keep buy and sell, and skip zero rows', () => {
+  assert.deepEqual(parseKursLokalRows(readFixture('kurs-lokal.xml')), [
+    ['2026-12-16', '14182.535', '14111.08', '14253.99'],
+    ['2026-12-15', '119', '118', '120'],
   ]);
 });
 

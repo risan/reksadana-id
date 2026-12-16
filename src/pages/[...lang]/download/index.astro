@@ -95,8 +95,8 @@ const SOURCES = [
   },
   {
     name: m.api_group_benchmarks(),
-    url: 'https://www.bareksa.com/',
-    site: 'bareksa.com',
+    url: null,
+    site: m.download_site_benchmarks(),
     rhythm: m.download_rhythm_daily(),
     files: [
       ['data/benchmarks/benchmarks.json', m.download_benchmarks_list()],
@@ -110,6 +110,7 @@ const SOURCES = [
     rhythm: m.download_rhythm_daily(),
     files: [
       ['data/macro/usd-idr.csv', m.download_macro_usdidr()],
+      ['data/macro/<currency>-idr.csv', m.download_macro_fx()],
       ['data/macro/bi-rate.csv', m.download_macro_birate()],
       ['data/macro/inflation.csv', m.download_macro_inflation()],
     ],

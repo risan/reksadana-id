@@ -13,7 +13,7 @@ const decide = (requestedSource, moment) => {
 
 // 2026-10-17 is a Saturday and 2026-10-03 is the first Saturday of October.
 test('the cron run on Saturday evening scrapes Makmur and the weekly Kontan', () => {
-  assert.deepEqual(decide('', '2026-10-17T22:17:00Z'), ['bibit', 'kontan', 'makmur', 'bareksa_nav_all', 'bareksa_profiles', 'benchmarks', 'macro']);
+  assert.deepEqual(decide('', '2026-10-17T22:17:00Z'), ['bibit', 'kontan', 'makmur', 'bareksa_nav_all', 'bareksa_profiles', 'benchmarks', 'assets', 'macro']);
 });
 
 test('a run GitHub starts hours late still belongs to the evening it was scheduled for', () => {
@@ -22,16 +22,16 @@ test('a run GitHub starts hours late still belongs to the evening it was schedul
 });
 
 test('the first Saturday of the month runs the full Kontan rescan instead', () => {
-  assert.deepEqual(decide('', '2026-10-03T22:17:00Z'), ['bibit', 'kontan_full', 'makmur', 'bareksa_nav_all', 'bareksa_profiles', 'benchmarks', 'macro']);
+  assert.deepEqual(decide('', '2026-10-03T22:17:00Z'), ['bibit', 'kontan_full', 'makmur', 'bareksa_nav_all', 'bareksa_profiles', 'benchmarks', 'assets', 'macro']);
 });
 
-test('a weekday scrapes Bibit, the Bareksa NAV of recent funds, the Bareksa profiles, the benchmarks, and the macro data, plus OJK from the 8th to the 15th', () => {
-  assert.deepEqual(decide('', '2026-10-14T22:17:00Z'), ['bibit', 'bareksa_nav', 'bareksa_profiles', 'benchmarks', 'macro', 'ojk']);
+test('a weekday scrapes Bibit, the Bareksa NAV of recent funds, the Bareksa profiles, the benchmarks, the assets, and the macro data, plus OJK from the 8th to the 15th', () => {
+  assert.deepEqual(decide('', '2026-10-14T22:17:00Z'), ['bibit', 'bareksa_nav', 'bareksa_profiles', 'benchmarks', 'assets', 'macro', 'ojk']);
 });
 
 test('the first of the month also scrapes Bareksa, even when the run starts after midnight UTC', () => {
-  assert.deepEqual(decide('', '2026-12-01T22:17:00Z'), ['bibit', 'bareksa', 'bareksa_nav', 'bareksa_profiles', 'benchmarks', 'macro']);
-  assert.deepEqual(decide('', '2026-12-02T02:10:00Z'), ['bibit', 'bareksa', 'bareksa_nav', 'bareksa_profiles', 'benchmarks', 'macro']);
+  assert.deepEqual(decide('', '2026-12-01T22:17:00Z'), ['bibit', 'bareksa', 'bareksa_nav', 'bareksa_profiles', 'benchmarks', 'assets', 'macro']);
+  assert.deepEqual(decide('', '2026-12-02T02:10:00Z'), ['bibit', 'bareksa', 'bareksa_nav', 'bareksa_profiles', 'benchmarks', 'assets', 'macro']);
 });
 
 test('a requested source runs alone', () => {
@@ -47,9 +47,14 @@ test('the NAV of all Bareksa funds runs on Saturday only, and either NAV run can
 
 // 2026-10-18 is the Sunday after 2026-10-17.
 test('the prospectuses are read on Sunday evening only, and can be requested alone', () => {
-  assert.deepEqual(decide('', '2026-10-18T22:17:00Z'), ['bibit', 'bareksa_nav', 'bareksa_profiles', 'prospectus', 'benchmarks', 'macro']);
+  assert.deepEqual(decide('', '2026-10-18T22:17:00Z'), ['bibit', 'bareksa_nav', 'bareksa_profiles', 'prospectus', 'benchmarks', 'assets', 'macro']);
   assert.equal(decide('', '2026-10-17T22:17:00Z').includes('prospectus'), false);
   assert.equal(decide('', '2026-10-14T22:17:00Z').includes('prospectus'), false);
   assert.deepEqual(decide('prospectus', '2026-10-14T22:17:00Z'), ['prospectus']);
   assert.equal(decide('all', '2026-10-14T22:17:00Z').includes('prospectus'), true);
+});
+
+test('assets can be requested alone and are part of all', () => {
+  assert.deepEqual(decide('assets', '2026-10-14T22:17:00Z'), ['assets']);
+  assert.equal(decide('all', '2026-10-14T22:17:00Z').includes('assets'), true);
 });

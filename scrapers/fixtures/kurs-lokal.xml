@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DataSet xmlns="http://tempuri.org/">
+  <xs:schema id="NewDataSet" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema"></xs:schema>
+  <diffgr:diffgram xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:diffgr="urn:schemas-microsoft-com:xml-diffgram-v1">
+    <NewDataSet xmlns="">
+      <Table diffgr:id="Table1" msdata:rowOrder="0">
+        <id_subkurslokal>1010953</id_subkurslokal>
+        <lnk_subkurslokal>42</lnk_subkurslokal>
+        <nil_subkurslokal>1.00</nil_subkurslokal>
+        <beli_subkurslokal>14111.08</beli_subkurslokal>
+        <jual_subkurslokal>14253.99</jual_subkurslokal>
+        <tgl_subkurslokal>2026-12-16T00:00:00+07:00</tgl_subkurslokal>
+        <mts_subkurslokal>SGD  </mts_subkurslokal>
+      </Table>
+      <Table diffgr:id="Table2" msdata:rowOrder="1">
+        <id_subkurslokal>1010952</id_subkurslokal>
+        <lnk_subkurslokal>42</lnk_subkurslokal>
+        <nil_subkurslokal>100.00</nil_subkurslokal>
+        <beli_subkurslokal>11800.00</beli_subkurslokal>
+        <jual_subkurslokal>12000.00</jual_subkurslokal>
+        <tgl_subkurslokal>2026-12-15T00:00:00+07:00</tgl_subkurslokal>
+        <mts_subkurslokal>JPY  </mts_subkurslokal>
+      </Table>
+      <Table diffgr:id="Table3" msdata:rowOrder="2">
+        <id_subkurslokal>1010951</id_subkurslokal>
+        <lnk_subkurslokal>42</lnk_subkurslokal>
+        <nil_subkurslokal>1.00</nil_subkurslokal>
+        <beli_subkurslokal>0.00</beli_subkurslokal>
+        <jual_subkurslokal>0.00</jual_subkurslokal>
+        <tgl_subkurslokal>2026-12-14T00:00:00+07:00</tgl_subkurslokal>
+        <mts_subkurslokal>SGD  </mts_subkurslokal>
+      </Table>
+    </NewDataSet>
+  </diffgr:diffgram>
+</DataSet>

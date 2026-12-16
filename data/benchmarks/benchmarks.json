@@ -128,5 +128,44 @@
     "publisher": "Bareksa",
     "currency": "IDR",
     "start_date": "2004-01-02"
+  },
+  {
+    "id": "gold-usd",
+    "name": { "id": "Emas (COMEX, USD/troy ons)", "en": "Gold (COMEX, USD/troy oz)" },
+    "description": {
+      "id": "Harga penutupan harian kontrak berjangka emas COMEX (GC=F) dalam dolar AS per troy ons.",
+      "en": "Daily settlement price of COMEX gold futures (GC=F) in US dollars per troy ounce."
+    },
+    "kind": "commodity",
+    "source": "Yahoo Finance",
+    "publisher": "COMEX",
+    "currency": "USD",
+    "start_date": "2000-08-30"
+  },
+  {
+    "id": "btc-usd",
+    "name": { "id": "Bitcoin (BTC/USD)", "en": "Bitcoin (BTC/USD)" },
+    "description": {
+      "id": "Harga penutupan harian (UTC) Bitcoin terhadap dolar AS di Coinbase.",
+      "en": "Daily closing price (UTC) of Bitcoin in US dollars on Coinbase."
+    },
+    "kind": "crypto",
+    "source": "Coinbase",
+    "publisher": "Coinbase",
+    "currency": "USD",
+    "start_date": "2015-07-20"
+  },
+  {
+    "id": "eth-usd",
+    "name": { "id": "Ethereum (ETH/USD)", "en": "Ethereum (ETH/USD)" },
+    "description": {
+      "id": "Harga penutupan harian (UTC) Ethereum terhadap dolar AS di Coinbase.",
+      "en": "Daily closing price (UTC) of Ethereum in US dollars on Coinbase."
+    },
+    "kind": "crypto",
+    "source": "Coinbase",
+    "publisher": "Coinbase",
+    "currency": "USD",
+    "start_date": "2016-05-18"
   }
 ]
