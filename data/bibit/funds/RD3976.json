@@ -60,15 +60,15 @@
   "asset": [
     {
       "name": "deposito",
-      "percentage": 8.24
+      "percentage": 8.29
     },
     {
       "name": "Cash",
-      "percentage": 0.25
+      "percentage": 17.39
     },
     {
       "name": "Bond",
-      "percentage": 91.5
+      "percentage": 74.32
     }
   ],
   "investment_manager": {
@@ -145,9 +145,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2021-06-24",
-    "value": 1162.1529
+    "value": 1164.8179
   },
   "trade": null
 }

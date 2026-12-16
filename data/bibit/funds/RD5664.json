@@ -19,7 +19,6 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,11 +60,11 @@
   "asset": [
     {
       "name": "Cash",
-      "percentage": 0.6
+      "percentage": 8.7
     },
     {
       "name": "Time Deposit",
-      "percentage": 99.4
+      "percentage": 91.3
     }
   ],
   "investment_manager": {
@@ -142,9 +141,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2022-10-11",
-    "value": 1186.3798
+    "value": 1187.0249
   },
   "trade": null
 }

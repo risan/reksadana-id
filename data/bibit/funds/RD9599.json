@@ -19,7 +19,6 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,15 +60,15 @@
   "asset": [
     {
       "name": "Kas/Setara Kas",
-      "percentage": 0.77
+      "percentage": 1.06
     },
     {
       "name": "Deposito",
-      "percentage": 10.13
+      "percentage": 5.55
     },
     {
       "name": "Surat Utang Korporasi",
-      "percentage": 89.1
+      "percentage": 93.39
     }
   ],
   "investment_manager": {
@@ -146,9 +145,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2025-10-22",
-    "value": 1048.8182
+    "value": 1049.3661
   },
   "trade": null
 }

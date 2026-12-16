@@ -19,7 +19,6 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,16 +60,16 @@
   },
   "asset": [
     {
-      "name": "Obligasi",
-      "percentage": 83.5
+      "name": "Saham",
+      "percentage": 10.8
     },
     {
-      "name": "Saham",
-      "percentage": 10.3
+      "name": "Obligasi",
+      "percentage": 85.5
     },
     {
       "name": "Kas / pasar uang",
-      "percentage": 6.1
+      "percentage": 3.7
     }
   ],
   "holding": [
@@ -205,9 +204,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2005-06-16",
-    "value": 4322.5955
+    "value": 4283.0474
   },
   "trade": null
 }

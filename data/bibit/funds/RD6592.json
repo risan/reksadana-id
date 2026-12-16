@@ -60,15 +60,15 @@
   "asset": [
     {
       "name": "Kas",
-      "percentage": 0.89
+      "percentage": 1.68
     },
     {
       "name": "Efek Bersifat Hutang",
-      "percentage": 87
+      "percentage": 94.52
     },
     {
       "name": "Deposito",
-      "percentage": 12.11
+      "percentage": 3.8
     }
   ],
   "investment_manager": {
@@ -145,9 +145,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2024-05-16",
-    "value": 1120.3384
+    "value": 1116.5567
   },
   "trade": null
 }

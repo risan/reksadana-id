@@ -60,15 +60,15 @@
   "asset": [
     {
       "name": "Deposito Berjangka",
-      "percentage": 6
+      "percentage": 5
     },
     {
       "name": "Equity",
-      "percentage": 92
+      "percentage": 94
     },
     {
       "name": "Cash & Equivalent",
-      "percentage": 2
+      "percentage": 1
     }
   ],
   "investment_manager": {
@@ -145,9 +145,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2020-02-12",
-    "value": 1636.2602
+    "value": 1618.511
   },
   "trade": null
 }

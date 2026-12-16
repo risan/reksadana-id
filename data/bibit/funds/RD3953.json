@@ -19,11 +19,10 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18416,
+    "exchange_rate": 18408,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -61,11 +60,11 @@
   "asset": [
     {
       "name": "Saham",
-      "percentage": 89.91
+      "percentage": 89.53
     },
     {
       "name": "Kas/Setara Kas",
-      "percentage": 10.09
+      "percentage": 10.47
     }
   ],
   "investment_manager": {
@@ -142,9 +141,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-10",
+    "date": "2026-12-14",
     "first_date": "2021-05-25",
-    "value": 0.9513
+    "value": 0.9474
   },
   "trade": null
 }

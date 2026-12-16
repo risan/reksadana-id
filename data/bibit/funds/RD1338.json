@@ -19,7 +19,6 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -62,11 +61,11 @@
   "asset": [
     {
       "name": "Kas / pasar uang",
-      "percentage": 10.6
+      "percentage": 9
     },
     {
       "name": "Saham Non BUMN",
-      "percentage": 20.9
+      "percentage": 22.5
     },
     {
       "name": "Saham BUMN",
@@ -265,9 +264,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2015-05-11",
-    "value": 1078.0536
+    "value": 1061.4173
   },
   "trade": null
 }

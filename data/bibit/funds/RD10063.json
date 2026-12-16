@@ -19,11 +19,10 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18416,
+    "exchange_rate": 18408,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -61,19 +60,19 @@
   "asset": [
     {
       "name": "Deposits",
-      "percentage": 31.93
-    },
-    {
-      "name": "Cash",
-      "percentage": 0.13
+      "percentage": 33.62
     },
     {
       "name": "Bonds",
-      "percentage": 64.25
+      "percentage": 62.64
+    },
+    {
+      "name": "Cash",
+      "percentage": 0.14
     },
     {
       "name": "Mutual Fund",
-      "percentage": 3.69
+      "percentage": 3.6
     }
   ],
   "investment_manager": {
@@ -150,9 +149,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2025-11-19",
-    "value": 1.032197
+    "value": 1.032618
   },
   "trade": null
 }

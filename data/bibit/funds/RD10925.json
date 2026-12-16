@@ -18,7 +18,6 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -60,15 +59,15 @@
   "asset": [
     {
       "name": "Saham",
-      "percentage": 1.1
+      "percentage": 1.3
     },
     {
       "name": "Obligasi",
-      "percentage": 78.3
+      "percentage": 79
     },
     {
       "name": "Kas/Pasar Uang",
-      "percentage": 20.6
+      "percentage": 19.7
     }
   ],
   "investment_manager": {
@@ -145,9 +144,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2026-07-27",
-    "value": 1003.568
+    "value": 1001.9047
   },
   "trade": null
 }

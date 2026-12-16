@@ -61,11 +61,11 @@
   "asset": [
     {
       "name": "kas",
-      "percentage": 1.1
+      "percentage": 1
     },
     {
       "name": "Saham",
-      "percentage": 98.9
+      "percentage": 99
     }
   ],
   "holding": [
@@ -200,9 +200,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2018-01-26",
-    "value": 1008.3545
+    "value": 995.094
   },
   "trade": null
 }

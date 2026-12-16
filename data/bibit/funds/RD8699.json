@@ -18,11 +18,10 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18416,
+    "exchange_rate": 18408,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -60,7 +59,7 @@
   "asset": [
     {
       "name": "Sukuk",
-      "percentage": 42.33
+      "percentage": 49.2
     },
     {
       "name": "Deposits",
@@ -68,11 +67,11 @@
     },
     {
       "name": "Cash",
-      "percentage": 16.06
+      "percentage": 7.6
     },
     {
       "name": "Equity",
-      "percentage": 41.62
+      "percentage": 43.2
     }
   ],
   "investment_manager": {
@@ -149,9 +148,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-10",
+    "date": "2026-12-14",
     "first_date": "2024-08-05",
-    "value": 0.926118
+    "value": 0.921162
   },
   "trade": null
 }

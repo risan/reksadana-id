@@ -64,15 +64,15 @@
     },
     {
       "name": "Fixed Income",
-      "percentage": 65
+      "percentage": 67
     },
     {
       "name": "Cash & Equivalent",
-      "percentage": 1
+      "percentage": 4
     },
     {
       "name": "Equity",
-      "percentage": 18
+      "percentage": 13
     }
   ],
   "holding": [
@@ -207,9 +207,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2011-07-19",
-    "value": 2021.3136
+    "value": 2021.6495
   },
   "trade": null
 }

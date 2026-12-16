@@ -19,7 +19,6 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -62,15 +61,15 @@
   "asset": [
     {
       "name": "Saham non-SMC",
-      "percentage": 16.6
+      "percentage": 24.6
     },
     {
       "name": "Saham SMC",
-      "percentage": 70.3
+      "percentage": 66.5
     },
     {
       "name": "Kas / pasar uang",
-      "percentage": 13.1
+      "percentage": 8.9
     }
   ],
   "holding": [
@@ -249,9 +248,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2017-04-21",
-    "value": 1531.6967
+    "value": 1493.9088
   },
   "trade": null
 }

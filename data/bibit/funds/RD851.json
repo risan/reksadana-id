@@ -60,15 +60,15 @@
   "asset": [
     {
       "name": "Deposito",
-      "percentage": 3.1
+      "percentage": 5.83
     },
     {
       "name": "Saham",
-      "percentage": 87.69
+      "percentage": 71.81
     },
     {
       "name": "Obligasi",
-      "percentage": 2.68
+      "percentage": 22.84
     }
   ],
   "holding": [
@@ -203,9 +203,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2005-04-07",
-    "value": 3564.41
+    "value": 3531.78
   },
   "trade": null
 }

@@ -59,8 +59,12 @@
   },
   "asset": [
     {
+      "name": "Pendapatan Tetap",
+      "percentage": 35.07
+    },
+    {
       "name": "Deposito",
-      "percentage": 100
+      "percentage": 64.93
     }
   ],
   "investment_manager": {
@@ -138,9 +142,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2020-03-31",
-    "value": 1349.64
+    "value": 1350.16
   },
   "trade": null
 }

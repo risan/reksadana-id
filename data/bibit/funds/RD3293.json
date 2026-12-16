@@ -61,15 +61,15 @@
   "asset": [
     {
       "name": "Deposito",
-      "percentage": 45.55
+      "percentage": 33.36
     },
     {
       "name": "Kas",
-      "percentage": 0.73
+      "percentage": 1.52
     },
     {
       "name": "Efek Bersifat Hutang< 1 Tahun",
-      "percentage": 53.72
+      "percentage": 65.12
     }
   ],
   "holding": [
@@ -204,9 +204,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2019-08-02",
-    "value": 1434.6948
+    "value": 1430.9998
   },
   "trade": null
 }

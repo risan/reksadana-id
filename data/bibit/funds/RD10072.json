@@ -59,15 +59,15 @@
   "asset": [
     {
       "name": "Instrumen Pasar Uang/Kas",
-      "percentage": 23.05
+      "percentage": 19.6
     },
     {
       "name": "Efek Ekuitas",
-      "percentage": 68.21
+      "percentage": 64.33
     },
     {
       "name": "Efek Bersifat Hutang",
-      "percentage": 8.74
+      "percentage": 16.07
     }
   ],
   "investment_manager": {
@@ -144,9 +144,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2025-11-27",
-    "value": 891.8907
+    "value": 862.9946
   },
   "trade": null
 }

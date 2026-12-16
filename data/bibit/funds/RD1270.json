@@ -19,7 +19,6 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -62,11 +61,11 @@
   "asset": [
     {
       "name": "Obligasi",
-      "percentage": 18.83
+      "percentage": 12.89
     },
     {
       "name": "Deposito",
-      "percentage": 80.79
+      "percentage": 86.78
     }
   ],
   "holding": [
@@ -201,9 +200,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2018-01-26",
-    "value": 1843.4193
+    "value": 1844.1544
   },
   "trade": null
 }

@@ -18,7 +18,6 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -60,11 +59,11 @@
   "asset": [
     {
       "name": "Pasar Uang",
-      "percentage": 0.09
+      "percentage": 0.73
     },
     {
       "name": "Efek Hutang",
-      "percentage": 99.91
+      "percentage": 99.27
     }
   ],
   "investment_manager": {
@@ -141,9 +140,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2025-05-07",
-    "value": 1037.7567
+    "value": 1036.0404
   },
   "trade": null
 }

@@ -61,15 +61,15 @@
   "asset": [
     {
       "name": "Time Deposit",
-      "percentage": 15
+      "percentage": 12
     },
     {
       "name": "Cash & Equivalent",
-      "percentage": 2
+      "percentage": 41
     },
     {
       "name": "Fixed Income",
-      "percentage": 83
+      "percentage": 47
     }
   ],
   "holding": [
@@ -184,9 +184,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2016-05-19",
-    "value": 1588.4022
+    "value": 1578.7136
   },
   "trade": null
 }

@@ -18,7 +18,6 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -60,11 +59,11 @@
   "asset": [
     {
       "name": "Instrumen Pasar Uang Dalam Negeri",
-      "percentage": 3.21
+      "percentage": 1.34
     },
     {
       "name": "Obligasi Korporasi",
-      "percentage": 96.79
+      "percentage": 98.66
     }
   ],
   "investment_manager": {
@@ -141,9 +140,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2025-06-26",
-    "value": 1013.059
+    "value": 1010.3799
   },
   "trade": null
 }

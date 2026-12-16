@@ -19,11 +19,10 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18416,
+    "exchange_rate": 18408,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -60,20 +59,24 @@
   },
   "asset": [
     {
+      "name": "Saham",
+      "percentage": 9.88
+    },
+    {
       "name": "Deposito",
-      "percentage": 7.1
+      "percentage": 4.97
     },
     {
       "name": "Surat Utang Korporasi",
-      "percentage": 16.91
+      "percentage": 18.97
     },
     {
       "name": "Surat Utang Negara",
-      "percentage": 70.71
+      "percentage": 64.31
     },
     {
       "name": "Kas/Setara Kas",
-      "percentage": 5.28
+      "percentage": 1.87
     }
   ],
   "investment_manager": {
@@ -150,9 +153,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2026-01-07",
-    "value": 0.9965
+    "value": 0.998
   },
   "trade": null
 }

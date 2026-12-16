@@ -19,7 +19,6 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,11 +60,11 @@
   "asset": [
     {
       "name": "Inst. Psr. Uang dlm Negeri",
-      "percentage": 3.51
+      "percentage": 7.1
     },
     {
       "name": "Efek Ekuitas",
-      "percentage": 96.49
+      "percentage": 92.9
     }
   ],
   "investment_manager": {
@@ -142,9 +141,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2025-11-14",
-    "value": 878.9798
+    "value": 862.9687
   },
   "trade": null
 }

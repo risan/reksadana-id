@@ -19,7 +19,6 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,12 +60,8 @@
   },
   "asset": [
     {
-      "name": "Sukuk",
-      "percentage": 85.19
-    },
-    {
-      "name": "Deposito Syariah",
-      "percentage": 12.42
+      "name": "Deposito",
+      "percentage": 45.8
     }
   ],
   "investment_manager": {
@@ -149,9 +144,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2019-09-06",
-    "value": 1438.6629
+    "value": 1439.2385
   },
   "trade": null
 }

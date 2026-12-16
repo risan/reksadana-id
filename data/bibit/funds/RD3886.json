@@ -60,15 +60,15 @@
   "asset": [
     {
       "name": "Time Deposit",
-      "percentage": 21
+      "percentage": 4
     },
     {
       "name": "Equity",
-      "percentage": 78
+      "percentage": 93
     },
     {
       "name": "Cash & Equivalent",
-      "percentage": 1
+      "percentage": 3
     }
   ],
   "investment_manager": {
@@ -145,9 +145,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2021-01-19",
-    "value": 942.8732
+    "value": 930.7396
   },
   "trade": null
 }

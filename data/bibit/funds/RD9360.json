@@ -19,7 +19,6 @@
   },
   "released_date": null,
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,11 +60,11 @@
   "asset": [
     {
       "name": "Inst. Psr. Uang dlm Negeri &/ deposito",
-      "percentage": 8.77
+      "percentage": 19
     },
     {
       "name": "EBU pada Sucorinvest PHEI AAA Corp Bond Indeks",
-      "percentage": 91.23
+      "percentage": 81
     }
   ],
   "investment_manager": {
@@ -142,9 +141,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2025-05-19",
-    "value": 1098.327
+    "value": 1097.2122
   },
   "trade": null
 }

@@ -56,7 +56,16 @@
       "currency": "IDR"
     }
   },
-  "asset": [],
+  "asset": [
+    {
+      "name": "Fixed Income",
+      "percentage": 98
+    },
+    {
+      "name": "Cash & Equivalent",
+      "percentage": 2
+    }
+  ],
   "investment_manager": {
     "name": "Henan Putihrai Asset Management, PT"
   },
@@ -131,9 +140,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2026-10-20",
-    "value": 1016.7258
+    "value": 1013.9909
   },
   "trade": null
 }

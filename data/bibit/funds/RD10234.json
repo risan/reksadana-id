@@ -58,8 +58,12 @@
   },
   "asset": [
     {
+      "name": "Equity",
+      "percentage": 12
+    },
+    {
       "name": "Pendapatan Tetap",
-      "percentage": 83
+      "percentage": 79
     },
     {
       "name": "Kas & Setara Kas",
@@ -67,10 +71,6 @@
     },
     {
       "name": "Deposito Berjangka",
-      "percentage": 8
-    },
-    {
-      "name": "Equity",
       "percentage": 8
     }
   ],
@@ -148,9 +148,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2026-01-15",
-    "value": 888.5461
+    "value": 883.4695
   },
   "trade": null
 }

@@ -59,19 +59,19 @@
   "asset": [
     {
       "name": "Deposito",
-      "percentage": 19.1
+      "percentage": 16.14
     },
     {
       "name": "Kas/Setara Kas",
-      "percentage": 1.66
+      "percentage": 0.84
     },
     {
       "name": "Surat Utang Korporasi",
-      "percentage": 53.86
+      "percentage": 60.23
     },
     {
       "name": "Saham",
-      "percentage": 25.39
+      "percentage": 22.79
     }
   ],
   "investment_manager": {
@@ -148,9 +148,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2022-07-26",
-    "value": 1391.8168
+    "value": 1391.0896
   },
   "trade": null
 }

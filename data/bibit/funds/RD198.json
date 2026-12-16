@@ -60,15 +60,15 @@
   "asset": [
     {
       "name": "Obligasi &/ Sukuk",
-      "percentage": 30.98
+      "percentage": 25.51
     },
     {
       "name": "Inst. Psr. Uang Dalam Negeri (Jatuh Tempo < dari 1thn) &/ Deposito",
-      "percentage": 0.43
+      "percentage": 0.7
     },
     {
       "name": "Efek Ekuitas",
-      "percentage": 68.59
+      "percentage": 73.79
     }
   ],
   "holding": [
@@ -203,9 +203,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-11",
+    "date": "2026-12-15",
     "first_date": "2017-02-24",
-    "value": 3526.43
+    "value": 3468.37
   },
   "trade": null
 }
