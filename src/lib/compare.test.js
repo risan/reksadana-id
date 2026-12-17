@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { analyzeFunds, bestIds, chartRange, indexedSeries, resolveSelection, selectionQuery, selectionText } from './compare.js';
+import { analyzeFunds, bestIds, chartRange, convertHistoryToIdr, filterBenchmarks, indexedSeries, resolveSelection, selectionQuery, selectionText } from './compare.js';
 import { computeReturns } from './series.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -187,4 +187,42 @@ test('no best is marked when fewer than two funds have a value or all are equal'
 
 test('a fall that is smaller is the higher number, so the best drawdown is the highest value', () => {
   assert.deepEqual([...bestIds([{ id: 'A', value: -0.2 }, { id: 'B', value: -0.05 }], 'high')], ['B']);
+});
+
+test('convertHistoryToIdr multiplies each point by the latest FX rate on or before its date', () => {
+  const history = {
+    primary: 'benchmark',
+    points: [
+      { date: '2026-01-01', value: 10 }, // before FX starts -> dropped
+      { date: '2026-01-05', value: 10 }, // exact date -> 10 * 16000
+      { date: '2026-01-10', value: 11 }, // weekend (5 days after) -> 11 * 16000
+      { date: '2026-01-19', value: 12 }, // 14 days after -> 12 * 16000 (covers Lebaran holidays)
+      { date: '2026-01-20', value: 13 }, // 15 days after -> dropped
+    ],
+  };
+  const fx = [{ date: '2026-01-05', value: 16000 }];
+  const converted = convertHistoryToIdr(history, fx);
+
+  assert.equal(converted.primary, 'benchmark');
+  assert.deepEqual(converted.points, [
+    { date: '2026-01-05', value: 160000 },
+    { date: '2026-01-10', value: 176000 },
+    { date: '2026-01-19', value: 192000 },
+  ]);
+  assert.deepEqual(convertHistoryToIdr(history, []).points, []);
+});
+
+test('filterBenchmarks matches across ID, Indonesian/English names, and ranks exact ID matches first', () => {
+  const items = [
+    { id: 'gold-usd', name: { id: 'Emas (COMEX, USD/troy ons)', en: 'Gold (COMEX, USD/troy oz)' }, description: { id: '', en: '' } },
+    { id: 'usd-idr', name: { id: 'USD/IDR (Dolar AS)', en: 'USD/IDR (US Dollar)' }, description: { id: '', en: '' } },
+    { id: 'ihsg', name: { id: 'IHSG (Indeks Harga Saham Gabungan)', en: 'IHSG (Jakarta Composite Index)' }, description: { id: '', en: '' } },
+    { id: 'myr-idr', name: { id: 'MYR/IDR (Ringgit Malaysia)', en: 'MYR/IDR (Malaysian Ringgit)' }, description: { id: '', en: '' } },
+  ];
+
+  assert.deepEqual(filterBenchmarks(items, 'emas').map((item) => item.id), ['gold-usd']);
+  assert.deepEqual(filterBenchmarks(items, 'gold').map((item) => item.id), ['gold-usd']);
+  assert.deepEqual(filterBenchmarks(items, 'ringgit').map((item) => item.id), ['myr-idr']);
+  assert.deepEqual(filterBenchmarks(items, 'usd').map((item) => item.id), ['usd-idr', 'gold-usd']);
+  assert.deepEqual(filterBenchmarks(items, 'ihsg').map((item) => item.id), ['ihsg']);
 });

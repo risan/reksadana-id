@@ -8,6 +8,8 @@ export const CHART_RANGES = ['1m', '6m', 'ytd', '1y', '3y', '5y', 'all'];
 
 // A fund whose latest NAV is older than this, compared with the newest selected fund, has stopped or is not updated.
 const STALE_AFTER_DAYS = 31;
+// Long Indonesian public holidays (e.g., Lebaran) can pause JISDOR for ~10 calendar days while global assets keep trading.
+const MAX_FX_GAP_DAYS = 14;
 const FUND_ID_PATTERN = /^[A-Za-z0-9._-]{1,32}$/;
 
 // The `f` parameter of the URL wins, even when empty; the saved tray only fills in when the URL has none.
@@ -174,4 +176,76 @@ export function bestIds(entries, prefer) {
   }
 
   return new Set(known.filter((entry) => entry.value === best).map((entry) => entry.id));
+}
+
+// Converts a USD price/NAV history to IDR using the latest USD/IDR rate on or before each date.
+// Points before the FX series starts or past a long FX gap are dropped so no unpriced point is carried forward.
+export function convertHistoryToIdr(history, usdIdrPoints) {
+  if (!Array.isArray(usdIdrPoints) || usdIdrPoints.length === 0) {
+    return { ...history, points: [] };
+  }
+
+  const points = [];
+
+  for (const point of history.points) {
+    const rateIndex = indexAtOrBefore(usdIdrPoints, point.date);
+
+    if (rateIndex < 0) {
+      continue;
+    }
+
+    const rate = usdIdrPoints[rateIndex];
+
+    if (daysBetween(rate.date, point.date) > MAX_FX_GAP_DAYS || !(rate.value > 0)) {
+      continue;
+    }
+
+    points.push({ ...point, value: point.value * rate.value });
+  }
+
+  return { ...history, points };
+}
+
+// Filters comparable benchmarks/assets/FX by whitespace-separated tokens across ID, localized names, descriptions, and source.
+export function filterBenchmarks(benchmarks, query) {
+  const normalized = query.trim().toLowerCase();
+
+  if (normalized === '') {
+    return benchmarks;
+  }
+
+  const tokens = normalized.split(/\s+/);
+  const rank = (item) => {
+    const id = item.id.toLowerCase();
+    const names = [item.name?.id ?? '', item.name?.en ?? ''].map((name) => name.toLowerCase());
+
+    if (id === normalized) {
+      return 0;
+    }
+
+    if (id.startsWith(normalized)) {
+      return 1;
+    }
+
+    if (names.some((name) => name.startsWith(normalized))) {
+      return 2;
+    }
+
+    if (names.some((name) => name.includes(normalized))) {
+      return 3;
+    }
+
+    return 4;
+  };
+
+  return benchmarks
+    .filter((item) => {
+      const haystack = [item.id, item.name?.id, item.name?.en, item.description?.id, item.description?.en, item.source, item.publisher]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+
+      return tokens.every((token) => haystack.includes(token));
+    })
+    .sort((a, b) => rank(a) - rank(b));
 }
