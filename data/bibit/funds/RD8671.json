@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD8671",
   "name": "Juara Empowerment Balanced Fund",
+  "previous_name": null,
   "type": "Campuran",
   "profile": "",
   "instrument_group": 0,
@@ -59,15 +60,15 @@
   "asset": [
     {
       "name": "Saham",
-      "percentage": 40.52
+      "percentage": 31.38
     },
     {
       "name": "Pendapatan Tetap",
-      "percentage": 12.2
+      "percentage": 12.02
     },
     {
       "name": "Kas & Pasar Uang",
-      "percentage": 47.28
+      "percentage": 56.6
     }
   ],
   "investment_manager": {
@@ -144,9 +145,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2024-08-01",
-    "value": 1092.7585
+    "value": 1094.1986
   },
   "trade": null
 }

@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD1098",
   "name": "Mnc Dana Likuid",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -200,9 +201,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2007-01-15",
-    "value": 3565.6351
+    "value": 3565.1343
   },
   "trade": null
 }

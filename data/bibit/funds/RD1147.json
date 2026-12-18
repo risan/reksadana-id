@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD1147",
   "name": "Nikko Indah Nusantara Dua",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -65,11 +66,11 @@
     },
     {
       "name": "Obligasi",
-      "percentage": 94.9
+      "percentage": 95.3
     },
     {
       "name": "Deposito dan Setara Kas lainnya",
-      "percentage": 5.1
+      "percentage": 4.7
     }
   ],
   "holding": [
@@ -204,9 +205,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2008-03-24",
-    "value": 3411.5414
+    "value": 3409.4863
   },
   "trade": null
 }

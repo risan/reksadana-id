@@ -3,6 +3,7 @@
   "custodian_bank_id": 5,
   "symbol": "RD216",
   "name": "Batavia Dana Saham",
+  "previous_name": null,
   "type": "Saham",
   "profile": "Reksa Dana BATAVIA DANA SAHAM bertujuan mendapatkan kenaikan modal dalam jangka panjang dengan berinvestasi pada saham perusahaan berkapitalisasi pasar besar yang terdaftar di Bursa Efek Indonesia.\n\nBatavia Dana Saham akan menginvestasikan dananya dengan komposisi investasi sebagai berikut :\nBATAVIA DANA SAHAM akan menginvestasikan dananya dengan komposisi investasi sebesar minimum 80% (delapan puluh persen) dan maksimum 100% (seratus persen) dari Nilai Aktiva Bersih BATAVIA DANA SAHAM pada efek ekuitas dan minimum 0% (nol persen) serta maksimum 20% (dua puluh persen) dari Nilai Aktiva Bersih BATAVIA DANA SAHAM pada instrumen pasar uang dan setara kas yang sesuai dengan peraturan dan perundang-undangan yang berlaku di Indonesia.\n\nBATAVIA DANA SAHAM juga dapat mengadakan perjanjian pembelian atau penjualan kembali ( REPO) sehubungan dengan penyelesaian transaksi efek bersifat utang tersebut di atas.",
   "instrument_group": 0,
@@ -19,7 +20,6 @@
   },
   "released_date": "1996-12-16",
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -209,40 +209,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.23766573689393689,
-    "3y": -0.12320169442491147,
-    "5y": -0.06458832468790321,
-    "10y": -0.019600889965906254,
-    "all": 0.08830669178479078
+    "1y": -0.2472933990324494,
+    "3y": -0.12444641251453403,
+    "5y": -0.06548903921609128,
+    "10y": -0.02001863506998769,
+    "all": 0.08812537310325563
   },
   "cagr_adjusted": {
-    "1y": -0.23766573689393689,
-    "3y": -0.12320169442491147,
-    "5y": -0.06458832468790321,
-    "10y": -0.019600889965906254,
-    "all": 0.08831604924944902
+    "1y": -0.2472933990324494,
+    "3y": -0.12444641251453403,
+    "5y": -0.06548903921609128,
+    "10y": -0.02001863506998769,
+    "all": 0.08813470963868175
   },
   "simplereturn": {
-    "1d": -0.012578421929504868,
-    "1m": -0.038364020641356134,
-    "3m": -0.1780323551309575,
-    "ytd": -0.2421083485539004,
-    "1y": -0.23766573689393689,
-    "3y": -0.32593914707145155,
-    "5y": -0.2838336171362691,
-    "10y": -0.1795935172405535,
-    "all": 8.796632721771777
+    "1d": -0.004252808979507194,
+    "1m": -0.04344774376549532,
+    "3m": -0.18236648026206437,
+    "ytd": -0.24533151697466393,
+    "1y": -0.2472933990324494,
+    "3y": -0.32880579911952035,
+    "5y": -0.2872749917189338,
+    "10y": -0.18308254929727874,
+    "all": 8.754969514163692
   },
   "changesvalue": {
-    "1d": -541.1699999999983,
-    "1m": -1694.8199999999997,
-    "3m": -9201.409999999996,
-    "ytd": -13571.029999999999,
-    "1y": -13244.369999999995,
-    "3y": -20542.229999999996,
-    "5y": -16836.82,
-    "10y": -9299.759999999995,
-    "all": 38146.07
+    "1d": -180.67000000000553,
+    "1m": -1921.4000000000015,
+    "3m": -9435.080000000002,
+    "ytd": -13751.700000000004,
+    "1y": -13897.800000000003,
+    "3y": -20722.9,
+    "5y": -17050.420000000006,
+    "10y": -9480.43,
+    "all": 37965.399999999994
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -264,9 +264,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2000-01-05",
-    "value": 42482.51
+    "value": 42301.84
   },
   "trade": null
 }

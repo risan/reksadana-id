@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD1989",
   "name": "Maybank Dana Proteksi 10",
+  "previous_name": null,
   "type": "Terproteksi",
   "profile": "",
   "instrument_group": 0,
@@ -138,9 +139,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2019-01-30",
-    "value": 140.11
+    "value": 140.1
   },
   "trade": null
 }

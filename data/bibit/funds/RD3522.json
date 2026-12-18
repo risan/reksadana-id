@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD3522",
   "name": "Jasa Capital Pendapatan Terproteksi 1",
+  "previous_name": null,
   "type": "Terproteksi",
   "profile": "",
   "instrument_group": 0,
@@ -146,9 +147,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2020-01-02",
-    "value": 929.06
+    "value": 929.0615
   },
   "trade": null
 }

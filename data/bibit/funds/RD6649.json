@@ -3,6 +3,7 @@
   "custodian_bank_id": 2,
   "symbol": "RD6649",
   "name": "Grow SRI KEHATI Kelas O",
+  "previous_name": null,
   "type": "Saham",
   "profile": "REKSA DANA INDEKS -ROW SRI-KEHATI adalah Reksa Dana berbentuk Kontrak Investasi Kolektif berdasarkan Undang-Undang Nomor 8 Tahun 1995 tentang Pasar Modal sebagaimana terakhir diubah dengan Undang-Undang Nomor 4 Tahun 2023 tentang Pengembangan dan Penguatan Sektor Keuangan (\"Undang-Undang Pasar Modal\") beserta peraturan pelaksanaannya. \nREKSA DANA INDEKS GROW SRI-KEHATI berujuan untuk memperoleh potensi hasil investasi dari pertumbuhan ekonomi Indonesia dengan melakukan investasi jangka panjang pada saham-saham yang terdaftar dalam indeks SRI-KEHATI. \nREKSA DANA INDEKS GROW SRI-KEHATI akan melakukan investasi dengan komposisi portofolio investasi, yaitu minimum 80% (delapan puluh persen) dari Nilai Aktiva Bersih pada Efek bersifat Ekuitas yang berasal dari kumpulan Efek yang terdaftar dalam Indeks SRI-KEHATI, dan maksimum 20% (dua puluh persen) dari Nilai Aktiva Bersih pada Efek bersifat ekuitas yang diperdagangkan baik di dalam maupun di luar negeri dan/atau instrumen pasar uang dalam negeri yang mempunyai jatuh tempo tidak lebih dari 1 (satu) tahun dan/atau deposito, sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia. ",
   "instrument_group": 0,
@@ -204,40 +205,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.19398771426469508,
+    "1y": -0.2001287593120573,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": -0.05144814345042403
+    "all": -0.054341148737997225
   },
   "cagr_adjusted": {
-    "1y": -0.19398771426469508,
+    "1y": -0.2001287593120573,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": -0.05150319832381001
+    "all": -0.054399146051335
   },
   "simplereturn": {
-    "1d": -0.00901114804513492,
-    "1m": -0.032208555086897905,
-    "3m": -0.08123774882336288,
-    "ytd": -0.19801445694940079,
-    "1y": -0.19398771426469508,
+    "1d": -0.007746808292165341,
+    "1m": -0.04139937834799279,
+    "3m": -0.09481681931723551,
+    "ytd": -0.20422728520450184,
+    "1y": -0.2001287593120573,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": -0.12351000000000001
+    "all": -0.13029999999999997
   },
   "changesvalue": {
-    "1d": -7.970000000000027,
-    "1m": -29.16999999999996,
-    "3m": -77.5,
-    "ytd": -216.41000000000008,
-    "1y": -210.95000000000005,
+    "1d": -6.789999999999964,
+    "1m": -37.559999999999945,
+    "3m": -91.09999999999991,
+    "ytd": -223.20000000000005,
+    "1y": -217.5999999999999,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": -123.50999999999999
+    "all": -130.29999999999995
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -259,9 +260,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2024-06-19",
-    "value": 876.49
+    "value": 869.7
   },
   "trade": null
 }

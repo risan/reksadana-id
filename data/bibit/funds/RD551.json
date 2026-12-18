@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD551",
   "name": "Danamas Dolar",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "DANAMAS DOLLAR bertujuan untuk memperoleh pendapatan yang optimal dalam jangka menengah dan panjang serta mempunyai fleksibilitas tinggi terhadap perubahan nilai tukar mata uang asing melalui penempatan dana investasi minimum 80% (delapan puluh persen) dan maksimum 100% (seratus persen) pada Efek bersifat utang serta minimum 0% (nol persen) dan maksimum 20% (dua puluh persen) pada Instrumen Pasar Uang yang mempunyai jatuh tempo kurang dari 1 (satu) tahun, dalam Denominasi Dollar Amerika Serikat maupun mata uang asing\nlainnya.",
   "instrument_group": 0,
@@ -22,7 +23,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18335,
+    "exchange_rate": 18362,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -180,9 +181,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2004-06-02",
-    "value": 2.269614
+    "value": 2.269841
   },
   "trade": null
 }

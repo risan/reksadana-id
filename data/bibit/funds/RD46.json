@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD46",
   "name": "Ashmore Dana USD Equity Nusantara",
+  "previous_name": null,
   "type": "Saham",
   "profile": "ASHMORE DANA USD EQUITY NUSANTARA bertujuan untuk memberikan tingkat pengembalian yang potensial dalam jangka panjang dalam mata uang Dolar Amerika Serikat dengan berinvestasi pada Efek bersifat ekuitas yang telah dijual dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek Indonesia, sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia.\n\nASHMORE DANA USD EQUITY NUSANTARA akan melakukan investasi dengan komposisi portofolio investasi yaitu minimum 80% (delapan puluh persen) dan maksimum 100% (seratus persen) dari Nilai Aktiva Bersih pada Efek bersifat ekuitas yang diterbitkan oleh korporasi berbadan hukum Indonesia yang telah dijual dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek Indonesia; dan minimum 0% (nol persen) dan maksimum 20% (dua puluh persen) dari Nilai Aktiva Bersih pada instrumen pasar uang dalam negeri dan/atau Efek bersifat utang yang diterbitkan oleh Pemerintah Republik Indonesia dan/atau korporasi berbadan hukum Indonesia yang telah dijual dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek Indonesia dengan jangka waktu tidak lebih dari 1 (satu) tahun dan/atau sisa jatuh temponya tidak lebih dari 1 (satu) tahun dan/atau deposito dalam mata uang Dolar Amerika Serikat; sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -22,7 +23,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18335,
+    "exchange_rate": 18362,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -200,9 +201,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2015-05-19",
-    "value": 0.6206
+    "value": 0.623
   },
   "trade": null
 }

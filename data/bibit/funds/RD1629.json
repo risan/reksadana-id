@@ -3,6 +3,7 @@
   "custodian_bank_id": 7,
   "symbol": "RD1629",
   "name": "Simas Satu",
+  "previous_name": null,
   "type": "Campuran",
   "profile": "Reksa Dana SIMAS SATU bertujuan untuk mencapai tingkat pendapatan yang optimal dalam jangka panjang melalui peningkatan nilai modal, penghasilan dividen dan pendapatan bunga, serta mengurangi risiko investasi dengan mengalokasikan kekayaan Simas Satu ke dalam berbagai jenis Efek yang terdiri dari 10% - 79% pada Efek Ekuitas, 2% - 79% pada Instrumen Pasar Uang dan 2% - 79% pada Efek Berpendapatan Tetap, baik dalam denominasi Rupiah maupun",
   "instrument_group": 0,
@@ -18,6 +19,7 @@
   },
   "released_date": "2001-01-15",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -215,40 +217,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.15037356472696062,
-    "3y": 0.02522836261634187,
-    "5y": 0.020390004803877426,
-    "10y": 0.03548070133635606,
-    "all": 0.08443615427086404
+    "1y": -0.15515105279972086,
+    "3y": 0.025994936613274566,
+    "5y": 0.021251713047466758,
+    "10y": 0.03571291251027087,
+    "all": 0.08452064125239245
   },
   "cagr_adjusted": {
-    "1y": -0.15037356472696062,
-    "3y": 0.02522836261634187,
-    "5y": 0.020390004803877426,
-    "10y": 0.03548070133635606,
-    "all": 0.08444544360454898
+    "1y": -0.15515105279972086,
+    "3y": 0.025994936613274566,
+    "5y": 0.021251713047466758,
+    "10y": 0.03571291251027087,
+    "all": 0.08452993925579233
   },
   "simplereturn": {
-    "1d": -0.0030958350261058865,
-    "1m": -0.005977443174937869,
-    "3m": -0.09970995288189866,
-    "ytd": -0.17071329880910702,
-    "1y": -0.15037356472696062,
-    "3y": 0.07761055579295628,
-    "5y": 0.10619318666578481,
-    "10y": 0.4171639359853363,
-    "all": 7.180804451986424
+    "1d": 0.0022448090879394478,
+    "1m": -0.002665604355692075,
+    "3m": -0.1030710925422399,
+    "ytd": -0.16885170848576636,
+    "1y": -0.15515105279972086,
+    "3y": 0.08002958576185981,
+    "5y": 0.1108719227584738,
+    "10y": 0.4203451984679363,
+    "all": 7.1991687961669
   },
   "changesvalue": {
-    "1d": -25.450800000000527,
-    "1m": -49.282900000000154,
-    "3m": -907.6807000000008,
-    "ytd": -1687.0956000000006,
-    "1y": -1450.5092999999997,
-    "3y": 590.2499999999991,
-    "5y": 786.7607999999991,
-    "10y": 2412.4798999999994,
-    "all": 7193.729899999999
+    "1d": 18.397399999999834,
+    "1m": -21.953600000000733,
+    "3m": -943.9081000000006,
+    "ytd": -1668.6982000000007,
+    "1y": -1508.4346999999998,
+    "3y": 608.6473999999989,
+    "5y": 819.8009999999995,
+    "10y": 2430.877299999999,
+    "all": 7212.127299999999
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -270,9 +272,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2001-01-18",
-    "value": 8195.5299
+    "value": 8213.9273
   },
   "trade": null
 }

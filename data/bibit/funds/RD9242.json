@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD9242",
   "name": "Rds Sbsn Anargya Superoptima",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -64,15 +65,15 @@
     },
     {
       "name": "Pendapatan Tetap",
-      "percentage": 95
+      "percentage": 94
     },
     {
       "name": "Pasar Uang",
-      "percentage": 3
+      "percentage": 5
     },
     {
       "name": "Kas dan Liabilitas",
-      "percentage": 2
+      "percentage": 1
     }
   ],
   "investment_manager": {
@@ -149,9 +150,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2025-03-05",
-    "value": 972.018
+    "value": 970.3567
   },
   "trade": null
 }

@@ -3,6 +3,7 @@
   "custodian_bank_id": 2,
   "symbol": "RD223",
   "name": "Batavia Obligasi Negara Indonesia",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "Reksa Dana BATAVIA OBLIGASI PLATINUM PLUS (selanjutnya disebut “BATAVIA OBLIGASI PLATINUM PLUS “) BATAVIA OBLIGASI PLATINUM PLUS bertujuan untuk mendapatkan tingkat pertumbuhan dana yang optimum dengan tetap mempertahankan nilai modal dalam jangka menengah melalui penempatan dana pada Efek Bersifat Utang dan dapat melalui penempatan dana pada instrumen pasar uang dan/atau deposito sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -19,7 +20,6 @@
   },
   "released_date": "2021-11-10",
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -205,53 +205,53 @@
     "percentage": 0.0733
   },
   "cagr": {
-    "1y": -0.05634236702796036,
-    "3y": 0.019371996134047054,
-    "5y": 0.030234554229356947,
+    "1y": -0.0574902589775369,
+    "3y": 0.019217260953712012,
+    "5y": 0.02989849618904228,
     "10y": null,
-    "all": 0.01415648498873523
+    "all": 0.014100194328275029
   },
   "cagr_adjusted": {
-    "1y": -0.05634236702796036,
-    "3y": 0.019371996134047054,
-    "5y": 0.030234554229356947,
+    "1y": -0.0574902589775369,
+    "3y": 0.019217260953712012,
+    "5y": 0.02989849618904228,
     "10y": null,
-    "all": 0.014160876932471922
+    "all": 0.01410456733989407
   },
   "simplereturn": {
-    "1d": -0.0012955368327127736,
-    "1m": -0.02053953081350346,
-    "3m": -0.03927799144946431,
-    "ytd": -0.06071316178072572,
-    "1y": -0.05634236702796036,
-    "3y": 0.05924908091580816,
-    "5y": 0.16059463986599654,
+    "1d": -0.000455314725565481,
+    "1m": -0.019550012640094372,
+    "3m": -0.039509311847840345,
+    "ytd": -0.06114083290969685,
+    "1y": -0.0574902589775369,
+    "3y": 0.05876678921122558,
+    "5y": 0.15870296970541964,
     "10y": null,
-    "all": 0.13320677570093453
+    "all": 0.1326908099688473
   },
   "changesvalue": {
-    "1d": -1.509999999999991,
-    "1m": -24.410000000000082,
-    "3m": -47.58999999999992,
-    "ytd": -75.24000000000001,
-    "1y": -69.5,
-    "3y": 65.1099999999999,
-    "5y": 161.06999999999994,
+    "1d": -0.5299999999999727,
+    "1m": -23.200000000000045,
+    "3m": -47.8599999999999,
+    "ytd": -75.76999999999998,
+    "1y": -70.97000000000003,
+    "3y": 64.57999999999993,
+    "5y": 159.36,
     "10y": null,
-    "all": 136.82999999999993
+    "all": 136.29999999999995
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
-    "1y": -0.06251359078645358,
-    "3y": -0.06251359078645358,
-    "5y": -0.06251359078645358,
+    "1y": -0.06294044215358607,
+    "3y": -0.06294044215358607,
+    "5y": -0.06294044215358607,
     "10y": -0.09664135514018701,
     "all": -0.09664135514018701
   },
   "maxdrawdown_adjusted": {
-    "1y": -0.06251359078645358,
-    "3y": -0.06251359078645358,
-    "5y": -0.06251359078645358,
+    "1y": -0.06294044215358607,
+    "3y": -0.06294044215358607,
+    "5y": -0.06294044215358607,
     "10y": -0.06510648166041832,
     "all": -0.06510648166041832
   },
@@ -260,9 +260,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2018-01-26",
-    "value": 1164.03
+    "value": 1163.5
   },
   "trade": null
 }

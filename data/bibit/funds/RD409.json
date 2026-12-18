@@ -3,6 +3,7 @@
   "custodian_bank_id": 6,
   "symbol": "RD409",
   "name": "BNP Paribas Ekuitas",
+  "previous_name": null,
   "type": "Saham",
   "profile": "REKSA DANA BNP PARIBAS EKUITAS bertujuan terutama untuk memberikan pengembalian nilai investasi melalui alokasi investasi yang strategis ke dalam Efek Bersifat Ekuitas yang dijual melalui Penawaran Umum dan/ataudiperdagangkan di Bursa Efek di Indonesia. \n\nREKSA DANA BNP PARIBAS EKUITAS mempunyai kebijakan investasi minimum sebesar 80% (delapan puluh perseratus) pada Efek Bersifat Ekuitas dan maksimumsebesar 20% (dua puluh per seratus) pada  instrumen pasar uang seperti Deposito Berjangka, Sertifikat Deposito, Sertifikat Bank Indonesia, Surat Berharga Pasar  Uang, Obligasi yang  jatuh temponya kurang dari 1 tahun dan instrumen pasar uang lainnya.",
   "instrument_group": 0,
@@ -19,6 +20,7 @@
   },
   "released_date": "2001-02-28",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -216,40 +218,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.22594729091724752,
-    "3y": -0.09940302366538434,
-    "5y": -0.04328461202807976,
-    "10y": -0.020806614364857534,
-    "all": 0.11455870129187451
+    "1y": -0.2315475511061219,
+    "3y": -0.10060223534590229,
+    "5y": -0.044008673420326216,
+    "10y": -0.0211979573922485,
+    "all": 0.11437252105234674
   },
   "cagr_adjusted": {
-    "1y": -0.22594729091724752,
-    "3y": -0.09940302366538434,
-    "5y": -0.04328461202807976,
-    "10y": -0.020806614364857534,
-    "all": 0.11457158735003481
+    "1y": -0.2315475511061219,
+    "3y": -0.10060223534590229,
+    "5y": -0.044008673420326216,
+    "10y": -0.0211979573922485,
+    "all": 0.11438538374172369
   },
   "simplereturn": {
-    "1d": -0.011464680562862095,
-    "1m": -0.033904020248330835,
-    "3m": -0.14562772007738478,
-    "ytd": -0.23271422415550735,
-    "1y": -0.22594729091724752,
-    "3y": -0.269548385066124,
-    "5y": -0.1984810467584095,
-    "10y": -0.1896274681088933,
-    "all": 15.245732753088866
+    "1d": -0.003989405632423115,
+    "1m": -0.03734473531688054,
+    "3m": -0.14965391612194756,
+    "ytd": -0.2357752383513395,
+    "1y": -0.2315475511061219,
+    "3y": -0.2724624528529537,
+    "5y": -0.20150948740875174,
+    "10y": -0.19286037285198065,
+    "all": 15.180921935340855
   },
   "changesvalue": {
-    "1d": -161.4900000000016,
-    "1m": -488.6600000000017,
-    "3m": -2373.4100000000017,
-    "ytd": -4223.200000000003,
-    "1y": -4064.550000000001,
-    "3y": -5138.3200000000015,
-    "5y": -3448.1100000000024,
-    "10y": -3258.3099999999995,
-    "all": 13067.269999999999
+    "1d": -55.54999999999927,
+    "1m": -538.0200000000004,
+    "3m": -2440.7999999999993,
+    "ytd": -4278.750000000002,
+    "1y": -4178.910000000002,
+    "3y": -5193.870000000001,
+    "5y": -3499.9800000000014,
+    "10y": -3313.8599999999988,
+    "all": 13011.72
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -267,9 +269,9 @@
     "all": -0.6674866217437987
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2001-04-10",
-    "value": 13924.38
+    "value": 13868.83
   },
   "trade": null
 }

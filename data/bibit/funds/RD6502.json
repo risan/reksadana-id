@@ -3,6 +3,7 @@
   "custodian_bank_id": 3,
   "symbol": "RD6502",
   "name": "BNI-AM SRI KEHATI Kelas R1",
+  "previous_name": null,
   "type": "Saham",
   "profile": "Reksa Dana Indeks BNI-AM SRI KEHATI akan melakukan investasi dengan komposisi portofolio investasi yaitu minimum 80% (delapan puluh persen) dan maksimum 100% (seratus persen) dari Nilai Aktiva Bersih pada Efek bersifat ekuitas yang ditawarkan melalui Penawaran Umum dan diperdagangkan di Bursa Efek Indonesia yang berasal dari kumpulan Efek yang terdaftar di Indeks SRI-KEHATI; dan minimum 0% (nol persen) dan maksimum 20% (dua puluh persen) dari Nilai Aktiva Bersih pada instrumen Pasar Uang dalam negeri yang mempunyai jatuh tempo tidak lebih dari 1 (satu) tahun dan/atau deposito; sesuai dengan peraturan perundang-undangan yang berlaku",
   "instrument_group": 0,
@@ -201,40 +202,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.20596172989713535,
-    "3y": -0.09390785999303741,
+    "1y": -0.21083204248727594,
+    "3y": -0.09586422198428612,
     "5y": null,
     "10y": null,
-    "all": -0.09137630000150321
+    "all": -0.09302556606885648
   },
   "cagr_adjusted": {
-    "1y": -0.20596172989713535,
-    "3y": -0.09390785999303741,
+    "1y": -0.21083204248727594,
+    "3y": -0.09586422198428612,
     "5y": null,
     "10y": null,
-    "all": -0.09144606349082784
+    "all": -0.09309646634466273
   },
   "simplereturn": {
-    "1d": -0.010243754480780964,
-    "1m": -0.03762936350474566,
-    "3m": -0.08431229990178446,
-    "ytd": -0.2109191233045351,
-    "1y": -0.20596172989713535,
-    "3y": -0.25609566541972784,
+    "1d": -0.006463385755477891,
+    "1m": -0.04539796833384635,
+    "3m": -0.09650000633368372,
+    "ytd": -0.21601925740288863,
+    "1y": -0.21083204248727594,
+    "3y": -0.2609038060992922,
     "5y": null,
     "10y": null,
-    "all": -0.2795668710548236
+    "all": -0.2842233082782222
   },
   "changesvalue": {
-    "1d": -7.430000000000064,
-    "1m": -28.07000000000005,
-    "3m": -66.10000000000002,
-    "ytd": -191.89,
-    "1y": -186.21000000000004,
-    "3y": -247.14,
+    "1d": -4.639999999999986,
+    "1m": -33.91999999999996,
+    "3m": -76.17999999999995,
+    "ytd": -196.52999999999997,
+    "1y": -190.54999999999995,
+    "3y": -251.77999999999997,
     "5y": null,
     "10y": null,
-    "all": -278.58000000000004
+    "all": -283.22
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -252,9 +253,9 @@
     "all": -0.39766221830783655
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2023-07-17",
-    "value": 717.89
+    "value": 713.25
   },
   "trade": null
 }

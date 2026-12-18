@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD9589",
   "name": "Eastspring Investments Idr High Grade Kelas C",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -60,11 +61,11 @@
   "asset": [
     {
       "name": "Obligasi",
-      "percentage": 97.3
+      "percentage": 97.09
     },
     {
       "name": "Kas dan/atau pasar uang",
-      "percentage": 2.7
+      "percentage": 2.91
     }
   ],
   "investment_manager": {
@@ -141,9 +142,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2025-10-09",
-    "value": 876.19
+    "value": 875.99
   },
   "trade": null
 }

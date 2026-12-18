@@ -3,6 +3,7 @@
   "custodian_bank_id": 2,
   "symbol": "RD998",
   "name": "Manulife Saham Andalan",
+  "previous_name": null,
   "type": "Saham",
   "profile": "Manulife Saham Andalan (\"MSA\") mempunyai tujuan untuk menghasilkan peningkatan modal dengan berinvestasi pada saham-saham dari perusahaan-perusahaan yang bergerak dalam sektor-sektor yang memiliki posisi yang baik di bursa dengan memanfaatkan peluang-peluang yang ada pada perekonomian Indonesia dan global, serta memberikan kinerja investasi jangka panjang yang optimal.",
   "instrument_group": 0,
@@ -19,6 +20,7 @@
   },
   "released_date": "2007-11-01",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -208,40 +210,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.2859348158606895,
-    "3y": -0.06725411272960413,
-    "5y": -0.09786655537172217,
-    "10y": -0.0198190721163366,
-    "all": 0.02211189631528354
+    "1y": -0.29225732510404046,
+    "3y": -0.0693984628699601,
+    "5y": -0.09837100332706727,
+    "10y": -0.020495637269096534,
+    "all": 0.021740027650348992
   },
   "cagr_adjusted": {
-    "1y": -0.2859348158606895,
-    "3y": -0.06725411272960413,
-    "5y": -0.09786655537172217,
-    "10y": -0.0198190721163366,
-    "all": 0.022115097148198037
+    "1y": -0.29225732510404046,
+    "3y": -0.0693984628699601,
+    "5y": -0.09837100332706727,
+    "10y": -0.020495637269096534,
+    "all": 0.021743173631990187
   },
   "simplereturn": {
-    "1d": -0.01279865701941596,
-    "1m": -0.05117445467280368,
-    "3m": -0.17458149947500412,
-    "ytd": -0.2935487626009825,
-    "1y": -0.2859348158606895,
-    "3y": -0.18849718928344117,
-    "5y": -0.4024779750863471,
-    "10y": -0.18141745708027146,
-    "all": 0.5197479791251389
+    "1d": -0.00688105140356321,
+    "1m": -0.059655757757307915,
+    "3m": -0.18312325499444304,
+    "ytd": -0.2984098898796359,
+    "1y": -0.29225732510404046,
+    "3y": -0.19408118183811773,
+    "5y": -0.404146696404562,
+    "10y": -0.1870501656361616,
+    "all": 0.5092905151603178
   },
   "changesvalue": {
-    "1d": -19.670000000000073,
-    "1m": -81.82999999999993,
-    "3m": -320.89999999999986,
-    "ytd": -630.44,
-    "1y": -607.54,
-    "3y": -352.4200000000001,
-    "5y": -1021.96,
-    "10y": -336.25,
-    "all": 518.88
+    "1d": -10.440000000000055,
+    "1m": -95.58999999999992,
+    "3m": -337.78,
+    "ytd": -640.8800000000001,
+    "1y": -622.21,
+    "3y": -362.8600000000001,
+    "5y": -1021.9900000000002,
+    "10y": -346.69000000000005,
+    "all": 508.43999999999994
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -263,9 +265,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2007-11-02",
-    "value": 1517.21
+    "value": 1506.77
   },
   "trade": null
 }

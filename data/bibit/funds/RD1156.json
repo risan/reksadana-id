@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD1156",
   "name": "Oso Andalas Equity Fund",
+  "previous_name": null,
   "type": "Saham",
   "profile": "",
   "instrument_group": 0,
@@ -61,11 +62,11 @@
   "asset": [
     {
       "name": "equity",
-      "percentage": 94.32
+      "percentage": 92.68
     },
     {
       "name": "Lainnya",
-      "percentage": 5.68
+      "percentage": 7.32
     }
   ],
   "holding": [
@@ -200,9 +201,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2018-01-26",
-    "value": 86.8638
+    "value": 86.5667
   },
   "trade": null
 }

@@ -3,6 +3,7 @@
   "custodian_bank_id": 13,
   "symbol": "RD620",
   "name": "BRI Seruni Pasar Uang Syariah",
+  "previous_name": null,
   "type": "Pasar Uang",
   "profile": "BRI SERUNI PASAR UANG SYARIAH bertujuan untuk memberikan tingkat pertumbuhan investasi yang stabil dengan risiko minimal sekaligus memperoleh tingkat likuiditas yang tinggi untuk memenuhi kebutuhan dana tunai dalam waktu yang singkat dengan berinvestasi pada instrumen pasar uang syariah dalam negeri yang mempunyai jatuh tempo tidak lebih dari 1 (satu) tahun dan/atau Efek Syariah Berpendapatan Tetap yang sisa jatuh temponya tidak lebih dari 1 (satu) tahun yang diperdagangkan di Indonesia dan/atau deposito syariah yang tidak bertentangan dengan Prinsip Syariah di Pasar Modal.\nBRI SERUNI PASAR UANG SYARIAH akan melakukan investasi dengan komposisi portofolio investasi 100% (seratus persen)dariNilaiAktivaBersihpadainstrumenpasaruangSyariahdalamnegeriyangmempunyaijatuhtempotidak lebihdari1 (satu) tahun dan/atau Efek Syariah Berpendapatan Tetap yang sisa jatuh temponya tidak lebih dari 1 (satu) tahun yang diperdagangkan di Indonesia dan/atau deposito Syariah dalam mata uang Rupiah; sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -209,40 +210,40 @@
     "percentage": 0.065
   },
   "cagr": {
-    "1y": 0.03954642161655686,
-    "3y": 0.04897315876941688,
-    "5y": 0.0432878126933256,
+    "1y": 0.03946110003365311,
+    "3y": 0.048989585414127346,
+    "5y": 0.04327632867569453,
     "10y": null,
-    "all": 0.04554433899323085
+    "all": 0.045535004665304024
   },
   "cagr_adjusted": {
-    "1y": 0.03954642161655686,
-    "3y": 0.04897315876941688,
-    "5y": 0.0432878126933256,
+    "1y": 0.03946110003365311,
+    "3y": 0.048989585414127346,
+    "5y": 0.04327632867569453,
     "10y": null,
-    "all": 0.04555952699855603
+    "all": 0.045550184539468574
   },
   "simplereturn": {
-    "1d": 0.00009761501545946238,
-    "1m": 0.0034778392834597938,
-    "3m": 0.012987922421552556,
-    "ytd": 0.03759588299426997,
-    "1y": 0.03954642161655686,
-    "3y": 0.1542320429163171,
-    "5y": 0.23600626108904543,
+    "1d": 0.00004697994932922889,
+    "1m": 0.0033809967142426345,
+    "3m": 0.012942629412011408,
+    "ytd": 0.03764462919627731,
+    "1y": 0.03946110003365311,
+    "3y": 0.15428626867920747,
+    "5y": 0.23593823573191752,
     "10y": null,
-    "all": 0.45388352184597913
+    "all": 0.45395182522016597
   },
   "changesvalue": {
-    "1d": 0.14190000000007785,
-    "1m": 5.03859999999986,
-    "3m": 18.639899999999898,
-    "ytd": 52.67689999999993,
-    "1y": 55.305900000000065,
-    "3y": 194.26279999999997,
-    "5y": 277.5945999999999,
+    "1d": 0.0683000000001357,
+    "1m": 4.899000000000115,
+    "3m": 18.5766000000001,
+    "ytd": 52.74520000000007,
+    "1y": 55.193700000000035,
+    "3y": 194.3311000000001,
+    "5y": 277.54290000000015,
     "10y": null,
-    "all": 453.86109999999996
+    "all": 453.9294000000001
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -264,9 +265,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2018-07-25",
-    "value": 1453.8117
+    "value": 1453.88
   },
   "trade": null
 }

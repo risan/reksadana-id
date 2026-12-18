@@ -3,6 +3,7 @@
   "custodian_bank_id": 2,
   "symbol": "RD1755",
   "name": "TRAM Consumption Plus Kelas A",
+  "previous_name": null,
   "type": "Saham",
   "profile": "TRAM CONSUMPTION PLUS bertujuan untuk memperoleh peningkatan nilai investasi yang maksimal dalam jangka panjang berupa capital gain dan dividen melalui investasi pada Efek bersifat ekuitas. TRAM CONSUMPTION PLUS akan melakukan investasi dengan komposisi portofolio Efek yaitu minimum 80% dan maksimum 100% pada Efek bersifat ekuitas yang telah dijual dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek Indonesia; minimum 0% dan maksimum 20% pada Efek pasar uang dalam negeri yang mempunyai jatuh tempo kurang dari 1 (satu) tahun; sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -209,40 +210,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.29719179409566165,
-    "3y": -0.060246234009004196,
-    "5y": -0.0313100238508397,
-    "10y": 0.002118842069953608,
-    "all": 0.02738721865519378
+    "1y": -0.3012222579607592,
+    "3y": -0.06073802230706393,
+    "5y": -0.031652170268163804,
+    "10y": 0.001961485760823667,
+    "all": 0.027279137074384785
   },
   "cagr_adjusted": {
-    "1y": -0.29719179409566165,
-    "3y": -0.060246234009004196,
-    "5y": -0.0313100238508397,
-    "10y": 0.002118842069953608,
-    "all": 0.027392086082290934
+    "1y": -0.3012222579607592,
+    "3y": -0.06073802230706393,
+    "5y": -0.031652170268163804,
+    "10y": 0.001961485760823667,
+    "all": 0.027283984188702037
   },
   "simplereturn": {
-    "1d": -0.00884345330669667,
-    "1m": -0.04652982528623384,
-    "3m": -0.206896192618512,
-    "ytd": -0.30445146677382817,
-    "1y": -0.29719179409566165,
-    "3y": -0.17006854614605005,
-    "5y": -0.14704910596786747,
-    "10y": 0.021391593573133916,
-    "all": 0.5253670358723739
+    "1d": -0.0015691269351472137,
+    "1m": -0.045348683921430766,
+    "3m": -0.210340476573737,
+    "ytd": -0.3055428707120156,
+    "1y": -0.3012222579607592,
+    "3y": -0.17137081394461817,
+    "5y": -0.14855437606378208,
+    "10y": 0.01978890051232529,
+    "all": 0.5229735413704009
   },
   "changesvalue": {
-    "1d": -13.589999999999918,
-    "1m": -74.32999999999993,
-    "3m": -397.3399999999999,
-    "ytd": -666.7,
-    "1y": -644.0799999999997,
-    "3y": -312.1199999999999,
-    "5y": -262.5899999999999,
-    "10y": 31.90000000000009,
-    "all": 524.6000000000001
+    "1d": -2.3900000000001,
+    "1m": -72.24000000000001,
+    "3m": -405.0799999999999,
+    "ytd": -669.0900000000001,
+    "1y": -655.5500000000002,
+    "3y": -314.51,
+    "5y": -265.3299999999999,
+    "10y": 29.50999999999999,
+    "all": 522.21
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -264,9 +265,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2011-05-06",
-    "value": 1523.14
+    "value": 1520.75
   },
   "trade": null
 }

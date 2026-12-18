@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD1335",
   "name": "Prima",
+  "previous_name": null,
   "type": "Campuran",
   "profile": "",
   "instrument_group": 0,
@@ -203,9 +204,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2018-01-26",
-    "value": 1831.57
+    "value": 1830.83
   },
   "trade": null
 }

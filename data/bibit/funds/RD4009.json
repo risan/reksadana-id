@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD4009",
   "name": "Star Protected Xi",
+  "previous_name": null,
   "type": "Terproteksi",
   "profile": "",
   "instrument_group": 0,
@@ -140,9 +141,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2021-09-03",
-    "value": 1010.3867
+    "value": 1008.9506
   },
   "trade": null
 }

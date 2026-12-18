@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD5911",
   "name": "Star Fixed Income 4",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -145,9 +146,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2023-03-31",
-    "value": 1275.378
+    "value": 1275.5869
   },
   "trade": null
 }

@@ -3,6 +3,7 @@
   "custodian_bank_id": 7,
   "symbol": "RD412",
   "name": "BNP Paribas Infrastruktur Plus",
+  "previous_name": null,
   "type": "Saham",
   "profile": "REKSA DANA BNP PARIBAS INFRASTRUKTUR PLUS bertujuan untuk memberikan tingkat pengembalian yang optimal atas nilai investasi jangka panjang yang menarik dengan investasi pokok pada Efek Bersifat Ekuitas atau saham yang terkait dengan tema infrastruktur.\n\nREKSA DANA BNP PARIBAS INFRASTRUKTUR PLUS melakukan investasi dengan komposisi portofolio minimum 80% (delapan puluh per seratus) dan maksimum 100% (seratus per seratus) pada Efek Bersifat Ekuitas yang dijual dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek baik di dalam maupun di luar negeri, dengan investasi pokok pada Efek Bersifat Ekuitas yang terkait dengan tema infrastruktur; minimum 0% (nol per seratus) dan maksimum 20% (dua puluh per seratus) pada Efek Bersifat Utang termasuk instrumen pasar uang yang mempunyai jatuh tempo kurang dari 1 (satu) tahun sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -217,40 +218,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.25373793653790655,
-    "3y": -0.10560294678273963,
-    "5y": -0.05906343479165588,
-    "10y": -0.02689953660749067,
-    "all": 0.038088004758287664
+    "1y": -0.25694523309295336,
+    "3y": -0.1057495620191864,
+    "5y": -0.05977621672739908,
+    "10y": -0.026947394392944468,
+    "all": 0.038056807263247006
   },
   "cagr_adjusted": {
-    "1y": -0.25373793653790655,
-    "3y": -0.10560294678273963,
-    "5y": -0.05906343479165588,
-    "10y": -0.02689953660749067,
-    "all": 0.03809338305569332
+    "1y": -0.25694523309295336,
+    "3y": -0.1057495620191864,
+    "5y": -0.05977621672739908,
+    "10y": -0.026947394392944468,
+    "all": 0.03806218033037512
   },
   "simplereturn": {
-    "1d": -0.00998624705209561,
-    "1m": -0.04100094307662727,
-    "3m": -0.18277363378171718,
-    "ytd": -0.26169950304867307,
-    "1y": -0.25373793653790655,
-    "3y": -0.2845305754412809,
-    "5y": -0.2624325732715518,
-    "10y": -0.2386632502862126,
-    "all": 1.0938587021710449
+    "1d": -0.000491698412243835,
+    "1m": -0.03595124848629949,
+    "3m": -0.18420980857422287,
+    "ytd": -0.2620625242307828,
+    "1y": -0.25694523309295336,
+    "3y": -0.28488237062134547,
+    "5y": -0.2652219687664502,
+    "10y": -0.23903759835722982,
+    "all": 1.0928291551717244
   },
   "changesvalue": {
-    "1d": -21.129999999999654,
-    "1m": -89.55999999999995,
-    "3m": -468.5,
-    "ytd": -742.52,
-    "1y": -712.25,
-    "3y": -833.06,
-    "5y": -745.3399999999997,
-    "10y": -656.6699999999996,
-    "all": 1094.3400000000001
+    "1d": -1.0300000000002,
+    "1m": -78.07999999999993,
+    "3m": -472.7800000000002,
+    "ytd": -743.5500000000002,
+    "1y": -724.0100000000002,
+    "3y": -834.0900000000001,
+    "5y": -755.75,
+    "10y": -657.6999999999998,
+    "all": 1093.31
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -268,9 +269,9 @@
     "all": -0.6609548134244148
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2007-03-16",
-    "value": 2094.78
+    "value": 2093.75
   },
   "trade": null
 }

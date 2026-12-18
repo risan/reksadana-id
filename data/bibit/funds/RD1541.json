@@ -3,6 +3,7 @@
   "custodian_bank_id": 2,
   "symbol": "RD1541",
   "name": "Schroder Dana Istimewa",
+  "previous_name": null,
   "type": "Saham",
   "profile": "Reksa Dana Schroder Dana lstimewa bertujuan untuk memberikan keuntungan modal dalam jangka panjang dengan cara mengkapitalisasi pertumbuhan pasar modal Indonesia, termasuk memanfaatkan peluang untuk berinvestasi ke dalam perusahaan-perusahaan berkapitalisasi kecil. \n\nKomposisi investasi SCHRODER DANA ISTIMEWA adalah minimum 80% dan maksimum 100% pada Efek Ekuitas perusahaan yang tercatat pada Bursa Efek di Indonesia maupun di Bursa Efek Luar Negeri yang informasinya dapat diakses melalui media massa atau internet di mana minimum 25% dari total portofolio dapat diinvestasikan pada perusahaan berkapitalisasi kecil; dan minimum 0% dan maksimum 20% pada instrumen Pasar Uang berdasarkan peraturan perundang-undangan yang berlaku di Indonesia.\n\nReksa Dana SCHRODERS dapat mengadakan Perjanjian Pembelian Kembali (Repo).",
   "instrument_group": 0,
@@ -19,7 +20,6 @@
   },
   "released_date": "2004-12-27",
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -209,40 +209,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.31032605565626625,
-    "3y": -0.08526908323595594,
-    "5y": -0.062298726644288926,
-    "10y": -0.029352039749897307,
-    "all": 0.07623058556581364
+    "1y": -0.31622751112404424,
+    "3y": -0.0867567898954884,
+    "5y": -0.06360031605806693,
+    "10y": -0.029825904412714488,
+    "all": 0.07598173236205952
   },
   "cagr_adjusted": {
-    "1y": -0.31032605565626625,
-    "3y": -0.08526908323595594,
-    "5y": -0.062298726644288926,
-    "10y": -0.029352039749897307,
-    "all": 0.07624044040310562
+    "1y": -0.31622751112404424,
+    "3y": -0.0867567898954884,
+    "5y": -0.06360031605806693,
+    "10y": -0.029825904412714488,
+    "all": 0.07599155268245128
   },
   "simplereturn": {
-    "1d": -0.01381377966188102,
-    "1m": -0.042313514542771546,
-    "3m": -0.20276790611120443,
-    "ytd": -0.31278932496761747,
-    "1y": -0.31032605565626625,
-    "3y": -0.23461477590226498,
-    "5y": -0.2750258377261071,
-    "10y": -0.2576350440811158,
-    "all": 4.027971328888045
+    "1d": -0.004871230512592639,
+    "1m": -0.048422729727057856,
+    "3m": -0.2107884026799921,
+    "ytd": -0.3161368865764146,
+    "1y": -0.31622751112404424,
+    "3y": -0.2383431437597775,
+    "5y": -0.28004344167379913,
+    "10y": -0.2612512749058674,
+    "all": 4.003478921534325
   },
   "changesvalue": {
-    "1d": -70.44999999999982,
-    "1m": -222.22000000000025,
-    "3m": -1279.21,
-    "ytd": -2289.2300000000005,
-    "1y": -2263.09,
-    "3y": -1541.71,
-    "5y": -1908,
-    "10y": -1745.4800000000005,
-    "all": 4029.22
+    "1d": -24.5,
+    "1m": -254.6900000000005,
+    "3m": -1336.7800000000007,
+    "ytd": -2313.7300000000005,
+    "1y": -2314.7,
+    "3y": -1566.21,
+    "5y": -1946.8200000000006,
+    "10y": -1769.9800000000005,
+    "all": 4004.72
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -264,9 +264,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2004-12-28",
-    "value": 5029.53
+    "value": 5005.03
   },
   "trade": null
 }

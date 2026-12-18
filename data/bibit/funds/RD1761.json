@@ -3,6 +3,7 @@
   "custodian_bank_id": 2,
   "symbol": "RD1761",
   "name": "TRAM Strategic Plus Kelas A",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "TRAM STRATEGIC PLUS bertujuan untuk memberikan tingkat pengembalian yang optimal melalui strategi investasi yang mampu memanfaatkan sektor-sektor unggulan melalui investasi pada Efek bersifat utang dan Efek bersifat ekuitas di Pasar Modal dan/atau instrumen pasar uang dalam negeri.\n\nTRAM STRATEGIC PLUS akan melakukan investasi dengan komposisi portofolio Efek yaitu minimum 80% dan maksimum 100% pada Efek bersifat utang yang diterbitkan oleh Pemerintah Republik Indonesia dan/atau korporasi berbadan hukum Indonesia yang telah dijual dalam\nPenawaran Umum dan/atau diperdagangkan di Bursa Efek Indonesia; dan minimum 0% dan maksimum 20% pada Efek bersifat ekuitas yang diterbitkan oleh korporasi berbadan hukum Indonesia yang telah dijual dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek\nIndonesia dan/atau instrumen pasar uang dalam negeri yang mempunyai jatuh tempo kurang dari 1 (satu) tahun; sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -19,6 +20,7 @@
   },
   "released_date": "2011-10-05",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -208,40 +210,40 @@
     "percentage": 0.065
   },
   "cagr": {
-    "1y": -0.05552415020202395,
-    "3y": 0.01424084502027223,
-    "5y": 0.024619994785090693,
-    "10y": 0.04666471954437923,
-    "all": 0.047939015981851574
+    "1y": -0.0557060624163529,
+    "3y": 0.014365225821514782,
+    "5y": 0.024586417597186605,
+    "10y": 0.04670322501662638,
+    "all": 0.04795552247709889
   },
   "cagr_adjusted": {
-    "1y": -0.05552415020202395,
-    "3y": 0.01424084502027223,
-    "5y": 0.024619994785090693,
-    "10y": 0.04666471954437923,
-    "all": 0.04794785748881236
+    "1y": -0.0557060624163529,
+    "3y": 0.014365225821514782,
+    "5y": 0.024586417597186605,
+    "10y": 0.04670322501662638,
+    "all": 0.0479643655041726
   },
   "simplereturn": {
-    "1d": -0.0007745439749793359,
-    "1m": -0.01991585527106632,
-    "3m": -0.03284382339683534,
-    "ytd": -0.05904701233473664,
-    "1y": -0.05552415020202395,
-    "3y": 0.04333382812859887,
-    "5y": 0.129312494113345,
-    "10y": 0.5778868409441016,
-    "all": 1.0383299999999998
+    "1d": 0.00036794827137898167,
+    "1m": -0.017741616929442983,
+    "3m": -0.032832139638571456,
+    "ytd": -0.05870079030947628,
+    "1y": -0.0557060624163529,
+    "3y": 0.043717721007130006,
+    "5y": 0.12912746623548488,
+    "10y": 0.5784674216796588,
+    "all": 1.0390799999999998
   },
   "changesvalue": {
-    "1d": -1.5800000000001546,
-    "1m": -41.42000000000007,
+    "1d": 0.75,
+    "1m": -36.82999999999993,
     "3m": -69.22000000000025,
-    "ytd": -127.90999999999985,
-    "1y": -119.82999999999993,
-    "3y": 84.65999999999985,
-    "5y": 233.39999999999986,
-    "10y": 746.52,
-    "all": 1038.33
+    "ytd": -127.15999999999985,
+    "1y": -120.28999999999996,
+    "3y": 85.40999999999985,
+    "5y": 233.18999999999983,
+    "10y": 747.27,
+    "all": 1039.08
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -263,9 +265,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2011-10-06",
-    "value": 2038.33
+    "value": 2039.08
   },
   "trade": null
 }

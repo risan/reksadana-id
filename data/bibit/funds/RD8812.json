@@ -3,6 +3,7 @@
   "custodian_bank_id": 3,
   "symbol": "RD8812",
   "name": "Grow Obligasi Optima Dinamis Kelas Q",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "REKSA DANA GROW OBLIGASI OPTIMA DINAMIS bertujuan untuk memperoleh pertumbuhan hasil investasi yang optimal dalam jangka menengah dan panjang melalui investasi sesuai Kebijakan Investasi. \n\nREKSA DANA GROW OBLIGASI OPTIMA DINAMIS akan melakukan investasi dengan komposisi portofolio investasi yaitu minimum 80% (delapan puluh persen) dari Nilai Aktiva Bersih pada Efek bersifat Utang yang diperdagangkan baik di dalam maupun di luar negeri; dan maksimum 20% (dua puluh persen) dari Nilai Aktiva Bersih pada Instrumen pasar uang dalam negeri yang mempunyai jatuh tempo tidak lebih dari 1 (satu) tahun dan/atau deposito; sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia",
   "instrument_group": 0,
@@ -19,7 +20,6 @@
   },
   "released_date": "2024-10-02",
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -209,60 +209,60 @@
     "percentage": 0.073
   },
   "cagr": {
-    "1y": -0.08873904499352714,
+    "1y": -0.0897347603536528,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": -0.009826343272066107
+    "all": -0.009974446877574095
   },
   "cagr_adjusted": {
-    "1y": -0.0561415568786926,
+    "1y": -0.05717289081705168,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.02227947089854032
+    "all": 0.022085909848273744
   },
   "simplereturn": {
-    "1d": -0.0005413908637739162,
-    "1m": -0.020600394390446586,
-    "3m": -0.03967701623976916,
-    "ytd": -0.06098656570416583,
-    "1y": -0.0561415568786926,
+    "1d": -0.000357715932667535,
+    "1m": -0.01884899736174217,
+    "3m": -0.040617918533286335,
+    "ytd": -0.06132246577060185,
+    "1y": -0.05717289081705168,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.049797763751993074
+    "all": 0.04942223436581994
   },
   "changesvalue": {
-    "1d": -0.5300000000000864,
-    "1m": -20.58000000000004,
-    "3m": -40.78122760172198,
-    "ytd": -65.81975103622096,
-    "1y": -60.279751036221,
+    "1d": -0.34999999999990905,
+    "1m": -18.789999999999964,
+    "3m": -41.774310673928994,
+    "ytd": -66.18227118292202,
+    "1y": -61.43227118292202,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 49.79776375199299
+    "all": 49.42223436582003
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
-    "1y": -0.09492622912908744,
-    "3y": -0.09492622912908744,
-    "5y": -0.09492622912908744,
-    "10y": -0.09492622912908744,
-    "all": -0.09492622912908744
+    "1y": -0.09524998843716748,
+    "3y": -0.09524998843716748,
+    "5y": -0.09524998843716748,
+    "10y": -0.09524998843716748,
+    "all": -0.09524998843716748
   },
   "maxdrawdown_adjusted": {
-    "1y": -0.06255006802295981,
-    "3y": -0.06255006802295981,
-    "5y": -0.06255006802295981,
-    "10y": -0.06255006802295981,
-    "all": -0.06255006802295981
+    "1y": -0.06288540879970617,
+    "3y": -0.06288540879970617,
+    "5y": -0.06288540879970617,
+    "10y": -0.06288540879970617,
+    "all": -0.06288540879970617
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2024-10-02",
-    "value": 978.43
+    "value": 978.08
   },
   "trade": null
 }

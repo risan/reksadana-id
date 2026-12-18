@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD9525",
   "name": "Indo Arthabuana Golden Compass",
+  "previous_name": null,
   "type": "Campuran",
   "profile": "",
   "instrument_group": 0,
@@ -58,16 +59,16 @@
   },
   "asset": [
     {
-      "name": "Instrumen Pasar Uang",
-      "percentage": 54.46
-    },
-    {
       "name": "Efek bersifat Utang",
-      "percentage": 2.89
+      "percentage": 2.93
     },
     {
       "name": "Efek bersifat Ekuitas",
-      "percentage": 42.65
+      "percentage": 70.52
+    },
+    {
+      "name": "Instrumen Pasar Uang",
+      "percentage": 26.55
     }
   ],
   "investment_manager": {
@@ -144,9 +145,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2025-07-08",
-    "value": 575.0033
+    "value": 573.5475
   },
   "trade": null
 }

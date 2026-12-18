@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD1060",
   "name": "Mega Dana Obligasi Dua",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -164,9 +165,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2007-06-05",
-    "value": 2242
+    "value": 2240.6
   },
   "trade": null
 }

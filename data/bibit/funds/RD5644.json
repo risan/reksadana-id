@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD5644",
   "name": "Victoria Fixed Income",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -146,9 +147,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2022-09-09",
-    "value": 1164.1081
+    "value": 1164.2871
   },
   "trade": null
 }

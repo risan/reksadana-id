@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD3427",
   "name": "Aberdeen Standard Proteksi Pendapatan Berkala Usd",
+  "previous_name": null,
   "type": "Terproteksi",
   "profile": "",
   "instrument_group": 0,
@@ -21,7 +22,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18335,
+    "exchange_rate": 18362,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -138,9 +139,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2019-11-04",
-    "value": 0.78486
+    "value": 0.782297
   },
   "trade": null
 }

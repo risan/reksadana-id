@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD4063",
   "name": "Anargya Supergrowth",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -64,15 +65,15 @@
     },
     {
       "name": "Pendapatan Tetap",
-      "percentage": 49
+      "percentage": 90
     },
     {
       "name": "Pasar Uang",
-      "percentage": 0
+      "percentage": 9
     },
     {
       "name": "Kas dan Liabilitas",
-      "percentage": 48
+      "percentage": 1
     }
   ],
   "investment_manager": {
@@ -149,9 +150,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2021-11-26",
-    "value": 1163.5495
+    "value": 1164.4591
   },
   "trade": null
 }

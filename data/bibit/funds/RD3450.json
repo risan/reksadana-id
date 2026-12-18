@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD3450",
   "name": "Eastspring Idr Fixed Income Fund Kelas B",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -61,11 +62,11 @@
   "asset": [
     {
       "name": "Kas dan/atau Pasar Uang",
-      "percentage": 1.78
+      "percentage": 6.1
     },
     {
       "name": "Obligasi",
-      "percentage": 98.22
+      "percentage": 93.9
     }
   ],
   "investment_manager": {
@@ -148,9 +149,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2019-11-19",
-    "value": 1435.75
+    "value": 1435.5
   },
   "trade": null
 }

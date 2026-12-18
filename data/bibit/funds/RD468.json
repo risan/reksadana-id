@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD468",
   "name": "Principal Dollar Bond",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "DOLLAR BOND bertujuan memberikan tingkat pendapatan yang optimal dalam denominasi Dollar Amerika Serikat malalui investasi pada Efek bersifat utang.\n\nDOLLAR BOND akan berinvestasi 100 % (seratus per seratus) portofolio investasi pada Efek bersifat utang dalam denominasi Dollar Amerika Serikat dan atau mata uang asing yang ditawarkan melalui Penawaran Umum dan atau dicatatkan di Bursa Efek di Indonesia maupun luar negeri termasuk Efek Pasar Uang yang mempunyai jatuh tempo kurang dari 1 (satu) tahun dalam denominasi Dollar Amerika Serikat atau mata uang asing. Dalam hal investasi pada Efek Pasar Uang, investasi tersebut tidak akan melebihi 90%.",
   "instrument_group": 0,
@@ -22,7 +23,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18347,
+    "exchange_rate": 18362,
     "currency": "USD"
   },
   "is_has_dividend": false,

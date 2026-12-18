@@ -3,13 +3,14 @@
   "custodian_bank_id": 3,
   "symbol": "RD3510",
   "name": "Eastspring Investments Yield Discovery Kelas A",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "EASTSPRING YIELD DISCOVERY bertujuan untuk memperoleh kinerja yang optimal dalam jangka menengah dengan berinvestasi terutama pada Efek bersifat utang yang diterbitkan di Indonesia.\n\nEASTSPRING YIELD DISCOVERY akan melakukan investasi dengan komposisi portofolio investasi yaitu minimum 80% dan maksimum 100% dari Nilai Aktiva Bersih pada Efek bersifat utang yang diterbitkan oleh Pemerintah Republik Indonesia dan/atau korporasi Indonesia yang dijual dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek baik di dalam maupun di luar negeri yang telah mendapat peringkat dari perusahaan pemeringkat Efek yang terdaftar di OJK dan masuk dalam kategori layak investasi (investment grade); dan minimum 0% dan maksimum 20% dari Nilai Aktiva Bersih pada Efek bersifat ekuitas korporasi yang dijual dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek baik di dalam maupun di luar negeri dan/atau instrumen pasar uang dalam negeri yang mempunyai jatuh tempo kurang dari 1  tahun dan/atau deposito berdenominasi Rupiah; sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
   "tradeable": 1,
   "notbuyable": 0,
   "status": 1,
-  "dividend_date": "2026-12-18",
+  "dividend_date": null,
   "robocategory": "fixincome",
   "bank_redeem": {
     "id": 12,
@@ -208,60 +209,60 @@
     "percentage": 0.071
   },
   "cagr": {
-    "1y": -0.07559022048897557,
-    "3y": -0.012320204958857883,
-    "5y": -0.012277565790310918,
-    "10y": 0.02432875711473259,
-    "all": 0.0321821002112721
+    "1y": -0.07573712468880289,
+    "3y": -0.012333025808516584,
+    "5y": -0.012229804751118234,
+    "10y": 0.02432476812212747,
+    "all": 0.03217253137568732
   },
   "cagr_adjusted": {
-    "1y": -0.017326831336416437,
-    "3y": 0.029400496107503393,
-    "5y": 0.023124814406858762,
-    "10y": 0.046308986008503306,
-    "all": 0.048481742973428776
+    "1y": -0.0215598385473722,
+    "3y": 0.0293871336907916,
+    "5y": 0.02317428731814175,
+    "10y": 0.04630491141938453,
+    "all": 0.04846870171276074
   },
   "simplereturn": {
-    "1d": -0.0004697616965656515,
-    "1m": -0.010556293872880929,
-    "3m": -0.005258334654021257,
-    "ytd": -0.02360695587666395,
-    "1y": -0.017326831336416437,
-    "3y": 0.09082006930707998,
-    "5y": 0.12109674045950714,
-    "10y": 0.5725322173301952,
-    "all": 0.8998817390370941
+    "1d": 0.005044188458022569,
+    "1m": -0.004774310366704282,
+    "3m": -0.01030286163981331,
+    "ytd": -0.02364497839973545,
+    "1y": -0.0215598385473722,
+    "3y": 0.09077759078728564,
+    "5y": 0.12136781825443,
+    "10y": 0.5724709800621981,
+    "all": 0.8998077541826446
   },
   "changesvalue": {
-    "1d": -0.727811191723049,
-    "1m": -16.60578920261287,
-    "3m": -8.311534087532209,
-    "ytd": -39.4356558615259,
-    "1y": -28.87949612997204,
-    "3y": 145.2340056317239,
-    "5y": 198.46908084129996,
-    "10y": 693.6514079063979,
-    "all": 902.4014079063979
+    "1d": 7.77188380858297,
+    "1m": -7.4664007531778225,
+    "3m": -16.284703107888845,
+    "ytd": -39.49917286654204,
+    "1y": -35.939172866542094,
+    "3y": 145.16607653157985,
+    "5y": 198.8575291753359,
+    "10y": 693.577215894356,
+    "all": 902.327215894356
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
-    "1y": -0.07952780366573475,
-    "3y": -0.08722748815165882,
-    "5y": -0.08722748815165882,
+    "1y": -0.07956364852916575,
+    "3y": -0.08726303317535544,
+    "5y": -0.08726303317535544,
     "10y": -0.09411864610681409,
     "all": -0.13057422113622486
   },
   "maxdrawdown_adjusted": {
-    "1y": -0.034389632905247325,
+    "1y": -0.034389632905247214,
     "3y": -0.034389632905247436,
     "5y": -0.03668298902268219,
     "10y": -0.09411864610681409,
     "all": -0.13057422113622486
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2013-05-30",
-    "value": 1540.76
+    "value": 1540.7
   },
   "trade": null
 }

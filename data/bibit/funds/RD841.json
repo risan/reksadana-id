@@ -3,6 +3,7 @@
   "custodian_bank_id": 9,
   "symbol": "RD841",
   "name": "Bahana Pendapatan Tetap Makara Prima kelas G",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "Reksa Dana Makara Prima bertujuan untuk menghasilkan tingkat pengembalian yang stabil dan optimal melalui investasi pada Efek bersifat utang, yang diterbitkan oleh Pemerintah Republik Indonesia dan korporasi yang berdomisili di Indonesia, dan investasi pada Efek bersifat ekuitas yang dicatatkan di Bursa Efek di Indonesia serta Efek bersifat utang yang dicatatkan di Bursa Efek luar negeri sesuai dengan peraturan perundang?undangan yang berlaku di Indonesia dengan tujuan untuk menambah tingkat pengembalian dan peragaman (diversifikasi) portofolio.\n\nReksa Dana Makara Prima mempunyai target komposisi investasi sebagai berikut:\n- minimum 80% dan maksimum 100% pada Efek bersifat utang, yaitu Surat Utang Negara dan atau Obligasi yang telah dijual dalam Penawaran Umum dan atau dicatatkan di Bursa Efek .\n- minimum 0% dan maksimum 20% pada setara Kas dan atau Instrumen Pasar Uang yang mempunyai jatuh tempo kurang dari 1 (satu) tahun, yaitu antara lain Surat Utang Negara kurang dari 1 (satu)\ntahun, Sertifikat Bank Indonesia, Deposito, Sertifikat Deposito, transaksi REPO dan surat utang lainnya yang mempunyai jatuh tempo kurang dari 1 (satu) tahun dan diterbitkan berdasarkan peraturan perundang?undangan yang berlaku di Indonesia.\n- minimum 0% dan maksimum 20% pada Efek bersifat ekuitas, yaitu saham yang telah dijual dalam Penawaran Umum dan dicatatkan di Bursa Efek.",
   "instrument_group": 0,
@@ -208,60 +209,60 @@
     "percentage": 0.0807
   },
   "cagr": {
-    "1y": -0.06439338774937364,
-    "3y": 0.024235877099231473,
-    "5y": 0.028802788007389557,
+    "1y": -0.06588042939870087,
+    "3y": 0.023725351805604644,
+    "5y": 0.028424209819958746,
     "10y": null,
-    "all": 0.030001331204121184
+    "all": 0.02981884766204157
   },
   "cagr_adjusted": {
-    "1y": -0.06439338774937364,
-    "3y": 0.024235877099231473,
-    "5y": 0.028802788007389557,
+    "1y": -0.06588042939870087,
+    "3y": 0.023725351805604644,
+    "5y": 0.028424209819958746,
     "10y": null,
-    "all": 0.03001071107950537
+    "all": 0.02982816679113509
   },
   "simplereturn": {
-    "1d": -0.0024433204436469236,
-    "1m": -0.020695521056951827,
-    "3m": -0.029571918297406574,
-    "ytd": -0.06560297741353427,
-    "1y": -0.06439338774937364,
-    "3y": 0.07448400012868928,
-    "5y": 0.1525523551170973,
+    "1d": -0.0014945899040873512,
+    "1m": -0.02138071511819961,
+    "3m": -0.03126248846418267,
+    "ytd": -0.0669995177699012,
+    "1y": -0.06588042939870087,
+    "3y": 0.07287808718999345,
+    "5y": 0.15043333783306556,
     "10y": null,
-    "all": 0.3007790610964076
+    "all": 0.29883492984424476
   },
   "changesvalue": {
-    "1d": -8.278299999999945,
-    "1m": -71.42609999999968,
-    "3m": -102.99459999999999,
-    "ytd": -237.29599999999982,
-    "1y": -232.6196,
-    "3y": 234.29410000000007,
-    "5y": 447.3594000000003,
+    "1d": -5.051500000000033,
+    "1m": -73.73219999999992,
+    "3m": -108.90959999999995,
+    "ytd": -242.34749999999985,
+    "1y": -238.01409999999987,
+    "3y": 229.24260000000004,
+    "5y": 441.2974000000004,
     "10y": null,
-    "all": 781.5241000000001
+    "all": 776.4726
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
-    "1y": -0.07147041001179688,
-    "3y": -0.07147041001179688,
-    "5y": -0.07147041001179688,
+    "1y": -0.07285818096263963,
+    "3y": -0.07285818096263963,
+    "5y": -0.07285818096263963,
     "10y": -0.11800297483062994,
     "all": -0.11800297483062994
   },
   "maxdrawdown_adjusted": {
-    "1y": -0.07147041001179688,
-    "3y": -0.07147041001179688,
-    "5y": -0.07147041001179688,
+    "1y": -0.07285818096263963,
+    "3y": -0.07285818096263963,
+    "5y": -0.07285818096263963,
     "10y": -0.11800297483062994,
     "all": -0.11800297483062994
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2018-01-26",
-    "value": 3379.8569
+    "value": 3374.8054
   },
   "trade": null
 }

@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD10995",
   "name": "Anargya Superwakey Growth Fund",
+  "previous_name": null,
   "type": "Saham",
   "profile": "",
   "instrument_group": 0,
@@ -59,8 +60,12 @@
   },
   "asset": [
     {
+      "name": "Kas dan  Liabilitas",
+      "percentage": -3
+    },
+    {
       "name": "Saham",
-      "percentage": 30
+      "percentage": 49
     },
     {
       "name": "Pendapatan Tetap",
@@ -68,11 +73,7 @@
     },
     {
       "name": "Pasar Uang",
-      "percentage": 69
-    },
-    {
-      "name": "Kas dan  Liabilitas",
-      "percentage": 1
+      "percentage": 48
     }
   ],
   "investment_manager": {
@@ -149,9 +150,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2026-08-31",
-    "value": 829.6838
+    "value": 826.6614
   },
   "trade": null
 }

@@ -3,6 +3,7 @@
   "custodian_bank_id": 3,
   "symbol": "RD5643",
   "name": "BRI MSCI Indonesia ESG Screened Kelas A",
+  "previous_name": null,
   "type": "Saham",
   "profile": "Reksa Dana Indeks BRI MSCI Indonesia ESG Screened bertujuan untuk memberikan hasil investasi yang setara sengan kinerja Indeks MSCI Indonesia ESG Screneed yang diterbitkan oleh MSCI Limited  melalui investasi sesuai dengan kebijakan investasi. \n\nReksa Dana Indeks BRI MSCI Indonesia ESG Screened akan melakukan investasi dengan komposisi portofolio yaitu minimum 80% Nilai Aktiva Bersih pada Efek Bersifat ekuitas yang diperdagangkan di Bursa Efek Indonesia serta terdaftar dalam Indeks MSCI Indonesia ESG Screened, dan maksimum 20% dari Nilai Aktiva Bersih pada instrumen pasar uang dalam negeri yang mempunyai jatuh tempi tidak lebih dari 1 (satu) tahun dan/atau deposito; sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia. ",
   "instrument_group": 0,
@@ -150,40 +151,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.35883367992566695,
-    "3y": -0.1850066765656314,
+    "1y": -0.36473856753903433,
+    "3y": -0.18877348245750336,
     "5y": null,
     "10y": null,
-    "all": -0.12156268474000731
+    "all": -0.12433818255909779
   },
   "cagr_adjusted": {
-    "1y": -0.35883367992566695,
-    "3y": -0.1850066765656314,
+    "1y": -0.36473856753903433,
+    "3y": -0.18877348245750336,
     "5y": null,
     "10y": null,
-    "all": -0.12163566561851968
+    "all": -0.12441266130973594
   },
   "simplereturn": {
-    "1d": -0.004431314623338345,
-    "1m": -0.024454280761398217,
-    "3m": -0.16308349817352263,
-    "ytd": -0.3543486009623953,
-    "1y": -0.35883367992566695,
-    "3y": -0.45866992911643023,
+    "1d": -0.013801670002070221,
+    "1m": -0.03218488106323536,
+    "3m": -0.1765722681570684,
+    "ytd": -0.3632596685082873,
+    "1y": -0.36473856753903433,
+    "3y": -0.4661411881169626,
     "5y": null,
     "10y": null,
-    "all": -0.42553022794846385
+    "all": -0.4334588701684836
   },
   "changesvalue": {
-    "1d": -2.580000000000041,
-    "1m": -14.529999999999973,
-    "3m": -112.95000000000005,
-    "ytd": -318.12,
-    "1y": -324.4,
-    "3y": -491.13,
+    "1d": -8,
+    "1m": -19.00999999999999,
+    "3m": -122.58000000000004,
+    "ytd": -326.12,
+    "1y": -328.21000000000004,
+    "3y": -499.13,
     "5y": null,
     "10y": null,
-    "all": -429.36
+    "all": -437.36
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -205,9 +206,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2022-09-08",
-    "value": 579.64
+    "value": 571.64
   },
   "trade": null
 }

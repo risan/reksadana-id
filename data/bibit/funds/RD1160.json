@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD1160",
   "name": "Oso Flores Equity Fund",
+  "previous_name": null,
   "type": "Saham",
   "profile": "",
   "instrument_group": 0,
@@ -61,11 +62,11 @@
   "asset": [
     {
       "name": "Lainnya",
-      "percentage": 0.72
+      "percentage": 2.48
     },
     {
       "name": "equity",
-      "percentage": 99.28
+      "percentage": 97.52
     }
   ],
   "investment_manager": {
@@ -148,9 +149,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2018-01-26",
-    "value": 218.8799
+    "value": 217.6537
   },
   "trade": null
 }

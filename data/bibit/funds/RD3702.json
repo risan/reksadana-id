@@ -3,6 +3,7 @@
   "custodian_bank_id": 3,
   "symbol": "RD3702",
   "name": "Eastspring Syariah Greater China Equity USD Kelas A",
+  "previous_name": null,
   "type": "Reksadana Global",
   "profile": "Reksa Dana Syariah Eastspring Syariah Greater China Equity USD berinvestasi pada efek syariah bersifat ekuitas yang diterbitkan oleh korporasi berbadan hukum yang beroperasi di Republik Rakyat Tiongkok, Hong Kong SAR, atau Taiwan yang diperdagangkan di Bursa Efek di Republik Rakyat Tiongkok, Hong Kong SAR, Taiwan atau Amerika Serikat, dan melakukan penempatan pada instrumen deposito syariah. Reksadana ini dikategorikan berisiko tinggi.",
   "instrument_group": 0,
@@ -22,7 +23,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18335,
+    "exchange_rate": 18362,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -205,40 +206,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.13820569825905538,
-    "3y": 0.012063779671281694,
-    "5y": -0.0908702797829446,
+    "1y": -0.11157353187217667,
+    "3y": 0.015962631580122233,
+    "5y": -0.08901737474034188,
     "10y": null,
-    "all": -0.06853843234821633
+    "all": -0.06685925159098915
   },
   "cagr_adjusted": {
-    "1y": -0.13820569825905538,
-    "3y": 0.012063779671281694,
-    "5y": -0.0908702797829446,
+    "1y": -0.11157353187217667,
+    "3y": 0.015962631580122233,
+    "5y": -0.08901737474034188,
     "10y": null,
-    "all": -0.06856627786705982
+    "all": -0.06688642822587232
   },
   "simplereturn": {
-    "1d": -0.014897573318862212,
-    "1m": -0.06866160219769168,
-    "3m": -0.2132122417268919,
-    "ytd": -0.15682663000775032,
-    "1y": -0.13820569825905538,
-    "3y": 0.03662969905323643,
-    "5y": -0.3789461230164012,
+    "1d": 0.011601712633769745,
+    "1m": -0.02528210627111871,
+    "3m": -0.21232195149688682,
+    "ytd": -0.14704437486865307,
+    "1y": -0.11157353187217667,
+    "3y": 0.048656378929283095,
+    "5y": -0.3725913964731251,
     "10y": null,
-    "all": -0.370093
+    "all": -0.362785
   },
   "changesvalue": {
-    "1d": -0.009526000000000034,
-    "1m": -0.04643900000000001,
-    "3m": -0.17069900000000005,
-    "ytd": -0.11716000000000004,
-    "1y": -0.10101800000000005,
-    "3y": 0.022258,
-    "5y": -0.3843479999999999,
+    "1d": 0.007307999999999981,
+    "1m": -0.016527999999999987,
+    "3m": -0.17176400000000003,
+    "ytd": -0.10985200000000006,
+    "1y": -0.08002500000000001,
+    "3y": 0.02956599999999998,
+    "5y": -0.37841500000000006,
     "10y": null,
-    "all": -0.370093
+    "all": -0.362785
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -256,9 +257,9 @@
     "all": -0.6231754651824394
   },
   "nav": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "first_date": "2020-06-15",
-    "value": 0.629907
+    "value": 0.637215
   },
   "trade": null
 }

@@ -3,6 +3,7 @@
   "custodian_bank_id": 2,
   "symbol": "RD4183",
   "name": "Batavia Technology Sharia Equity USD",
+  "previous_name": null,
   "type": "Reksadana Global",
   "profile": "Batavia Technology Sharia Equity USD bertujuan untuk memberikan Pemegang Unit Penyertaan potensi keuntungan terkait dengan hasil investasi dari instrumen-instrumen investasi sesuai dengan Kebijakan Investasi Batavia Technology Sharia Equity USD yang memenuhi Prinsip Syariah di Pasar Modal.",
   "instrument_group": 0,
@@ -22,7 +23,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18335,
+    "exchange_rate": 18362,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -206,40 +207,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.009473107335786435,
-    "3y": 0.08614719956290773,
+    "1y": 0.017968749999999867,
+    "3y": 0.09685806009707454,
     "5y": null,
     "10y": null,
-    "all": 0.04984794708667195
+    "all": 0.05622614850004526
   },
   "cagr_adjusted": {
-    "1y": -0.009473107335786435,
-    "3y": 0.08614719956290773,
+    "1y": 0.017968749999999867,
+    "3y": 0.09685806009707454,
     "5y": null,
     "10y": null,
-    "all": 0.04987689885309443
+    "all": 0.056258884428745715
   },
   "simplereturn": {
-    "1d": -0.002129505481504812,
-    "1m": -0.08371958285052139,
-    "3m": -0.13241445518754702,
-    "ytd": -0.03168529006581955,
-    "1y": -0.009473107335786435,
-    "3y": 0.28134494632367835,
+    "1d": 0.029876699336073287,
+    "1m": -0.02044805292437235,
+    "3m": -0.11245827940875963,
+    "ytd": -0.0027552426144191733,
+    "1y": 0.017968749999999867,
+    "3y": 0.31962730403078776,
     "5y": null,
     "10y": null,
-    "all": 0.2652000000000001
+    "all": 0.30299999999999994
   },
   "changesvalue": {
-    "1d": -0.0026999999999999247,
-    "1m": -0.11559999999999993,
-    "3m": -0.19309999999999983,
-    "ytd": -0.04139999999999988,
-    "1y": -0.0121,
-    "3y": 0.27780000000000005,
+    "1d": 0.037799999999999834,
+    "1m": -0.027200000000000113,
+    "3m": -0.16510000000000002,
+    "ytd": -0.0036000000000000476,
+    "1y": 0.02299999999999991,
+    "3y": 0.3155999999999999,
     "5y": null,
     "10y": null,
-    "all": 0.2652000000000001
+    "all": 0.30299999999999994
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -257,9 +258,9 @@
     "all": -0.3750238686270767
   },
   "nav": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "first_date": "2022-02-16",
-    "value": 1.2652
+    "value": 1.303
   },
   "trade": null
 }

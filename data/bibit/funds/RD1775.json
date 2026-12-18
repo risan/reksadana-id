@@ -3,6 +3,7 @@
   "custodian_bank_id": 11,
   "symbol": "RD1775",
   "name": "Trimegah Kas Syariah",
+  "previous_name": null,
   "type": "Pasar Uang",
   "profile": "Reksa Dana Trimegah Kas Syariah bertujuan memperoleh pendapatan yang optimal berupa pertumbuhan nilai investasi dengan berusaha tetap mempertahankan nilai investasi awal dan memberikan tingkat likuiditas yang tinggi guna memenuhi kebutuhan dana tunai dalam waktu singkat melalui investasi yang sesuai dengan Prinsip Syariah di Pasar Modal pada Efek Syariah yang tercantum dalam Daftar Efek Syariah.",
   "instrument_group": 0,
@@ -205,40 +206,40 @@
     "percentage": 0.055
   },
   "cagr": {
-    "1y": 0.04523250505358667,
-    "3y": 0.05027327594345854,
-    "5y": 0.04576435261186096,
+    "1y": 0.04525089019348805,
+    "3y": 0.05032320089779718,
+    "5y": 0.045775659376814826,
     "10y": null,
-    "all": 0.045850709837237824
+    "all": 0.045852779517223
   },
   "cagr_adjusted": {
-    "1y": 0.04523250505358667,
-    "3y": 0.05027327594345854,
-    "5y": 0.04576435261186096,
+    "1y": 0.04525089019348805,
+    "3y": 0.05032320089779718,
+    "5y": 0.045775659376814826,
     "10y": null,
-    "all": 0.045863569528715065
+    "all": 0.04586563627552853
   },
   "simplereturn": {
-    "1d": 0.00014212143074887607,
-    "1m": 0.00438988605677082,
-    "3m": 0.013328296954365548,
-    "ytd": 0.04318696037462133,
-    "1y": 0.04523250505358667,
-    "3y": 0.15852909544458216,
-    "5y": 0.25074613315781713,
+    "1d": 0.00014261239063984021,
+    "1m": 0.004387968400467512,
+    "3m": 0.01332879830161593,
+    "ytd": 0.04333573176092442,
+    "1y": 0.04525089019348805,
+    "3y": 0.15869431604850925,
+    "5y": 0.25081374972131854,
     "10y": null,
-    "all": 0.5650814
+    "all": 0.5653045999999999
   },
   "changesvalue": {
-    "1d": 0.22240000000010696,
-    "1m": 6.84050000000002,
-    "3m": 20.58550000000014,
-    "ytd": 64.79289999999992,
-    "1y": 67.72900000000004,
-    "3y": 214.1603,
-    "5y": 313.7632000000001,
+    "1d": 0.22319999999990614,
+    "1m": 6.83849999999984,
+    "3m": 20.58919999999989,
+    "ytd": 65.01609999999982,
+    "1y": 67.76499999999987,
+    "3y": 214.3834999999999,
+    "5y": 313.87559999999985,
     "10y": null,
-    "all": 565.0814
+    "all": 565.3045999999999
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -260,9 +261,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2016-12-22",
-    "value": 1565.0814
+    "value": 1565.3046
   },
   "trade": null
 }

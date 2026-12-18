@@ -3,6 +3,7 @@
   "custodian_bank_id": 8,
   "symbol": "RD334",
   "name": "BNI-AM Dana Saham Inspiring Equity Fund",
+  "previous_name": null,
   "type": "Saham",
   "profile": "BNI-AM Dana Saham Inspiring Equity Fund (dahulu BNI-AM DANA SAHAM SEKTORAL) bertujuan untuk memperoleh pertambahan nilai investasi yang optimal dengan melakukan investasi dalam Efek bersifat ekuitas yang diterbitkan korporasi yang telah dijual dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek baik di dalam maupun di luar negeri untuk memperoleh capital gain dan dividen.\n\nBNI-AM Dana Saham Inspiring Equity Fund akan melakukan investasi dengan komposisi portofolio investasi minimum 80% (delapan puluh persen) dan maksimum 100% (seratus persen) dari Nilai Aktiva Bersih pada Efek bersifat ekuitas yang diterbitkan oleh korporasi yang telah dijual dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek baik di dalam maupun di luar negeri; dan/atau minimum 0% (nol persen) dan maksimum 20% (dua puluh persen) dari Nilai Aktiva Bersih pada Efek bersifat utang yang diterbitkan oleh Pemerintah Republik Indonesia dan/atau korporasi yang telah dijual dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek baik di dalam maupun di luar negeri dan/atau instrumen pasar uang dan/atau deposito; sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -209,40 +210,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.30605037530954216,
-    "3y": -0.11559272650347374,
-    "5y": -0.07513501370751774,
-    "10y": -0.042274248737963926,
-    "all": -0.028744103701579315
+    "1y": -0.3072940239732741,
+    "3y": -0.11624206463437814,
+    "5y": -0.07518704553004096,
+    "10y": -0.042485253693196556,
+    "all": -0.028906438120060773
   },
   "cagr_adjusted": {
-    "1y": -0.30605037530954216,
-    "3y": -0.10554376448583769,
-    "5y": -0.06271785818580045,
-    "10y": -0.03586651382674133,
-    "all": -0.023636583962837743
+    "1y": -0.3072940239732741,
+    "3y": -0.1062004806363599,
+    "5y": -0.0627705885829718,
+    "10y": -0.036078930526219466,
+    "all": -0.02380091165734788
   },
   "simplereturn": {
-    "1d": -0.010916540515424566,
-    "1m": -0.0363426227314293,
-    "3m": -0.1982018917628524,
-    "ytd": -0.3052551632883268,
-    "1y": -0.30605037530954216,
-    "3y": -0.2843885381022785,
-    "5y": -0.27664462630697284,
-    "10y": -0.3059805051011254,
-    "all": -0.2619593919339792
+    "1d": -0.0022010046219793633,
+    "1m": -0.03842821171626232,
+    "3m": -0.20057361409949026,
+    "ytd": -0.30678429988502554,
+    "1y": -0.3072940239732741,
+    "3y": -0.28596360223745676,
+    "5y": -0.2768480790505514,
+    "10y": -0.3075080452171415,
+    "all": -0.263583822723541
   },
   "changesvalue": {
-    "1d": -7.621599999999944,
-    "1m": -26.042799999999943,
-    "3m": -170.70129999999995,
-    "ytd": -303.4113,
-    "1y": -304.5503,
-    "3y": -283.88943621790895,
-    "5y": -282.30892503060807,
-    "10y": -325.44392503060794,
-    "all": -262.003925030608
+    "1d": -1.519900000000007,
+    "1m": -27.536299999999983,
+    "3m": -172.87509999999997,
+    "ytd": -304.9312,
+    "1y": -305.6626,
+    "3y": -285.46173611553,
+    "5y": -281.97403197340395,
+    "10y": -327.06863197340385,
+    "all": -263.6286319734039
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -260,9 +261,9 @@
     "all": -0.5120957345599559
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2014-04-08",
-    "value": 690.5483
+    "value": 689.0284
   },
   "trade": null
 }

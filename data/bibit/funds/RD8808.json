@@ -3,6 +3,7 @@
   "custodian_bank_id": 3,
   "symbol": "RD8808",
   "name": "Grow Dana Optima Kas Utama",
+  "previous_name": null,
   "type": "Pasar Uang",
   "profile": "REKSA DANA GROW DANA OPTIMA KAS UTAMA bertujuan untuk memperoleh pendapatan yang optimal berupa pertumbuhan nilai investasi dan memenuhi kebutuhan dana tunai. \n\nREKSA DANA GROW DANA OPTIMA KAS UTAMA akan melakukan investasi dengan komposisi portofolio investasi sebesar 100% (seratus persen) dari Nilai Aktiva Bersih pada instrumen pasar uang dalam negeri yang mempunyai jatuh tempo tidak lebih dari 1 (satu) tahun dan/atau Efek bersifat utang yang diterbitkan dengan jangka waktu tidak lebih dari 1 (satu) tahun dan/atau sisa jatuh temponya tidak lebih dari 1 (satu) tahun, yang ditawarkan melalui Penawaran Umum dan diperdagangkan baik di dalam maupun di luar negeri dan/atau deposito dalam mata uang Rupiah; sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -19,6 +20,7 @@
   },
   "released_date": "2024-10-02",
   "is_top_product": 0,
+  "is_featured_product": 1,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -208,40 +210,40 @@
     "percentage": 0.071
   },
   "cagr": {
-    "1y": 0.04367419974816089,
+    "1y": 0.043534645967436614,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.0451203998144849
+    "all": 0.045076110706778305
   },
   "cagr_adjusted": {
-    "1y": 0.04367419974816089,
+    "1y": 0.043534645967436614,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.04517769747405875
+    "all": 0.045133279899297385
   },
   "simplereturn": {
-    "1d": 0.00009979587207964435,
-    "1m": 0.0034864773834122342,
-    "3m": 0.012509873799070315,
-    "ytd": 0.04207590868270539,
-    "1y": 0.04367419974816089,
+    "1d": 0.00002721434014318902,
+    "1m": 0.0033219870032947796,
+    "3m": 0.012388649095417481,
+    "ytd": 0.04210426809093937,
+    "1y": 0.043534645967436614,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.10236
+    "all": 0.1023900000000002
   },
   "changesvalue": {
-    "1d": 0.10999999999989996,
-    "1m": 3.8299999999999272,
-    "3m": 13.61999999999989,
-    "ytd": 44.50999999999999,
-    "1y": 46.12999999999988,
+    "1d": 0.03000000000020009,
+    "1m": 3.650000000000091,
+    "3m": 13.490000000000009,
+    "ytd": 44.54000000000019,
+    "1y": 45.99000000000001,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 102.3599999999999
+    "all": 102.3900000000001
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -263,9 +265,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2024-10-02",
-    "value": 1102.36
+    "value": 1102.39
   },
   "trade": null
 }

@@ -3,6 +3,7 @@
   "custodian_bank_id": 7,
   "symbol": "RD556",
   "name": "Danamas Stabil",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "DANAMAS STABIL bertujuan untuk memperoleh pendapatan yang stabil dan optimal dalam jangka menengah dan panjang dengan tingkat risiko yang relatif rendah melalui penempatan dana investasi minimum 80% (delapan puluh persen) dan maksimum 100% (seratus persen) pada Efek bersifat utang yang diterbitkan oleh perusahaan – perusahaan berbadan hukum Indonesia, Obligasi Pemerintah Republik Indonesia, Obligasi Pemerintah Daerah (“Municipal Bonds”) dan Efek bersifat utang lainnya, sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia, serta minimum 0% dan maksimum 20% pada Instrumen Pasar Uang yang mempunyai jatuh tempo kurang dari 1 (satu) tahun, Efek Beragun Aset yang telah dijual dalam Penawaran Umum dan atau Efek Ekuitas beserta semua turunannya yang telah dijual dalam Penawaran Umum dan atau dicatatkan di Bursa Efek baik di dalam maupun di luar negeri. Semua investasi portofolio efek tersebut diatas dapat dalam denominasi Rupiah maupun mata uang asing. Khusus untuk Obligasi Pemerintah Republik Indonesia komposisi investasinya dapat mencapai 100% (seratus persen) dengan tetap memperhatikan peraturan perundang – undangan yang berlaku.\n\nDANAMAS STABIL dapat mengadakan perjanjian pembelian kembali (REPO) sehubungan dengan penyelesaian transaksi Efek-efek tersebut di atas, perjanjian pembelian kembali tersebut (REPO) dapat dalam denominasi Rupiah maupun mata uang asing.",
   "instrument_group": 0,
@@ -19,6 +20,7 @@
   },
   "released_date": "2005-02-24",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -229,40 +231,40 @@
     "percentage": 0.083
   },
   "cagr": {
-    "1y": 0.050981952566598654,
-    "3y": 0.05953908625164095,
-    "5y": 0.057709574944375674,
-    "10y": 0.06455297388349468,
-    "all": 0.08025901072157504
+    "1y": 0.05096981104595377,
+    "3y": 0.059588224648885024,
+    "5y": 0.057709760053823445,
+    "10y": 0.06456778492119475,
+    "all": 0.08025541950977089
   },
   "cagr_adjusted": {
-    "1y": 0.050981952566598654,
-    "3y": 0.05953908625164095,
-    "5y": 0.057709574944375674,
-    "10y": 0.06455297388349468,
-    "all": 0.0802695075504134
+    "1y": 0.05096981104595377,
+    "3y": 0.059588224648885024,
+    "5y": 0.057709760053823445,
+    "10y": 0.06456778492119475,
+    "all": 0.08026591453073517
   },
   "simplereturn": {
-    "1d": 0.00013695104306066241,
-    "1m": 0.004169784747455552,
-    "3m": 0.012688355892160219,
-    "ytd": 0.04876762059923956,
-    "1y": 0.050981952566598654,
-    "3y": 0.18946302740303178,
-    "5y": 0.32382987968935417,
-    "10y": 0.8692731811339256,
-    "all": 4.369053568460973
+    "1d": 0.00013913788594166476,
+    "1m": 0.0041692396079828775,
+    "3m": 0.012689704153001191,
+    "ytd": 0.04891354390881375,
+    "1y": 0.05096981104595377,
+    "3y": 0.18962852677407027,
+    "5y": 0.323831038105187,
+    "10y": 0.8695332678525958,
+    "all": 4.369800607223996
   },
   "changesvalue": {
-    "1d": 0.738800000000083,
-    "1m": 22.404099999999744,
-    "3m": 67.60059999999976,
-    "ytd": 250.8841999999995,
-    "1y": 261.72319999999945,
-    "3y": 859.3984,
-    "5y": 1319.7927999999997,
-    "10y": 2509.0223,
-    "all": 4390.4663
+    "1d": 0.7507000000005064,
+    "1m": 22.40430000000015,
+    "3m": 67.61710000000039,
+    "ytd": 251.63490000000002,
+    "1y": 261.7003000000004,
+    "3y": 860.1491000000005,
+    "5y": 1319.9800000000005,
+    "10y": 2509.7730000000006,
+    "all": 4391.217000000001
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -280,9 +282,9 @@
     "all": -0.05811717138249595
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2005-03-16",
-    "value": 5395.3673
+    "value": 5396.118
   },
   "trade": null
 }

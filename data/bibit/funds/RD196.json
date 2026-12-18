@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD196",
   "name": "Bahana Trailblazer Fund",
+  "previous_name": null,
   "type": "Saham",
   "profile": "Reksa Dana BAHANA TRAILBLAZER FUND (selanjutnya disebut “BAHANA TRAILBLAZER FUND”) bertujuan untuk memperoleh tingkat pengembalian yang optimal dalam jangka panjang melalui investasi pada Efek bersifat Ekuitas yang dititikberatkan pada saham?saham perusahaan yang memiliki potensi tingkat pertumbuhan yang tinggi, dengan berpegang pada proses investasi yang sistematis, disiplin dan memperhatikan faktor risiko.\n\nBAHANA TRAILBLAZER FUND mempunyai target komposisi investasi :\n- minimum 80% (delapan puluh persen) dan maksimum 100% (seratus persen) pada Efek bersifat Ekuitas yaitu saham yang dicatatkan di Bursa Efek Indonesia dan/atau Bursa Efek di luar negeri;\n- minimum 0% (nol persen) dan maksimum 20% (dua puluh persen) pada setara Kas dan atau instrumen Pasar Uang yang mempunyai jatuh tempo kurang dari 1 (satu) tahun yaitu antara lain Surat Utang Negara yang mempunyai jatuh tempo kurang dari 1 (satu) tahun, Sertifikat Bank Indonesia (SBI), Surat Berharga Pasar Uang, Deposito, Sertifikat Deposito dan surat Pengakuan Hutang yang mempunyai jatuh tempo kurang dari 1 (satu) tahun dan diterbitkan berdasarkan peraturan perundang?undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -61,11 +62,11 @@
   "asset": [
     {
       "name": "Likuiditas",
-      "percentage": 22.97
+      "percentage": 18.78
     },
     {
       "name": "Saham",
-      "percentage": 77.03
+      "percentage": 81.22
     }
   ],
   "holding": [
@@ -200,9 +201,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2013-06-05",
-    "value": 808.72
+    "value": 808.23
   },
   "trade": null
 }

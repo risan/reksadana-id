@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD780",
   "name": "Investa Dana Dollar Mandiri",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "INVESTA DANA DOLLAR MANDIRI bertujuan untuk memperoleh pendapatan yang stabil dalam mata uang Dollar Amerika Serikat.\n\nINVESTA DANA DOLLAR MANDIRI akan melakukan investasi minimum sebesar 80% dan maksimum sebesar 100% pada Efek Bersifat Utang meliputi Surat Utang Negara dan surat utang lainnya yang diterbitkan oleh Negara Republik Indonesia dan/atau badan hukum Indonesia, yang telah dijual dalam Penawaran Umum dan/atau dicatatkan di Bursa Efek; serta minimum sebesar 0% dan maksimum sebesar 20% pada instrumen pasar uang yang mempunyai jatuh tempo kurang dari 1 (satu) tahun, dalam mata uang Dollar Amerika Serikat.",
   "instrument_group": 0,
@@ -22,7 +23,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18335,
+    "exchange_rate": 18362,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -160,9 +161,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2018-01-26",
-    "value": 1.436736
+    "value": 1.433573
   },
   "trade": null
 }

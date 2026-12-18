@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD10239",
   "name": "Bnp Paribas Lumina Proteksi Rupiah 3",
+  "previous_name": null,
   "type": "Terproteksi",
   "profile": "",
   "instrument_group": 0,
@@ -131,9 +132,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2026-01-21",
-    "value": 1001.93
+    "value": 1002.07
   },
   "trade": null
 }

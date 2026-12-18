@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD1217",
   "name": "Panin Dana US Dollar",
+  "previous_name": null,
   "type": "Campuran",
   "profile": "PANIN DANA US DOLLAR bertujuan untuk memberikan hasil investasi jangka panjang dalam US Dollar Amerika Serikat di atas infl asi maupun deposito US Dollar Amerika Serikat di Indonesia, melalui investasi pada Efek bersifat utang dalam denominasi Dollar Amerika Serikat dan Efek bersifat ekuitas, serta instrumen pasar uang dalam denominasi US Dollar.\n\nPANIN DANA US DOLLAR akan berinvestasi minimum sebesar 65% dan maksimum sebesar 75% pada Efek bersifat utang yaitu Surat Utang Negara dan atau Obligasi Korporasi dengan peringkat minimal A (investment grade) atau yang setara, dalam denominasi US Dollar Amerika Serikat, sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia; minimum sebesar 5% dan maksimum 35% pada Efek bersifat ekuitas yang telah dijual dalam Penawaran Umum dan atau\ndicatatkan di Bursa Efek baik di dalam maupun di luar negeri, sesuai dengan peraturan perundangundangan yang berlaku di Indonesia; dan minimum sebesar 5% dan maksimum 35% pada instrumen pasar uang dalam denominasi US Dollar Amerika Serikat yang mempunyai jatuh tempo kurang dari 1 (satu) tahun, yang diterbitkan sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -21,7 +22,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18335,
+    "exchange_rate": 18362,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -203,9 +204,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2007-12-14",
-    "value": 1.7085
+    "value": 1.7076
   },
   "trade": null
 }

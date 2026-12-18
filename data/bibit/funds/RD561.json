@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD561",
   "name": "Danareksa Gebyar Indonesia Ii",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "DANAREKSA GEBYAR INDONESIA II bertujuan untuk memperoleh pendapatan secara terus menerus dan optimal dalam jangka panjang melalui investasi pada Efek Bersifat Utang.\n\nDANAREKSA GEBYAR INDONESIA II dikelola secara aktif guna mendapatkan peragaman (Diversifikasi) yang menunjang tujuan investasi melalui investasi minimum 80% (Delapan Puluh per Seratus) dan maksimum 100 % (Seratus per Seratus) pada Efek Bersifat Utang yaitu Surat Utang Negara dan obligasi korporasi yang masuk dalam kategori layak investasi (Investment Grade); dan minimum 0% (Nol per Seratus) dan maksimum 20% (Dua Puluh per Seratus) pada Instrumen Pasar Uang yang mempunyai jatuh tempo kurang dari 1 (Satu) tahun sesuai peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -61,7 +62,7 @@
   "asset": [
     {
       "name": "Efek Utang",
-      "percentage": 97.36
+      "percentage": 92.78
     }
   ],
   "holding": [
@@ -156,9 +157,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2008-04-24",
-    "value": 3013.9221
+    "value": 3011.1812
   },
   "trade": null
 }

@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD565",
   "name": "Danareksa Mawar Ekuitas Plus",
+  "previous_name": null,
   "type": "Saham",
   "profile": "",
   "instrument_group": 0,
@@ -61,11 +62,11 @@
   "asset": [
     {
       "name": "Deposito",
-      "percentage": 10.96
+      "percentage": 13.34
     },
     {
       "name": "Efek Ekuitas",
-      "percentage": 84.87
+      "percentage": 88.37
     }
   ],
   "investment_manager": {
@@ -148,9 +149,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2015-04-15",
-    "value": 616.6697
+    "value": 616.2785
   },
   "trade": null
 }

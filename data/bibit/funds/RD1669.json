@@ -3,6 +3,7 @@
   "custodian_bank_id": 2,
   "symbol": "RD1669",
   "name": "Sucorinvest Sharia Money Market Fund",
+  "previous_name": null,
   "type": "Pasar Uang",
   "profile": "Sucorinvest Sharia Money Market Fund bertujuan untuk memberikan tingkat likuiditas yang tinggi untuk memenuhi kebutuhan dana tunai dalam waktu yang singkat sekaligus memberikan tingkat pendapatan investasi yang menarik yang sesuai Prinsip Syariah di Pasar Modal pada Efek Syariah yang terdaftar pada Daftar Efek Syariah.",
   "instrument_group": 0,
@@ -204,40 +205,40 @@
     "percentage": 0.0684
   },
   "cagr": {
-    "1y": 0.039919953787753704,
-    "3y": 0.04759003691902741,
-    "5y": 0.043693277611922765,
+    "1y": 0.039867155322382164,
+    "3y": 0.0476131282212926,
+    "5y": 0.04367460393808531,
     "10y": null,
-    "all": 0.051616117187681
+    "all": 0.051606932828905494
   },
   "cagr_adjusted": {
-    "1y": 0.039919953787753704,
-    "3y": 0.04759003691902741,
-    "5y": 0.043693277611922765,
+    "1y": 0.039867155322382164,
+    "3y": 0.0476131282212926,
+    "5y": 0.04367460393808531,
     "10y": null,
-    "all": 0.05163377695667415
+    "all": 0.05162458348961785
   },
   "simplereturn": {
-    "1d": 0.00007274651147426425,
-    "1m": 0.0029380944169574708,
-    "3m": 0.009978160251657986,
-    "ytd": 0.038192203655137424,
-    "1y": 0.039919953787753704,
-    "3y": 0.14967232806726782,
-    "5y": 0.2384099452128836,
+    "1d": 0.00006612838164010704,
+    "1m": 0.002884691901641867,
+    "3m": 0.00995051455513174,
+    "ytd": 0.03826085762539644,
+    "1y": 0.039867155322382164,
+    "3y": 0.14974835403773934,
+    "5y": 0.23829916153543818,
     "10y": null,
-    "all": 0.5119197114154084
+    "all": 0.5120196922190938
   },
   "changesvalue": {
-    "1d": 0.11000000000012733,
-    "1m": 4.430000000000064,
-    "3m": 14.940000000000055,
-    "ytd": 55.63000000000011,
-    "1y": 58.049999999999955,
-    "3y": 196.87000000000012,
-    "5y": 291.1200000000001,
+    "1d": 0.09999999999990905,
+    "1m": 4.349999999999909,
+    "3m": 14.899999999999864,
+    "ytd": 55.73000000000002,
+    "1y": 57.98000000000002,
+    "3y": 196.97000000000003,
+    "5y": 291.03,
     "10y": null,
-    "all": 512.018
+    "all": 512.1179999999999
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -259,9 +260,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2018-10-02",
-    "value": 1512.21
+    "value": 1512.31
   },
   "trade": null
 }

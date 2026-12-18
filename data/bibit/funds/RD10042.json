@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD10042",
   "name": "Mandiri Investa Indeks Obligasi Negara Kelas B",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -141,9 +142,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2025-11-12",
-    "value": 902.65
+    "value": 902.6736
   },
   "trade": null
 }

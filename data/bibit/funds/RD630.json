@@ -3,13 +3,14 @@
   "custodian_bank_id": 3,
   "symbol": "RD630",
   "name": "Eastspring Investments IDR High Grade Kelas A",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "EASTSPRING INVESTMENTS IDR HIGH GRADE bertujuan untuk memberikan potensi keuntungan atas investasi jangka panjang pada Efek bersifat utang yang diterbitkan oleh Pemerintah Republik Indonesia dan/atau korporasi Indonesia yang ditawarkan dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek Indonesia dan instrumen pasar uang dalam negeri.\n\nEASTSPRING INVESTMENTS IDR HIGH GRADE akan melakukan investasi dengan komposisi portofolio investasi yaitu minimum 80% dan maksimum 100% dari Nilai Aktiva Bersih pada Efek bersifat utang yang diterbitkan oleh Pemerintah Republik Indonesia dan/atau korporasi Indonesia yang dijual dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek Indonesia yang telah mendapat peringkat dari perusahaan pemeringkat Efek yang terdaftar di OJK dan masuk dalam kategori layak investasi (investment grade) dan minimum 0% dan maksimum 20% dari Nilai Aktiva Bersih pada instrumen pasar uang dalam negeri yang mempunyai jatuh tempo kurang dari 1 (satu) tahun dan/atau deposito berdenominasi Rupiah; sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
   "tradeable": 1,
   "notbuyable": 0,
   "status": 1,
-  "dividend_date": "2026-12-18",
+  "dividend_date": null,
   "robocategory": "fixincome",
   "bank_redeem": {
     "id": 12,
@@ -19,6 +20,7 @@
   },
   "released_date": "2013-01-09",
   "is_top_product": 1,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -208,60 +210,60 @@
     "percentage": 0.072
   },
   "cagr": {
-    "1y": -0.12018283271993346,
-    "3y": -0.032703576138232826,
-    "5y": -0.007651737380119483,
-    "10y": 0.030001994458268344,
-    "all": 0.02861851101112478
+    "1y": -0.12102409567084671,
+    "3y": -0.03278625030285076,
+    "5y": -0.0075298707978033175,
+    "10y": 0.029975583598121025,
+    "all": 0.028593900117124038
   },
   "cagr_adjusted": {
-    "1y": -0.05752051722612839,
-    "3y": 0.020378936159292316,
-    "5y": 0.02467291155541984,
-    "10y": 0.0466431524205293,
-    "all": 0.04051679946128628
+    "1y": -0.06351936217263521,
+    "3y": 0.020291725068607214,
+    "5y": 0.02479874780709368,
+    "10y": 0.046616314855095764,
+    "all": 0.040489548005707254
   },
   "simplereturn": {
-    "1d": -0.0011071963586792855,
-    "1m": -0.02111646418016344,
-    "3m": -0.033833140824371166,
-    "ytd": -0.06585038620142392,
-    "1y": -0.05752051722612839,
-    "3y": 0.06239117498819091,
-    "5y": 0.1296041424468799,
-    "10y": 0.5775617385022271,
-    "all": 0.739782412072411
+    "1d": 0.005158894567204753,
+    "1m": -0.014373983830246129,
+    "3m": -0.03927247404404066,
+    "ytd": -0.06608988911831681,
+    "1y": -0.06351936217263521,
+    "3y": 0.06211879272572185,
+    "5y": 0.13029792514804694,
+    "10y": 0.5771572737009052,
+    "all": 0.739336356155569
   },
   "changesvalue": {
-    "1d": -1.6517376718049945,
-    "1m": -32.32001541559089,
-    "3m": -53.03513989924295,
-    "ytd": -111.31480984261111,
-    "1y": -96.89906331913585,
-    "3y": 102.17241207241113,
-    "5y": 199.61241207241096,
-    "10y": 636.9524120724111,
-    "all": 739.782412072411
+    "1d": 7.646203993836934,
+    "1m": -21.844143226825054,
+    "3m": -61.560781238255004,
+    "ytd": -111.71967036338515,
+    "1y": -107.07967036338505,
+    "3y": 101.72635615556919,
+    "5y": 200.50635615556916,
+    "10y": 636.5063561555692,
+    "all": 739.3363561555691
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
-    "1y": -0.12543148975340912,
-    "3y": -0.13476941039112666,
-    "5y": -0.13476941039112666,
-    "10y": -0.13476941039112666,
+    "1y": -0.12565571690731747,
+    "3y": -0.1349912434325744,
+    "5y": -0.1349912434325744,
+    "10y": -0.1349912434325744,
     "all": -0.16010808363192497
   },
   "maxdrawdown_adjusted": {
-    "1y": -0.06821509865558817,
-    "3y": -0.06821509865558784,
-    "5y": -0.06821509865558784,
+    "1y": -0.06845399529322749,
+    "3y": -0.06845399529322738,
+    "5y": -0.06845399529322738,
     "10y": -0.10870173040479669,
     "all": -0.16010808363192497
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2013-01-09",
-    "value": 1482.14
+    "value": 1481.76
   },
   "trade": null
 }

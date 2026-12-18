@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD9572",
   "name": "Batavia Us Franchise Sharia Equity Usd",
+  "previous_name": null,
   "type": "Reksadana Global",
   "profile": "",
   "instrument_group": 0,
@@ -21,7 +22,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18335,
+    "exchange_rate": 18362,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -140,9 +141,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "first_date": "2025-09-10",
-    "value": 0.8635
+    "value": 0.8782
   },
   "trade": null
 }

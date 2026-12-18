@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD4203",
   "name": "Anargya Superfund Equity Growth",
+  "previous_name": null,
   "type": "Saham",
   "profile": "",
   "instrument_group": 0,
@@ -64,7 +65,7 @@
     },
     {
       "name": "Pasar Uang",
-      "percentage": 10
+      "percentage": 11
     },
     {
       "name": "Kas dan Liabilitas",
@@ -72,7 +73,7 @@
     },
     {
       "name": "Saham",
-      "percentage": 89
+      "percentage": 88
     }
   ],
   "investment_manager": {
@@ -149,9 +150,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2022-04-06",
-    "value": 1144.9261
+    "value": 1136.003
   },
   "trade": null
 }

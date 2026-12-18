@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD1268",
   "name": "PNM Dana Surat Berharga Negara",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -150,9 +151,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2018-01-26",
-    "value": 1626.19
+    "value": 1625.13
   },
   "trade": null
 }

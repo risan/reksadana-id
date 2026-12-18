@@ -3,6 +3,7 @@
   "custodian_bank_id": 2,
   "symbol": "RD206",
   "name": "Batavia Dana Likuid",
+  "previous_name": null,
   "type": "Pasar Uang",
   "profile": "Reksa Dana BATAVIA DANA LIKUID (selanjutnya disebut “BATAVIA DANA LIKUID“) BATAVIA DANA LIKUID bertujuan untuk mendapatkan tingkat pertumbuhan dana yang optimum dengan tetap mempertahankan nilai modal dalam jangka pendek dan menengah melalui penempatan dana pada instrumen pasar uang dan/atau setara kas, yang diterbitkan berdasarkan peraturan perundang-undangan yang berlaku di Indonesia.\n\nBATAVIA DANA LIKUID akan menginvestasikan dananya dengan komposisi investasi sebagai berikut :\n- BATAVIA DANA LIKUID menginvestasikan dananya dengan komposisi investasi sebesar 100% (seratus persen) pada instrumen pasar uang dan/atau setara kas, yang diterbitkan berdasarkan peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -205,40 +206,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": 0.03216237427010049,
-    "3y": 0.03397980924665989,
-    "5y": 0.02825664815115414,
-    "10y": 0.026776391636298857,
-    "all": 0.028249763336609224
+    "1y": 0.03218908839580137,
+    "3y": 0.034011063214001824,
+    "5y": 0.028268700590381002,
+    "10y": 0.02678570240698175,
+    "all": 0.028250904829149714
   },
   "cagr_adjusted": {
-    "1y": 0.03216237427010049,
-    "3y": 0.03397980924665989,
-    "5y": 0.02825664815115414,
-    "10y": 0.026776391636298857,
-    "all": 0.028255834800621882
+    "1y": 0.03218908839580137,
+    "3y": 0.034011063214001824,
+    "5y": 0.028268700590381002,
+    "10y": 0.02678570240698175,
+    "all": 0.028256975255191996
   },
   "simplereturn": {
-    "1d": 0.0000976685130664734,
-    "1m": 0.0031840225050909776,
-    "3m": 0.009641727763809449,
-    "ytd": 0.03130103233696624,
-    "1y": 0.03216237427010049,
-    "3y": 0.10544254406933895,
-    "5y": 0.1494964397972931,
-    "10y": 0.30244305741048616,
-    "all": 0.43357433574335746
+    "1d": 0.00009068333379835813,
+    "1m": 0.003169694086036623,
+    "3m": 0.009619515080667274,
+    "ytd": 0.03139455415272829,
+    "1y": 0.03218908839580137,
+    "3y": 0.10554278928455774,
+    "5y": 0.1495638089739888,
+    "10y": 0.30256116728901494,
+    "all": 0.4337043370433704
   },
   "changesvalue": {
-    "1d": 0.13999999999987267,
-    "1m": 4.5499999999999545,
-    "3m": 13.690000000000055,
-    "ytd": 43.50999999999999,
-    "1y": 44.669999999999845,
-    "3y": 136.74,
-    "5y": 186.44000000000005,
-    "10y": 332.8899999999999,
-    "all": 433.56999999999994
+    "1d": 0.13000000000010914,
+    "1m": 4.529999999999973,
+    "3m": 13.660000000000082,
+    "ytd": 43.6400000000001,
+    "1y": 44.710000000000036,
+    "3y": 136.87000000000012,
+    "5y": 186.52999999999997,
+    "10y": 333.02,
+    "all": 433.70000000000005
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -260,9 +261,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2014-01-15",
-    "value": 1433.56
+    "value": 1433.69
   },
   "trade": null
 }

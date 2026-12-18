@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD3778",
   "name": "Sucorinvest Usd Balanced Fund",
+  "previous_name": null,
   "profile": "",
   "instrument_group": 0,
   "tradeable": 0,
@@ -21,7 +22,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18335,
+    "exchange_rate": 18362,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -145,9 +146,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2020-08-19",
-    "value": 1.329
+    "value": 1.3196
   },
   "trade": null
 }

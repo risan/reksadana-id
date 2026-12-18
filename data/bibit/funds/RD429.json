@@ -3,6 +3,7 @@
   "custodian_bank_id": 5,
   "symbol": "RD429",
   "name": "BNP Paribas Rupiah Plus",
+  "previous_name": null,
   "type": "Pasar Uang",
   "profile": "REKSA DANA BNP PARIBAS RUPIAH PLUS bertujuan untuk memberikan pendapatan melalui alokasi investasi pada instrumen pasar uang dalam negeri dan/atau deposito, termasuk efek Bersifat Utang yang diterbitkan dengan jangka waktu tidak lebih dari 1 (satu) tahun dan/atau sisa jatuh temponya tidak lebih dari 1 (satu) tahun, yang telah dijual melalui penawaran umum dan/atau diperdagangkan di Bursa Efek baik di dalam maupun luar negeri, sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia.\n\nREKSA DANA BNP PARIBAS RUPIAH PLUS mempunyai kebijakan investasi 100% pada instrumen  pasar uang  dalam negeri dan/atau deposito  dan/atau  Efek Bersifat Utang yang diterbitkan dengan jangka waktu tidak lebih dari 1 (satu) tahun dan/atau sisa jatuh temponya tidak lebih dari 1 (satu) tahun yang telah dijual melalui penawaran umum dan/atau diperdagangkan di Bursa Efek baik di dalam maupun luar negeri, sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -19,6 +20,7 @@
   },
   "released_date": "2003-10-14",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -212,40 +214,40 @@
     "percentage": 0.0627
   },
   "cagr": {
-    "1y": 0.03602747334412881,
-    "3y": 0.03685489481380744,
-    "5y": 0.029919080617624827,
-    "10y": 0.03048379279096558,
-    "all": 0.042904856541190695
+    "1y": 0.03599978098992551,
+    "3y": 0.03688620968314149,
+    "5y": 0.029933237894024023,
+    "10y": 0.030493129427475063,
+    "all": 0.04290375504806976
   },
   "cagr_adjusted": {
-    "1y": 0.03602747334412881,
-    "3y": 0.03685489481380744,
-    "5y": 0.029919080617624827,
-    "10y": 0.03048379279096558,
-    "all": 0.0429100340985733
+    "1y": 0.03599978098992551,
+    "3y": 0.03688620968314149,
+    "5y": 0.029933237894024023,
+    "10y": 0.030493129427475063,
+    "all": 0.0429089318580409
   },
   "simplereturn": {
-    "1d": 0.00010949676795735108,
-    "1m": 0.0029002957090011883,
-    "3m": 0.010444840332800576,
-    "ytd": 0.03475257929299436,
-    "1y": 0.03602747334412881,
-    "3y": 0.11468959364373976,
-    "5y": 0.1588187684567428,
-    "10y": 0.3502421369220574,
-    "all": 1.6486640534378627
+    "1d": 0.00009060809356808974,
+    "1m": 0.002835488658045504,
+    "3m": 0.01040148908740024,
+    "ytd": 0.034846336251518784,
+    "1y": 0.03599978098992551,
+    "3y": 0.11479059354274002,
+    "5y": 0.1588984163093885,
+    "10y": 0.35036447978793905,
+    "all": 1.6489040438382467
   },
   "changesvalue": {
-    "1d": 0.2899999999999636,
-    "1m": 7.6599999999998545,
-    "3m": 27.38000000000011,
-    "ytd": 88.96000000000004,
-    "1y": 92.11000000000013,
-    "3y": 272.5300000000002,
-    "5y": 363.02,
-    "10y": 687.0699999999999,
-    "all": 1648.73
+    "1d": 0.24000000000023647,
+    "1m": 7.4900000000002365,
+    "3m": 27.270000000000437,
+    "ytd": 89.20000000000027,
+    "1y": 92.05000000000018,
+    "3y": 272.77000000000044,
+    "5y": 363.21000000000004,
+    "10y": 687.3100000000002,
+    "all": 1648.9700000000003
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -267,9 +269,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2003-10-16",
-    "value": 2648.77
+    "value": 2649.01
   },
   "trade": null
 }

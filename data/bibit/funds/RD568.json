@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD568",
   "name": "Danareksa Mawar Komoditas 10",
+  "previous_name": null,
   "type": "Saham",
   "profile": "DANAREKSA MAWAR KOMODITAS 10 bertujuan untuk memberikan hasil investasi dan pendapatan yang maksimal dalam jangka panjang.\n\nDANAREKSA MAWAR KOMODITAS 10 akan berinvestasi pada minimum sebesar 80% (Delapan Puluh per Seratus) dan maksimum sebesar 100% (Seratus per Seratus) pada Efek Bersifat Ekuitas Badan Hukum Indonesia yang tercatat pada Bursa Efek di Indonesia yang diterbitkan berdasarkan peraturan perundang-undangan yang berlaku di Indonesia dan minimum sebesar 0% (Nol per Seratus) dan maksimum sebesar 20% (Dua Puluh per Seratus) pada Instrumen Pasar Uang dan/atau setara kas yang mempunyai jatuh tempo kurang dari 1 (Satu) tahun yang diterbitkan berdasarkan peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -60,12 +61,8 @@
   },
   "asset": [
     {
-      "name": "Efek Ekuitas",
-      "percentage": 87.51
-    },
-    {
-      "name": "Pasar Uang",
-      "percentage": 12.49
+      "name": "Saham",
+      "percentage": 95.28
     }
   ],
   "holding": [
@@ -200,9 +197,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2011-02-17",
-    "value": 637.5429
+    "value": 635.5303
   },
   "trade": null
 }

@@ -3,6 +3,7 @@
   "custodian_bank_id": 5,
   "symbol": "RD423",
   "name": "BNP Paribas Pesona",
+  "previous_name": null,
   "type": "Saham",
   "profile": "REKSA DANA BNP PARIBAS PESONA bertujuan untuk memberikan tingkat pertumbuhan nilai investasi jangka panjang yang menarik melalui investasi utama dalam efek ekuitas yang telah dijual dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek, baik di dalam maupun di luar negeri serta Efek bersifat utang yang telah dijual dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek, baik di dalam maupun di luar negeri yang masuk dalam kategori layak investasi dan/atau instrumen pasar uang dalam negeri dan/atau deposito berjangka, sesuai peraturan perundang-undangan yang berlaku di Indonesia.\n\nREKSA DANA BNP PARIBAS PESONA melakukan investasi pada minimum 80% dan maksimum 100% pada Efek bersifat Ekuitas yang telah dijual dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek, baik di dalam maupun di luar negeri; minimum 0% dan maksimum 20% pada Efek bersifat utang yang telah dijual dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek baik di dalam maupun di luar negeri yang masuk dalam kategori layak investasi; minimum 0% dan maksimum 20% pada instrumen pasar uang dalam negeri dan/atau deposito berjangka; sesuai peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -213,40 +214,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.2954424954537326,
-    "3y": -0.12287770770993234,
-    "5y": -0.06771804279777205,
-    "10y": -0.03295183573518079,
-    "all": 0.09062358072764609
+    "1y": -0.2963200342666642,
+    "3y": -0.12177243320077169,
+    "5y": -0.06704028604846635,
+    "10y": -0.03258641943342644,
+    "all": 0.09076675464462958
   },
   "cagr_adjusted": {
-    "1y": -0.2954424954537326,
-    "3y": -0.12287770770993234,
-    "5y": -0.06771804279777205,
-    "10y": -0.03295183573518079,
-    "all": 0.09063319377414913
+    "1y": -0.2963200342666642,
+    "3y": -0.12177243320077169,
+    "5y": -0.06704028604846635,
+    "10y": -0.03258641943342644,
+    "all": 0.09077638252317843
   },
   "simplereturn": {
-    "1d": -0.010699364416196344,
-    "1m": -0.04828377964522734,
-    "3m": -0.19657906016648996,
-    "ytd": -0.30497786513933145,
-    "1y": -0.2954424954537326,
-    "3y": -0.32519165201020017,
-    "5y": -0.29573452892663965,
-    "10y": -0.2847118199204398,
-    "all": 9.374883471613686
+    "1d": 0.003785109133569442,
+    "1m": -0.036601969482188856,
+    "3m": -0.19475732371764554,
+    "ytd": -0.3023471305086374,
+    "1y": -0.2963200342666642,
+    "3y": -0.32263742876881507,
+    "5y": -0.29317084532701987,
+    "10y": -0.28200437609688633,
+    "all": 9.414153537801809
   },
   "changesvalue": {
-    "1d": -192.58000000000175,
-    "1m": -903.3899999999994,
-    "3m": -4356.880000000001,
-    "ytd": -7813.600000000002,
-    "1y": -7466.860000000001,
-    "3y": -8581.05,
-    "5y": -7477.34,
-    "10y": -7087.710000000003,
-    "all": 16090.3
+    "1d": 67.40000000000146,
+    "1m": -679.0799999999981,
+    "3m": -4323.040000000001,
+    "ytd": -7746.200000000001,
+    "1y": -7526.759999999998,
+    "3y": -8513.649999999998,
+    "5y": -7413.59,
+    "10y": -7020.310000000001,
+    "all": 16157.7
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -268,9 +269,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2000-01-05",
-    "value": 17806.62
+    "value": 17874.02
   },
   "trade": null
 }

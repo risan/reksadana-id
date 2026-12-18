@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD428",
   "name": "BNP Paribas Proxima",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -152,9 +153,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2014-09-25",
-    "value": 2222.75
+    "value": 2221.72
   },
   "trade": null
 }

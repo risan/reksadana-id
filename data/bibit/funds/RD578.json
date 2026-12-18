@@ -3,6 +3,7 @@
   "custodian_bank_id": 3,
   "symbol": "RD578",
   "name": "BRI Melati Pendapatan Utama",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "BRI MELATI PENDAPATAN UTAMA bertujuan untuk memperoleh pendapatan secara optimal dalam jangka panjang melalui investasi pada Efek Bersifat Utang.\n\nBRI MELATI PENDAPATAN UTAMA akan melakukan investasi dengan komposisi portofolio Efek minimum sebesar 80% (Delapan Puluh per Seratus) dan maksimum sebesar 100% (Seratus per Seratus) pada pada Efek Bersifat Utang yang diterbitkan oleh Negara Republik Indonesia dan/atau badan hukum yang telah dijual dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek baik di dalam maupun di luar negeri; dan minimum sebesar 0% (Nol per Seratus) dan maksimum sebesar 20% (Dua Puluh per Seratus) pada Instrumen Pasar Uang dalam negeri yang mempunyai jatuh tempo kurang dari 1 (Satu) tahun dan/atau Deposito; sesuai peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -19,7 +20,6 @@
   },
   "released_date": "2012-09-27",
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,12 +61,12 @@
   },
   "asset": [
     {
-      "name": "Deposito",
-      "percentage": 3.42
+      "name": "Obligasi",
+      "percentage": 95.83
     },
     {
-      "name": "Obligasi",
-      "percentage": 95.38
+      "name": "Deposito",
+      "percentage": 3.42
     }
   ],
   "holding": [
@@ -209,46 +209,46 @@
     "percentage": 0.0794
   },
   "cagr": {
-    "1y": -0.060272886909360834,
-    "3y": 0.016799530678154095,
-    "5y": 0.02367317647032996,
-    "10y": 0.04968377479207753,
-    "all": 0.0468122074755446
+    "1y": -0.061848915665601245,
+    "3y": 0.01641148756678712,
+    "5y": 0.023271867466159613,
+    "10y": 0.04956358090018109,
+    "all": 0.04671877106907729
   },
   "cagr_adjusted": {
-    "1y": -0.014095504122556002,
-    "3y": 0.03318882535142409,
-    "5y": 0.033541551980648565,
-    "10y": 0.05473120041721913,
-    "all": 0.05035691374283968
+    "1y": -0.015748977577524248,
+    "3y": 0.032794527562801656,
+    "5y": 0.03313637429256655,
+    "10y": 0.05461042857056664,
+    "all": 0.050262459338773935
   },
   "simplereturn": {
-    "1d": -0.0024087857103132215,
-    "1m": -0.014832838865981635,
-    "3m": -0.012762569117384714,
-    "ytd": -0.01726968895340475,
-    "1y": -0.014095504122556002,
-    "3y": 0.10290752786789659,
-    "5y": 0.17934184241363127,
-    "10y": 0.7037973261849289,
-    "all": 1.011724616946331
+    "1d": -0.001144458751844657,
+    "1m": -0.015401443617702126,
+    "3m": -0.014566480546683414,
+    "ytd": -0.01839438325858489,
+    "1y": -0.015748977577524248,
+    "3y": 0.10164529569515302,
+    "5y": 0.17703197644355173,
+    "10y": 0.7018474004236073,
+    "all": 1.0094222811021658
   },
   "changesvalue": {
-    "1d": -4.630000000000109,
-    "1m": -28.870200000000068,
-    "3m": -25.085825080610903,
-    "ytd": -35.35238305366897,
-    "1y": -28.761683053669003,
-    "3y": 187.7053169463311,
-    "5y": 305.9218169463311,
-    "10y": 830.994616946331,
-    "all": 1011.724616946331
+    "1d": -2.1944999999998345,
+    "1m": -29.959899999999834,
+    "3m": -28.651138333083964,
+    "ytd": -37.65471889783407,
+    "1y": -32.15271889783412,
+    "3y": 185.402981102166,
+    "5y": 302.2279811021658,
+    "10y": 828.6922811021659,
+    "all": 1009.4222811021659
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
-    "1y": -0.06541084873841463,
-    "3y": -0.06541084873841463,
-    "5y": -0.06541084873841463,
+    "1y": -0.06648044747195503,
+    "3y": -0.06648044747195503,
+    "5y": -0.06648044747195503,
     "10y": -0.11258891798057646,
     "all": -0.14757660542078888
   },
@@ -260,9 +260,9 @@
     "all": -0.14757660542078888
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2012-09-27",
-    "value": 1917.5003
+    "value": 1915.3058
   },
   "trade": null
 }

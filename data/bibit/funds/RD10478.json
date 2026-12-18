@@ -3,6 +3,7 @@
   "custodian_bank_id": 2,
   "symbol": "RD10478",
   "name": "Grow USD Liquid Fund",
+  "previous_name": null,
   "type": "Pasar Uang",
   "profile": "REKSA DANA GROW USD LIQUID FUND adalah Reksa Dana berbentuk Kontrak Investasi Kolektif berdasarkan Undang-Undang\nNomor 8 tahun 1995 tentang Pasar Modal sebagaimana terakhir diubah dengan Undang-Undang Nomor 4 tahun 2023 tentang\nPengembangan dan Penguatan Sektor Keuangan (“Undang-Undang Pasar Modal”) beserta peraturan pelaksanaannya.\nREKSA DANA GROW USD LIQUID FUND bertujuan untuk memperoleh pendapatan yang optimal berupa pertumbuhan nilai\ninvestasi dan memenuhi kebutuhan dana tunai dalam denominasi Dolar Amerika Serikat (USD).\nREKSA DANA GROW USD LIQUID FUND hanya melakukan investasi pada instrumen pasar uang dalam negeri dan/atau Efek\nbersifat Utang yang diterbitkan dengan jangka waktu tidak lebih dari 1 (satu) tahun dan/atau sisa jatuh temponya tidak lebih dari 1 (satu) tahun, yang ditawarkan melalui Penawaran Umum dan diperdagangkan baik di dalam maupun di luar negeri dan/atau deposito; sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -19,11 +20,10 @@
   },
   "released_date": "2026-04-22",
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18335,
+    "exchange_rate": 18362,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -207,23 +207,23 @@
     "percentage": 0.04
   },
   "cagr": {
-    "1y": 0.02361407070504451,
+    "1y": 0.023667833537467597,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.02361407070504451
+    "all": 0.023667833537467597
   },
   "cagr_adjusted": {
-    "1y": 0.023768029791525702,
+    "1y": 0.023667833537467597,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.023768029791525702
+    "all": 0.023667833537467597
   },
   "simplereturn": {
-    "1d": 0.00009848335631268412,
-    "1m": 0.0023689665383477276,
-    "3m": 0.006941001487357656,
+    "1d": 0,
+    "1m": 0.0022700355309908105,
+    "3m": 0.00684116597263551,
     "ytd": null,
     "1y": 0.01550000000000007,
     "3y": null,
@@ -232,9 +232,9 @@
     "all": 0.01550000000000007
   },
   "changesvalue": {
-    "1d": 0.00009999999999998899,
-    "1m": 0.0024000000000001798,
-    "3m": 0.007000000000000117,
+    "1d": 0,
+    "1m": 0.0022999999999999687,
+    "3m": 0.006900000000000128,
     "ytd": null,
     "1y": 0.01550000000000007,
     "3y": null,
@@ -258,7 +258,7 @@
     "all": -0.00029999999999996696
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2026-04-22",
     "value": 1.0155
   },

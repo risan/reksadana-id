@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD1205",
   "name": "Panin Dana Likuid",
+  "previous_name": null,
   "type": "Pasar Uang",
   "profile": "Memberikan tingkat pertumbuhan investasi yang relatif stabil dan menurunkan tingkat risiko melalui diversifikasi penempatan pada instrumen pasar uang dan pasar utang dalam negeri yang mempunyai jatuh tempo kurang dari 1 (satu) tahun.",
   "instrument_group": 0,
@@ -204,9 +205,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2012-07-24",
-    "value": 1943.0662
+    "value": 1943.18
   },
   "trade": null
 }

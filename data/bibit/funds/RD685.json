@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD685",
   "name": "Hpam Government Bond",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -184,9 +185,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2016-05-19",
-    "value": 1580.909
+    "value": 1584.2418
   },
   "trade": null
 }

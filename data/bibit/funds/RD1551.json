@@ -3,6 +3,7 @@
   "custodian_bank_id": 2,
   "symbol": "RD1551",
   "name": "Schroder Dynamic Balanced Fund",
+  "previous_name": null,
   "type": "Campuran",
   "profile": "SCHRODER DYNAMIC BALANCED FUND bertujuan untuk memberikan pertumbuhan modal yang optimal dalam jangka panjang melalui strategi pengelolaan investasi yang aktif dalam Efek bersifat ekuitas, Efek bersifat utang dan instrumen pasar uang termasuk deposito.\n\nSCHRODER DYNAMIC BALANCED FUND akan melakukan investasi dengan komposisi portofolio investasi minimum 1% dan maksimum 79% dari Nilai Aktiva Bersih pada Efek bersifat ekuitas yang diterbitkan oleh korporasi yang telah dijual dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek baik di dalam maupun di luar negeri; minimum 1% dan maksimum 79% dari Nilai Aktiva Bersih pada Efek bersifat utang yang diterbitkan oleh Pemerintah Republik Indonesia dan/atau korporasi yang dijual dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek baik di dalam maupun di luar negeri; dan/atau minimum 1% dan maksimum 79% dari Nilai Aktiva Bersih pada instrumen pasar uang dalam negeri dan/atau deposito; sesuai peraturan perundang·undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -18,6 +19,7 @@
   },
   "released_date": "2014-06-10",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -211,40 +213,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.1982550320894788,
-    "3y": -0.05197259090039896,
-    "5y": -0.009404190165225201,
-    "10y": 0.020146174461753708,
-    "all": 0.031148820204063066
+    "1y": -0.20321449572053918,
+    "3y": -0.05265396750726603,
+    "5y": -0.01034325698492411,
+    "10y": 0.019926155928271072,
+    "all": 0.030964396384808746
   },
   "cagr_adjusted": {
-    "1y": -0.1982550320894788,
-    "3y": -0.05197259090039896,
-    "5y": -0.009404190165225201,
-    "10y": 0.020146174461753708,
-    "all": 0.031155739716384412
+    "1y": -0.20321449572053918,
+    "3y": -0.05265396750726603,
+    "5y": -0.01034325698492411,
+    "10y": 0.019926155928271072,
+    "all": 0.03097127281203682
   },
   "simplereturn": {
-    "1d": -0.009194641300896533,
-    "1m": -0.02849723771545154,
-    "3m": -0.14376623755728757,
-    "ytd": -0.20270079262392227,
-    "1y": -0.1982550320894788,
-    "3y": -0.14795470786105613,
-    "5y": -0.04614484081818482,
-    "10y": 0.2207424671216911,
-    "all": 0.46846495048711856
+    "1d": -0.0021546433928814057,
+    "1m": -0.030307849295644007,
+    "3m": -0.14893518033892783,
+    "ytd": -0.2044186880932447,
+    "1y": -0.20321449572053918,
+    "3y": -0.149790561620199,
+    "5y": -0.050657463688672855,
+    "10y": 0.21811220243049778,
+    "all": 0.4653009321838735
   },
   "changesvalue": {
-    "1d": -13.610000000000127,
-    "1m": -43.01999999999998,
-    "3m": -246.25,
-    "ytd": -372.8600000000001,
-    "1y": -362.6600000000001,
-    "3y": -254.67000000000007,
-    "5y": -70.95000000000005,
-    "10y": 265.1999999999998,
-    "all": 467.8699999999999
+    "1d": -3.1599999999998545,
+    "1m": -45.74000000000001,
+    "3m": -256.0999999999999,
+    "ytd": -376.02,
+    "1y": -373.24,
+    "3y": -257.8299999999999,
+    "5y": -78.08999999999992,
+    "10y": 262.03999999999996,
+    "all": 464.71000000000004
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -266,9 +268,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2014-06-11",
-    "value": 1466.6
+    "value": 1463.44
   },
   "trade": null
 }

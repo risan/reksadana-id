@@ -3,6 +3,7 @@
   "custodian_bank_id": 2,
   "symbol": "RD1657",
   "name": "Sucorinvest Money Market Fund",
+  "previous_name": null,
   "type": "Pasar Uang",
   "profile": "SUCORINVEST MONEY MARKET FUND bertujuan untuk memberikan tingkat likuiditas yang tinggi untuk memenuhi kebutuhan dana tunai dalam waktu yang singkat sekaligus memberikan tingkat pendapatan investasi yang menarik.\n\nSUCORINVEST MONEY MARKET FUND akan melakukan investasi dengan komposisi portofolio investasi 100% dari Nilai Aktiva Bersih pada instrumen pasar uang dalam negeri dan/atau Efek bersifat utang yang diterbitkan oleh Pemerintah Republik Indonesia dan/atau korporasi dengan jangka waktu tidak lebih dari 1 (satu) tahun dan/atau sisa jatuh temponya tidak lebih dari 1 (satu) tahun yang telah dijual dalam Penawaran Umum dan atau diperdagangkan di Bursa Efek Indonesia dan/atau deposito; sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -212,40 +213,40 @@
     "percentage": 0.0809
   },
   "cagr": {
-    "1y": 0.03993376283991812,
-    "3y": 0.04892664771515309,
-    "5y": 0.045085775554050356,
-    "10y": 0.05527596272127355,
-    "all": 0.05863902908133345
+    "1y": 0.039871888404244826,
+    "3y": 0.04894926517914722,
+    "5y": 0.045070771627286677,
+    "10y": 0.0552827889810561,
+    "all": 0.05863107358958142
   },
   "cagr_adjusted": {
-    "1y": 0.03993376283991812,
-    "3y": 0.04892664771515309,
-    "5y": 0.045085775554050356,
-    "10y": 0.05527596272127355,
-    "all": 0.05865261908599284
+    "1y": 0.039871888404244826,
+    "3y": 0.04894926517914722,
+    "5y": 0.045070771627286677,
+    "10y": 0.0552827889810561,
+    "all": 0.05864465863951196
   },
   "simplereturn": {
-    "1d": 0.00006966976531241897,
-    "1m": 0.0025992686127089826,
-    "3m": 0.009149342171336672,
-    "ytd": 0.0380429448803441,
-    "1y": 0.03993376283991812,
-    "3y": 0.15407851514942683,
-    "5y": 0.24669346633911493,
-    "10y": 0.7126178180020792,
-    "all": 1.0000597145643821
+    "1d": 0.00006468884664778685,
+    "1m": 0.0025690910904918596,
+    "3m": 0.009138610629911392,
+    "ytd": 0.038110094681219175,
+    "1y": 0.039871888404244826,
+    "3y": 0.1541531711575128,
+    "5y": 0.246603977223387,
+    "10y": 0.712728605273474,
+    "all": 1.0001890961205437
   },
   "changesvalue": {
-    "1d": 0.13999999999987267,
-    "1m": 5.209999999999809,
-    "3m": 18.2199999999998,
-    "ytd": 73.64999999999986,
-    "1y": 77.16999999999985,
-    "3y": 268.29999999999995,
-    "5y": 397.65999999999985,
-    "10y": 836.1999999999998,
-    "all": 1004.8399999999999
+    "1d": 0.13000000000010914,
+    "1m": 5.150000000000091,
+    "3m": 18.200000000000045,
+    "ytd": 73.77999999999997,
+    "1y": 77.05999999999995,
+    "3y": 268.43000000000006,
+    "5y": 397.56999999999994,
+    "10y": 836.3299999999999,
+    "all": 1004.97
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -267,12 +268,12 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2014-10-21",
-    "value": 2009.62
+    "value": 2009.75
   },
   "trade": {
-    "total_trades": 3624,
+    "total_trades": 3188,
     "period": "1d"
   }
 }

@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD1145",
   "name": "Nikko Bumn Plus",
+  "previous_name": null,
   "type": "Campuran",
   "profile": "",
   "instrument_group": 0,
@@ -60,15 +61,15 @@
   "asset": [
     {
       "name": "Saham",
-      "percentage": 48.3
+      "percentage": 49.7
     },
     {
       "name": "Obligasi",
-      "percentage": 43.4
+      "percentage": 42.8
     },
     {
       "name": "Deposito dan Setara Kas lainnya",
-      "percentage": 8.3
+      "percentage": 7.5
     }
   ],
   "holding": [
@@ -193,9 +194,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2009-01-23",
-    "value": 2216.3182
+    "value": 2207.2128
   },
   "trade": null
 }

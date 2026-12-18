@@ -3,6 +3,7 @@
   "custodian_bank_id": 10,
   "symbol": "RD323",
   "name": "BNI-AM Dana Likuid Kelas A",
+  "previous_name": null,
   "type": "Pasar Uang",
   "profile": "BNI-AM DANA LIKUID bertujuan untuk memberikan tingkat pertumbuhan investasi yang menarik dengan risiko minimal sekaligus memperoleh tingkat likuiditas yang tinggi untuk memenuhi kebutuhan dana tunai dalam waktu yang singkat.\n\nBNI-AM DANA LIKUID akan melakukan investasi dengan komposisi portofolio Efek sebesar 100% dari Nilai Aktiva Bersih pada instrumen pasar uang dalam negeri yang mempunyai jatuh tempo kurang dari 1 (satu) tahun dan/atau Efek bersifat utang, yang diterbitkan oleh korporasi dan/atau Pemerintah Republik Indonesia, dengan jangka waktu tidak lebih dari 1 (satu) tahun dan/atau sisa jatuh temponya tidak lebih dari 1 (satu) tahun yang dijual dalam Penawaran Umum dan atau diperdagangkan di\nBursa Efek Indonesia; sesuai peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -19,7 +20,6 @@
   },
   "released_date": "2012-12-27",
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -209,40 +209,40 @@
     "percentage": 0.0719
   },
   "cagr": {
-    "1y": 0.04333343366543274,
-    "3y": 0.045981697579698944,
-    "5y": 0.04024366606200025,
-    "10y": 0.04708306237895665,
-    "all": 0.053779912795662854
+    "1y": 0.04329158495051888,
+    "3y": 0.046021930739888806,
+    "5y": 0.040257925357560786,
+    "10y": 0.04709514487338651,
+    "all": 0.05377779288865403
   },
   "cagr_adjusted": {
-    "1y": 0.04333343366543274,
-    "3y": 0.045981697579698944,
-    "5y": 0.04024366606200025,
-    "10y": 0.04708306237895665,
-    "all": 0.05379073441626936
+    "1y": 0.04329158495051888,
+    "3y": 0.046021930739888806,
+    "5y": 0.040257925357560786,
+    "10y": 0.04709514487338651,
+    "all": 0.05378861195092033
   },
   "simplereturn": {
-    "1d": 0.00007693787266793706,
-    "1m": 0.003449756587105224,
-    "3m": 0.01359741892721722,
-    "ytd": 0.04108245023001578,
-    "1y": 0.04333343366543274,
-    "3y": 0.14438526213848668,
-    "5y": 0.21807884456574578,
-    "10y": 0.5842048735155889,
-    "all": 1.079697609071728
+    "1d": 0.00011539793053039205,
+    "1m": 0.0033961099104662384,
+    "3m": 0.013462484834605881,
+    "ytd": 0.04120258899028384,
+    "1y": 0.04329158495051888,
+    "3y": 0.14451732182946708,
+    "5y": 0.2181623318438175,
+    "10y": 0.5843876874795286,
+    "all": 1.079937601871944
   },
   "changesvalue": {
-    "1d": 0.16000000000030923,
-    "1m": 7.150000000000091,
-    "3m": 27.90000000000009,
-    "ytd": 82.07000000000016,
-    "1y": 86.38000000000011,
-    "3y": 262.4000000000003,
-    "5y": 372.35000000000014,
-    "10y": 766.9500000000003,
-    "all": 1079.7300000000002
+    "1d": 0.23999999999978172,
+    "1m": 7.039999999999964,
+    "3m": 27.63000000000011,
+    "ytd": 82.30999999999995,
+    "1y": 86.30999999999995,
+    "3y": 262.6400000000001,
+    "5y": 372.51,
+    "10y": 767.19,
+    "all": 1079.97
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -264,9 +264,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2012-12-28",
-    "value": 2079.76
+    "value": 2080
   },
   "trade": null
 }

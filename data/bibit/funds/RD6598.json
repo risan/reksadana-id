@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD6598",
   "name": "Simpan Bond Fund",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -141,9 +142,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2024-05-29",
-    "value": 1086.6881
+    "value": 1086.2129
   },
   "trade": null
 }

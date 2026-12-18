@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD5673",
   "name": "Batavia Usd Bond Fund",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -22,7 +23,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18335,
+    "exchange_rate": 18362,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -142,9 +143,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2022-10-19",
-    "value": 1.0518
+    "value": 1.0512
   },
   "trade": null
 }

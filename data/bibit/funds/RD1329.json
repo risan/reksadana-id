@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD1329",
   "name": "Premier Obligasi",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -139,9 +140,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2011-10-31",
-    "value": 984.0653
+    "value": 983.5576
   },
   "trade": null
 }

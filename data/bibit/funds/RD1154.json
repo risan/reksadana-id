@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD1154",
   "name": "Nikko Tron Dua",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -65,11 +66,11 @@
     },
     {
       "name": "Deposito dan Kas",
-      "percentage": 13.6
+      "percentage": 13.5
     },
     {
       "name": "Obligasi",
-      "percentage": 86.4
+      "percentage": 86.5
     }
   ],
   "holding": [
@@ -184,9 +185,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2008-03-20",
-    "value": 3098.8554
+    "value": 3098.8136
   },
   "trade": null
 }

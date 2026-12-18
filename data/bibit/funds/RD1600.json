@@ -3,6 +3,7 @@
   "custodian_bank_id": 7,
   "symbol": "RD1600",
   "name": "Simas Danamas Saham",
+  "previous_name": null,
   "type": "Saham",
   "profile": "SIMAS DANAMAS SAHAM bertujuan untuk memperoleh pendapatan yang optimal dalam jangka panjang dengan tingkat fleksibilitas investasi yang cukup tinggi serta mengurangi risiko dengan berbagai jenis investasi portofolio efek yang terdiri dari Efek bersifat Ekuitas, Efek bersifat Utang serta Instrumen Pasar Uang sesuai peraturan perundang – undangan yang berlaku.\n\nPortofolio SIMAS DANAMAS SAHAM akan dikelola secara aktif guna mendapatkan pendapatan yang optimal dalam jangka panjang melalui penempatan dana investasi minimum 80% dan maksimum 98% pada Efek bersifat Ekuitas yang telah dijual dalam Penawaran Umum dan atau\ndicatatkan di Bursa Efek baik di dalam maupun di luar negeri, serta minimum 2% dan maksimum 20% pada Instrumen Pasar Uang, Efek bersifat Utang dan atau Efek Beragun Aset yang telah dijual dalam Penawaran Umum dan atau dicatatkan di Bursa Efek baik di dalam maupun di luar negeri, sesuai peraturan perundang-undangan yang berlaku. Semua investasi portofolio Efek tersebut dapat dalam denominasi Rupiah maupun mata uang asing.",
   "instrument_group": 0,
@@ -19,6 +20,7 @@
   },
   "released_date": "2007-09-24",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -208,40 +210,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.25171232121364506,
-    "3y": 0.0042334718324466,
-    "5y": 0.04036866495095559,
-    "10y": 0.004526990021380017,
-    "all": 0.029986612191906126
+    "1y": -0.2469413441840148,
+    "3y": 0.0059202631320560695,
+    "5y": 0.04159486702416704,
+    "10y": 0.005032878018876197,
+    "all": 0.030252169935566453
   },
   "cagr_adjusted": {
-    "1y": -0.25171232121364506,
-    "3y": 0.0042334718324466,
-    "5y": 0.04036866495095559,
-    "10y": 0.004526990021380017,
-    "all": 0.029990952158673645
+    "1y": -0.2469413441840148,
+    "3y": 0.0059202631320560695,
+    "5y": 0.04159486702416704,
+    "10y": 0.005032878018876197,
+    "all": 0.030256548273823514
   },
   "simplereturn": {
-    "1d": -0.012265658457442319,
-    "1m": -0.04243493294541001,
-    "3m": -0.14982946729238855,
-    "ytd": -0.2538628605418274,
-    "1y": -0.25171232121364506,
-    "3y": 0.012754258222091641,
-    "5y": 0.21881086103121228,
-    "10y": 0.04620333557161249,
-    "all": 0.7641768
+    "1d": 0.0050475099774580645,
+    "1m": -0.03755428435571073,
+    "3m": -0.1551172098287421,
+    "ytd": -0.2500967258858602,
+    "1y": -0.2469413441840148,
+    "3y": 0.017866145445180948,
+    "5y": 0.22601040256237526,
+    "10y": 0.05148405734636019,
+    "all": 0.7730815
   },
   "changesvalue": {
-    "1d": -21.907500000000027,
-    "1m": -78.18029999999999,
-    "3m": -310.9089999999999,
-    "ytd": -600.2367999999999,
-    "1y": -593.4415999999999,
-    "3y": 22.217399999999998,
-    "5y": 316.71939999999995,
-    "10y": 77.91110000000003,
-    "all": 764.1768
+    "1d": 8.904700000000048,
+    "1m": -69.18499999999995,
+    "3m": -325.5309,
+    "ytd": -591.3320999999999,
+    "1y": -581.425,
+    "3y": 31.122100000000046,
+    "5y": 326.8608999999999,
+    "10y": 86.81580000000008,
+    "all": 773.0815
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -263,9 +265,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2007-10-05",
-    "value": 1764.1768
+    "value": 1773.0815
   },
   "trade": null
 }

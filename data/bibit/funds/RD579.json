@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD579",
   "name": "Danareksa Melati Pendapatan Utama Ii",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -60,12 +61,12 @@
   },
   "asset": [
     {
-      "name": "Deposito",
-      "percentage": 0.99
+      "name": "Obligasi",
+      "percentage": 97.71
     },
     {
-      "name": "Efek Utang",
-      "percentage": 97.52
+      "name": "Deposito",
+      "percentage": 0.18
     }
   ],
   "investment_manager": {
@@ -148,9 +149,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2018-01-26",
-    "value": 1399.926
+    "value": 1398.5452
   },
   "trade": null
 }

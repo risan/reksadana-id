@@ -3,6 +3,7 @@
   "custodian_bank_id": 7,
   "symbol": "RD555",
   "name": "Danamas Rupiah Plus",
+  "previous_name": null,
   "type": "Pasar Uang",
   "profile": "DANAMAS RUPIAH PLUS bertujuan untuk memperoleh tingkat pendapatan yang stabil dan bersaing dengan tetap mempertahankan nilai modal investasi serta menjaga kestabilan likuiditas dengan tingkat resiko yang relatif rendah dengan diversifikasi portofolio melalui investasi 100% (seratus persen) pada instrumen pasar uang dan/atau efek hutang yang mempunyai jatuh tempo kurang dari 1 (satu) tahun yang diterbitkan sesuai dengan peraturan perundang – undangan yang berlaku di Indonesia, termasuk Obligasi Pemerintah Republik Indonesia, Obligasi Pemerintah Daerah (“Municipal Bonds”), serta Efek bersifat utang lainnya termasuk Sertifikat Bank Indonesia (SBI) dan instrumen pasar uang lainnya sesuai dengan\nperaturan perundang – undangan yang berlaku. Semua investasi portofolio efek tersebut di atas dapat dalam denominasi Rupiah maupun mata uang asing. Khusus untuk Obligasi Pemerintah Republik Indonesia, komposisi investasinya dapat mencapai 100% (seratus persen) dengan tetap memperhatikan peraturan perundang – undangan yang berlaku.",
   "instrument_group": 0,
@@ -209,40 +210,40 @@
     "percentage": 0.0703
   },
   "cagr": {
-    "1y": 0.04294960906498724,
-    "3y": 0.04695601303052532,
-    "5y": 0.04379646844826546,
-    "10y": 0.04732657261400908,
-    "all": 0.03257950536858467
+    "1y": 0.04303628726144093,
+    "3y": 0.04701932748903492,
+    "5y": 0.04381362051402027,
+    "10y": 0.047345573272251196,
+    "all": 0.03258422197570243
   },
   "cagr_adjusted": {
-    "1y": 0.04294960906498724,
-    "3y": 0.04695601303052532,
-    "5y": 0.04379646844826546,
-    "10y": 0.04732657261400908,
-    "all": 0.03258393348750932
+    "1y": 0.04303628726144093,
+    "3y": 0.04701932748903492,
+    "5y": 0.04381362051402027,
+    "10y": 0.047345573272251196,
+    "all": 0.03258865015343715
   },
   "simplereturn": {
-    "1d": 0.00018266136993627669,
-    "1m": 0.005466245268116454,
-    "3m": 0.01364303146870438,
-    "ytd": 0.041398177992223006,
-    "1y": 0.04294960906498724,
-    "3y": 0.14758617234182725,
-    "5y": 0.23902227947400467,
-    "10y": 0.5878929674461038,
-    "all": 0.9285102999999999
+    "1d": 0.00018143538045922725,
+    "1m": 0.005466925455461569,
+    "3m": 0.013715849516035217,
+    "ytd": 0.04158712446685664,
+    "1y": 0.04303628726144093,
+    "3y": 0.14779438507561604,
+    "5y": 0.23912408327722923,
+    "10y": 0.5881810674107808,
+    "all": 0.9288602000000001
   },
   "changesvalue": {
-    "1d": 0.35219999999981155,
-    "1m": 10.484399999999823,
-    "3m": 25.95659999999998,
-    "ytd": 76.66309999999999,
-    "1y": 79.41779999999994,
-    "3y": 248.01749999999993,
-    "5y": 372.03279999999995,
-    "10y": 714.0012999999999,
-    "all": 928.5102999999999
+    "1d": 0.3499000000001615,
+    "1m": 10.487600000000157,
+    "3m": 26.098000000000184,
+    "ytd": 77.01300000000015,
+    "1y": 79.58590000000004,
+    "3y": 248.3674000000001,
+    "5y": 372.2282,
+    "10y": 714.3512000000001,
+    "all": 928.8602000000001
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -264,9 +265,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2006-06-28",
-    "value": 1928.5103
+    "value": 1928.8602
   },
   "trade": null
 }

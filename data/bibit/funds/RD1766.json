@@ -3,6 +3,7 @@
   "custodian_bank_id": 10,
   "symbol": "RD1766",
   "name": "TRIM Kas 2 Kelas A",
+  "previous_name": null,
   "type": "Pasar Uang",
   "profile": "Tujuan investasi TRIM KAS 2 adalah untuk memperoleh pendapatan yang optimal berupa pertumbuhan nilai investasi dengan berusaha tetap mempertahankan nilai investasi awal dan memberikan tingkat likuiditas yang tinggi guna memenuhi kebutuhan dana tunai dalam waktu singkat.\n\nKebijakan investasi TRIM KAS 2 adalah sebesar 100% pada Instrumen Pasar Uang dan/atau Efek bersifat utang yang memiliki jatuh tempo kurang dari 1 tahun baik dalam mata uang Rupiah maupun dalam mata uang asing. TRIM KAS 2 juga dapat melakukan perjanjian pembelian kembali (Repo) atas Efek bersifat utang.",
   "instrument_group": 0,
@@ -19,6 +20,7 @@
   },
   "released_date": "2008-04-11",
   "is_top_product": 1,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -208,40 +210,40 @@
     "percentage": 0.055
   },
   "cagr": {
-    "1y": 0.04501838890976417,
-    "3y": 0.050133182014366895,
-    "5y": 0.045709476472231,
-    "10y": 0.04872913680425994,
-    "all": 0.04004968595517777
+    "1y": 0.045041004121304296,
+    "3y": 0.05018411355638075,
+    "5y": 0.04571826334445239,
+    "10y": 0.04874439557895771,
+    "all": 0.04005179560425853
   },
   "cagr_adjusted": {
-    "1y": 0.04501838890976417,
-    "3y": 0.050133182014366895,
-    "5y": 0.045709476472231,
-    "10y": 0.04872913680425994,
-    "all": 0.04005567441487279
+    "1y": 0.045041004121304296,
+    "3y": 0.05018411355638075,
+    "5y": 0.04571826334445239,
+    "10y": 0.04874439557895771,
+    "all": 0.04005778350744116
   },
   "simplereturn": {
-    "1d": 0.00014528836691996005,
-    "1m": 0.004435984632502388,
-    "3m": 0.013443151946577414,
-    "ytd": 0.04322744589564098,
-    "1y": 0.04501838890976417,
-    "3y": 0.1580655553878454,
-    "5y": 0.25041800514152035,
-    "10y": 0.6092864018640327,
-    "all": 1.0830571
+    "1d": 0.00014550729310314203,
+    "1m": 0.004434852134954204,
+    "3m": 0.013445951832621539,
+    "ytd": 0.04337924309738406,
+    "1y": 0.045041004121304296,
+    "3y": 0.15823406237204574,
+    "5y": 0.25047054099459753,
+    "10y": 0.6095205647721955,
+    "all": 1.0833602
   },
   "changesvalue": {
-    "1d": 0.302599999999984,
-    "1m": 9.199599999999919,
-    "3m": 27.631400000000212,
-    "ytd": 86.31410000000005,
-    "1y": 89.73610000000008,
-    "3y": 284.31860000000006,
-    "5y": 417.1685,
-    "10y": 788.6591000000001,
-    "all": 1083.0571
+    "1d": 0.30310000000008586,
+    "1m": 9.19860000000017,
+    "3m": 27.64110000000028,
+    "ytd": 86.61720000000014,
+    "1y": 89.79230000000007,
+    "3y": 284.62170000000015,
+    "5y": 417.29920000000016,
+    "10y": 788.9622000000002,
+    "all": 1083.3602
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -263,12 +265,12 @@
     "quota_limit": 3
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2008-04-14",
-    "value": 2083.0571
+    "value": 2083.3602
   },
   "trade": {
-    "total_trades": 2962,
+    "total_trades": 2650,
     "period": "1d"
   }
 }

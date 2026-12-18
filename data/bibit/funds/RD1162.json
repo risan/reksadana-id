@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD1162",
   "name": "Oso Moluccas Equity Fund",
+  "previous_name": null,
   "type": "Saham",
   "profile": "",
   "instrument_group": 0,
@@ -61,11 +62,11 @@
   "asset": [
     {
       "name": "Lainnya",
-      "percentage": 3.86
+      "percentage": 6.75
     },
     {
       "name": "equity",
-      "percentage": 96.14
+      "percentage": 93.25
     }
   ],
   "investment_manager": {
@@ -148,9 +149,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2018-01-26",
-    "value": 349.6453
+    "value": 346.9498
   },
   "trade": null
 }

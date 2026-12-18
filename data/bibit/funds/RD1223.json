@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD1223",
   "name": "Pendapatan Tetap Utama",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "Pendapatan Tetap Utama bertujuan untuk menghasilkan tingkat pengembalian yang stabil dan optimal melalui investasi pada Efek bersifat utang, yang diterbitkan oleh korporasi yang telah dijual dalam Penawaran Umum dan atau dicatatkan di Bursa Efek untuk memanfaatkan siklus pemulihan ekonomi dengan tetap mengutamakan keutuhan pokok investasi dari risiko default dan atau risiko penurunan peringkat kredit dari portofolio.",
   "instrument_group": 0,
@@ -139,9 +140,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2005-05-26",
-    "value": 2534.93
+    "value": 2532.19
   },
   "trade": null
 }

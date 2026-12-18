@@ -3,6 +3,7 @@
   "custodian_bank_id": 7,
   "symbol": "RD553",
   "name": "Danamas Pasti",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "DANAMAS PASTI bertujuan untuk memperoleh pendapatan yang stabil dan optimal dalam jangka menengah dan panjang dengan tingkat risiko yang relatif rendah melalui penempatan dana investasi minimum 80% dan maksimum 100%  pada Efek bersifat utang yang diterbitkan oleh perusahaan – perusahaan berbadan hukum Indonesia termasuk Obligasi Pemerintah Republik Indonesia, Obligasi Pemerintah Daerah (“Municipal Bonds”) dan Efek bersifat utang lainnya sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia serta minimum 0% dan maksimum 20% pada Instrumen Pasar Uang yang mempunyai jatuh tempo kurang dari 1 (satu) tahun. Khusus untuk Obligasi Pemerintah Republik Indonesia, termasuk Obligasi Pemerintah Republik Indonesia yang dilengkapi dengan REPO (Repurchase\nAgreement), maka komposisi investasinya dapat mencapai 100 % dengan tetap\nmemperhatikan peraturan perundang – undangan yang berlaku.",
   "instrument_group": 0,
@@ -19,6 +20,7 @@
   },
   "released_date": "2003-04-28",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -229,60 +231,60 @@
     "percentage": 0.0848
   },
   "cagr": {
-    "1y": 0.029194988564422042,
-    "3y": 0.053328451989575365,
-    "5y": 0.05263076260141819,
-    "10y": 0.059624105534233696,
-    "all": 0.07242901912156507
+    "1y": 0.027727199339279363,
+    "3y": 0.05287865646774459,
+    "5y": 0.05233356875891104,
+    "10y": 0.059488340067820555,
+    "all": 0.07236119920933803
   },
   "cagr_adjusted": {
-    "1y": 0.029194988564422042,
-    "3y": 0.053328451989575365,
-    "5y": 0.05263076260141819,
-    "10y": 0.059624105534233696,
-    "all": 0.07243784265146558
+    "1y": 0.027727199339279363,
+    "3y": 0.05287865646774459,
+    "5y": 0.05233356875891104,
+    "10y": 0.059488340067820555,
+    "all": 0.07237001316461522
   },
   "simplereturn": {
-    "1d": -0.0019647404184601758,
-    "1m": -0.008996432279905764,
-    "3m": -0.0009494184981874154,
-    "ytd": 0.02708681573092253,
-    "1y": 0.029194988564422042,
-    "3y": 0.1686687893969221,
-    "5y": 0.29235042361424335,
-    "10y": 0.7845071633008749,
-    "all": 4.0958070435276435
+    "1d": -0.0012805221636288389,
+    "1m": -0.010383368187979913,
+    "3m": -0.0023653987987638514,
+    "ytd": 0.025771608299407944,
+    "1y": 0.027727199339279363,
+    "3y": 0.16717228311015786,
+    "5y": 0.2905270787817096,
+    "10y": 0.7822220623271134,
+    "all": 4.08928174966683
   },
   "changesvalue": {
-    "1d": -10.545900000000074,
-    "1m": -48.63169999999991,
-    "3m": -5.090900000000147,
-    "ytd": 141.27820000000065,
-    "1y": 151.96200000000044,
-    "3y": 773.1569,
-    "5y": 1211.8470000000007,
-    "10y": 2355.0654000000004,
-    "all": 4305.7704
+    "1d": -6.8598000000001775,
+    "1m": -56.135699999999815,
+    "3m": -12.685300000000097,
+    "ytd": 134.41840000000047,
+    "1y": 144.34310000000005,
+    "3y": 766.2970999999998,
+    "5y": 1204.4461000000001,
+    "10y": 2348.2056000000002,
+    "all": 4298.9106
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
-    "1y": -0.010817986751100128,
-    "3y": -0.010817986751100128,
-    "5y": -0.010817986751100128,
-    "10y": -0.010817986751100128,
+    "1y": -0.012084656242928427,
+    "3y": -0.012084656242928427,
+    "5y": -0.012084656242928427,
+    "10y": -0.012084656242928427,
     "all": -0.20563282870975175
   },
   "maxdrawdown_adjusted": {
-    "1y": -0.010817986751100128,
-    "3y": -0.010817986751100128,
-    "5y": -0.010817986751100128,
-    "10y": -0.010817986751100128,
+    "1y": -0.012084656242928427,
+    "3y": -0.012084656242928427,
+    "5y": -0.012084656242928427,
+    "10y": -0.012084656242928427,
     "all": -0.20563282870975175
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2003-09-09",
-    "value": 5357.0334
+    "value": 5350.1736
   },
   "trade": null
 }

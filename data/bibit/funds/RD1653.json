@@ -3,6 +3,7 @@
   "custodian_bank_id": 2,
   "symbol": "RD1653",
   "name": "Sucorinvest Equity Fund Kelas A",
+  "previous_name": null,
   "type": "Saham",
   "profile": "SUCORINVEST EQUITY FUND bertujuan untuk memberikan apresiasi modal dan tingkat keuntungan yang optimal dalam jangka panjang dengan cara mengkapitalisasi pasar modal Indonesia.\n\nSUCORINVEST EQUITY FUND akan berinvestasi pada (i) minimum 80% dan maksimum sebesar 100% pada Efek Bersifat Ekuitas Badan Hukum\nIndonesia yang tercatat pada Bursa Efek di Indonesia, yang mana minimum 60% dari keseluruhan Efek Bersifat Ekuitas tersebut diatas akan diinvestasikan pada saham-saham LQ 45; (ii) minimum sebesar 0% dan maksimum sebesar 20% pada Instrumen Pasar Uang yang mempunyai jatuh tempo kurang dari 1 (satu) tahun yang diterbitkan berdasarkan peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -208,40 +209,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.2915595402905047,
-    "3y": -0.04178503580441029,
-    "5y": -0.020267372674862116,
-    "10y": 0.0396769303055553,
-    "all": 0.05730587149824151
+    "1y": -0.30438600029163465,
+    "3y": -0.04385875372388848,
+    "5y": -0.0221962951700152,
+    "10y": 0.03900141432120385,
+    "all": 0.05682487648992618
   },
   "cagr_adjusted": {
-    "1y": -0.2915595402905047,
-    "3y": -0.04178503580441029,
-    "5y": -0.020267372674862116,
-    "10y": 0.0396769303055553,
-    "all": 0.05731691717964038
+    "1y": -0.30438600029163465,
+    "3y": -0.04385875372388848,
+    "5y": -0.0221962951700152,
+    "10y": 0.03900141432120385,
+    "all": 0.056835824938063384
   },
   "simplereturn": {
-    "1d": -0.008810650081913507,
-    "1m": -0.09811969227695072,
-    "3m": -0.18601304266278085,
-    "ytd": -0.30201996146268595,
-    "1y": -0.2915595402905047,
-    "3y": -0.12019009598365704,
-    "5y": -0.0973116107535571,
-    "10y": 0.47565241841091743,
-    "all": 1.2580170697297461
+    "1d": -0.006478400163067777,
+    "1m": -0.10679669666439584,
+    "3m": -0.19287300793047957,
+    "ytd": -0.3065417554581641,
+    "1y": -0.30438600029163465,
+    "3y": -0.12588985660930518,
+    "5y": -0.10616286811167219,
+    "10y": 0.4660925515428529,
+    "all": 1.243388731576999
   },
   "changesvalue": {
-    "1d": -20.059999999999945,
-    "1m": -245.51999999999998,
-    "3m": -515.71,
-    "ytd": -976.5,
-    "1y": -928.7599999999998,
-    "3y": -308.28999999999996,
-    "5y": -243.2800000000002,
-    "10y": 727.4200000000001,
-    "all": 1257.3000000000002
+    "1d": -14.61999999999989,
+    "1m": -268.0799999999999,
+    "3m": -535.7799999999997,
+    "ytd": -991.1199999999999,
+    "1y": -981.0999999999999,
+    "3y": -322.90999999999985,
+    "5y": -266.2999999999997,
+    "10y": 712.8000000000002,
+    "all": 1242.6800000000003
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -263,9 +264,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2012-05-09",
-    "value": 2256.73
+    "value": 2242.11
   },
   "trade": null
 }

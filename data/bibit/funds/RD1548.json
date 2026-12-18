@@ -3,6 +3,7 @@
   "custodian_bank_id": 5,
   "symbol": "RD1548",
   "name": "Schroder Dana Prestasi Plus",
+  "previous_name": null,
   "type": "Saham",
   "profile": "Reksa Dana Schroder Dana Prestasi Plus bertujuan untuk memperoleh keuntungan dari pertumbuhan ekonomi Indonesia dengan investasi modal dalam jangka panjang pada saham. Target komposisi dari Schroder Dana Prestasi Plus adalah minimum 80% pada Efek Ekuitas Badan Hukum Indonesia yang tercatat pada Bursa\nEfek di Indonesia dan maksimum 20% pada instrumen Pasar Uang berdasarkan peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -19,6 +20,7 @@
   },
   "released_date": null,
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -208,40 +210,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.24655580523992426,
-    "3y": -0.09085385791059575,
-    "5y": -0.0319179484438018,
-    "10y": -0.0128664487372262,
-    "all": 0.13152538590308227
+    "1y": -0.24925128301267785,
+    "3y": -0.09101248437051368,
+    "5y": -0.03199406758811951,
+    "10y": -0.012918121968848895,
+    "all": 0.13148821979040393
   },
   "cagr_adjusted": {
-    "1y": -0.24655580523992426,
-    "3y": -0.09085385791059575,
-    "5y": -0.0319179484438018,
-    "10y": -0.0128664487372262,
-    "all": 0.13153998543018242
+    "1y": -0.24925128301267785,
+    "3y": -0.09101248437051368,
+    "5y": -0.03199406758811951,
+    "10y": -0.012918121968848895,
+    "all": 0.13150281343338155
   },
   "simplereturn": {
-    "1d": -0.01544062510438693,
-    "1m": -0.04460545626134749,
-    "3m": -0.18513043331806944,
-    "ytd": -0.2542785636472876,
-    "1y": -0.24655580523992426,
-    "3y": -0.24854824945962295,
-    "5y": -0.14972219753751226,
-    "10y": -0.12146487045581233,
-    "all": 24.59823906402859
+    "1d": -0.0005233441927902094,
+    "1m": -0.045735115069421406,
+    "3m": -0.1910350685427883,
+    "ytd": -0.25466883263044204,
+    "1y": -0.24925128301267785,
+    "3y": -0.24894151736943038,
+    "5y": -0.15005642665248176,
+    "10y": -0.12192464671402159,
+    "all": 24.584842374268774
   },
   "changesvalue": {
-    "1d": -402.15000000000146,
-    "1m": -1197.2100000000028,
-    "3m": -5825.790000000001,
-    "ytd": -8743.760000000002,
-    "1y": -8391.300000000003,
-    "3y": -8481.54,
-    "5y": -4515.34,
-    "10y": -3545.3300000000017,
-    "all": 24641.039999999997
+    "1d": -13.419999999998254,
+    "1m": -1228.3400000000001,
+    "3m": -6052.309999999998,
+    "ytd": -8757.18,
+    "1y": -8509.04,
+    "3y": -8494.96,
+    "5y": -4524.829999999998,
+    "10y": -3558.75,
+    "all": 24627.62
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -263,9 +265,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2000-09-26",
-    "value": 25642.78
+    "value": 25629.36
   },
   "trade": null
 }

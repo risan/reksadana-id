@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD1267",
   "name": "PNM Dana Sejahtera II",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -176,9 +177,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2018-01-26",
-    "value": 3512.34
+    "value": 3511.2
   },
   "trade": null
 }

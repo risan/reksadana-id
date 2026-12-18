@@ -3,6 +3,7 @@
   "custodian_bank_id": 5,
   "symbol": "RD3542",
   "name": "BNP Paribas Prima II Kelas RK1",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "REKSA DANA BNP PARIBAS PRIMA II bertujuan untuk memberikan pendapatan yang\npotensial kepada Pemegang Unit Penyertaan melalui alokasi yang strategis dalam Efek bersifat utang dan instrumen pasar uang, dengan meminimalisir risiko investasi melalui pemilihan penerbit surat berharga secara selektif.\n\nREKSA DANA BNP PARIBAS PRIMA II mempunyai kebijakan investasi 100 % portofolio investasi pada Efek bersifat utang yang dijual melalui Penawaran Umum dan/atau diperdagangkan pada Bursa Efek di Indonesia yang minimum memiliki peringkat BBB (investment grade) atau yang setara, Efek bersifat utang yang dikeluarkan oleh Negara Republik Indonesia, Sertifikat Bank Indonesia (SBI), Sertifikat Deposito, instrumen pasar uang lainnya dan Deposito Berjangka, sesuai peraturan perundang-undangan yang berlaku di Indonesia. Dalam hal REKSA DANA BNP PARIBAS PRIMA II berinvestasi pada instrumen pasar uang, investasi tersebut tidak akan melebihi 90 % portofolio investasi.",
   "instrument_group": 0,
@@ -19,7 +20,6 @@
   },
   "released_date": "2007-09-25",
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -213,60 +213,60 @@
     "percentage": 0.0762
   },
   "cagr": {
-    "1y": -0.05486682214312011,
-    "3y": 0.019387188590749282,
-    "5y": 0.0246710320779282,
-    "10y": 0.046352776441184185,
-    "all": 0.0615692850219447
+    "1y": -0.05545048091598481,
+    "3y": 0.019306457839751268,
+    "5y": 0.024563693278875975,
+    "10y": 0.04632791586182283,
+    "all": 0.06154714847405485
   },
   "cagr_adjusted": {
-    "1y": -0.05486682214312011,
-    "3y": 0.019387188590749282,
-    "5y": 0.0246710320779282,
-    "10y": 0.046352776441184185,
-    "all": 0.06157831766208388
+    "1y": -0.05545048091598481,
+    "3y": 0.019306457839751268,
+    "5y": 0.024563693278875975,
+    "10y": 0.04632791586182283,
+    "all": 0.06155617648770817
   },
   "simplereturn": {
-    "1d": -0.0015718049190851513,
-    "1m": -0.022894053488580757,
-    "3m": -0.04207060822599484,
-    "ytd": -0.057597874595143206,
-    "1y": -0.05486682214312011,
-    "3y": 0.059296441945052125,
-    "5y": 0.12959378276161893,
-    "10y": 0.5731904821228355,
-    "all": 2.157
+    "1d": -0.000237567310738096,
+    "1m": -0.02173946733035992,
+    "3m": -0.04244636182709571,
+    "ytd": -0.05782175853370941,
+    "1y": -0.05545048091598481,
+    "3y": 0.059044787738064874,
+    "5y": 0.12900225711025493,
+    "10y": 0.5728167434907188,
+    "all": 2.15625
   },
   "changesvalue": {
-    "1d": -4.9699999999998,
-    "1m": -73.9699999999998,
-    "3m": -138.6500000000001,
-    "ytd": -192.94999999999982,
-    "1y": -183.26999999999998,
-    "3y": 176.7199999999998,
-    "5y": 362.19000000000005,
-    "10y": 1150.25,
-    "all": 2157
+    "1d": -0.75,
+    "1m": -70.13999999999987,
+    "3m": -139.90999999999985,
+    "ytd": -193.69999999999982,
+    "1y": -185.28999999999996,
+    "3y": 175.9699999999998,
+    "5y": 360.6399999999999,
+    "10y": 1149.5,
+    "all": 2156.25
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
-    "1y": -0.06002780912341721,
-    "3y": -0.06002780912341721,
-    "5y": -0.06002780912341721,
+    "1y": -0.06025111578897224,
+    "3y": -0.06025111578897224,
+    "5y": -0.06025111578897224,
     "10y": -0.10051391605751736,
     "all": -0.20003167564143176
   },
   "maxdrawdown_adjusted": {
-    "1y": -0.06002780912341721,
-    "3y": -0.06002780912341721,
-    "5y": -0.06002780912341721,
+    "1y": -0.06025111578897224,
+    "3y": -0.06025111578897224,
+    "5y": -0.06025111578897224,
     "10y": -0.10051391605751736,
     "all": -0.20003167564143176
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2007-09-25",
-    "value": 3157
+    "value": 3156.25
   },
   "trade": null
 }

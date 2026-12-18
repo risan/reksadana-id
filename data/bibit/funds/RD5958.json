@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD5958",
   "name": "Panin Global Shariah Equity Fund",
+  "previous_name": null,
   "type": "Saham",
   "profile": "",
   "instrument_group": 0,
@@ -22,7 +23,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18335,
+    "exchange_rate": 18362,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -145,9 +146,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "first_date": "2023-05-08",
-    "value": 1.8911
+    "value": 1.9041
   },
   "trade": null
 }

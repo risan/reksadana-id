@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD3894",
   "name": "Ashmore Dana Usd Fixed Income",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -22,7 +23,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18335,
+    "exchange_rate": 18362,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -141,9 +142,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2021-02-08",
-    "value": 0.9545
+    "value": 0.9542
   },
   "trade": null
 }

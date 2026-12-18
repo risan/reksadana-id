@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD732",
   "name": "Insight Money",
+  "previous_name": null,
   "type": "Pasar Uang",
   "profile": "",
   "instrument_group": 0,
@@ -200,9 +201,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2015-08-27",
-    "value": 1978.136
+    "value": 1978.3748
   },
   "trade": null
 }

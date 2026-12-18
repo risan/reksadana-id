@@ -3,6 +3,7 @@
   "custodian_bank_id": 2,
   "symbol": "RD1668",
   "name": "Sucorinvest Sharia Equity Fund Kelas A",
+  "previous_name": null,
   "type": "Saham",
   "profile": "SUCORINVEST SHARIA EQUITY FUND bertujuan untuk memperoleh pertumbuhan nilai investasi yang optimal dalam jangka panjang dengan melakukan investasi pada Efek Syariah bersifat ekuitas serta Efek Syariah bersifat utang dan instrumen pasar uang syariah sesuai dengan prinsip-prinsip Syariah Islam dan peraturan perundang-undangan yang berlaku di Indonesia.\n\nSUCORINVEST SHARIA EQUITY FUND akan melakukan investasi dengan komposisi portofolio investasi (i) minimum 80% dan maksimum sebesar 100% dari Nilai Aktiva Bersih pada Efek Syariah bersifat ekuitas yang diterbitkan korporasi yang telah dijual dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek Indonesia yang termasuk dalam Daftar Efek Syariah; dan (ii) minimum 0% dan maksimum 20% dari Nilai Aktiva Bersih pada Surat Berharga Syariah Negara dan/atau Sukuk (Obligasi Syariah) yang diterbitkan oleh korporasi berbadan hukum Indonesia dan/atau instrumen pasar uang syariah dalam negeri dan/atau deposito syariah; sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -208,40 +209,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.2903933430726464,
-    "3y": -0.027778885292368494,
-    "5y": -0.05154734976582853,
-    "10y": 0.0353608675463668,
-    "all": 0.03402536068237838
+    "1y": -0.3045756594252983,
+    "3y": -0.029885389838260834,
+    "5y": -0.051970885305410164,
+    "10y": 0.03468736386063531,
+    "all": 0.03350500802658729
   },
   "cagr_adjusted": {
-    "1y": -0.2903933430726464,
-    "3y": -0.027778885292368494,
-    "5y": -0.05154734976582853,
-    "10y": 0.0353608675463668,
-    "all": 0.03403259419448568
+    "1y": -0.3045756594252983,
+    "3y": -0.029885389838260834,
+    "5y": -0.051970885305410164,
+    "10y": 0.03468736386063531,
+    "all": 0.03351212764455758
   },
   "simplereturn": {
-    "1d": -0.013025975514987853,
-    "1m": -0.050266625804474385,
-    "3m": -0.15970802444698728,
-    "ytd": -0.30205039503436837,
-    "1y": -0.2903933430726464,
-    "3y": -0.08104309250714659,
-    "5y": -0.23250019812965605,
-    "10y": 0.4155247387268872,
-    "all": 0.550451279793472
+    "1d": -0.006486005072636747,
+    "1m": -0.06540308529174277,
+    "3m": -0.16861177868387656,
+    "ytd": -0.3065772997126204,
+    "1y": -0.3045756594252983,
+    "3y": -0.0870034516706798,
+    "5y": -0.2342123197381446,
+    "10y": 0.4063436380910619,
+    "all": 0.5403950449278554
   },
   "changesvalue": {
-    "1d": -20.450000000000045,
-    "1m": -82.00999999999999,
-    "3m": -294.5,
-    "ytd": -670.5699999999999,
-    "1y": -634.1000000000001,
-    "3y": -136.6500000000001,
-    "5y": -469.3900000000001,
-    "10y": 454.8499999999999,
-    "all": 550.11
+    "1d": -10.049999999999955,
+    "1m": -107.73000000000002,
+    "3m": -312.21000000000004,
+    "ytd": -680.6199999999999,
+    "1y": -674.23,
+    "3y": -146.70000000000005,
+    "5y": -470.8299999999999,
+    "10y": 444.79999999999995,
+    "all": 540.0600000000001
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -263,9 +264,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2013-11-11",
-    "value": 1549.49
+    "value": 1539.44
   },
   "trade": null
 }

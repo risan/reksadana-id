@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD6515",
   "name": "Avrist Protected Fund 3",
+  "previous_name": null,
   "type": "Terproteksi",
   "profile": "",
   "instrument_group": 0,
@@ -141,9 +142,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2024-03-26",
-    "value": 1026.0692
+    "value": 1026.1466
   },
   "trade": null
 }

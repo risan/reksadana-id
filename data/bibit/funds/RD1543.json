@@ -3,6 +3,7 @@
   "custodian_bank_id": 5,
   "symbol": "RD1543",
   "name": "Schroder Dana Likuid",
+  "previous_name": null,
   "type": "Pasar Uang",
   "profile": "Reksa Dana Schroder Dana Likuid bertujuan untuk memberikan suatu tingkat pengembalian investasi yang menarik melalui investasi pada instrumen Pasar Uang serta menurunkan tingkat resiko melalui diversifikasi penempatan instrumen Pasar Uang yang dipilih secara selektif. Schroder Dana Likuid juga bertujuan memberikan tingkat likuiditas yang tinggi untuk memenuhi kebutuhan dana tunai dalam waktu yang singkat. Komposisi lnvestasi dari Schroder Dana Likuid adalah 100% pada\ninstrumen Pasar Uang. Schroder Dana Likuid dapat mengadakan perjanjian pembelian kembali (Repo).",
   "instrument_group": 0,
@@ -19,7 +20,6 @@
   },
   "released_date": "2004-06-09",
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -205,40 +205,40 @@
     "percentage": 0.0576
   },
   "cagr": {
-    "1y": 0.034006483657020414,
-    "3y": 0.03957640016276853,
-    "5y": 0.032556347277067355,
-    "10y": 0.03509224255285237,
-    "all": 0.024840342202522292
+    "1y": 0.033828750869805635,
+    "3y": 0.03957041977722042,
+    "5y": 0.03256393867865737,
+    "10y": 0.03509045617241391,
+    "all": 0.024836500481638435
   },
   "cagr_adjusted": {
-    "1y": 0.034006483657020414,
-    "3y": 0.03957640016276853,
-    "5y": 0.032556347277067355,
-    "10y": 0.03509224255285237,
-    "all": 0.02484339988463402
+    "1y": 0.033828750869805635,
+    "3y": 0.03957041977722042,
+    "5y": 0.03256393867865737,
+    "10y": 0.03509045617241391,
+    "all": 0.02483955731345522
   },
   "simplereturn": {
-    "1d": 0.00006328349278850176,
-    "1m": 0.002676387799363189,
-    "3m": 0.011280273193207346,
-    "ytd": 0.03254471259793412,
-    "1y": 0.034006483657020414,
-    "3y": 0.12349006301502663,
-    "5y": 0.1737316173988197,
-    "10y": 0.4118564362466801,
-    "all": 0.7383199999999999
+    "1d": -0.000017258042247725314,
+    "1m": 0.002468267195690821,
+    "3m": 0.011074596481023713,
+    "ytd": 0.03252689289766142,
+    "1y": 0.033828750869805635,
+    "3y": 0.12347067377605425,
+    "5y": 0.1737747646764891,
+    "10y": 0.41183207036865577,
+    "all": 0.7382899999999999
   },
   "changesvalue": {
-    "1d": 0.10999999999989996,
-    "1m": 4.639999999999873,
-    "3m": 19.389999999999873,
-    "ytd": 54.789999999999964,
-    "1y": 57.169999999999845,
-    "3y": 191.06999999999994,
-    "5y": 257.29999999999995,
-    "10y": 507.0899999999999,
-    "all": 738.3199999999999
+    "1d": -0.029999999999972715,
+    "1m": 4.279999999999973,
+    "3m": 19.039999999999964,
+    "ytd": 54.75999999999999,
+    "1y": 56.87999999999988,
+    "3y": 191.03999999999996,
+    "5y": 257.3499999999999,
+    "10y": 507.05999999999995,
+    "all": 738.29
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -260,9 +260,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2004-06-10",
-    "value": 1738.32
+    "value": 1738.29
   },
   "trade": null
 }

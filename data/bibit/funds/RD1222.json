@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD1222",
   "name": "Pendapatan Tetap Abadi 2",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -139,9 +140,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2004-02-11",
-    "value": 2616.86
+    "value": 2617.19
   },
   "trade": null
 }

@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD10955",
   "name": "Bri Mi Gold Etf Syariah",
+  "previous_name": null,
   "type": "Benchmark",
   "profile": "",
   "instrument_group": 0,
@@ -59,7 +60,7 @@
   "asset": [
     {
       "name": "EGR",
-      "percentage": 99.03
+      "percentage": 99
     }
   ],
   "investment_manager": {
@@ -136,9 +137,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2026-08-07",
-    "value": 840.8755
+    "value": 839.6986
   },
   "trade": null
 }

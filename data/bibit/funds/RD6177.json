@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD6177",
   "name": "Sam Obligasi Optima Kelas D",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -145,9 +146,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2023-08-30",
-    "value": 985.67
+    "value": 984.9
   },
   "trade": null
 }

@@ -3,6 +3,7 @@
   "custodian_bank_id": 5,
   "symbol": "RD1539",
   "name": "Schroder Dana Andalan II",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "Reksa Dana Schroder Dana Andalan II bertujuan untuk  memberikan suatu tingkat pengembalian yang menarik dengan penekanan pada stabilitas modal. Komposisi \nlnvestasi dari Schroder Dana Andalan II adalah minimum 80% dan maksimum 100% pada Efek Bersiat Utang,dan minimum 0% dan maksimum 20% pada kas. Dalam hal berinvestasi pada Elek Bersiat Utang yang mempunyai jatuh tempo kurang dari 1 (satu) tahun dan kas,investasi tersebut tidak akan melebihi 90%.Manajer lnvestasi akan selaiu menyesuaikan kebijakan investasi tersebut dengan Peraturan  OJK    yang berlaku dan kebijakan·kebijakan yang dikeluarkan  oleh OJK.",
   "instrument_group": 0,
@@ -209,40 +210,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.012209249705855796,
-    "3y": 0.004440175194220242,
-    "5y": -0.002132141805520793,
-    "10y": 0.003229592861787367,
-    "all": 0.004843817317607302
+    "1y": -0.01302062126188741,
+    "3y": 0.004246872003238256,
+    "5y": -0.0022148047002946702,
+    "10y": 0.0031716678951692057,
+    "all": 0.00481108470445335
   },
   "cagr_adjusted": {
-    "1y": 0.02069345167010672,
-    "3y": 0.029475962831802205,
-    "5y": 0.012717501492827576,
-    "10y": 0.010666742924637207,
-    "all": 0.008947374109512962
+    "1y": 0.01985505382737851,
+    "3y": 0.029277841536408777,
+    "5y": 0.012633608460725032,
+    "10y": 0.010608388548168923,
+    "all": 0.008913881459051698
   },
   "simplereturn": {
-    "1d": -0.00031142660865579597,
-    "1m": -0.001964622989055642,
-    "3m": 0.005278765364661764,
-    "ytd": 0.01903333762564463,
-    "1y": 0.02069345167010672,
-    "3y": 0.09105999532107512,
-    "5y": 0.06522555566103239,
-    "10y": 0.11193589485114974,
-    "all": 0.17522439413203506
+    "1d": -0.0005772349529509224,
+    "1m": -0.0026771503463235424,
+    "3m": 0.0042122575135232765,
+    "ytd": 0.01844511596494436,
+    "1y": 0.01985505382737851,
+    "3y": 0.09043019735600932,
+    "5y": 0.06478441488423847,
+    "10y": 0.11129404658720077,
+    "all": 0.17454601353418142
   },
   "changesvalue": {
-    "1d": -0.33999999999991815,
-    "1m": -2.154307338649005,
-    "3m": 5.778242143466059,
-    "ytd": 21.064194750300885,
-    "1y": 22.86419475030084,
-    "3y": 98.07161496079789,
-    "5y": 71.951614960798,
-    "10y": 118.29161496079792,
-    "all": 175.20161496079788
+    "1d": -0.6300000000001091,
+    "1m": -2.936030784813056,
+    "3m": 4.613053815935018,
+    "ytd": 20.413209838403873,
+    "1y": 21.943209838403845,
+    "3y": 97.39332255242198,
+    "5y": 71.45332255242192,
+    "10y": 117.613322552422,
+    "all": 174.52332255242197
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -260,9 +261,9 @@
     "all": -0.05048130946138296
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2008-11-04",
-    "value": 1091.41
+    "value": 1090.78
   },
   "trade": null
 }

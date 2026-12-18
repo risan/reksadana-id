@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD988",
   "name": "Manulife Dana Tetap Pemerintah",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -200,9 +201,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2007-10-05",
-    "value": 3082.86
+    "value": 3082.28
   },
   "trade": null
 }

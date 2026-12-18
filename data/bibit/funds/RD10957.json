@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD10957",
   "name": "Syailendra Etf Sharia Gold",
+  "previous_name": null,
   "type": "Benchmark",
   "profile": "",
   "instrument_group": 0,
@@ -140,9 +141,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2026-08-07",
-    "value": 893.9201
+    "value": 892.688
   },
   "trade": null
 }

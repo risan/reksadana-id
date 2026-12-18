@@ -3,6 +3,7 @@
   "custodian_bank_id": 5,
   "symbol": "RD1764",
   "name": "TRIM Kapital",
+  "previous_name": null,
   "type": "Saham",
   "profile": "Tujuan investasi TRIM KAPITAL adalah mempertahankan investasi awal dan untuk memperoleh peningkatan nilai investasi yang optimal dalam jangka panjang berupa capital gain dan dividen melalui investasi dalam Efek ekuitas. Sesuai dengan tujuan investasinya, \n\nTRIM KAPITAL akan melakukan investasi dengan komposisi portofolio Efek sebagai berikut: minimum 80% dan maksimum 90% dalam Efek ekuitas serta minimum 10% dan maksimum 20% dalam Efek hutang di Pasar Modal dan\ninstrumen pasar uang yang mempunyai jatuh tempo kurang dari 1 (satu) tahun, meliputi Sertifkat Bank Indonesia (SBI), Surat Berharga Komersial (commercial paper) yang telah memperoleh peringkat dari lembaga pemeringkat Efek yang telah memperoleh persetujuan dari OJK.",
   "instrument_group": 0,
@@ -213,40 +214,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.3230685789018384,
-    "3y": -0.1259995151558828,
-    "5y": -0.05599113934233546,
-    "10y": -0.0076367474703276095,
-    "all": 0.07203597082142754
+    "1y": -0.32398729765316403,
+    "3y": -0.1262887321462437,
+    "5y": -0.05685936898411348,
+    "10y": -0.007735274267107628,
+    "all": 0.07198892947987412
   },
   "cagr_adjusted": {
-    "1y": -0.3230685789018384,
-    "3y": -0.1259995151558828,
-    "5y": -0.05599113934233546,
-    "10y": -0.0076367474703276095,
-    "all": 0.07204354760206289
+    "1y": -0.32398729765316403,
+    "3y": -0.1262887321462437,
+    "5y": -0.05685936898411348,
+    "10y": -0.007735274267107628,
+    "all": 0.07199650037920913
   },
   "simplereturn": {
-    "1d": -0.010240730619983762,
-    "1m": -0.04674680015587063,
-    "3m": -0.21272006915858055,
-    "ytd": -0.31897070853731135,
-    "1y": -0.3230685789018384,
-    "3y": -0.33237126491702895,
-    "5y": -0.2503123553146609,
-    "10y": -0.07379581584888772,
-    "all": 5.526186438312759
+    "1d": -0.00099240664270972,
+    "1m": -0.04674187133113228,
+    "3m": -0.21545137465513853,
+    "ytd": -0.31964656653003887,
+    "1y": -0.32398729765316403,
+    "3y": -0.3330338241085893,
+    "5y": -0.2537535562479095,
+    "10y": -0.0747149870337449,
+    "all": 5.519709807539815
   },
   "changesvalue": {
-    "1d": -82.26000000000022,
-    "1m": -389.8800000000001,
-    "3m": -2148.1600000000008,
-    "ytd": -3723.6799999999994,
-    "1y": -3794.3499999999995,
-    "3y": -3958.000000000001,
-    "5y": -2654.54,
-    "10y": -633.4499999999998,
-    "all": 6732.144
+    "1d": -7.890000000000327,
+    "1m": -389.4500000000007,
+    "3m": -2181.1499999999996,
+    "ytd": -3731.5699999999997,
+    "1y": -3806.5300000000007,
+    "3y": -3965.8900000000012,
+    "5y": -2700.76,
+    "10y": -641.3400000000001,
+    "all": 6724.253999999999
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -268,9 +269,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2000-01-05",
-    "value": 7950.37
+    "value": 7942.48
   },
   "trade": null
 }

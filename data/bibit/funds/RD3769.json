@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD3769",
   "name": "Fwd Asset Idx30 Index Equity Fund",
+  "previous_name": null,
   "type": "Saham",
   "profile": "",
   "instrument_group": 0,
@@ -141,9 +142,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2020-08-03",
-    "value": 673.9
+    "value": 669.61
   },
   "trade": null
 }

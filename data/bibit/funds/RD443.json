@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD443",
   "name": "Capital Equity Fund",
+  "previous_name": null,
   "type": "Saham",
   "profile": "",
   "instrument_group": 0,
@@ -200,9 +201,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2018-01-26",
-    "value": 1532.68
+    "value": 1534.96
   },
   "trade": null
 }

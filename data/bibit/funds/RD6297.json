@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD6297",
   "name": "Manulife Saham Syariah Esg Transisi Global Dolar As Kelas A1",
+  "previous_name": null,
   "type": "Reksadana Global",
   "profile": "",
   "instrument_group": 0,
@@ -21,7 +22,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18335,
+    "exchange_rate": 18362,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -141,9 +142,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "first_date": "2023-11-14",
-    "value": 1.2237
+    "value": 1.2366
   },
   "trade": null
 }

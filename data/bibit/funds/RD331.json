@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD331",
   "name": "BNI-AM Dana Pendapatan Tetap Nirwasita",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -196,9 +197,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2018-01-26",
-    "value": 1501.78
+    "value": 1500.55
   },
   "trade": null
 }

@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD4235",
   "name": "Eastspring Investments Value Discovery Kelas C",
+  "previous_name": null,
   "type": "Saham",
   "profile": "",
   "instrument_group": 0,
@@ -60,11 +61,11 @@
   "asset": [
     {
       "name": "Saham",
-      "percentage": 93.23
+      "percentage": 97.08
     },
     {
       "name": "Kas dan/atau pasar uang",
-      "percentage": 6.77
+      "percentage": 2.92
     }
   ],
   "investment_manager": {
@@ -142,9 +143,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2022-06-16",
-    "value": 648.78
+    "value": 648.28
   },
   "trade": null
 }

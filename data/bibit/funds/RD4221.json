@@ -3,6 +3,7 @@
   "custodian_bank_id": 6,
   "symbol": "RD4221",
   "name": "Mandiri Indeks FTSE Indonesia ESG Kelas A",
+  "previous_name": null,
   "type": "Saham",
   "profile": "REKSA DANA INDEKS MANDIRI INDEKS FTSE INDONESIA ESG bertujuan untuk memberikan hasil investasi yangsetara dengan kinerja Indeks FTSE Indonesia ESG yang diterbitkan oleh FTSE Russell. \nREKSA DANA INDEKS MANDIRI INDEKS FTSE INDONESIA ESG akan melakukan investasi dengan komposisi portofolio investasi yaitu minimum 80% (delapan puluh persen) dan maksimum seluruhnya dari Nilai Aktiva Bersih pada Efek bersifat ekuitas yang diperdagangkan di Bursa Efek Indonesia serta terdaftar dalam Indeks FTSE Indonesia ESG; dan minimum 0% (nol persen) dan maksimum 20% (dua puluh persen) dari Nilai Aktiva Bersih pada instrumen pasar uang dalam negeri yang mempunyai jatuh tempo tidak lebih dari 1 (satu) tahun dan/atau deposito; sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -205,40 +206,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.28016426107801395,
-    "3y": -0.1166639421129092,
+    "1y": -0.28275757114594424,
+    "3y": -0.11862524976349142,
     "5y": null,
     "10y": null,
-    "all": -0.07127317106022812
+    "all": -0.07257691528206978
   },
   "cagr_adjusted": {
-    "1y": -0.28016426107801395,
-    "3y": -0.1166639421129092,
+    "1y": -0.28275757114594424,
+    "3y": -0.11862524976349142,
     "5y": null,
     "10y": null,
-    "all": -0.0713140942638345
+    "all": -0.07261853261964113
   },
   "simplereturn": {
-    "1d": -0.009657398903453962,
-    "1m": -0.03317484037494911,
-    "3m": -0.13619536588622272,
-    "ytd": -0.278602779439044,
-    "1y": -0.28016426107801395,
-    "3y": -0.31074825188370425,
+    "1d": -0.006646245503596937,
+    "1m": -0.03497276710758013,
+    "3m": -0.14179059180576625,
+    "ytd": -0.2833973624725046,
+    "1y": -0.28275757114594424,
+    "3y": -0.3153291882154686,
     "5y": null,
     "10y": null,
-    "all": -0.28832
+    "all": -0.2930499999999999
   },
   "changesvalue": {
-    "1d": -6.940000000000055,
-    "1m": -24.420000000000073,
-    "3m": -112.21000000000004,
-    "ytd": -274.85,
-    "1y": -276.99,
-    "3y": -320.86,
+    "1d": -4.7299999999999045,
+    "1m": -25.620000000000005,
+    "3m": -116.79999999999995,
+    "ytd": -279.5799999999999,
+    "1y": -278.69999999999993,
+    "3y": -325.5899999999999,
     "5y": null,
     "10y": null,
-    "all": -288.32000000000005
+    "all": -293.04999999999995
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -256,9 +257,9 @@
     "all": -0.423751893802756
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2022-05-13",
-    "value": 711.68
+    "value": 706.95
   },
   "trade": null
 }

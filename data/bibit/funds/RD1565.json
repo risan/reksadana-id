@@ -3,6 +3,7 @@
   "custodian_bank_id": 5,
   "symbol": "RD1565",
   "name": "Schroder USD Bond Fund Kelas A",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "SCHRODER USO BOND FUND bertujuan untuk memberikan suatu tingkat pengembalian yang menarik melalui pengelolaan portofolio secara aktif pada Efek bersifat utang dalam denominasi Dollar Amerika Serikat yang ditransaksikan di Bursa Efek di Indonesian maupun Bursa Efek di Luar Negeri, sesuai dengan peraturan perundang-undangan yang berlaku. Komposisi SCHRODER USO BOND FUND adalah minimum 80% dan maksimum 98% pada Efek bersifat utang dalam denominasi\nDollar Amerika Serikat, dan minimum 2% dan maksimum 20% pada kas\ndalam denominasi Dollar Amerika Serikat, dengan ketentuan investasi pada Efek bersilat utang yang mempunyai jatuh tempo kurang dari 1 (satu) tahun dan kas tersebut tidak akan melebihi 95%.",
   "instrument_group": 0,
@@ -23,7 +24,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18335,
+    "exchange_rate": 18362,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -211,40 +212,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.009021512838306767,
-    "3y": 0.020857048243813514,
-    "5y": 0.004339301609964208,
-    "10y": 0.018079006973513057,
-    "all": 0.028416160716190575
-  },
-  "cagr_adjusted": {
     "1y": -0.008846487424111094,
     "3y": 0.02097618198841733,
     "5y": 0.004409623645495575,
     "10y": 0.018107541397444304,
-    "all": 0.028434890894314835
+    "all": 0.028430781541805672
+  },
+  "cagr_adjusted": {
+    "1y": -0.009656528275702625,
+    "3y": 0.020678295473876007,
+    "5y": 0.004221804777328364,
+    "10y": 0.018018417433180778,
+    "all": 0.028383951298128762
   },
   "simplereturn": {
-    "1d": 0.0003501400560224077,
-    "1m": 0.004571026722925531,
-    "3m": -0.0010489510489510856,
-    "ytd": -0.010905314176908543,
-    "1y": -0.008846487424111094,
-    "3y": 0.06425777612218275,
-    "5y": 0.022243425368238867,
-    "10y": 0.19656568476895142,
-    "all": 0.7142
+    "1d": -0.0008750437521876098,
+    "1m": 0.00433941242010194,
+    "3m": -0.002097535395909844,
+    "ytd": -0.011770815302060034,
+    "1y": -0.009656528275702625,
+    "3y": 0.06332650400446993,
+    "5y": 0.02128801431126992,
+    "10y": 0.19551863744241227,
+    "all": 0.7126999999999999
   },
   "changesvalue": {
-    "1d": 0.0005999999999999339,
-    "1m": 0.007800000000000029,
-    "3m": -0.0018000000000000238,
-    "ytd": -0.01890000000000014,
-    "1y": -0.015300000000000091,
-    "3y": 0.10349999999999993,
-    "5y": 0.03729999999999989,
-    "10y": 0.28159999999999985,
-    "all": 0.7142
+    "1d": -0.0015000000000000568,
+    "1m": 0.007399999999999851,
+    "3m": -0.0036000000000000476,
+    "ytd": -0.020400000000000196,
+    "1y": -0.01670000000000016,
+    "3y": 0.10199999999999987,
+    "5y": 0.03569999999999984,
+    "10y": 0.2800999999999998,
+    "all": 0.7126999999999999
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -262,9 +263,9 @@
     "all": -0.35113691340106445
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2007-10-02",
-    "value": 1.7142
+    "value": 1.7127
   },
   "trade": null
 }

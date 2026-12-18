@@ -3,6 +3,7 @@
   "custodian_bank_id": 7,
   "symbol": "RD1628",
   "name": "Simas Saham Unggulan",
+  "previous_name": null,
   "type": "Saham",
   "profile": "SIMAS SAHAM UNGGULAN bertujuan untuk memperoleh pendapatan yang optimal dalam jangka panjang dengan tingkat fleksibilitas investasi yang cukup tinggi serta mengurangi risiko dengan berbagai jenis investasi portofolio efek yang terdiri dari Efek bersifat Ekuitas, Efek bersifat utang dan/atau Efek Beragun Asset serta Instrumen Pasar Uang sesuai peraturan perundang – undangan yang berlaku.\n\nSIMAS SAHAM UNGGULAN akan melakukan investasi dengan komposisi portfolio investasi minimum 80% dan maksimum 98% pada Efek bersifat Ekuitas yang diterbitkan oleh korporasi yang dijual dalam Penawaran Umum dan/atau perdagangkan di Bursa Efek Indonesia; dan minimum 2% dan maksimum 20% Efek bersifat utang yang diterbitkan oleh Pemerintah Republik Indonesia dan/atau\nkorporasi yang dijual dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek Indonesia, Efek Beragun Aset, instrumen pasar uang dalam negeri yang mempunyai jatuh tempo kurang dari 1\n(satu) tahun dan/atau deposito; sesuai peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -19,6 +20,7 @@
   },
   "released_date": "2012-12-18",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -208,40 +210,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.306794390831564,
-    "3y": -0.09275548793039956,
-    "5y": -0.06788829778158778,
-    "10y": -0.03664117520352628,
-    "all": -0.0024862556696543248
+    "1y": -0.3105422566999343,
+    "3y": -0.09268351625594284,
+    "5y": -0.06765681632836484,
+    "10y": -0.03661824887381693,
+    "all": -0.0024688200586967524
   },
   "cagr_adjusted": {
-    "1y": -0.306794390831564,
-    "3y": -0.09275548793039956,
-    "5y": -0.06788829778158778,
-    "10y": -0.03664117520352628,
-    "all": -0.0024867416112915874
+    "1y": -0.3105422566999343,
+    "3y": -0.09268351625594284,
+    "5y": -0.06765681632836484,
+    "10y": -0.03661824887381693,
+    "all": -0.0024693025023311277
   },
   "simplereturn": {
-    "1d": -0.007126491012073188,
-    "1m": -0.033832031227786885,
-    "3m": -0.18857692251298164,
-    "ytd": -0.3176900065662843,
-    "1y": -0.306794390831564,
-    "3y": -0.2532537514786274,
-    "5y": -0.29637736513638613,
-    "10y": -0.3115366897800931,
-    "all": -0.03425720853007319
+    "1d": 0.00023800877214630312,
+    "1m": -0.033347962608928694,
+    "3m": -0.19291400972720218,
+    "ytd": -0.317527610802524,
+    "1y": -0.3105422566999343,
+    "3y": -0.25307601932091195,
+    "5y": -0.2955032397119184,
+    "10y": -0.31137282947295986,
+    "all": -0.03402735327406625
   },
   "changesvalue": {
-    "1d": -6.951200000000085,
-    "1m": -33.912000000000035,
-    "3m": -225.07080000000008,
-    "ytd": -450.9203000000001,
-    "1y": -428.611,
-    "3y": -328.44359999999995,
-    "5y": -407.9277000000001,
-    "10y": -438.23429999999996,
-    "all": -34.35329999999999
+    "1d": 0.23050000000000637,
+    "1m": -33.418000000000006,
+    "3m": -231.53960000000006,
+    "ytd": -450.6898000000001,
+    "1y": -436.30920000000015,
+    "3y": -328.21309999999994,
+    "5y": -406.3166000000001,
+    "10y": -438.00379999999996,
+    "all": -34.122799999999984
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -263,9 +265,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2012-12-19",
-    "value": 968.4517
+    "value": 968.6822
   },
   "trade": null
 }

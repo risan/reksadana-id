@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD442",
   "name": "Capital Balanced Growth",
+  "previous_name": null,
   "type": "Campuran",
   "profile": "",
   "instrument_group": 0,
@@ -203,9 +204,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2018-10-16",
-    "value": 1148.07
+    "value": 1145.31
   },
   "trade": null
 }

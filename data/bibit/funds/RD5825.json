@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD5825",
   "name": "Manulife Proteksi Dana Utama V",
+  "previous_name": null,
   "type": "Terproteksi",
   "profile": "",
   "instrument_group": 0,
@@ -132,9 +133,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2023-02-16",
-    "value": 1011.76
+    "value": 1011.92
   },
   "trade": null
 }

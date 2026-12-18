@@ -3,6 +3,7 @@
   "custodian_bank_id": 3,
   "symbol": "RD4256",
   "name": "Eastspring IDX ESG Leaders Plus Kelas A",
+  "previous_name": null,
   "type": "Saham",
   "profile": "Reksa Dana Indeks Eastspring IDX ESG Leaders Plus  bertujuan untuk memberikan potensi tingkat pertumbuhan investasi yang berbasis dari kinerja indeks IDX ESG Leaders",
   "instrument_group": 0,
@@ -19,7 +20,6 @@
   },
   "released_date": "2022-01-12",
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -61,12 +61,12 @@
   },
   "asset": [
     {
-      "name": "Saham",
-      "percentage": 97.19
+      "name": "Kas dan atau Pasar Uang",
+      "percentage": 2.81
     },
     {
-      "name": "Kas dan/atau Pasar Uang",
-      "percentage": 2.81
+      "name": "Saham",
+      "percentage": 97.19
     }
   ],
   "holding": [
@@ -205,60 +205,60 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.415624036652387,
-    "3y": -0.18000072810532708,
+    "1y": -0.41432683838535733,
+    "3y": -0.18223928096715614,
     "5y": null,
     "10y": null,
-    "all": -0.11425301553117251
+    "all": -0.11566439000262307
   },
   "cagr_adjusted": {
-    "1y": -0.415624036652387,
-    "3y": -0.18000072810532708,
+    "1y": -0.41432683838535733,
+    "3y": -0.18223928096715614,
     "5y": null,
     "10y": null,
-    "all": -0.11431274798822466
+    "all": -0.1157247775683149
   },
   "simplereturn": {
-    "1d": -0.006218590693806592,
-    "1m": -0.041730581508855,
-    "3m": -0.1978111775864584,
-    "ytd": -0.39920438897510435,
-    "1y": -0.415624036652387,
-    "3y": -0.44863346873276166,
+    "1d": -0.00816749736238953,
+    "1m": -0.05084775267207475,
+    "3m": -0.20700136711364503,
+    "ytd": -0.40411138554348536,
+    "1y": -0.41432683838535733,
+    "3y": -0.4531367534225966,
     "5y": null,
     "10y": null,
-    "all": -0.45026
+    "all": -0.45475
   },
   "changesvalue": {
-    "1d": -3.439999999999941,
-    "1m": -23.93999999999994,
-    "3m": -135.55999999999995,
-    "ytd": -365.28,
-    "1y": -390.99,
-    "3y": -447.30999999999995,
+    "1d": -4.490000000000009,
+    "1m": -29.210000000000036,
+    "3m": -142.33000000000004,
+    "ytd": -369.77,
+    "1y": -385.73,
+    "3y": -451.79999999999995,
     "5y": null,
     "10y": null,
-    "all": -450.26
+    "all": -454.75
   },
   "riskprofile": "High",
   "maxdrawdown": {
-    "1y": -0.4585056286075707,
+    "1y": -0.45283464736084555,
     "3y": -0.5168129001659948,
     "5y": -0.5249995337647564,
     "10y": -0.5249995337647564,
     "all": -0.5249995337647564
   },
   "maxdrawdown_adjusted": {
-    "1y": -0.4585056286075707,
+    "1y": -0.45283464736084555,
     "3y": -0.5168129001659948,
     "5y": -0.5249995337647564,
     "10y": -0.5249995337647564,
     "all": -0.5249995337647564
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2022-01-12",
-    "value": 549.74
+    "value": 545.25
   },
   "trade": null
 }

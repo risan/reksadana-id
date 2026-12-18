@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD444",
   "name": "Capital Fixed Income Fund",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -200,9 +201,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2015-12-29",
-    "value": 2121.5161
+    "value": 2121.8474
   },
   "trade": null
 }

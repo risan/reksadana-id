@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD1140",
   "name": "Net Dana Flexi",
+  "previous_name": null,
   "type": "Campuran",
   "profile": "",
   "instrument_group": 0,
@@ -138,9 +139,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2018-01-26",
-    "value": 1552.4327
+    "value": 1551.317
   },
   "trade": null
 }

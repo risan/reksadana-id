@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD4216",
   "name": "Allianz Capital Protected Fund 60",
+  "previous_name": null,
   "type": "Terproteksi",
   "profile": "",
   "instrument_group": 0,
@@ -131,9 +132,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2022-04-26",
-    "value": 1033.2543
+    "value": 1033.427
   },
   "trade": null
 }

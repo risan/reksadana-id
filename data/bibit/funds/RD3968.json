@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD3968",
   "name": "Mandiri Obligasi Utama 3",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -133,9 +134,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2021-06-14",
-    "value": 1201.7418
+    "value": 1201.7659
   },
   "trade": null
 }

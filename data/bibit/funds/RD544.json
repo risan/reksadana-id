@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD544",
   "name": "Dana Premier",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "REKSA DANA PREMIER bertujuan untuk memperoleh pertumbuhan imbal hasil (yield) yang optimal baik dalam jangka pendek maupun jangka panjang dengan pengelolaan portofolio secara aktif diinvestasikan pada Efek di Pasar Modal dan di Pasar Uang.",
   "instrument_group": 0,
@@ -200,9 +201,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2018-01-26",
-    "value": 3786.06
+    "value": 3784.06
   },
   "trade": null
 }

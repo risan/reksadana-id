@@ -3,6 +3,7 @@
   "custodian_bank_id": 3,
   "symbol": "RD3448",
   "name": "Eastspring Investments Cash Reserve Kelas A",
+  "previous_name": null,
   "type": "Pasar Uang",
   "profile": "EASTSPRING INVESTMENTS CASH RESERVE adalah Reksa Dana berbentuk Kontrak Investasi Kolektif sebagaimana termaktub dalam akta KONTRAK INVESTASI KOLEKTIF REKSA DANA EASTSPRING INVESTMENTS CASH RESERVE Nomor 08 tanggal 23 Januari 2013, dan adendum Kontrak Investasi Kolektif tanggal 6 Oktober 2014 no. 14 dan ADDENDUM I Kontrak Investasi Kolektif REKSA DANA EASTSPRING INVESTMENTS CASH RESERVE Nomor 21 tanggal 17 November 2014, dan ADDENDUM II Kontrak Investasi Kolektif REKSA DANA EASTSPRING INVESTMENTS CASH RESERVE Nomor 12 tanggal 01 Maret 2018 yang\nseluruhnya dibuat di hadapan Leolin Jayayanti, SH., notaris di Jakarta (selanjutnya disebut “Kontrak Investasi Kolektif EASTSPRING INVESTMENTS CASH RESERVE”), antara PT Eastspring Investments Indonesia sebagai Manajer Investasi dengan Standard Chartered Bank, Cabang Jakarta sebagai\nBank Kustodian.\n\nREKSA DANA EASTSPRING INVESTMENTS CASH RESERVE telah mendapat surat pernyataan efektif dari OJK sesuai dengan Surat No. S-82 / D.04 / 2013 tanggal 12 April 2013 dari Otoritas Jasa Keuangan.",
   "instrument_group": 0,
@@ -19,7 +20,6 @@
   },
   "released_date": "2013-07-03",
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -205,40 +205,40 @@
     "percentage": 0.058
   },
   "cagr": {
-    "1y": 0.03547842466146767,
-    "3y": 0.037845675899855324,
-    "5y": 0.03163510440335826,
-    "10y": 0.03755705286406075,
-    "all": 0.04476317440058608
+    "1y": 0.03532586850416308,
+    "3y": 0.03782648943671374,
+    "5y": 0.031624998456047715,
+    "10y": 0.0375512984886015,
+    "all": 0.044749563130924486
   },
   "cagr_adjusted": {
-    "1y": 0.03547842466146767,
-    "3y": 0.037845675899855324,
-    "5y": 0.03163510440335826,
-    "10y": 0.03755705286406075,
-    "all": 0.04477248655732602
+    "1y": 0.03532586850416308,
+    "3y": 0.03782648943671374,
+    "5y": 0.031624998456047715,
+    "10y": 0.0375512984886015,
+    "all": 0.04475887050143257
   },
   "simplereturn": {
-    "1d": 0.0000831960598344228,
-    "1m": 0.002630130283197696,
-    "3m": 0.010451282453613597,
-    "ytd": 0.03424897184253828,
-    "1y": 0.03547842466146767,
-    "3y": 0.11788811943185551,
-    "5y": 0.16850495755297779,
-    "10y": 0.4458387792576437,
-    "all": 0.8031740952228565
+    "1d": -0.00005545942588391917,
+    "1m": 0.002373870743571871,
+    "3m": 0.010225407195324943,
+    "ytd": 0.03419161298833884,
+    "1y": 0.03532586850416308,
+    "3y": 0.11782612199854925,
+    "5y": 0.16844772501927952,
+    "10y": 0.4457585938690254,
+    "all": 0.8030740922227666
   },
   "changesvalue": {
-    "1d": 0.14999999999986358,
-    "1m": 4.729999999999791,
-    "3m": 18.649999999999864,
-    "ytd": 59.70999999999981,
-    "1y": 61.77999999999997,
-    "3y": 190.14999999999986,
-    "5y": 260.02,
-    "10y": 556.01,
-    "all": 803.1499999999999
+    "1d": -0.09999999999990905,
+    "1m": 4.269999999999982,
+    "3m": 18.25,
+    "ytd": 59.6099999999999,
+    "1y": 61.51999999999998,
+    "3y": 190.04999999999995,
+    "5y": 259.93000000000006,
+    "10y": 555.9100000000001,
+    "all": 803.05
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -256,9 +256,9 @@
     "all": -0.0032399627646069185
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2013-07-04",
-    "value": 1803.12
+    "value": 1803.02
   },
   "trade": null
 }

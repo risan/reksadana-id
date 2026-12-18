@@ -3,6 +3,7 @@
   "custodian_bank_id": 5,
   "symbol": "RD1564",
   "name": "Schroder Syariah Balanced Fund",
+  "previous_name": null,
   "type": "Campuran",
   "profile": "Reksa Dana Schroder Syariah Balanced Fund bertujuan untuk memberikan pertumbuhan modal yang optimal melalui pengelolaan portofolio secara aktif pada Efek-efek Syariah bersifat Ekuitas, Obligasi Syariah (Sukuk), dan atau instrumen pasar uang berbasis syariah, termasuk kas.\nKomposisi lnvestasi dari Schroder Syariah Balanced Fund adalah minimum 5% dan maksimum 79% pada Efek Syariah bersifat ekuitas yang ditawarkan melalui Penawaran Umum dan/atau diperdagangkan di\nBursa Efek, minimum 5% dan maksimum 79% pada Surat Berharga Syariah Negara dan/atau Obligasi Syariah (Sukuk) yang ditawarkan melalui Penawaran Umum dan/atau diperdagangkan di Bursa Efek; serta minimum 5% dan maksimum 79% pada instrumen pasar uang yang mempunyai jatuh tempo kurang dari 1 (satu) tahun termasuk kas, sesuai prinsip-prinsip syariah Islam serta sesuai dengan peraturan\nperundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -18,6 +19,7 @@
   },
   "released_date": "2009-05-28",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -211,40 +213,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.15064057440518097,
-    "3y": 0.009407576031346343,
-    "5y": 0.016027601913159106,
-    "10y": 0.011384405827650879,
-    "all": 0.057000330258320187
+    "1y": -0.15355566532290188,
+    "3y": 0.009607806537271113,
+    "5y": 0.016516147159576944,
+    "10y": 0.011444588441061443,
+    "all": 0.0570269245229198
   },
   "cagr_adjusted": {
-    "1y": -0.15064057440518097,
-    "3y": 0.009407576031346343,
-    "5y": 0.016027601913159106,
-    "10y": 0.011384405827650879,
-    "all": 0.05700944727815016
+    "1y": -0.15355566532290188,
+    "3y": 0.009607806537271113,
+    "5y": 0.016516147159576944,
+    "10y": 0.011444588441061443,
+    "all": 0.05703604449110533
   },
   "simplereturn": {
-    "1d": -0.006486142560398145,
-    "1m": -0.019303450237737274,
-    "3m": -0.10232322207568223,
-    "ytd": -0.15863874511494347,
-    "1y": -0.15064057440518097,
-    "3y": 0.028489068148268792,
-    "5y": 0.08274835314991935,
-    "10y": 0.1198569023924132,
-    "all": 1.6545199999999998
+    "1d": 0.0005952111869564902,
+    "1m": -0.01935012239201639,
+    "3m": -0.10434826592031843,
+    "ytd": -0.15813795748376414,
+    "1y": -0.15355566532290188,
+    "3y": 0.029101236347293113,
+    "5y": 0.08535399351100437,
+    "10y": 0.12052345374850759,
+    "all": 1.6561
   },
   "changesvalue": {
-    "1d": -17.329999999999927,
-    "1m": -52.25,
-    "3m": -302.5799999999999,
-    "ytd": -500.5100000000002,
-    "1y": -470.8000000000002,
-    "3y": 73.5300000000002,
-    "5y": 202.8699999999999,
-    "10y": 284.1100000000001,
-    "all": 1654.52
+    "1d": 1.5799999999999272,
+    "1m": -52.41000000000031,
+    "3m": -309.4500000000003,
+    "ytd": -498.9300000000003,
+    "1y": -481.8499999999999,
+    "3y": 75.11000000000013,
+    "5y": 208.8800000000001,
+    "10y": 285.69000000000005,
+    "all": 1656.1
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -266,9 +268,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2009-05-12",
-    "value": 2654.52
+    "value": 2656.1
   },
   "trade": null
 }

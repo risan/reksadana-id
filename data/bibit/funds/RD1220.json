@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD1220",
   "name": "Panin IDX30",
+  "previous_name": null,
   "type": "Saham",
   "profile": "",
   "instrument_group": 0,
@@ -254,9 +255,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2017-12-29",
-    "value": 662.69
+    "value": 658.41
   },
   "trade": null
 }

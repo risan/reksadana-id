@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD1944",
   "name": "Pinnacle Protected Fund II",
+  "previous_name": null,
   "type": "Terproteksi",
   "profile": "",
   "instrument_group": 0,
@@ -134,9 +135,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2018-12-21",
-    "value": 1135.6121
+    "value": 1135.6623
   },
   "trade": null
 }

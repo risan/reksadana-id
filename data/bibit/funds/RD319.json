@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD319",
   "name": "Batavia Usd Balanced Asia",
+  "previous_name": null,
   "type": "Campuran",
   "profile": "Reksa Dana BATAVIA USD BALANCED ASIA bertujuan mendapatkan tingkat pertumbuhan yang optimal dalam jangka menengah dan/atau panjang melalui penempatan dana pada efek bersifat utang dan/atau instrumen pasar uang dan/atau kas dan efek ekuitas yang terdaftar di Indonesia dan/atau Asia.\n\nBATAVIA USD BALANCED ASIA akan menginvestasikan dananya dengan komposisi investasi sebagai berikut :\nMinimum 1% (satu persen) dan maksimum 30% (tiga puluh persen) pada Efek ekuitas dan minimum 5% (lima persen) serta maksimum 79% (tujuh puluh sembilan persen) pada Efek bersifat utang dan/atau minimum 5% (lima persen) dan maksimum 79% (tujuh puluh sembilan persen) pada instrumen pasar uang yang memilki jatuh tempo kurang dari satu tahun meliputi Efek bersifat utang yang jatuh temponya kurang dari satu tahun, sertifikat Bank Indonesia, surat berharga pasar uang, surat pengakuan hutang, sertifikat deposito, dan/atau kas.",
   "instrument_group": 0,
@@ -21,7 +22,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18335,
+    "exchange_rate": 18362,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -203,9 +204,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2010-12-14",
-    "value": 1.2428
+    "value": 1.2421
   },
   "trade": null
 }

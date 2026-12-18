@@ -3,6 +3,7 @@
   "custodian_bank_id": 6,
   "symbol": "RD1538",
   "name": "Schroder 90 Plus Equity Fund",
+  "previous_name": null,
   "type": "Saham",
   "profile": "Reksa Dana Schroder 90 Plus Equity Fund bertujuan untuk memberikan\npotensi pertumbuhan modal dan tingkat keuntungan investasi yang menarik dalam jangka panjang dengan cara mengkapitalisasi pertumbuhan pasar modal Indonesia. Komposisi lnvestasi dari Schroder 90 Plus Equity Fund adalah minimum 90% dan maksimum 100% pada Efek bersifat ekuitas yang ditawarkan melalui Penawaran Umum dan/atau diperdagangkan di Bursa Efek, dan minimum 0% dan maksimum 10% pada instrumen pasar uang \ntermasuk kas. Manajer lnvestasi akan selalu menyesuaikan kebijakan investasi tersebut dengan \nPeraturan OJK yang berlaku dan kebijakan-kebijakan yang dikeluarkan oleh OJK.",
   "instrument_group": 0,
@@ -209,40 +210,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.26393745238606847,
-    "3y": -0.09691914253843859,
-    "5y": -0.050509052851221536,
-    "10y": -0.023577619437574637,
-    "all": 0.024765032019023137
+    "1y": -0.27058525955327273,
+    "3y": -0.09845760353401334,
+    "5y": -0.05189796727838969,
+    "10y": -0.024076938279077753,
+    "all": 0.02444649100359353
   },
   "cagr_adjusted": {
-    "1y": -0.26393745238606847,
-    "3y": -0.09691914253843859,
-    "5y": -0.050509052851221536,
-    "10y": -0.023577619437574637,
-    "all": 0.024769153892634233
+    "1y": -0.27058525955327273,
+    "3y": -0.09845760353401334,
+    "5y": -0.05189796727838969,
+    "10y": -0.024076938279077753,
+    "all": 0.024450558560707325
   },
   "simplereturn": {
-    "1d": -0.010022922673742718,
-    "1m": -0.04624350610315564,
-    "3m": -0.19134610225870485,
-    "ytd": -0.26050671664491565,
-    "1y": -0.26393745238606847,
-    "3y": -0.26348785958259835,
-    "5y": -0.22828997557766262,
-    "10y": -0.21227024004264639,
-    "all": 0.503356307164444
+    "1d": -0.005102006966329453,
+    "1m": -0.05587105710508089,
+    "3m": -0.19843060113963162,
+    "ytd": -0.26427961652814713,
+    "1y": -0.27058525955327273,
+    "3y": -0.2672455496537941,
+    "5y": -0.2339177701487658,
+    "10y": -0.21628924276553385,
+    "all": 0.4956861728124158
   },
   "changesvalue": {
-    "1d": -15.259999999999991,
-    "1m": -73.07999999999993,
-    "3m": -356.6500000000001,
-    "ytd": -530.97,
-    "1y": -540.47,
-    "3y": -539.22,
-    "5y": -445.8800000000001,
-    "10y": -406.1600000000001,
-    "all": 504.65999999999997
+    "1d": -7.690000000000055,
+    "1m": -88.74000000000001,
+    "3m": -371.22,
+    "ytd": -538.6600000000001,
+    "1y": -556.2800000000002,
+    "3y": -546.9100000000001,
+    "5y": -457.8800000000001,
+    "10y": -413.85000000000014,
+    "all": 496.9699999999999
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -260,9 +261,9 @@
     "all": -0.46027289211630706
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2010-04-22",
-    "value": 1507.25
+    "value": 1499.56
   },
   "trade": null
 }

@@ -3,6 +3,7 @@
   "custodian_bank_id": 3,
   "symbol": "RD983",
   "name": "Manulife Dana Kas II Kelas A",
+  "previous_name": null,
   "type": "Pasar Uang",
   "profile": "Berdiri pada 1996, PT Manulife Aset Manajemen Indonesia (MAMI) adalah anak perusahaan Manulife yang menawarkan jasa manajemen investasi dan berbagai reksa dana di Indonesia. Sejak berdiri, MAMI terus berhasil mempertahankan posisinya sebagai salah satu perusahaan terbesar di industri manajemen investasi di Indonesia, dengan dana kelolaan Rp 109.4 triliun pada akhir Maret 2022. MAMI mengelola 31 reksa dana yang terdiri dari reksa dana pasar uang, pendapatan tetap, campuran, saham, baik rupiah, dolar AS dan syariah. MAMI terdaftar dan diawasi oleh Otoritas Jasa Keuangan, dengan izin No. Kep-07/PM/MI/1997 tanggal 21 Agustus 1997. \n\nReksa Dana Manulife Dana Kas II Kelas D1 adalah salah satu Kelas Unit Penyertaan MDK II. Informasi tanggal efektif, Nomor Surat Pernyataan Efektif, tujuan investasi, Total Nilai Aktiva Bersih, 10 kepemilikan Efek terbesar dalam portofolio, kebijakan investasi, dan persentase portofolio merujuk pada MDK II.",
   "instrument_group": 0,
@@ -205,40 +206,40 @@
     "percentage": 0.0719
   },
   "cagr": {
-    "1y": 0.03909488010300444,
-    "3y": 0.04521706486983068,
-    "5y": 0.03906979274926692,
-    "10y": 0.04386321196745668,
-    "all": 0.03810603539576163
+    "1y": 0.03896794786540769,
+    "3y": 0.04521528092462335,
+    "5y": 0.03905970714840512,
+    "10y": 0.043862677476789846,
+    "all": 0.03809979679317155
   },
   "cagr_adjusted": {
-    "1y": 0.03909488010300444,
-    "3y": 0.04521706486983068,
-    "5y": 0.03906979274926692,
-    "10y": 0.04386321196745668,
-    "all": 0.03811197892472462
+    "1y": 0.03896794786540769,
+    "3y": 0.04521528092462335,
+    "5y": 0.03905970714840512,
+    "10y": 0.043862677476789846,
+    "all": 0.03810573842170939
   },
   "simplereturn": {
-    "1d": 0.00010241651773590377,
-    "1m": 0.0028086714521908807,
-    "3m": 0.011581591691917081,
-    "ytd": 0.037692540660017926,
-    "1y": 0.03909488010300444,
-    "3y": 0.1418773935159472,
-    "5y": 0.21122157240934492,
-    "10y": 0.5361581298766676,
-    "all": 0.9530099999999999
+    "1d": -0.000005120301483363399,
+    "1m": 0.0025770285115862546,
+    "3m": 0.011408773828697427,
+    "ytd": 0.037687227361362874,
+    "1y": 0.03896794786540769,
+    "3y": 0.14187154675943536,
+    "5y": 0.21116279069767452,
+    "10y": 0.5361502642839167,
+    "all": 0.9530000000000001
   },
   "changesvalue": {
-    "1d": 0.20000000000004547,
-    "1m": 5.470000000000027,
-    "3m": 22.3599999999999,
-    "ytd": 70.94000000000005,
-    "1y": 73.48000000000002,
-    "3y": 242.66000000000008,
-    "5y": 340.5799999999999,
-    "10y": 681.6500000000001,
-    "all": 953.01
+    "1d": -0.009999999999990905,
+    "1m": 5.019999999999982,
+    "3m": 22.029999999999973,
+    "ytd": 70.93000000000006,
+    "1y": 73.25,
+    "3y": 242.6500000000001,
+    "5y": 340.5,
+    "10y": 681.6400000000001,
+    "all": 953
   },
   "riskprofile": "Low",
   "maxdrawdown": {
@@ -260,9 +261,9 @@
     "quota_limit": 3
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2009-01-27",
-    "value": 1953.01
+    "value": 1953
   },
   "trade": null
 }

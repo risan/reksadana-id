@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD416",
   "name": "BNP Paribas Maxi Saham",
+  "previous_name": null,
   "type": "Saham",
   "profile": "",
   "instrument_group": 0,
@@ -156,9 +157,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2010-01-29",
-    "value": 1367.08
+    "value": 1362.13
   },
   "trade": null
 }

@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD1734",
   "name": "Mandiri Global Sharia Equity Dollar",
+  "previous_name": null,
   "type": "Reksadana Global",
   "profile": "",
   "instrument_group": 0,
@@ -21,7 +22,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18335,
+    "exchange_rate": 18362,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -194,9 +195,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "first_date": "2018-01-26",
-    "value": 1.595661
+    "value": 1.623535
   },
   "trade": null
 }

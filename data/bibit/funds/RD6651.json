@@ -3,6 +3,7 @@
   "custodian_bank_id": 2,
   "symbol": "RD6651",
   "name": "Grow Saham Indonesia Plus Kelas O",
+  "previous_name": null,
   "type": "Saham",
   "profile": "PT GROW INVESTMENTS INDONESIA sebagai Manajer Investasi yang didirikan pada tahun 2017. \nREKSA DANA GROW SAHAM INDONESIA PLUS adalah Reksa Dana berbentuk Kontrak Investasi Kolektif sebagaimana termaktub dalam akta Kontrak Investasi Kolektif REKSA DANA GROW SAHAM INDONESIA PLUS No. 05 tanggal 03 April 2024 yang dibuat di hadapan Leolin Jayanti, S.H, M.Kn Notaris di Kota Jakarta Selatan (selanjutnya disebut \"Kontrak Investasi Kolektif REKSA DANA GROW SAHAM INDONESIA PLUS\"), antara PT Grow Investments Indonesia sebagai Manajer Investasi dan PT Bank HSBC Indonesia sebagai Bank Kustodian. \nREKSA DANA GROW SAHAM INDONESIA PLUS bertujuan untuk memperoleh potensi hasil investasi dari pertumbuhan ekonomi Indonesia dengan melakukan investasi jangka panjang sesuai Kebijakan Investasi. \nREKSA DANA GROW SAHAM INDONESIA PLUS akan melakukan investasi dengan komposisi portofolio investasi yaitu minimum 80% (delapan puluh persen) dari Nilai Aktiva Bersih pada Efek bersifat ekuitas yang diperdagangkan baik di dalam maupun diluar negeri; dan maksimum 20% (dua puluh persen) dari Nilai Aktiva Bersih pada instrumen pasar uang dalam negeri yang mempunyai jatuh tempo tidak lebih dari 1 (satu) tahun dan/atau deposito; sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia. ",
   "instrument_group": 0,
@@ -19,6 +20,7 @@
   },
   "released_date": "2024-06-19",
   "is_top_product": 0,
+  "is_featured_product": 1,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -204,40 +206,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.21394278197961192,
+    "1y": -0.2194777236989892,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": -0.06896837669857692
+    "all": -0.07011257592336095
   },
   "cagr_adjusted": {
-    "1y": -0.21394278197961192,
+    "1y": -0.2194777236989892,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": -0.06904148747037042
+    "all": -0.0701867718036937
   },
   "simplereturn": {
-    "1d": -0.008532423208191142,
-    "1m": -0.02794269713834252,
-    "3m": -0.1322962041070318,
-    "ytd": -0.23425987790479497,
-    "1y": -0.21394278197961192,
+    "1d": -0.003263052208835382,
+    "1m": -0.02873349018146254,
+    "3m": -0.13486736313556247,
+    "ytd": -0.23675852790159158,
+    "1y": -0.2194777236989892,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": -0.16336000000000006
+    "all": -0.16609000000000007
   },
   "changesvalue": {
-    "1d": -7.2000000000000455,
-    "1m": -24.050000000000068,
-    "3m": -127.56000000000006,
-    "ytd": -255.94999999999993,
-    "1y": -227.70999999999992,
+    "1d": -2.730000000000018,
+    "1m": -24.670000000000073,
+    "3m": -130,
+    "ytd": -258.67999999999995,
+    "1y": -234.49000000000012,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": -163.36
+    "all": -166.09000000000003
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -259,9 +261,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2024-06-19",
-    "value": 836.64
+    "value": 833.91
   },
   "trade": null
 }

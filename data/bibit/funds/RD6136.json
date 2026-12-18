@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD6136",
   "name": "Eastspring Investments Alpha Navigator Kelas C",
+  "previous_name": null,
   "type": "Saham",
   "profile": "",
   "instrument_group": 0,
@@ -60,11 +61,11 @@
   "asset": [
     {
       "name": "Saham",
-      "percentage": 84.78
+      "percentage": 92.84
     },
     {
       "name": "Kas dan/atau pasar uang",
-      "percentage": 15.22
+      "percentage": 7.16
     }
   ],
   "investment_manager": {
@@ -142,9 +143,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2023-08-10",
-    "value": 700.54
+    "value": 697.46
   },
   "trade": null
 }

@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD2031",
   "name": "Avrist Bond Fund",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -148,9 +149,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2019-03-12",
-    "value": 1365.48
+    "value": 1366.36
   },
   "trade": null
 }

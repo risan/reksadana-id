@@ -3,6 +3,7 @@
   "custodian_bank_id": 2,
   "symbol": "RD4046",
   "name": "Sucorinvest Sharia Sukuk Fund Kelas A",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "Produk Reksa Dana Berbasis Sukuk terbaru dari Sucorinvest Asset Management. SSSF bertujuan untuk menjadi pilihan investasi bagi Pemegang Unit Penyertaan untuk memperoleh tingkat pengembalian yang menarik dengan memelihara stabilitas modal yang optimal sesuai dengan prinsip syariah di Pasar Modal.",
   "instrument_group": 0,
@@ -19,7 +20,6 @@
   },
   "released_date": "2021-10-29",
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -205,40 +205,40 @@
     "percentage": 0.083
   },
   "cagr": {
-    "1y": 0.02503896349238821,
-    "3y": 0.0513554450174043,
-    "5y": 0.05232487696238275,
+    "1y": 0.02492385906647665,
+    "3y": 0.051385047018789765,
+    "5y": 0.05229886052924537,
     "10y": null,
-    "all": 0.05275150636107728
+    "all": 0.05273995938239118
   },
   "cagr_adjusted": {
-    "1y": 0.02503896349238821,
-    "3y": 0.0513554450174043,
-    "5y": 0.05232487696238275,
+    "1y": 0.02492385906647665,
+    "3y": 0.051385047018789765,
+    "5y": 0.05229886052924537,
     "10y": null,
-    "all": 0.05278038564041365
+    "all": 0.05276881678412049
   },
   "simplereturn": {
-    "1d": 0.00011520029491274286,
-    "1m": 0.0009223461411342893,
-    "3m": -0.006537992065913878,
-    "ytd": 0.02243944568759071,
-    "1y": 0.02503896349238821,
-    "3y": 0.16211392416359538,
-    "5y": 0.290473783829315,
+    "1d": 0.00008447048524451439,
+    "1m": 0.0014148404459821684,
+    "3m": -0.0065374434553098215,
+    "ytd": 0.022525811643701044,
+    "1y": 0.02492385906647665,
+    "3y": 0.1622120884906788,
+    "5y": 0.2903142709943327,
     "10y": null,
-    "all": 0.30223
+    "all": 0.30233999999999983
   },
   "changesvalue": {
-    "1d": 0.15000000000009095,
-    "1m": 1.2000000000000455,
-    "3m": -8.569999999999936,
-    "ytd": 28.579999999999927,
-    "1y": 31.809999999999945,
-    "3y": 181.66000000000008,
-    "5y": 293.12,
+    "1d": 0.10999999999989996,
+    "1m": 1.8399999999999181,
+    "3m": -8.570000000000164,
+    "ytd": 28.689999999999827,
+    "1y": 31.669999999999845,
+    "3y": 181.76999999999998,
+    "5y": 293.01999999999987,
     "10y": null,
-    "all": 302.23
+    "all": 302.3399999999999
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -260,9 +260,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2021-10-29",
-    "value": 1302.23
+    "value": 1302.34
   },
   "trade": null
 }

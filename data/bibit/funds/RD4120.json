@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD4120",
   "name": "Setiabudi Dana Kombinasi Optima",
+  "previous_name": null,
   "profile": "",
   "instrument_group": 0,
   "tradeable": 0,
@@ -63,11 +64,11 @@
     },
     {
       "name": "Equity",
-      "percentage": 50.8
+      "percentage": 50.9
     },
     {
       "name": "Money Market",
-      "percentage": 47.1
+      "percentage": 47
     }
   ],
   "investment_manager": {
@@ -144,9 +145,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2022-01-06",
-    "value": 1137.0443
+    "value": 1134.6379
   },
   "trade": null
 }

@@ -3,6 +3,7 @@
   "custodian_bank_id": 2,
   "symbol": "RD10000",
   "name": "Batavia USD Money Market",
+  "previous_name": null,
   "type": "Pasar Uang",
   "profile": "",
   "instrument_group": 0,
@@ -19,11 +20,10 @@
   },
   "released_date": "2025-11-07",
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18335,
+    "exchange_rate": 18362,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -210,23 +210,23 @@
     "percentage": 0.0374
   },
   "cagr": {
-    "1y": 0.024146876870884126,
+    "1y": 0.024246657353821588,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.02376186993580709
+    "all": 0.02379231974412832
   },
   "cagr_adjusted": {
     "1y": 0.024246657353821588,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.023851761318069542
+    "all": 0.02379231974412832
   },
   "simplereturn": {
-    "1d": 0.00009742790335143248,
+    "1d": 0,
     "1m": 0.0021478082592989445,
-    "3m": 0.0057809131883206355,
+    "3m": 0.005682374840795479,
     "ytd": 0.02312369181700369,
     "1y": 0.024246657353821588,
     "3y": null,
@@ -235,9 +235,9 @@
     "all": 0.026499999999999968
   },
   "changesvalue": {
-    "1d": 0.00009999999999998899,
+    "1d": 0,
     "1m": 0.0021999999999999797,
-    "3m": 0.005900000000000016,
+    "3m": 0.005800000000000027,
     "ytd": 0.023199999999999887,
     "1y": 0.02429999999999999,
     "3y": null,
@@ -261,7 +261,7 @@
     "all": -0.00029776674937964653
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2025-11-07",
     "value": 1.0265
   },

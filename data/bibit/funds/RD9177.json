@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD9177",
   "name": "Insight Trim Golf Pro Acceleration Fund I Golf Kelas B",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -60,11 +61,11 @@
   "asset": [
     {
       "name": "Pasar Uang",
-      "percentage": 9.57
+      "percentage": 2.03
     },
     {
       "name": "Efek Utang",
-      "percentage": 90.43
+      "percentage": 97.97
     }
   ],
   "investment_manager": {
@@ -141,9 +142,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2025-02-05",
-    "value": 1143.1163
+    "value": 1143.1359
   },
   "trade": null
 }

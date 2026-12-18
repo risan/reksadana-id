@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD1282",
   "name": "PNM Saham Unggulan",
+  "previous_name": null,
   "type": "Saham",
   "profile": "",
   "instrument_group": 0,
@@ -190,9 +191,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2016-02-15",
-    "value": 376.39
+    "value": 375.22
   },
   "trade": null
 }

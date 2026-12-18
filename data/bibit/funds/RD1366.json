@@ -3,6 +3,7 @@
   "custodian_bank_id": 5,
   "symbol": "RD1366",
   "name": "TRIM Syariah Saham Kelas A",
+  "previous_name": null,
   "type": "Saham",
   "profile": "Tujuan investasi TRIM SYARIAH SAHAM adalah untuk mempertahankan investasi awal dan memperoleh pertumbuhan nilai investasi yang optimal dalam jangka panjang sesuai dengan Prinsip-Prinsip Syariah di Pasar Modal melalui investasi dalam Efek Syariah yang tercantum dalam\nDaftar Efek Syariah yang ditetapkan oleh OJK dan/atau pihak lain yang diakui oleh OJK. \n\nKebijakan investasi TRIM SYARIAH SAHAM adalah sebesar minimum 80% dan maksimum 100% pada Efek bersifat ekuitas, minimum 5% dan\nmaksimum 20% pada Efek bersifat utang serta minimum 0% dan\nmaksimum 20% pada instrumen pasar uang.",
   "instrument_group": 0,
@@ -212,40 +213,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.46689631115374564,
-    "3y": -0.1162873749725134,
-    "5y": -0.08240461722479375,
-    "10y": -0.02841554351562192,
-    "all": 0.009817777634195224
+    "1y": -0.4641926627963908,
+    "3y": -0.1155531361199541,
+    "5y": -0.08201758145964122,
+    "10y": -0.02817343957216578,
+    "all": 0.009942404430833385
   },
   "cagr_adjusted": {
-    "1y": -0.46689631115374564,
-    "3y": -0.1162873749725134,
-    "5y": -0.08240461722479375,
-    "10y": -0.02841554351562192,
-    "all": 0.009819131341889387
+    "1y": -0.4641926627963908,
+    "3y": -0.1155531361199541,
+    "5y": -0.08201758145964122,
+    "10y": -0.02817343957216578,
+    "all": 0.009943775218859363
   },
   "simplereturn": {
-    "1d": -0.010697177628171906,
-    "1m": -0.08516656191074812,
-    "3m": -0.2959285919953931,
-    "ytd": -0.46233173404634265,
-    "1y": -0.46689631115374564,
-    "3y": -0.30986638969953206,
-    "5y": -0.34948682341298354,
-    "10y": -0.25044141448820445,
-    "all": 0.21543676869700068
+    "1d": 0.002494642652664192,
+    "1m": -0.07663854150971827,
+    "3m": -0.29633201862409064,
+    "ytd": -0.46099044385711074,
+    "1y": -0.4641926627963908,
+    "3y": -0.3081447529592395,
+    "5y": -0.34811375446098536,
+    "10y": -0.2485715336701162,
+    "all": 0.21846884910180853
   },
   "changesvalue": {
-    "1d": -13.220000000000027,
-    "1m": -113.82000000000016,
-    "3m": -513.8800000000001,
-    "ytd": -1051.31,
-    "1y": -1070.7800000000002,
-    "3y": -548.95,
-    "5y": -656.8500000000001,
-    "10y": -408.5,
-    "all": 216.70999999999992
+    "1d": 3.050000000000182,
+    "1m": -101.73000000000002,
+    "3m": -516.1599999999999,
+    "ytd": -1048.2599999999998,
+    "1y": -1061.85,
+    "3y": -545.8999999999999,
+    "5y": -654.52,
+    "10y": -405.4499999999998,
+    "all": 219.7600000000001
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -267,9 +268,9 @@
     "quota_limit": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2007-01-02",
-    "value": 1222.62
+    "value": 1225.67
   },
   "trade": null
 }

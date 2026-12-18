@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD47",
   "name": "Ashmore Dana USD Nusantara",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "ASHMORE DANA USD NUSANTARA bertujuan untuk memberikan suatu tingkat pengembalian investasi menarik dalam jangka\npanjang dengan melakukan investasi pada Efek bersifat utang yang diterbitkan oleh Pemerintah Republik Indonesia dan/atau Badan Usaha Milik Negara Indonesia dalam mata uang Dolar Amerika Serikat.\n\nASHMORE DANA USD NUSANTARA akan melakukan investasi dengan komposisi portofolio investasi yaitu minimum 80% (delapan puluh persen) dan maksimum 100% (seratus persen) dari Nilai Aktiva Bersih pada Efek bersifat utang yang diterbitkan oleh Pemerintah Republik Indonesia dan/atau Badan Usaha Milik Negara Indonesia yang dijual dalam Penawaran Umum dan/atau\ndiperdagangkan di Bursa Efek baik di dalam maupun di luar negeri yang telah mendapat peringkat dari perusahaan pemeringkat Efek internasional dalam mata uang Dolar Amerika Serikat; dan minimum 0% (nol persen) dan maksimum 20% (dua puluh persen) dari Nilai Aktiva Bersih pada instrumen pasar uang dalam negeri yang mempunyai jatuh tempo kurang dari 1 (satu) tahun dan/atau\ndeposito dalam mata uang Dolar Amerika Serikat;sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia. Dalam hal akan berinvestasi pada Efek luar negeri, ASHMORE DANA USD NUSANTARA akan mengacu pada ketentuan peraturan perundang- undangan yang berlaku di Indonesia dan hukum negara yang mendasari penerbitan Efek luar negeri tersebut.",
   "instrument_group": 0,
@@ -22,7 +23,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18335,
+    "exchange_rate": 18362,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -200,9 +201,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2014-03-11",
-    "value": 1.1388
+    "value": 1.1367
   },
   "trade": null
 }

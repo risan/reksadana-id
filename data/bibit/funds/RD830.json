@@ -3,6 +3,7 @@
   "custodian_bank_id": 11,
   "symbol": "RD830",
   "name": "Majoris Obligasi Utama Indonesia",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "Didirikan pertama kali pada tanggal 26 Juni 2015, PT Majoris Asset Management (\"Majoris\") merupakan Manajer Investasi yang terdaftar dan diawasi oleh Otoritas Jasa Keuangan (\"OJK) dan mendapatkan izin usahanya sebagai Manajer Investasi berdasarkan Surat Keputusan Dewan Komisioner OJK No: KEP-60/D.04/2015 tertanggal 27 Oktober 2015. Kegiatan utama Majoris adalah melakukan jasa pengelolaan investasi melalui produk Reksa Dana, Kontrak Pengelolaan Dana, Reksa Dana Penyertaaan Terbatas, Dana Investasi Real Estate, dan produk lainnya sesuai dengan ketentuan yang ditetapkan oleh OJK. Tujuan produk ini adalah untuk meningkatkan pertumbuhan nilai investasi yang optimal dan stabil melalui penembatan pada Efek bersifat utang (obligasi pemerintah atau obligasi korporasi) dalam jangka menengah dan panjang serta dengan risiko yang terukur",
   "instrument_group": 0,
@@ -209,40 +210,40 @@
     "percentage": 0.0782
   },
   "cagr": {
-    "1y": 0.018585835618793567,
-    "3y": 0.043903995451136435,
-    "5y": 0.039111795547771555,
-    "10y": 0.04957828853664781,
-    "all": 0.051690380648795387
+    "1y": 0.016594013020800658,
+    "3y": 0.04350605744552549,
+    "5y": 0.038699835288453555,
+    "10y": 0.0494582422018901,
+    "all": 0.05156843484256979
   },
   "cagr_adjusted": {
-    "1y": 0.018585835618793567,
-    "3y": 0.043903995451136435,
-    "5y": 0.039111795547771555,
-    "10y": 0.04957828853664781,
-    "all": 0.05170352327663874
+    "1y": 0.016594013020800658,
+    "3y": 0.04350605744552549,
+    "5y": 0.038699835288453555,
+    "10y": 0.0494582422018901,
+    "all": 0.05158154246076441
   },
   "simplereturn": {
-    "1d": -0.001183707121877653,
-    "1m": -0.007070849182885253,
-    "3m": -0.007040626874254774,
-    "ytd": 0.015003804250699915,
-    "1y": 0.018585835618793567,
-    "3y": 0.1375792964244522,
-    "5y": 0.21146640104951153,
-    "10y": 0.6223643090194184,
-    "all": 0.745445481183683
+    "1d": -0.0011431692913285163,
+    "1m": -0.007962518852562384,
+    "3m": -0.008430564781634509,
+    "ytd": 0.01384348307109895,
+    "1y": 0.016594013020800658,
+    "3y": 0.13627885070632884,
+    "5y": 0.2090668495761434,
+    "10y": 0.620509671962,
+    "all": 0.7434501415099057
   },
   "changesvalue": {
-    "1d": -2.068399999999883,
-    "1m": -12.42879999999991,
-    "3m": -12.375299999999925,
-    "ytd": 25.799400000000105,
-    "1y": 31.84640000000013,
-    "3y": 211.08010000000013,
-    "5y": 304.65329999999994,
-    "10y": 669.5333,
-    "all": 745.3933000000001
+    "1d": -1.995200000000068,
+    "1m": -13.992700000000013,
+    "3m": -14.822200000000066,
+    "ytd": 23.804200000000037,
+    "1y": 28.45659999999998,
+    "3y": 209.08490000000006,
+    "5y": 301.44910000000004,
+    "10y": 667.5381,
+    "all": 743.3981
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
@@ -260,9 +261,9 @@
     "all": -0.10173584119477663
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2015-12-01",
-    "value": 1745.3233
+    "value": 1743.3281
   },
   "trade": null
 }

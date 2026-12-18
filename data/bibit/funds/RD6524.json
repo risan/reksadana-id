@@ -3,6 +3,7 @@
   "custodian_bank_id": 2,
   "symbol": "RD6524",
   "name": "BNP Paribas Sukuk Negara Kelas RK1",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "BNP PARIBAS SUKUK NEGARA bertujuan untuk memberikan tingkat pengembalian yang potensial kepada Pemegang Unit Penyertaan melalui alokasi yang strategis pada Sukuk yang diterbitkan oleh Pemerintah Republik Indonesia yang telah dijual melalui Penawaran Umum dan/atau diperdagangkan baik di dalam maupun diluar negeri, yang sesuai dengan Prinsip Syariah di Pasar Modal dan peraturan perundang-undangan yang berlaku di Indonesia.\nSesuai dengan tujuan investasinya, BNP PARIBAS SUKUK NEGARA akan melakukan investasi dengan komposisi portofolio investasi minimum sebesar 85% (delapan puluh lima persen) dan maksimum sebesar 100% (seratus persen) dari Nilai Aktiva Bersih pada Sukuk yang ditawarkan di Indonesia melalui Penawaran Umum dan/atau Surat Berharga Syariah Negara; dan minimum sebesar 0% (nol pesen) dan maksimum sebesar 15% (lima belas persen) dari Nilai Aktiva Bersih pada surat berharga komersial syariah yang jatuh temponya 1 (satu) tahun atau lebih dan masuk kategori layak investasi (investment grade) serta dimasukkan dalam Penitipan Kolektif pada Lembaga Penyimpanan dan Penyelesaian oleh penerbit surat berharga komersial syariah dan/atau instrumen pasar uang Syariah dalam negeri yang mempunyai jatuh tempo kurang dari 1 (satu) tahun dan/atau deposito syariah; sesuai dengan Prinsip Syariah di Pasar Modal dan peraturan perundang-undangan yang berlaku di Indonesia",
   "instrument_group": 0,
@@ -19,7 +20,6 @@
   },
   "released_date": "2024-04-03",
   "is_top_product": 0,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -185,60 +185,60 @@
     "percentage": 0.0735
   },
   "cagr": {
-    "1y": -0.04431002573014953,
+    "1y": -0.04515045637983828,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.021250387184609698
+    "all": 0.020890339232549016
   },
   "cagr_adjusted": {
-    "1y": -0.04431002573014953,
+    "1y": -0.04515045637983828,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.021272144857180653
+    "all": 0.02091170285546906
   },
   "simplereturn": {
-    "1d": -0.0018857784021799606,
-    "1m": -0.017905684358967222,
-    "3m": -0.040133112084364764,
-    "ytd": -0.04728604728604724,
-    "1y": -0.04431002573014953,
+    "1d": -0.0008974371085521682,
+    "1m": -0.01855941797665228,
+    "3m": -0.04129879076850573,
+    "ytd": -0.04814104814104814,
+    "1y": -0.04515045637983828,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.05857000000000001
+    "all": 0.05761999999999978
   },
   "changesvalue": {
-    "1d": -2,
-    "1m": -19.299999999999955,
-    "3m": -44.25999999999999,
-    "ytd": -52.539999999999964,
-    "1y": -49.080000000000155,
+    "1d": -0.9500000000000455,
+    "1m": -20,
+    "3m": -45.56000000000017,
+    "ytd": -53.49000000000001,
+    "1y": -50.01000000000022,
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 58.569999999999936
+    "all": 57.61999999999989
   },
   "riskprofile": "Moderate",
   "maxdrawdown": {
-    "1y": -0.04879276105924313,
-    "3y": -0.04879276105924313,
-    "5y": -0.04879276105924313,
-    "10y": -0.04879276105924313,
-    "all": -0.04879276105924313
+    "1y": -0.04964640973339207,
+    "3y": -0.04964640973339207,
+    "5y": -0.04964640973339207,
+    "10y": -0.04964640973339207,
+    "all": -0.04964640973339207
   },
   "maxdrawdown_adjusted": {
-    "1y": -0.04879276105924313,
-    "3y": -0.04879276105924313,
-    "5y": -0.04879276105924313,
-    "10y": -0.04879276105924313,
-    "all": -0.04879276105924313
+    "1y": -0.04964640973339207,
+    "3y": -0.04964640973339207,
+    "5y": -0.04964640973339207,
+    "10y": -0.04964640973339207,
+    "all": -0.04964640973339207
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2024-04-03",
-    "value": 1058.57
+    "value": 1057.62
   },
   "trade": null
 }

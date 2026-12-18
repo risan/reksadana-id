@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD11064",
   "name": "Kim Gold Etf Sharia",
+  "previous_name": null,
   "type": "Benchmark",
   "profile": "",
   "instrument_group": 0,
@@ -140,9 +141,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2026-09-18",
-    "value": 277.3626
+    "value": 276.9695
   },
   "trade": null
 }

@@ -3,6 +3,7 @@
   "custodian_bank_id": 3,
   "symbol": "RD3509",
   "name": "Eastspring Investments Value Discovery Kelas A",
+  "previous_name": null,
   "type": "Saham",
   "profile": "EASTSPRING VALUE DISCOVERY bertujuan untuk mendapatkan kinerja portofolio yang menarik dalam jangka panjang melalui pengelolaan secara aktif atas investasi terutama pada Efek bersifat ekuitas yang diterbitkan di Indonesia.\n\nEASTSPRING VALUE DISCOVERY akan melakukan investasi dengan komposisi portofolio investasi yaitu minimum 80% dan maksimum 100% dari Nilai Aktiva Bersih pada Efek bersifat ekuitas korporasi yang dijual dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek baik di dalam maupun di luar negeri; dan minimum 0% dan maksimum 20%  dari Nilai Aktiva Bersih pada Efek bersifat utang yang diterbitkan oleh Pemerintah Republik Indonesia dan/atau korporasi yang dijual dalam Penawaran Umum dan/atau diperdagangkan di Bursa Efek baik di dalam maupun di luar negeri dan/atau instrumen pasar uang dalam negeri yang mempunyai jatuh tempo kurang dari 1 (satu) tahun dan/atau deposito berdenominasi Rupiah; sesuai dengan peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -208,40 +209,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.33384325007230164,
-    "3y": -0.12476205232792581,
-    "5y": -0.0830133853816335,
-    "10y": -0.02126883425811732,
-    "all": -0.009967509834783339
+    "1y": -0.336187201615168,
+    "3y": -0.12499876893687734,
+    "5y": -0.08283450449195884,
+    "10y": -0.02134825398317397,
+    "all": -0.010024745244591737
   },
   "cagr_adjusted": {
-    "1y": -0.33384325007230164,
-    "3y": -0.12476205232792581,
-    "5y": -0.0830133853816335,
-    "10y": -0.02126883425811732,
-    "all": -0.009969514211964903
+    "1y": -0.336187201615168,
+    "3y": -0.12499876893687734,
+    "5y": -0.08283450449195884,
+    "10y": -0.02134825398317397,
+    "all": -0.01002676066560182
   },
   "simplereturn": {
-    "1d": -0.013679952221583691,
-    "1m": -0.03643809377029694,
-    "3m": -0.1662316631739379,
-    "ytd": -0.3358801793667534,
-    "1y": -0.33384325007230164,
-    "3y": -0.3295314403021088,
-    "5y": -0.35164183969007634,
-    "10y": -0.1934446471683161,
-    "all": -0.1270059742876236
+    "1d": -0.0008111597299179651,
+    "1m": -0.035946163427727384,
+    "3m": -0.16876871168559615,
+    "ytd": -0.33641888662109154,
+    "1y": -0.336187201615168,
+    "3y": -0.33007529739791186,
+    "5y": -0.3510092015434847,
+    "10y": -0.19409889239048306,
+    "all": -0.12771411188574044
   },
   "changesvalue": {
-    "1d": -12.139999999999986,
-    "1m": -33.10000000000002,
-    "3m": -174.51,
-    "ytd": -442.68000000000006,
-    "1y": -438.6500000000001,
-    "3y": -430.20000000000005,
-    "5y": -474.72,
-    "10y": -209.93000000000006,
-    "all": -127.34000000000003
+    "1d": -0.7099999999999227,
+    "1m": -32.610000000000014,
+    "3m": -177.57000000000005,
+    "ytd": -443.39,
+    "1y": -442.92999999999995,
+    "3y": -430.90999999999997,
+    "5y": -473.01999999999987,
+    "10y": -210.64,
+    "all": -128.04999999999995
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -259,9 +260,9 @@
     "all": -0.48361045130641334
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2013-05-30",
-    "value": 875.29
+    "value": 874.58
   },
   "trade": null
 }

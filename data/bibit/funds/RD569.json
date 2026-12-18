@@ -3,6 +3,7 @@
   "custodian_bank_id": 6,
   "symbol": "RD569",
   "name": "BRI Mawar Konsumer 10 Kelas A",
+  "previous_name": null,
   "type": "Saham",
   "profile": "BRI MAWAR KONSUMER 10 bertujuan untuk memberikan hasil investasi dan pendapatan yang maksimal dalam jangka panjang.\n\nBRI MAWAR KONSUMER 10 akan berinvestasi pada minimum sebesar 80% (Delapan Puluh per Seratus) dan maksimum sebesar 100% (Seratus per Seratus) pada Efek Bersifat Ekuitas Badan Hukum Indonesia yang tercatat pada Bursa Efek di Indonesia yang diterbitkan berdasarkan peraturan perundang-undangan yang berlaku di Indonesia dan minimum sebesar 0% (Nol per Seratus) dan maksimum sebesar 20% (Dua Puluh per Seratus) pada Instrumen Pasar Uang dan/atau setara kas yang mempunyai jatuh tempo kurang dari 1 (Satu) tahun yang diterbitkan berdasarkan peraturan perundang-undangan yang berlaku di Indonesia.",
   "instrument_group": 0,
@@ -61,12 +62,12 @@
   },
   "asset": [
     {
-      "name": "Saham",
-      "percentage": 87.41
-    },
-    {
       "name": "Deposito",
       "percentage": 13.18
+    },
+    {
+      "name": "Efek Ekuitas",
+      "percentage": 87.41
     }
   ],
   "holding": [
@@ -209,40 +210,40 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.30224898164667346,
-    "3y": -0.12213865994993056,
-    "5y": -0.07240997718130116,
-    "10y": -0.04604943548021034,
-    "all": 0.004068164481157321
+    "1y": -0.30701240212177916,
+    "3y": -0.122555242998455,
+    "5y": -0.0725550477932484,
+    "10y": -0.04618526524217981,
+    "all": 0.003977222917149303
   },
   "cagr_adjusted": {
-    "1y": -0.30224898164667346,
-    "3y": -0.12213865994993056,
-    "5y": -0.07240997718130116,
-    "10y": -0.04604943548021034,
-    "all": 0.004068869623813587
+    "1y": -0.30701240212177916,
+    "3y": -0.122555242998455,
+    "5y": -0.0725550477932484,
+    "10y": -0.04618526524217981,
+    "all": 0.003977912146303719
   },
   "simplereturn": {
-    "1d": -0.00980773595004203,
-    "1m": -0.048634429697195114,
-    "3m": -0.19532241523112315,
-    "ytd": -0.31074441531610275,
-    "1y": -0.30224898164667346,
-    "3y": -0.3234844695703766,
-    "5y": -0.3132789760027367,
-    "10y": -0.3758935176514655,
-    "all": 0.06642662133106647
+    "1d": -0.001422953856777931,
+    "1m": -0.046326161720728565,
+    "3m": -0.19858542098096776,
+    "ytd": -0.3117251942086344,
+    "1y": -0.30701240212177916,
+    "3y": -0.32444711995357156,
+    "5y": -0.3138158073640298,
+    "10y": -0.3767815923775635,
+    "all": 0.06490914545727278
   },
   "changesvalue": {
-    "1d": -10.56230000000005,
-    "1m": -54.51369999999997,
-    "3m": -258.8448000000001,
-    "ytd": -480.7644,
-    "1y": -461.92730000000006,
-    "3y": -509.8999000000001,
-    "5y": -486.4746,
-    "10y": -642.2667000000001,
-    "all": 66.42329999999993
+    "1d": -1.5173999999999523,
+    "1m": -51.72700000000009,
+    "3m": -263.8644999999999,
+    "ytd": -482.2818,
+    "1y": -471.76019999999994,
+    "3y": -511.41730000000007,
+    "5y": -486.9955,
+    "10y": -643.7841000000001,
+    "all": 64.90589999999997
   },
   "riskprofile": "High",
   "maxdrawdown": {
@@ -260,9 +261,9 @@
     "all": -0.5160758761056825
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2011-02-17",
-    "value": 1066.3733
+    "value": 1064.8559
   },
   "trade": null
 }

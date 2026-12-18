@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD10292",
   "name": "Juara Sinai Balanced Fund Kelas B",
+  "previous_name": null,
   "type": "Campuran",
   "profile": "",
   "instrument_group": 0,
@@ -59,15 +60,15 @@
   "asset": [
     {
       "name": "Saham",
-      "percentage": 50.32
+      "percentage": 30.35
     },
     {
       "name": "Pendapatan Tetap",
-      "percentage": 29.56
+      "percentage": 14.94
     },
     {
       "name": "Kas & Pasar Uang",
-      "percentage": 20.12
+      "percentage": 54.71
     }
   ],
   "investment_manager": {
@@ -144,9 +145,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2026-02-09",
-    "value": 815.5351
+    "value": 817.007
   },
   "trade": null
 }

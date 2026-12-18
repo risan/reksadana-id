@@ -3,6 +3,7 @@
   "custodian_bank_id": null,
   "symbol": "RD6408",
   "name": "Pendapatan Tetap Utama Kelas I",
+  "previous_name": null,
   "type": "Obligasi",
   "profile": "",
   "instrument_group": 0,
@@ -133,9 +134,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "first_date": "2024-01-22",
-    "value": 880.48
+    "value": 879.53
   },
   "trade": null
 }
