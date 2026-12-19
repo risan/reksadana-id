@@ -20,10 +20,11 @@
   },
   "released_date": "2025-11-07",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18362,
+    "exchange_rate": 18340,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -214,7 +215,7 @@
     "3y": null,
     "5y": null,
     "10y": null,
-    "all": 0.02379231974412832
+    "all": 0.023733173691966813
   },
   "cagr_adjusted": {
     "1y": 0.024246657353821588,
