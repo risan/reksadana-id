@@ -19,9 +19,6 @@
       "instrument": "OBLIGASI BERKELANJUTAN VI INDOMOBIL FINANCE DENGAN TINGKAT BUNGA TETAP TAHAP II TAHUN 2026 SERI A"
     },
     {
-      "instrument": "OBLIGASI BERKELANJUTAN VI PEGADAIAN TAHAP IV TAHUN 2025 SERI A"
-    },
-    {
       "instrument": "PT BANK JAKARTA"
     },
     {
@@ -29,47 +26,50 @@
     },
     {
       "instrument": "PT BANK SEABANK INDONESIA"
+    },
+    {
+      "instrument": "PT BPD RIAU KEPRI SYARIAH"
     }
   ],
   "assetAllocations": [
     {
       "asset": "Pasar Uang",
-      "weight": 5504
+      "weight": 5910
     },
     {
       "asset": "Obligasi",
-      "weight": 4496
+      "weight": 4090
     }
   ],
-  "portfolioAsof": 20261030,
+  "portfolioAsof": 20261130,
   "return1d": 1,
-  "return5d": 10,
+  "return5d": 9,
   "return1m": 41,
-  "return3m": 126,
-  "returnytd": 365,
-  "return1y": 386,
-  "return3y": 1372,
-  "return5y": 2069,
-  "return10y": 5240,
-  "returnsi": 9455,
+  "return3m": 125,
+  "returnytd": 374,
+  "return1y": 387,
+  "return3y": 1373,
+  "return5y": 2074,
+  "return10y": 5237,
+  "returnsi": 9473,
   "drawdownytd": 0,
   "drawdown1y": 0,
   "drawdown3y": 0,
   "drawdown5y": 0,
   "drawdownsi": -3,
-  "cagr1y": 386,
+  "cagr1y": 387,
   "cagr3y": 438,
-  "cagr5y": 383,
+  "cagr5y": 384,
   "cagr10y": 430,
-  "cagrsi": 341,
+  "cagrsi": 342,
   "rating": 0,
   "description": "Reksa Dana BATAVIA DANA KAS MAXIMA adalah Reksa Dana berbentuk Kontrak Investasi Kolektif berdasarkan Undang-Undang No. 8 tahun 1995 tentang Pasar Modal beserta peraturan pelaksanaannya. Reksa Dana BATAVIA DANA KAS MAXIMA (selanjutnya disebut “BATAVIA DANA KAS MAXIMA“) bertujuan untuk mendapatkan tingkat pertumbuhan dana yang optimum dengan tetap mempertahankan nilai modal dalam jangka pendek dan menengah melalui penempatan dana pada instrumen pasar uang dan/atau efek bersifat hutang yang mempunyai jatuh tempo tidak lebih dari 1 (satu) tahun dan/atau sisa jatuh temponya tidak lebih dari 1 (satu) tahun. BATAVIA DANA KAS MAXIMA akan menginvestasikan dananya dengan komposisi investasi sebesar 100% (seratus persen) pada instrumen pasar uang dan/atau setara kas dan/atau efek bersifat hutang dengan jatuh tempo tidak lebih dari 1 (satu) tahun dan/atau sisa jatuh temponya tidak lebih dari 1 (satu) tahun meliputi obligasi dan surat hutang lainnya yang mempunyai jatuh tempo tidak lebih dari 1 (satu) tahun dan/atau sisa jatuh temponya tidak lebih dari 1 (satu) tahun, yang diterbitkan berdasarkan peraturan perundang-undangan yang berlaku di Indonesia.",
   "isSyariah": false,
-  "lastPrice": 194548,
+  "lastPrice": 194725,
   "expenseRatio": 119,
   "minFirstBuy": 10000,
   "minNextBuy": 10000,
-  "asof": 20261211,
+  "asof": 20261218,
   "url": "batavia-dana-kas-maxima-ba1a494c4c9c",
   "currency": "IDR",
   "lastAum": 14125242700194,

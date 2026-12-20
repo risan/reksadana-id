@@ -22,54 +22,54 @@
       "instrument": "ASTRA INTERNATIONAL TBK"
     },
     {
-      "instrument": "ASTRA OTOPARTS Tbk"
-    },
-    {
       "instrument": "BANK CENTRAL ASIA TBK"
     },
     {
       "instrument": "BANK NEGARA INDONESIA TBK"
+    },
+    {
+      "instrument": "BANK MANDIRI (PERSERO)"
     }
   ],
   "assetAllocations": [
     {
       "asset": "Pasar Uang",
-      "weight": 1199
+      "weight": 600
     },
     {
       "asset": "Saham",
-      "weight": 8801
+      "weight": 9400
     }
   ],
-  "portfolioAsof": 20261030,
-  "return1d": -170,
-  "return5d": -253,
-  "return1m": 104,
-  "return3m": -1458,
-  "returnytd": -1946,
-  "return1y": -1923,
-  "return3y": -2313,
-  "return5y": -1859,
-  "return10y": -648,
-  "returnsi": 14253,
+  "portfolioAsof": 20261130,
+  "return1d": 208,
+  "return5d": -102,
+  "return1m": -189,
+  "return3m": -1416,
+  "returnytd": -2028,
+  "return1y": -2082,
+  "return3y": -2431,
+  "return5y": -1910,
+  "return10y": -536,
+  "returnsi": 14007,
   "drawdownytd": -2885,
   "drawdown1y": -2885,
   "drawdown3y": -3336,
   "drawdown5y": -3336,
   "drawdownsi": -6983,
-  "cagr1y": -1923,
-  "cagr3y": -840,
-  "cagr5y": -403,
-  "cagr10y": -67,
-  "cagrsi": 449,
+  "cagr1y": -2082,
+  "cagr3y": -887,
+  "cagr5y": -415,
+  "cagr10y": -55,
+  "cagrsi": 443,
   "rating": 0,
   "description": "Reksa Dana BATAVIA DANA SAHAM OPTIMAL adalah Reksa Dana berbentuk Kontrak Investasi Kolektif berdasarkan Undang-Undang No. 8 tahun 1995 tentang Pasar Modal beserta peraturan pelaksanaannya. Reksa Dana BATAVIA DANA SAHAM OPTIMAL (selanjutnya disebut “BATAVIA DANA SAHAM OPTIMAL”) bertujuan mendapatkan kenaikan modal dalam jangka panjang dengan berinvestasi pada saham perusahaan berkapitalisasi pasar besar, menengah dan/atau kecil yang terdaftar di Bursa Efek Indonesia. BATAVIA DANA SAHAM OPTIMAL akan menginvestasikan dananya dengan komposisi investasi sebesar minimal 80% (delapan puluh persen) dan maksimum 95 % (sembilan puluh lima persen) pada efek ekuitas, minimal 0% (nol persen) dan maksimum 20% ( duapuluh persen) pada instrumen pasar uang yang mempunyai jatuh tempo kurang dari 1 (satu) tahun yang diterbitkan berdasarkan peraturan perundang-undangan yang berlaku di Indonesia.",
   "isSyariah": false,
-  "lastPrice": 242535,
+  "lastPrice": 240071,
   "expenseRatio": 615,
   "minFirstBuy": 10000,
   "minNextBuy": 10000,
-  "asof": 20261211,
+  "asof": 20261218,
   "url": "batavia-dana-saham-optimal-fa35aa7289a1",
   "currency": "IDR",
   "lastAum": 144883450810,

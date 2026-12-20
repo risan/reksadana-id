@@ -1359,7 +1359,7 @@ BRK3603,BNI AM Proteksi Kanigara,,"Danareksa Investment Management Indonesia d/h
 BRK3604,Yuanta Sri Kehati Index,,"Yuanta Asset Management, PT",,IDR,,2018-11-14,,3604,,,
 BRK3605,Bahana Protected Fund 171,,"Bahana TCW Investment Management, PT",Terproteksi,IDR,,2018-11-15,,3605,,,
 BRK3606,Bahana Progressive Protected Fund 168,,"Bahana TCW Investment Management, PT",Terproteksi,IDR,,2018-11-15,,3606,,,REKSA DANA TERPROTEKSI BAHANA PROGRESSIVE PROTECTED FUND 168
-BRK3607,Sequis Pendapatan Mantap,,"Sequis Aset Manajemen, PT",Obligasi,IDR,,2018-11-15,,3607,15483,,Reksa Dana Sequis Pendapatan Mantap
+BRK3607,Sequis Pendapatan Mantap,,"Sequis Aset Manajemen, PT",Obligasi,IDR,,2018-11-15,,3607,15483,,
 BRK3608,Reksa Dana Penyertaan Terbatas Syailendra Multisector Fund,,"Syailendra Capital, PT",Penyertaan Terbatas,,,2018-11-15,,3608,,,
 BRK3609,Reksa Dana Penyertaan Terbatas BNI AM Bimala,,"Danareksa Investment Management Indonesia d/h BNI AM, PT",Penyertaan Terbatas,,,2018-11-21,,3609,,,
 BRK3615,Reksa Dana Terproteksi SAM Dana Obligasi Terproteksi 8,,"Samuel Aset Manajemen, PT",Terproteksi,IDR,,2018-11-23,,3615,,,REKSA DANA TERPROTEKSI SAM DANA OBLIGASI TERPROTEKSI 8
@@ -1597,6 +1597,7 @@ KTN1114,Brent Bluechip Flexi,,PT. Brent Manajemen Investasi,Campuran,,,,,,1114,,
 KTN1233,AAA Reksa Premium Proteksi XIII,,PT. AAA Asset Management,Terproteksi,,,,,,1233,,
 KTN1377,Valbury Capital Protected II,,PT. Valbury Capital Management,Terproteksi,,,,,,1377,,
 KTN14277,CIMB-Principal CPF XVIII,,PT. CIMB Principal Asset Management,Terproteksi,,,,,,14277,,
+KTN14304,HPAM Proteksi Prima,,PT. Henan Putihrai Asset Management,Terproteksi,,,,,,14304,,
 KTN14466,Premier Terproteksi IX,,PT. Indo Premier Investment Management,Terproteksi,,,,,,14466,,
 KTN14471,CIMB- Pricipal CPF XIX,,PT. CIMB Principal Asset Management,Terproteksi,,,,,,14471,,
 KTN15173,BAHANA CORE PROTECTED FUND USD 1 RESTRUKTURISASI,,PT. Bahana TCW Investment Management,Terproteksi,USD,,,,,15173,,
@@ -1621,6 +1622,9 @@ KTN17047,SYAILENDRA RUSSEL IDEALRATINGS TOP 200 ISLAMIC TECHNOLOGY INDEX SHARIA 
 KTN17085,EASTSPRING IDR FIXED INCOME KELAS D,,PT. Eastspring Investments Indonesia,Obligasi,,,,,,17085,,
 KTN17187,SIMAS GEMILANG 24,,PT. Sinarmas Asset Management,Terproteksi,,,,,,17187,,
 KTN17221,ALLIANZ FIXED INCOME FUND 2 KELAS A,,PT Allianz Global Investors Asset Management Indonesia,Obligasi,,,,,,17221,,
+KTN17239,AVRIST ADA SUKUK BERKAH SYARIAH DIVIDEN,,PT. Avrist Asset Management,Obligasi,,true,,,,17239,,
+KTN17240,AVRIST ADA SUKUK BERKAH SYARIAH REGULER,,PT. Avrist Asset Management,Obligasi,,true,,,,17240,,
+MKR6a20ef13d66515b1d21a1086,KISI Global Sharia Transformative Technology Equity Fund USD,,PT KIM Indonesia,Saham,USD,true,2024-11-18,,,,6a20ef13d66515b1d21a1086,
 MKR68c7bd9b334caac934c5c829,Avrist Ada Sukuk Berkah Syariah Dividen,,PT Avrist Asset Management,Obligasi,IDR,true,2017-08-07,,,,68c7bd9b334caac934c5c829,
 MNC36,Mnc36,,"MNC Asset Management, PT",Saham,IDR,false,2018-01-26,MNC36 RD2603 RD3016,,,,
 RD1,Aberdeen Dana pendapatan Stabil,,"Aberdeen Standard Investments Indonesia, PT",Obligasi,IDR,false,2018-08-29,RD1,,791,,
@@ -1938,7 +1942,7 @@ RD684,HPAM Flexi Indonesia Sehat Kelas A,Hpam Flexi Plus,"Henan Putihrai Asset M
 RD685,HPAM Government Bond,,"Henan Putihrai Asset Management, PT",Obligasi,IDR,false,2016-05-18,RD685,2257,14421,,REKSA DANA HPAM GOVERNMENT BOND
 RD686,HPAM Premium 2,,"Henan Putihrai Asset Management, PT",Campuran,IDR,false,2014-10-15,RD686,1737,1235,,REKSA DANA HPAM PREMIUM 2
 RD687,HPAM Premium-1,,"Henan Putihrai Asset Management, PT",Campuran,IDR,false,2007-04-23,RD687,225,234,,REKSA DANA HPAM PREMIUM 1
-RD688,HPAM Proteksi Prima,,"Henan Putihrai Asset Management, PT",Terproteksi,IDR,false,2015-12-28,RD688,2135,14304,,REKSA DANA TERPROTEKSI HPAM PROTEKSI PRIMA
+RD688,HPAM Proteksi Prima,,"Henan Putihrai Asset Management, PT",Terproteksi,IDR,false,2015-12-28,RD688,2135,,,
 RD689,HPAM Saham Dinamis,,"Henan Putihrai Asset Management, PT",Saham,IDR,false,2014-12-01,RD689,1761,1262,,REKSA DANA HPAM SAHAM DINAMIS
 RD690,Henan Smart Beta Ekuitas Kelas A,Hpam Smart Beta Ekuitas,"Henan Putihrai Asset Management, PT",Saham,IDR,false,2017-12-15,RD690,2994,15061,,REKSA DANA HENAN SMART BETA EKUITAS KELAS A
 RD691,Hpam Smart Protected Iv,,"Henan Putihrai Asset Management, PT",Terproteksi,IDR,false,2015-02-24,RD691,1826,,,REKSA DANA TERPROTEKSI HPAM SMART PROTECTED IV
@@ -4079,7 +4083,7 @@ RD8954,BRI MI Proteksi 99,,"Danareksa Investment Management Indonesia d/h BRI MI
 RD8955,Sucorinvest Proteksi 49,,"Sucorinvest Asset Management, PT",Terproteksi,IDR,false,2024-11-25,RD8955 RD8981,4974,16846,,REKSA DANA TERPROTEKSI SUCORINVEST PROTEKSI 49
 RD8956,Bahana Ultima Protected Fund 236,,"Bahana TCW Investment Management, PT",Terproteksi,IDR,false,2024-11-15,RD8956,4965,16838,,REKSA DANA TERPROTEKSI BAHANA ULTIMA PROTECTED FUND 236
 RD8957,Capital Regular Income Fund,,"Capital Asset Management, PT",Obligasi,IDR,false,2024-11-18,RD8957,4967,16839,,REKSA DANA CAPITAL REGULAR INCOME FUND
-RD8958,Kisi Global Sharia Transformative Technology Equity Fund USD,,"Korea Investment Management Indonesia, PT",Saham,USD,true,2024-11-18,RD8958,4971,16840,6a20ef13d66515b1d21a1086,
+RD8958,Kisi Global Sharia Transformative Technology Equity Fund USD,,"Korea Investment Management Indonesia, PT",Saham,USD,true,2024-11-18,RD8958,4971,16840,,
 RD8959,Sam Sejahtera Terproteksi 5,,"Samuel Aset Manajemen, PT",Terproteksi,IDR,false,2024-11-19,RD8959,4966,16841,,REKSA DANA TERPROTEKSI SAM SEJAHTERA TERPROTEKSI 5
 RD8960,Bahana Sinergi Pasar Uang Kelas Dana Abadi Pundi Pundi PL,,"Bahana TCW Investment Management, PT",Pasar Uang,IDR,false,2024-11-20,RD8960,4968,16844,,REKSA DANA BAHANA SINERGI PASAR UANG KELAS DANA ABADI PUNDI PUNDI PL
 RD8961,BRI MI Proteksi 103,,"Danareksa Investment Management Indonesia d/h BRI MI, PT",Terproteksi,IDR,false,2024-11-20,RD8961,4969,16842,,REKSA DANA TERPROTEKSI BRI MI PROTEKSI 103
@@ -4540,18 +4544,18 @@ RD11180,STAR Protected 25,,"Surya Timur Alam Raya Asset Management, PT",Terprote
 RD11181,Batavia Proteksi Maxima 73,,"Batavia Prosperindo Aset Manajemen, PT",Terproteksi,IDR,false,2026-11-13,RD11181,5322,17216,,REKSA DANA TERPROTEKSI BATAVIA PROTEKSI MAXIMA 73
 RD11182,Henan Optima USD Money Market,,"Henan Putihrai Asset Management, PT",Pasar Uang,USD,false,2026-11-17,RD11182,5323,17220,,REKSA DANA HENAN OPTIMA USD MONEY MARKET
 RD11188,Allianz Fixed Income Fund 2 Kelas B1,,"Allianz Global Investors Asset Management Indonesia, PT",Obligasi,IDR,false,2026-11-19,RD11188,5324,,,REKSA DANA ALLIANZ FIXED INCOME FUND 2 KELAS B1
-RD11192,Bahana Progressive Income Fund Kelas Dana Abadi Bernardus,,"Bahana TCW Investment Management, PT",Obligasi,IDR,false,2026-11-23,RD11192,5325,17224,,
-RD11193,Simas Kas Dolar,,"Sinarmas Asset Management, PT",Obligasi,USD,false,2026-11-24,RD11193,5326,17225,,
+RD11192,Bahana Progressive Income Fund Kelas Dana Abadi Bernardus,,"Bahana TCW Investment Management, PT",Obligasi,IDR,false,2026-11-23,RD11192,5325,17224,,REKSA DANA BAHANA PROGRESSIVE INCOME FUND KELAS DANA ABADI BERNARDUS
+RD11193,Simas Kas Dolar,,"Sinarmas Asset Management, PT",Obligasi,USD,false,2026-11-24,RD11193,5326,17225,,REKSA DANA SIMAS KAS DOLAR
 RD11194,BNP Paribas Pasar Uang Sarana Kas Kelas A,,"BNP Paribas Asset Management, PT",Pasar Uang,IDR,false,2026-11-25,RD11194,5328,17227,,REKSA DANA BNP PARIBAS PASAR UANG SARANA KAS KELAS A
 RD11195,Trimegah Almamater Fund Kelas CC AMDG,,"Trimegah Asset Management, PT",Obligasi,IDR,false,2026-11-25,RD11195,5327,17226,,REKSA DANA PENDAPATAN TETAP TRIMEGAH ALMAMATER FUND KELAS CC AMDG
-RD11196,Avrist Ada Sukuk Berkah Syariah Bulid And Share,Avrist Ada Sukuk Berkah Syariah Build And Share,"Avrist Asset Management, PT",Obligasi,IDR,true,2026-11-25,RD11196,5330,,,
-RD11197,Avrist Ada Sukuk Berkah Syariah Bulid And Share Dividen,Avrist Ada Sukuk Berkah Syariah Build And Share Dividen,"Avrist Asset Management, PT",Obligasi,IDR,true,2026-11-25,RD11197,5329,,,
+RD11196,Avrist Ada Sukuk Berkah Syariah Bulid And Share,Avrist Ada Sukuk Berkah Syariah Build And Share,"Avrist Asset Management, PT",Obligasi,IDR,true,2026-11-25,RD11196,5330,17237,,
+RD11197,Avrist Ada Sukuk Berkah Syariah Bulid And Share Dividen,Avrist Ada Sukuk Berkah Syariah Build And Share Dividen,"Avrist Asset Management, PT",Obligasi,IDR,true,2026-11-25,RD11197,5329,17238,,
 RD11198,STAR Sharia Protected 2,,"Surya Timur Alam Raya Asset Management, PT",Terproteksi,IDR,true,2026-11-26,RD11198,5331,17229,,
 RD11199,SAM Syariah Terproteksi 1,,"Samuel Aset Manajemen, PT",Terproteksi,IDR,true,2026-11-27,RD11199,5332,,,
-RD11200,Simas Gemilang 26,,"Sinarmas Asset Management, PT",Terproteksi,IDR,false,2026-11-30,RD11200,5333,,,REKSA DANA TERPROTEKSI SIMAS GEMILANG 26
-RD11215,Star Money Market Dollar,,"Surya Timur Alam Raya, PT",Pasar Uang,USD,false,2026-12-08,RD11215,,,,
-RD11226,Manulife Global Sharia Mixed Asset Dollar Return Kelas Income 2,,"Manulife Aset Manajemen Indonesia, PT",Reksadana Global,USD,true,2026-12-11,RD11226,,,,
-RD11227,Simas Gemilang 25,,"Sinarmas Asset Management, PT",Terproteksi,IDR,false,2026-12-15,RD11227,,,,
-RD11228,Bahana Ovantis Protected Fund 246,,"Bahana TCW Investment Management, PT",Terproteksi,IDR,false,2026-12-15,RD11228,,,,REKSA DANA TERPROTEKSI BAHANA OVANTIS PROTECTED FUND 246
-RD11229,Prospera Proteksi Xi,,"Prospera Asset Management, PT",Terproteksi,IDR,false,2026-12-15,RD11229,,,,
-RD11230,Avrist Protected Fund 8,,"Avrist Asset Management, PT",Terproteksi,IDR,false,2026-12-17,RD11230,,,,
+RD11200,Simas Gemilang 26,,"Sinarmas Asset Management, PT",Terproteksi,IDR,false,2026-11-30,RD11200,5333,17230,,REKSA DANA TERPROTEKSI SIMAS GEMILANG 26
+RD11215,Star Money Market Dollar,,"Surya Timur Alam Raya, PT",Pasar Uang,USD,false,2026-12-08,RD11215,,17231,,
+RD11226,Manulife Global Sharia Mixed Asset Dollar Return Kelas Income 2,,"Manulife Aset Manajemen Indonesia, PT",Reksadana Global,USD,true,2026-12-11,RD11226,,17232,,
+RD11227,Simas Gemilang 25,,"Sinarmas Asset Management, PT",Terproteksi,IDR,false,2026-12-15,RD11227,,17235,,
+RD11228,Bahana Ovantis Protected Fund 246,,"Bahana TCW Investment Management, PT",Terproteksi,IDR,false,2026-12-15,RD11228,,17234,,REKSA DANA TERPROTEKSI BAHANA OVANTIS PROTECTED FUND 246
+RD11229,Prospera Proteksi Xi,,"Prospera Asset Management, PT",Terproteksi,IDR,false,2026-12-15,RD11229,,17233,,
+RD11230,Avrist Protected Fund 8,,"Avrist Asset Management, PT",Terproteksi,IDR,false,2026-12-17,RD11230,,17236,,

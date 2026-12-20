@@ -20,6 +20,7 @@
   },
   "released_date": "1997-08-12",
   "is_top_product": 1,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -213,7 +214,7 @@
     "3y": -0.08023435980055682,
     "5y": -0.030103329128556955,
     "10y": -0.006818225404691458,
-    "all": 0.10777864635190126
+    "all": 0.10776713019532247
   },
   "cagr_adjusted": {
     "1y": -0.22299770679841213,
