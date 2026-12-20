@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { SNAG_ENDPOINT, SNAG_PROD_HOST, SNAG_PUBLIC_KEY, initSnag } from './snag.js';
+
+test('initSnag stays off outside the production host', () => {
+  assert.equal(initSnag({ hostname: 'localhost' }), null);
+  assert.equal(initSnag({ hostname: '127.0.0.1' }), null);
+  assert.equal(initSnag({ hostname: 'preview.reksadana-id.workers.dev' }), null);
+  assert.equal(initSnag({ hostname: undefined }), null);
+});
+
+test('initSnag sends events to Snag on the production host', async (t) => {
+  const requests = [];
+
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    requests.push({ url, init });
+
+    return new Response(JSON.stringify({ accepted: 1 }), { status: 202 });
+  });
+
+  const client = initSnag({ hostname: SNAG_PROD_HOST, release: '2026-12-20' });
+
+  try {
+    assert.ok(client);
+    client.captureMessage('smoke error', 'warning');
+    await client.flush();
+  } finally {
+    client?.close();
+  }
+
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].url, `${SNAG_ENDPOINT}?key=${SNAG_PUBLIC_KEY}`);
+  assert.equal(requests[0].init.method, 'POST');
+  assert.equal(requests[0].init.headers['Content-Type'], 'text/plain');
+
+  const body = JSON.parse(requests[0].init.body);
+
+  assert.equal(body.environment, 'production');
+  assert.equal(body.release, '2026-12-20');
+  assert.equal(body.items.length, 1);
+  assert.equal(body.items[0].message, 'smoke error');
+  assert.equal(body.items[0].level, 'warning');
+});

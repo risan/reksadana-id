@@ -1,0 +1,139 @@
+const EXIT_FLUSH_MS = 2000;
+export function safeString(value) {
+    try {
+        if (typeof value === "string") {
+            return value;
+        }
+        if (typeof value === "object" && value !== null) {
+            return JSON.stringify(value) ?? String(value);
+        }
+        return String(value);
+    }
+    catch {
+        return "[unprintable]";
+    }
+}
+export function installDefaultHooks(client) {
+    const scope = globalThis;
+    if (scope.window && scope.document && typeof scope.window.addEventListener === "function") {
+        return installBrowserHooks(client, scope.window);
+    }
+    if (scope.process && typeof scope.process.on === "function") {
+        return installNodeHooks(client, scope.process);
+    }
+    return () => { };
+}
+export function installBrowserHooks(client, win) {
+    const onError = (event) => {
+        const errorEvent = event;
+        client.captureException(errorEvent.error ?? errorEvent.message);
+    };
+    const onRejection = (event) => {
+        client.captureException(event.reason);
+    };
+    const sendOnHide = () => {
+        try {
+            const navigatorRef = win.navigator;
+            if (navigatorRef && typeof navigatorRef.sendBeacon === "function") {
+                client.flushOnHide((url, data) => navigatorRef.sendBeacon(url, data));
+            }
+            else {
+                void client.flush();
+            }
+        }
+        catch {
+            // Never throw into the host app.
+        }
+    };
+    const onVisibility = () => {
+        if (win.document.visibilityState === "hidden") {
+            sendOnHide();
+        }
+    };
+    win.addEventListener("error", onError);
+    win.addEventListener("unhandledrejection", onRejection);
+    win.addEventListener("pagehide", sendOnHide);
+    win.document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+        win.removeEventListener("error", onError);
+        win.removeEventListener("unhandledrejection", onRejection);
+        win.removeEventListener("pagehide", sendOnHide);
+        win.document.removeEventListener("visibilitychange", onVisibility);
+    };
+}
+function printable(error) {
+    if (error instanceof Error && typeof error.stack === "string") {
+        return error.stack;
+    }
+    return `Uncaught ${safeString(error)}`;
+}
+export function installNodeHooks(client, proc) {
+    // Adding a listener turns off Node's own crash. When ours is the only one,
+    // crash the way Node would (print, exit 1) once the event is sent.
+    const fatal = (event) => (error) => {
+        try {
+            client.captureException(error);
+            if (proc.listenerCount(event) > 1) {
+                void client.flush();
+                return;
+            }
+            let exited = false;
+            const exit = () => {
+                if (exited) {
+                    return;
+                }
+                exited = true;
+                clearTimeout(timer);
+                proc.stderr.write(`${printable(error)}\n`);
+                proc.exit(1);
+            };
+            const timer = setTimeout(exit, EXIT_FLUSH_MS);
+            void client.flush().then(exit);
+        }
+        catch {
+            proc.exit(1);
+        }
+    };
+    const onException = fatal("uncaughtException");
+    const onRejection = fatal("unhandledRejection");
+    const onBeforeExit = () => {
+        void client.flush();
+    };
+    proc.on("uncaughtException", onException);
+    proc.on("unhandledRejection", onRejection);
+    proc.on("beforeExit", onBeforeExit);
+    return () => {
+        proc.off("uncaughtException", onException);
+        proc.off("unhandledRejection", onRejection);
+        proc.off("beforeExit", onBeforeExit);
+    };
+}
+export function installConsoleCapture(client, con) {
+    const original = { error: con.error, warn: con.warn };
+    let capturing = false;
+    const wrap = (method, level) => function (...args) {
+        original[method].apply(con, args);
+        // A console call made while capturing must not capture again.
+        if (capturing) {
+            return;
+        }
+        capturing = true;
+        try {
+            if (args[0] instanceof Error) {
+                client.captureException(args[0], { level });
+            }
+            else {
+                client.captureMessage(args.map(safeString).join(" "), level);
+            }
+        }
+        finally {
+            capturing = false;
+        }
+    };
+    con.error = wrap("error", "error");
+    con.warn = wrap("warn", "warning");
+    return () => {
+        con.error = original.error;
+        con.warn = original.warn;
+    };
+}

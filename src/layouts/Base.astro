@@ -38,11 +38,12 @@ const logoMark = `<svg class="logo-mark" xmlns="http://www.w3.org/2000/svg" widt
 const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#2e3a8c"/><g transform="translate(4 4)" fill="none" stroke="#dc9a66" stroke-width="1.7">${KAWUNG_SHAPES}<circle cx="12" cy="12" r="1.4" fill="#dc9a66" stroke="none"/></g></svg>`;
 
 const dataDate = latestNavDate();
+const snagRelease = process.env.WORKERS_CI_COMMIT_SHA?.slice(0, 7) || dataDate;
 const themeLabel = (mode) => m.theme_label({ mode });
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} data-release={snagRelease}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -59,6 +60,11 @@ const themeLabel = (mode) => m.theme_label({ mode });
           document.documentElement.dataset.theme = theme;
         }
       } catch {}
+    </script>
+    <script>
+      import { initSnag } from '../lib/snag.js';
+
+      initSnag({ release: document.documentElement.dataset.release });
     </script>
     {indexable && <link rel="canonical" href={absoluteUrl(locale)} />}
     {indexable && LOCALES.map((alternate) => <link rel="alternate" hreflang={alternate} href={absoluteUrl(alternate)} />)}
