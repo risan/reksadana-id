@@ -41,3 +41,44 @@ test('initSnag sends events to Snag on the production host', async (t) => {
   assert.equal(body.items[0].message, 'smoke error');
   assert.equal(body.items[0].level, 'warning');
 });
+
+test('initSnag groups Astro errors across builds while preserving distinct sources and samples', async (t) => {
+  const batches = [];
+
+  t.mock.method(globalThis, 'fetch', async (_url, request) => {
+    batches.push(JSON.parse(request.body));
+
+    return new Response(JSON.stringify({ accepted: 1 }), { status: 202 });
+  });
+
+  const client = initSnag({ hostname: SNAG_PROD_HOST });
+  const originalStack = 'TypeError: x is undefined\n    at renderChart (https://reksadana.id/_astro/dividend-setting.zgMZs48Q.js:10:5)';
+  const stacks = [
+    originalStack,
+    originalStack.replace('zgMZs48Q.js:10:5', 'C2sunxAC.js:27:9'),
+    originalStack.replace('renderChart', 'updateChart'),
+    originalStack.replace('dividend-setting', 'fund-chart'),
+  ];
+
+  try {
+    assert.ok(client);
+
+    for (const stack of stacks) {
+      const error = new TypeError('x is undefined');
+      error.stack = stack;
+      client.captureException(error);
+    }
+
+    await client.flush();
+  } finally {
+    client?.close();
+  }
+
+  assert.equal(batches.length, 1);
+  const items = batches[0].items;
+
+  assert.equal(items.length, 3);
+  assert.deepEqual(items.map((item) => item.count), [2, 1, 1]);
+  assert.equal(new Set(items.map((item) => item.fp)).size, 3);
+  assert.equal(items[0].sample.stack, originalStack);
+});
