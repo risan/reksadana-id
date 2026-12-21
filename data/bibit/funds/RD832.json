@@ -20,7 +20,6 @@
   },
   "released_date": "2018-01-09",
   "is_top_product": 1,
-  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -214,7 +213,7 @@
     "3y": 0.05042202062709067,
     "5y": 0.047264960014089086,
     "10y": null,
-    "all": 0.04743260577758446
+    "all": 0.04741774816764255
   },
   "cagr_adjusted": {
     "1y": 0.046907764823626685,
@@ -270,7 +269,7 @@
     "value": 1513.8347
   },
   "trade": {
-    "total_trades": 6768,
+    "total_trades": 6834,
     "period": "1d"
   }
 }

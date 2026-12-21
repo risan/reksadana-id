@@ -20,6 +20,7 @@
   },
   "released_date": "2009-02-10",
   "is_top_product": 1,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -217,7 +218,7 @@
     "3y": 0.03193038392134673,
     "5y": 0.03014907090502872,
     "10y": 0.039450316926579854,
-    "all": 0.0894258528070413
+    "all": 0.089411545907077
   },
   "cagr_adjusted": {
     "1y": -0.02307623978478246,
