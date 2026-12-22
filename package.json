@@ -26,7 +26,7 @@
     "pretest": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --strategy globalVariable baseLocale --silent",
     "test": "node --test scrapers/*.test.js scripts/*.test.js src/*.test.js src/lib/*.test.js",
     "dev": "astro dev",
-    "build": "astro build && node scripts/write-redirects.js && node scripts/check-dist.js && node scripts/check-funds.js",
+    "build": "astro build && node scripts/upload-source-maps.js && node scripts/write-redirects.js && node scripts/check-dist.js && node scripts/check-funds.js",
     "preview": "wrangler dev"
   },
   "dependencies": {
