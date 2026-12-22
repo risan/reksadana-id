@@ -3,6 +3,7 @@ import 'uplot/dist/uPlot.min.css';
 import * as m from '../paraglide/messages.js';
 import { setLocale } from '../paraglide/runtime.js';
 import { rebaseBenchmark } from './benchmarks.js';
+import { observeChartSize, withAlpha } from './chart-utils.js';
 import { fetchFundRecord, getJson } from './fetch-json.js';
 import { changeClass, escapeHtml, formatChange, formatCompact, formatDate, formatMoney, formatMonth, formatMonthName, formatNav, formatNumber, tightenSeparators } from './format.js';
 import { dividendEvents, periodStartIndex, pickAumHistory, pickNavHistory, withDividendsReinvested } from './series.js';
@@ -15,13 +16,6 @@ const AUM_HEIGHT = 92;
 
 export function cssColor(name) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-}
-
-function withAlpha(hexColor, alpha) {
-  const hex = hexColor.replace('#', '');
-  const [red, green, blue] = [0, 2, 4].map((offset) => parseInt(hex.slice(offset, offset + 2), 16));
-
-  return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
 }
 
 export function toSeconds(date) {
@@ -216,12 +210,6 @@ export function attachTooltip(chart, container, renderTooltip) {
   };
 }
 
-export function observeWidth(chart, container, height) {
-  new ResizeObserver(() => {
-    chart.setSize({ width: container.clientWidth, height: height() });
-  }).observe(container);
-}
-
 // The monthly asset mix is drawn by the server; this adds a tooltip with the shares of the month under the pointer.
 export function mountMixTooltip(figure) {
   const svg = figure.querySelector('svg');
@@ -341,10 +329,11 @@ export async function mountFundCharts(symbol, includeToggle) {
             stroke: () => cssColor('--accent'),
             width: 1.5,
             fill: (chart) => {
+              const accent = cssColor('--accent');
               const gradient = chart.ctx.createLinearGradient(0, chart.bbox.top, 0, chart.bbox.top + chart.bbox.height);
 
-              gradient.addColorStop(0, withAlpha(cssColor('--accent'), 0.12));
-              gradient.addColorStop(1, withAlpha(cssColor('--accent'), 0));
+              gradient.addColorStop(0, withAlpha(accent, 0.12));
+              gradient.addColorStop(1, withAlpha(accent, 0));
 
               return gradient;
             },
@@ -405,7 +394,7 @@ export async function mountFundCharts(symbol, includeToggle) {
     });
 
     navChart.hooks.setCursor.push(updateNavTip);
-    observeWidth(navChart, navContainer, () => chartHeight(PRICE_HEIGHT));
+    observeChartSize(navContainer, () => navChart, () => chartHeight(PRICE_HEIGHT));
   }
 
   if (hasAumChart) {
@@ -440,7 +429,7 @@ export async function mountFundCharts(symbol, includeToggle) {
       <div class="tip-row">${swatch('var(--soga)')}<span class="tip-label">${escapeHtml(m.figure_aum())}</span><b>${escapeHtml(formatMoney(aumData[1][index], locale, aumCurrency))}</b></div>`);
 
     aumChart.hooks.setCursor.push(updateAumTip);
-    observeWidth(aumChart, aumContainer, () => AUM_HEIGHT);
+    observeChartSize(aumContainer, () => aumChart, () => AUM_HEIGHT);
   }
 
   function applyRange(chosenRange) {

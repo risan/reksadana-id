@@ -21,6 +21,7 @@ import { describeCosts } from './costs-text.js';
 import { readTrayText, writeTray } from './compare-tray.js';
 import { DEFAULT_STATE, escapeHtml, filterFunds, prepareFunds, sortFunds } from './explorer.js';
 import { fetchFundRecord, getJson } from './fetch-json.js';
+import { observeChartSize } from './chart-utils.js';
 import { attachTooltip, axes, chartHeight, cssColor, drawValueLabels, toSeconds } from './fund-charts.js';
 import { changeClass, formatChange, formatDate, formatMoney, formatMonth, formatNav, formatNumber, formatPercent } from './format.js';
 import { shariaText, typeLook, typeName } from './fund-types.js';
@@ -712,9 +713,7 @@ export async function mountComparePage() {
     });
   }
 
-  new ResizeObserver(() => {
-    chart?.setSize({ width: chartContainer.clientWidth, height: chartHeight(CHART_HEIGHT) });
-  }).observe(chartContainer);
+  observeChartSize(chartContainer, () => chart, () => chartHeight(CHART_HEIGHT));
 
   const redrawChart = () => chart?.redraw(false);
 
