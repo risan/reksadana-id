@@ -1,6 +1,6 @@
 import { init } from './vendor/snag/index.js';
 
-export const SNAG_ENDPOINT = 'https://snag.risanb.com/api/ingest';
+export const SNAG_ENDPOINT = 'https://errors.risanb.com/api/ingest';
 export const SNAG_PUBLIC_KEY = '5167d72504769f02cbe1023652ae39b3';
 export const SNAG_PROD_HOST = 'reksadana.risanb.com';
 
