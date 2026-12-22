@@ -1,9 +1,10 @@
 export function withAlpha(hexColor, alpha) {
-  if (!/^#[0-9a-f]{6}$/i.test(hexColor)) {
+  if (![4, 5, 7, 9].includes(hexColor.length) || !/^#[0-9a-f]+$/i.test(hexColor)) {
     return 'transparent';
   }
 
-  const [red, green, blue] = [1, 3, 5].map((offset) => parseInt(hexColor.slice(offset, offset + 2), 16));
+  const rgb = hexColor.length <= 5 ? hexColor.slice(1, 4).replace(/./g, '$&$&') : hexColor.slice(1, 7);
+  const [red, green, blue] = [0, 2, 4].map((offset) => parseInt(rgb.slice(offset, offset + 2), 16));
 
   return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
 }

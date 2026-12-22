@@ -7,7 +7,11 @@ test('chart fills preserve theme colors and use transparent for missing or malfo
   assert.equal(withAlpha('#A3ABF0', 0), 'rgba(163, 171, 240, 0)');
   assert.equal(withAlpha('#8e4e24', 0.7), 'rgba(142, 78, 36, 0.7)');
 
-  for (const value of ['', '#abc', '#12345z', '#abcdef00', 'rgb(1, 2, 3)']) {
+  for (const value of ['#abc', '#abcF', '#aabbcc', '#aabbccff', '#aabbcc00']) {
+    assert.equal(withAlpha(value, 0.7), 'rgba(170, 187, 204, 0.7)');
+  }
+
+  for (const value of ['', '#', '#12', '#12345', '#12345z', '#abcdef0', 'rgb(1, 2, 3)']) {
     assert.equal(withAlpha(value, 0.12), 'transparent');
   }
 });
