@@ -1,6 +1,7 @@
+import { displayContext, observeBrowser } from "./breadcrumbs.js";
 import { fingerprintOf } from "./fingerprint.js";
 import { installConsoleCapture, installDefaultHooks, safeString } from "./platform.js";
-export const SDK_NAME = "snag-js/0.1.0";
+export const SDK_NAME = "ooops-js/0.1.0";
 const DEFAULT_FLUSH_MS = 30_000;
 const MAX_BUFFER_ISSUES = 100;
 const MAX_SESSION_ISSUES = 200;
@@ -79,7 +80,7 @@ function userAgent() {
         return undefined;
     }
 }
-function buildSample(stack, opts) {
+function buildSample(stack, opts, trail, display) {
     const sample = {};
     const url = currentUrl();
     const agent = userAgent();
@@ -90,6 +91,15 @@ function buildSample(stack, opts) {
     }
     if (agent) {
         sample.user_agent = agent;
+    }
+    if (display) {
+        const dimensions = displayContext();
+        if (dimensions) {
+            sample.display = dimensions;
+        }
+    }
+    if (trail.length) {
+        sample.breadcrumbs = trail.slice();
     }
     if (tags !== undefined) {
         sample.tags = tags;
@@ -103,6 +113,9 @@ function buildSample(stack, opts) {
     }
     if (byteLength(JSON.stringify(sample)) > MAX_SAMPLE_BYTES * 0.75) {
         delete sample.tags;
+    }
+    while (sample.breadcrumbs?.length && byteLength(JSON.stringify(sample)) > MAX_SAMPLE_BYTES * 0.75) {
+        sample.breadcrumbs.shift();
     }
     if (stack) {
         sample.stack = stack.slice(0, MAX_SAMPLE_BYTES);
@@ -147,6 +160,13 @@ function sendTimeout() {
 export class Client {
     url;
     base;
+    trail = [];
+    // The page load or process start, not this constructor, which may run much
+    // later. Workers report 0 here and count performance.now() from 1970.
+    timeOrigin = globalThis.performance?.timeOrigin || 0;
+    startedAt = this.timeOrigin || Date.now();
+    display;
+    collect;
     buffer = new Map();
     session = new Set();
     cleanups = [];
@@ -164,11 +184,25 @@ export class Client {
         }, interval);
         // Node: the flush timer alone must not keep the process alive.
         this.timer.unref?.();
+        this.display = options.captureDisplay !== false;
+        this.collect = options.breadcrumbs !== false;
+        if (this.collect) {
+            this.cleanups.push(observeBrowser(options.endpoint, (message, category) => this.addBreadcrumb(message, category)));
+        }
         if (options.captureUnhandled !== false) {
             this.cleanups.push(installDefaultHooks(this));
         }
         if (options.captureConsole === true) {
             this.cleanups.push(installConsoleCapture(this, console));
+        }
+    }
+    addBreadcrumb(message, category = "manual") {
+        if (!this.collect || typeof message !== "string" || !message || typeof category !== "string") {
+            return;
+        }
+        this.trail.push({ ts: Date.now(), category: category.slice(0, 24), message: message.slice(0, 160) });
+        while (this.trail.length > 15 || byteLength(JSON.stringify(this.trail)) > 2400) {
+            this.trail.shift();
         }
     }
     captureException(error, opts) {
@@ -217,7 +251,7 @@ export class Client {
             }
             const items = [...this.buffer.values()].slice(0, MAX_ITEMS_PER_BODY).map((item) => ({ ...item }));
             const sizes = items.map((item) => byteLength(JSON.stringify(item)) + 1);
-            let total = byteLength(JSON.stringify({ ...this.base, items: [] })) + sizes.reduce((sum, size) => sum + size, 0);
+            let total = byteLength(this.body([])) + sizes.reduce((sum, size) => sum + size, 0);
             for (let index = items.length - 1; index >= 0 && total > MAX_BODY_BYTES; index -= 1) {
                 delete items[index].sample;
                 const size = byteLength(JSON.stringify(items[index])) + 1;
@@ -228,7 +262,7 @@ export class Client {
                 items.pop();
                 total -= sizes.pop();
             }
-            const body = JSON.stringify({ ...this.base, items });
+            const body = this.body(items);
             if (sendBeacon(this.url, new Blob([body], { type: "text/plain" }))) {
                 for (const item of items) {
                     this.buffer.delete(item.fp);
@@ -239,9 +273,22 @@ export class Client {
             // Never throw into the host app.
         }
     }
+    body(items) {
+        return JSON.stringify({ ...this.base, age: this.age(), items });
+    }
+    // Milliseconds since the page load or process start. The server compares it
+    // with the time an issue was resolved, to tell a page that runs old code.
+    // performance.now() ignores clock changes, but some browsers stop it while
+    // the device sleeps, so the longer duration counts. A clock that jumps forward
+    // makes this page look old: its events still count, and the next page that
+    // hits the error reopens the issue.
+    age() {
+        const running = this.timeOrigin ? performance.now() : 0;
+        return Math.round(Math.max(0, Date.now() - this.startedAt, running));
+    }
     close() {
         clearInterval(this.timer);
-        for (const cleanup of this.cleanups.splice(0)) {
+        for (const cleanup of this.cleanups.splice(0).reverse()) {
             try {
                 cleanup();
             }
@@ -276,7 +323,7 @@ export class Client {
             count: 1,
             first_ts: now,
             last_ts: now,
-            sample: buildSample(stack, opts),
+            sample: buildSample(stack, opts, this.trail, this.display),
         });
     }
     async send() {
@@ -292,7 +339,7 @@ export class Client {
                 response = await fetch(this.url, {
                     method: "POST",
                     headers: { "Content-Type": "text/plain" },
-                    body: JSON.stringify({ ...this.base, items: chunks[index] }),
+                    body: this.body(chunks[index]),
                     signal: sendTimeout(),
                 });
             }
@@ -319,7 +366,7 @@ export class Client {
         }
     }
     split(items) {
-        const overhead = byteLength(JSON.stringify({ ...this.base, items: [] }));
+        const overhead = byteLength(this.body([]));
         const chunks = [];
         let chunk = [];
         let size = overhead;
@@ -375,6 +422,9 @@ export function init(options) {
     catch {
         return null;
     }
+}
+export function addBreadcrumb(message, category = "manual") {
+    current?.addBreadcrumb(message, category);
 }
 export function captureException(error, opts) {
     current?.captureException(error, opts);
