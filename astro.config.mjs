@@ -27,6 +27,8 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   vite: {
+    // Browser code only. "hidden" leaves out the comment that points to a map; scripts/upload-source-maps.js deletes the maps.
+    environments: { client: { build: { sourcemap: 'hidden' } } },
     plugins: [
       paraglideVitePlugin({
         project: './project.inlang',

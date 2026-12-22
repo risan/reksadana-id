@@ -27,6 +27,7 @@ function listFiles(dir) {
 
 const files = listFiles(DIST_DIR);
 const oversized = files.filter((file) => statSync(file).size > MAX_FILE_BYTES);
+const sourceMaps = files.filter((file) => file.endsWith('.map'));
 
 console.log(`${DIST_DIR}/ has ${files.length} files (limit ${MAX_FILES}).`);
 
@@ -54,6 +55,11 @@ for (const notFoundPage of ['404.html', 'en/404.html']) {
     console.error(`${DIST_DIR}/${notFoundPage} is missing.`);
     process.exit(1);
   }
+}
+
+if (sourceMaps.length > 0) {
+  console.error(`Source maps must not be public:\n${sourceMaps.join('\n')}`);
+  process.exit(1);
 }
 
 if (oversized.length > 0) {

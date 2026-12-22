@@ -7,6 +7,7 @@ import { latestNavDate } from '../lib/data.js';
 import { formatDate } from '../lib/format.js';
 import { LOCALES, localizeHref, unlocalizedPath } from '../lib/i18n.js';
 import { icon } from '../lib/icons.js';
+import { commitRelease } from '../lib/release.js';
 import * as m from '../paraglide/messages.js';
 
 const { title, description = m.site_description(), section, indexable = true, alternatePath } = Astro.props;
@@ -38,7 +39,7 @@ const logoMark = `<svg class="logo-mark" xmlns="http://www.w3.org/2000/svg" widt
 const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#2e3a8c"/><g transform="translate(4 4)" fill="none" stroke="#dc9a66" stroke-width="1.7">${KAWUNG_SHAPES}<circle cx="12" cy="12" r="1.4" fill="#dc9a66" stroke="none"/></g></svg>`;
 
 const dataDate = latestNavDate();
-const snagRelease = process.env.WORKERS_CI_COMMIT_SHA?.slice(0, 7) || dataDate;
+const snagRelease = commitRelease() || dataDate;
 const themeLabel = (mode) => m.theme_label({ mode });
 ---
 
