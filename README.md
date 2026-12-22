@@ -12,6 +12,7 @@ Open dataset, static API, and web explorer for Indonesian mutual funds (*reksa d
 - [Run Locally](#run-locally)
 - [Updating the Data](#updating-the-data)
 - [Deployment](#deployment)
+- [Error Reports](#error-reports)
 - [Sources & Credits](#sources--credits)
 
 ## Get the Data
@@ -99,6 +100,24 @@ The site deploys automatically on **Cloudflare Workers Builds** from `main`:
 - **Build command:** `npm run build`
 - **Deploy command:** `npx wrangler deploy`
 - **Config:** [`wrangler.toml`](wrangler.toml) (serves static assets from `dist/`, with a small Worker in `src/worker.js` for locale routing, retired fund redirects, and on-demand per-fund CSVs)
+- **Build secret:** `OOOPS_UPLOAD_TOKEN`, for production builds only (see [Error Reports](#error-reports))
+
+## Error Reports
+
+Errors in the browser are sent to Ooops!, the site owner's own error tracker at `errors.risanb.com`. This happens only on `reksadana.risanb.com`; the client stays off on localhost and preview sites. [`src/lib/snag.js`](src/lib/snag.js) starts it.
+
+A report holds the error and its stack, the page address without the query or hash, the browser name, the screen and window size, and up to 15 recent steps on the page: paths visited, the kind of control clicked (such as `button`), failed requests, and that a console warning or error happened. The steps never hold typed text, page text, or the search and filters in the address.
+
+**Source maps** turn the minified stack of a report back into file names and lines. `npm run build` makes them for the browser code, and [`scripts/upload-source-maps.js`](scripts/upload-source-maps.js) then:
+
+1. Uploads them to Ooops!, only in a Workers Builds run on `main` that has the secret `OOOPS_UPLOAD_TOKEN`. Create the token in the Ooops! dashboard. Set it for the production build only: preview builds run code from any branch, so they must not have it. If the upload fails, the build prints a warning and goes on.
+2. Deletes every `.map` file from `dist/`, in every build. The build fails if one is left, because maps are not public.
+
+**Updating the Ooops! files.** Do not edit `src/lib/vendor/ooops`: a test compares each file with `manifest.json`. Export them again from a clean checkout of Ooops!, then run `npm test` here:
+
+```bash
+npm run export:app -- /path/to/reksadana-id/src/lib/vendor/ooops
+```
 
 ## Sources & Credits
 
