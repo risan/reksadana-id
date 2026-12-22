@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const SCRIPT = fileURLToPath(new URL('check-dist.js', import.meta.url));
 
-const VIEW = '<script defer src="https://stats.example/script.js" data-site="example.com"></script>';
+const VIEW = '<script defer src="https://stats.risanb.com/script.js" data-site="reksadana.risanb.com"></script>';
 const MISSING = VIEW.replace('></script>', ' data-auto="false" data-missing></script>');
 
 function validDist(t) {
@@ -47,7 +47,16 @@ test('a source map left in dist fails the build', (t) => {
 });
 
 test('only the 404 pages may report a missing page', (t) => {
-  for (const [name, content] of [['en/404.html', VIEW], ['404.html', MISSING.replace(' data-auto="false"', '')], ['index.html', MISSING]]) {
+  const wrongPages = [
+    ['en/404.html', VIEW],
+    ['404.html', MISSING.replace(' data-auto="false"', '')],
+    ['404.html', MISSING.replace('data-missing', 'data-missing-page')],
+    ['404.html', MISSING + VIEW],
+    ['index.html', MISSING],
+    ['index.html', ''],
+  ];
+
+  for (const [name, content] of wrongPages) {
     const { root, checkDist } = validDist(t);
 
     writeFileSync(path.join(root, 'dist', name), content);
