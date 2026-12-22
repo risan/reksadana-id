@@ -33,6 +33,9 @@ function setUp(t, respond = () => new Response('{"ok":true}')) {
     }));
   }
 
+  // Never uploaded, but deleted like the others.
+  writeFileSync(path.join(dist, '_astro/style.css.map'), '{}');
+
   for (const method of ['log', 'warn', 'error']) {
     t.mock.method(console, method, (...args) => output.push(args.join(' ')));
   }

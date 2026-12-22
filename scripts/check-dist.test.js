@@ -22,9 +22,9 @@ test('a source map left in dist fails the build', (t) => {
 
   assert.equal(checkDist().status, 0);
 
-  writeFileSync(path.join(root, 'dist/_astro/app.js.map'), '{}');
+  writeFileSync(path.join(root, 'dist/_astro/style.css.map'), '{}');
   const { status, stderr } = checkDist();
 
   assert.equal(status, 1);
-  assert.match(stderr, /dist\/_astro\/app\.js\.map/);
+  assert.match(stderr, /dist\/_astro\/style\.css\.map/);
 });
