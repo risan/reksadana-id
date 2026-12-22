@@ -29,6 +29,7 @@ test('initSnag sends events to Snag on the production host', async (t) => {
   }
 
   assert.equal(requests.length, 1);
+  assert.equal(SNAG_ENDPOINT, 'https://errors.risanb.com/api/ingest');
   assert.equal(requests[0].url, `${SNAG_ENDPOINT}?key=${SNAG_PUBLIC_KEY}`);
   assert.equal(requests[0].init.method, 'POST');
   assert.equal(requests[0].init.headers['Content-Type'], 'text/plain');
