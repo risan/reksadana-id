@@ -10,7 +10,7 @@ import { icon } from '../lib/icons.js';
 import { commitRelease } from '../lib/release.js';
 import * as m from '../paraglide/messages.js';
 
-const { title, description = m.site_description(), section, indexable = true, alternatePath } = Astro.props;
+const { title, description = m.site_description(), section, indexable = true, alternatePath, missing = false } = Astro.props;
 
 const locale = Astro.currentLocale ?? 'id';
 const pagePath = unlocalizedPath(Astro.url.pathname);
@@ -74,7 +74,15 @@ const themeLabel = (mode) => m.theme_label({ mode });
     <link rel="icon" href={`data:image/svg+xml,${encodeURIComponent(faviconSvg)}`} />
     <link rel="preload" href={mainFont} as="font" type="font/woff2" crossorigin />
     <title>{title === 'Reksadana ID' ? title : `${title} · Reksadana ID`}</title>
-    <script is:inline defer src="https://stats.risanb.com/script.js" data-site="reksadana.risanb.com"></script>
+    {/* The 404 pages report the address as a missing page instead of counting a view. */}
+    <script
+      is:inline
+      defer
+      src="https://stats.risanb.com/script.js"
+      data-site="reksadana.risanb.com"
+      data-auto={missing ? 'false' : undefined}
+      data-missing={missing ? '' : undefined}
+    ></script>
   </head>
   <body>
     <a class="skip-link" href="#main">{m.skip_to_content()}</a>

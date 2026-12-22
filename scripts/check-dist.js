@@ -57,6 +57,18 @@ for (const notFoundPage of ['404.html', 'en/404.html']) {
   }
 }
 
+// Only the 404 pages report a missing page to the analytics; every other page counts a view.
+for (const [page, isNotFound] of [['404.html', true], ['en/404.html', true], ['index.html', false], ['en/index.html', false]]) {
+  const html = readFileSync(path.join(DIST_DIR, page), 'utf8');
+  const trackers = html.match(/<script[^>]*\bdata-site=[^>]*>/g) ?? [];
+  const expected = `<script defer src="https://stats.risanb.com/script.js" data-site="reksadana.risanb.com"${isNotFound ? ' data-auto="false" data-missing' : ''}>`;
+
+  if (trackers.join('\n') !== expected) {
+    console.error(`${DIST_DIR}/${page} has the wrong analytics script: ${trackers.join(' ') || 'none'}`);
+    process.exit(1);
+  }
+}
+
 if (sourceMaps.length > 0) {
   console.error(`Source maps must not be public:\n${sourceMaps.join('\n')}`);
   process.exit(1);
