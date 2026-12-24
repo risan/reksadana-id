@@ -106,7 +106,7 @@ The site deploys automatically on **Cloudflare Workers Builds** from `main`:
 
 Errors in the browser are sent to Ooops!, the site owner's own error tracker at `errors.risanb.com`. This happens only on `reksadana.risanb.com`; the client stays off on localhost and preview sites. [`src/lib/snag.js`](src/lib/snag.js) starts it.
 
-A report holds the error and its stack, the errors that caused it, the page address without the query or hash, the browser name, the screen and window size, and up to 15 recent steps on the page: paths visited, the kind of control clicked (such as `button`), failed requests, and that a console warning or error happened. The steps never hold typed text, page text, or the search and filters in the address.
+A report holds the error and its stack, the errors or simple values that caused it, the page address without the query or hash, the browser name, the screen and window size, and up to 15 recent steps on the page: paths visited, the kind of control clicked (such as `button`), failed requests, and that a console warning or error happened. The steps never hold typed text, page text, or the search and filters in the address.
 
 **Source maps** turn the minified stack of a report back into file names and lines. `npm run build` makes them for the browser code, and [`scripts/upload-source-maps.js`](scripts/upload-source-maps.js) then:
 
