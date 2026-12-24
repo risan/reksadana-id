@@ -382,8 +382,11 @@ function parseMap(text, sourceBudget) {
   return new TraceMap(map);
 }
 
+// instance.mjs
+var hostname = "errors.risanb.com";
+
 // scripts/upload-maps.mjs
-var origin = "https://errors.risanb.com";
+var origin = `https://${hostname}`;
 var USAGE = "Usage: npm run publish:maps -- <project-id> <exact-release> <build-dir> [url-prefix]";
 var ATTEMPTS = 3;
 var REQUEST_TIMEOUT = 3e4;
@@ -410,7 +413,10 @@ async function sendMap(url, headers, body, request, retryDelay, left) {
   let result;
   for (let attempt = 1; attempt <= ATTEMPTS; attempt += 1) {
     if (attempt > 1) {
-      await setTimeout(Math.min(retryDelay, Math.max(0, left())));
+      if (left() <= retryDelay) {
+        return OUT_OF_TIME;
+      }
+      await setTimeout(retryDelay);
     }
     const time = left();
     if (time < 1) {
