@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { buildCsv } from './explorer-csv.js';
-import { COLUMN_KEYS, COLUMN_PRESETS, DEFAULT_COLUMNS, WIDE_COLUMNS, defaultColumns } from './explorer-columns.js';
+import { COLUMN_GROUPS, COLUMN_KEYS, COLUMN_PRESETS, DEFAULT_COLUMNS, WIDE_COLUMNS, defaultColumns } from './explorer-columns.js';
 import { parseColumns } from './explorer-preferences.js';
 
 const funds = [
@@ -70,4 +70,8 @@ test('every preset names only columns that exist, and the first one is the defau
 test('the wide default names only columns that exist, and a screen without a window gets the narrow default', () => {
   assert.ok(WIDE_COLUMNS.every((key) => COLUMN_KEYS.includes(key)));
   assert.equal(defaultColumns(), DEFAULT_COLUMNS);
+});
+
+test('the column menu has every column once', () => {
+  assert.deepEqual(COLUMN_GROUPS.flatMap((group) => group.columns).sort(), [...COLUMN_KEYS].sort());
 });

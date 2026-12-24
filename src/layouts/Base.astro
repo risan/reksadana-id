@@ -18,10 +18,10 @@ const switchPath = alternatePath ?? pagePath;
 const absoluteUrl = (targetLocale) => new URL(localizeHref(pagePath, targetLocale), Astro.site).href;
 
 const NAV_LINKS = [
-  ['funds', '/', m.nav_funds(), 'table-2'],
-  ['compare', '/compare/', m.nav_compare(), 'scale'],
-  ['download', '/download/', m.nav_download(), 'download'],
-  ['api', '/api/', m.nav_api(), 'braces'],
+  ['funds', '/', m.nav_funds()],
+  ['compare', '/compare/', m.nav_compare()],
+  ['download', '/download/', m.nav_download()],
+  ['api', '/api/', m.nav_api()],
 ];
 
 const LANGUAGE_NAMES = { id: 'Bahasa Indonesia', en: 'English' };
@@ -74,15 +74,20 @@ const themeLabel = (mode) => m.theme_label({ mode });
     <link rel="icon" href={`data:image/svg+xml,${encodeURIComponent(faviconSvg)}`} />
     <link rel="preload" href={mainFont} as="font" type="font/woff2" crossorigin />
     <title>{title === 'Reksadana ID' ? title : `${title} · Reksadana ID`}</title>
-    {/* The 404 pages report the address as a missing page instead of counting a view. */}
-    <script
-      is:inline
-      defer
-      src="https://stats.risanb.com/script.js"
-      data-site="reksadana.risanb.com"
-      data-auto={missing ? 'false' : undefined}
-      data-missing={missing ? '' : undefined}
-    ></script>
+    {
+      // Not `defer`: the scripts of the page would then wait for it.
+      // The 404 pages report the address as a missing page instead of counting a view.
+      import.meta.env.PROD && (
+        <script
+          is:inline
+          async
+          src="https://stats.risanb.com/script.js"
+          data-site="reksadana.risanb.com"
+          data-auto={missing ? 'false' : undefined}
+          data-missing={missing ? '' : undefined}
+        />
+      )
+    }
   </head>
   <body>
     <a class="skip-link" href="#main">{m.skip_to_content()}</a>
@@ -90,12 +95,12 @@ const themeLabel = (mode) => m.theme_label({ mode });
       <div class="wrap">
         <a class="wordmark" href={localizeHref('/', locale)}><Fragment set:html={logoMark} />Reksadana<span>ID</span></a>
         <nav class="site-nav" aria-label={m.nav_main()}>
-          {NAV_LINKS.map(([key, href, label, iconName]) => (
-            <a href={localizeHref(href, locale)} aria-current={section === key ? 'page' : undefined}><Fragment set:html={icon(iconName, { size: 14 })} />{label}</a>
+          {NAV_LINKS.map(([key, href, label]) => (
+            <a href={localizeHref(href, locale)} aria-current={section === key ? 'page' : undefined}>{label}</a>
           ))}
         </nav>
         <div class="header-actions">
-          <span class="site-freshness" title={m.freshness_hint()}>{m.freshness({ date: formatDate(dataDate, locale) })}</span>
+          <span class="site-freshness">{m.freshness({ date: formatDate(dataDate, locale) })}</span>
           <button
             class="icon-btn theme-toggle"
             type="button"
@@ -132,22 +137,23 @@ const themeLabel = (mode) => m.theme_label({ mode });
         <div class="footer-top">
           <p>{m.footer_disclaimer()}</p>
           <nav class="footer-links" aria-label={m.nav_footer()}>
+            <a href={localizeHref('/compare/', locale)}>{m.nav_compare()}</a>
             <a href={localizeHref('/download/', locale)}>{m.nav_download()}</a>
             <a href={localizeHref('/api/', locale)}>{m.nav_api()}</a>
             <a href="https://github.com/risan/reksadana-id">{m.footer_source()}</a>
           </nav>
         </div>
         <p class="footer-credits">
-          <span>{m.footer_data_from()}</span>
-          {CREDITS.map(([name, url]) => <a href={url} rel="noopener">{name}</a>)}
-          <span>{m.footer_icons_from()}</span>
-          <a href="https://lucide.dev" rel="noopener">Lucide</a>
+          {m.footer_credits_label()}{' '}
+          {CREDITS.map(([name, url], index) => (
+            <>{index > 0 ? ' · ' : ''}<a href={url} rel="noopener">{name}</a></>
+          ))}
         </p>
       </div>
     </footer>
     <nav class="tab-bar" aria-label={m.nav_main()}>
-      {NAV_LINKS.map(([key, href, label, iconName]) => (
-        <a href={localizeHref(href, locale)} aria-current={section === key ? 'page' : undefined}><Fragment set:html={icon(iconName, { size: 18 })} />{label}</a>
+      {NAV_LINKS.map(([key, href, label]) => (
+        <a href={localizeHref(href, locale)} aria-current={section === key ? 'page' : undefined}>{label}</a>
       ))}
     </nav>
     <script>

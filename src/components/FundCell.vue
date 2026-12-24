@@ -1,0 +1,150 @@
+<script setup>
+import { computed } from 'vue';
+import { highlightParts } from '../lib/explorer-search.js';
+import { typeLook } from '../lib/fund-types.js';
+import { icon } from '../lib/icons.js';
+import * as m from '../paraglide/messages.js';
+
+const props = defineProps({
+  fund: { type: Object, required: true },
+  href: { type: String, required: true },
+  // The words of the search, to mark in the text.
+  terms: { type: Array, required: true },
+});
+
+const look = computed(() => typeLook(props.fund.type));
+const manager = computed(() => props.fund.manager ?? m.unknown_manager());
+const tags = computed(() =>
+  [
+    props.fund.sharia && { label: m.tag_sharia(), title: m.tag_sharia_title() },
+    props.fund.etf && { label: 'ETF' },
+    props.fund.index && { label: m.tag_index() },
+    props.fund.dividends && { label: m.tag_dividend(), title: m.tag_dividend_title() },
+    !props.fund.active && { label: m.tag_inactive(), title: m.tag_inactive_title(), isStale: true },
+    props.fund.ojk_status === 'zero_aum' && {
+      label: m.tag_zero_aum(),
+      title: m.tag_zero_aum_title(),
+      isStale: true,
+    },
+  ].filter(Boolean),
+);
+</script>
+
+<template>
+  <div class="fund-cell">
+    <span :class="['icon-tile', `type-${look.tone}`]" v-html="icon(look.icon, { size: 14 })"></span>
+    <div class="fund-text">
+      <div class="fund-line">
+        <a :href="href"
+          ><template v-for="(part, index) in highlightParts(fund.name, terms)" :key="index"
+            ><mark v-if="part.isMatch">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template
+          ></a
+        >
+        <span v-if="tags.length" class="fund-tags">
+          <span
+            v-for="tag in tags"
+            :key="tag.label"
+            :class="['tag', { 'tag-stale': tag.isStale }]"
+            :title="tag.title"
+            >{{ tag.label }}</span
+          >
+        </span>
+      </div>
+      <div class="fund-sub">
+        <span class="fund-manager"
+          ><template v-for="(part, index) in highlightParts(manager, terms)" :key="index"
+            ><mark v-if="part.isMatch">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template
+          ></span
+        >
+        <span class="mono"
+          ><template v-for="(part, index) in highlightParts(fund.id, terms)" :key="index"
+            ><mark v-if="part.isMatch">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template
+          ></span
+        >
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.fund-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.fund-text {
+  min-width: 0;
+}
+.fund-line {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+.fund-line a {
+  overflow: hidden;
+  font-weight: var(--fw-label);
+  text-overflow: ellipsis;
+}
+.fund-tags {
+  display: inline-flex;
+  gap: var(--s-2);
+}
+.fund-sub {
+  display: flex;
+  gap: var(--s-2);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  line-height: 1.25;
+}
+.fund-manager {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fund-sub .mono {
+  font-size: var(--fs-2xs);
+}
+.fund-sub .mono::before {
+  content: '·';
+  margin-right: var(--s-2);
+}
+.compact .fund-text {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+.compact .fund-line a {
+  flex: none;
+}
+@media (max-width: 719px) {
+  .icon-tile {
+    display: none;
+  }
+  .fund-text {
+    display: block;
+    width: 168px;
+    padding-block: 5px;
+  }
+  .fund-line {
+    flex-wrap: wrap;
+    gap: 2px var(--s-3);
+  }
+  .fund-line a {
+    line-height: 1.25;
+    white-space: normal;
+  }
+  .fund-tags {
+    flex-wrap: wrap;
+  }
+  .fund-sub {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+  .fund-sub .mono::before {
+    content: none;
+  }
+  .fund-manager::before {
+    content: '· ';
+  }
+}
+</style>

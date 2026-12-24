@@ -1,0 +1,5 @@
+{
+  "singleQuote": true,
+  "printWidth": 120,
+  "ignorePatterns": ["src/paraglide/**", "dist/**", "data/**", ".claude/**"]
+}

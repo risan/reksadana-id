@@ -1,4 +1,6 @@
 ---
+import '../../../styles/grid.css';
+import ComparePicker from '../../../components/ComparePicker.vue';
 import Base from '../../../layouts/Base.astro';
 import { loadFundSummaries } from '../../../lib/data.js';
 import { formatCount } from '../../../lib/format.js';
@@ -20,15 +22,10 @@ const RANGE_LABELS = { '1m': m.period_1m(), '6m': m.period_6m(), ytd: m.period_y
     <p class="lede">{m.compare_lede()}</p>
   </div>
 
-  <section class="picker" id="picker">
+  <section class="picker">
     <div class="picker-bar">
       <div class="picker-field">
-        <label class="search">
-          <span class="visually-hidden">{m.compare_picker_label()}</span>
-          <Fragment set:html={icon('search')} />
-          <input id="picker-input" type="search" role="combobox" aria-expanded="false" aria-controls="picker-results" aria-autocomplete="list" placeholder={m.compare_picker_placeholder()} autocomplete="off" spellcheck="false" />
-        </label>
-        <ul class="picker-results" id="picker-results" aria-label={m.compare_results_label()} hidden></ul>
+        <ComparePicker client:only="vue" />
       </div>
       <p class="muted small" id="picker-note" aria-live="polite"></p>
       <div class="picker-toggles">
@@ -96,8 +93,9 @@ const RANGE_LABELS = { '1m': m.period_1m(), '6m': m.period_6m(), ytd: m.period_y
 
   .picker-field {
     position: relative;
-    flex: 0 1 480px;
+    flex: 1 1 320px;
     min-width: 0;
+    max-width: 680px;
   }
 
   .picker-bar .picker-toggles {
@@ -112,93 +110,6 @@ const RANGE_LABELS = { '1m': m.period_1m(), '6m': m.period_6m(), ytd: m.period_y
     display: inline-flex;
     align-items: center;
     gap: var(--s-2);
-  }
-
-  .picker-section {
-    padding: var(--s-2) var(--s-3) var(--s-1);
-    color: var(--muted);
-    font-size: var(--fs-2xs);
-    font-weight: var(--fw-strong);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .picker-results {
-    position: absolute;
-    top: calc(100% + var(--s-1));
-    right: 0;
-    left: 0;
-    z-index: 30;
-    max-height: min(60vh, 440px);
-    margin: 0;
-    padding: var(--s-1);
-    overflow-y: auto;
-    border: 1px solid var(--rule-strong);
-    border-radius: var(--r-2);
-    background: var(--surface);
-    box-shadow: var(--shadow-pop);
-    list-style: none;
-  }
-
-  .picker-results .nil {
-    padding: var(--s-3);
-  }
-
-  .pick {
-    display: flex;
-    align-items: center;
-    gap: var(--s-3);
-    width: 100%;
-    min-height: 44px;
-    padding: var(--s-2) var(--s-3);
-    border: 0;
-    border-radius: var(--r-1);
-    background: none;
-    color: var(--ink);
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-  }
-
-  .pick:hover:not(:disabled),
-  .pick:focus-visible {
-    background: var(--panel);
-  }
-
-  .pick:disabled {
-    color: var(--muted);
-    cursor: default;
-  }
-
-  .pick-text {
-    display: grid;
-    flex: 1;
-    min-width: 0;
-  }
-
-  .pick-name {
-    overflow: hidden;
-    font-weight: var(--fw-label);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .pick-sub {
-    overflow: hidden;
-    color: var(--muted);
-    font-size: var(--fs-xs);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .pick-state {
-    color: var(--accent);
-    font-size: var(--fs-sm);
-    font-weight: var(--fw-label);
-  }
-
-  .pick:disabled .pick-state {
-    color: var(--muted);
   }
 
   .selected-chips {
@@ -222,11 +133,17 @@ const RANGE_LABELS = { '1m': m.period_1m(), '6m': m.period_6m(), ytd: m.period_y
     height: var(--control-h);
     padding: 0 0 0 var(--s-3);
     border: 1px solid var(--rule-strong);
-    border-left: 3px solid var(--series);
     border-radius: var(--r-1);
     background: var(--surface);
     font-size: var(--fs-sm);
     font-weight: var(--fw-label);
+  }
+
+  .chip-dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
   }
 
   .selected-chip a,

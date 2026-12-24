@@ -5,7 +5,8 @@ import { decodeSummaries } from './explorer-data.js';
 import { escapeHtml, formatCount, formatNumber } from './format.js';
 import { typeLook } from './fund-types.js';
 
-export const PAGE_SIZES = [25, 50, 100];
+// The sizes that GridPager.vue offers.
+export const PAGE_SIZES = [10, 25, 50, 100];
 
 const MAIN_TYPES = [
   { key: 'Pasar Uang', label: 'Pasar Uang', english: 'Money market', description: () => m.type_desc_money() },

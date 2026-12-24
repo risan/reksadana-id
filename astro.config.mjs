@@ -1,3 +1,5 @@
+import vue from '@astrojs/vue';
+import tailwindcss from '@tailwindcss/vite';
 import { rename, rmdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
@@ -20,7 +22,7 @@ export default defineConfig({
   site: 'https://reksadana.risanb.com',
   output: 'static',
   build: { concurrency: 1 },
-  integrations: [englishNotFoundPage],
+  integrations: [vue({ appEntrypoint: '/src/lib/vue-app.js' }), englishNotFoundPage],
   i18n: {
     defaultLocale: 'id',
     locales: ['id', 'en'],
@@ -30,6 +32,7 @@ export default defineConfig({
     // Browser code only. "hidden" leaves out the comment that points to a map; scripts/upload-source-maps.js deletes the maps.
     environments: { client: { build: { sourcemap: 'hidden' } } },
     plugins: [
+      tailwindcss(),
       paraglideVitePlugin({
         project: './project.inlang',
         outdir: './src/paraglide',

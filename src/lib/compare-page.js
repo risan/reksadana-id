@@ -11,27 +11,26 @@ import {
   bestIds,
   chartRange,
   convertHistoryToIdr,
-  filterBenchmarks,
   indexedSeries,
   resolveSelection,
   selectionQuery,
   selectionText,
 } from './compare.js';
+import { benchmarkKindName } from './benchmark-kinds.js';
 import { describeCosts } from './costs-text.js';
 import { readTrayText, writeTray } from './compare-tray.js';
-import { DEFAULT_STATE, escapeHtml, filterFunds, prepareFunds, sortFunds } from './explorer.js';
+import { picker } from './compare-picker.js';
+import { escapeHtml, prepareFunds } from './explorer.js';
 import { fetchFundRecord, getJson } from './fetch-json.js';
 import { observeChartSize } from './chart-utils.js';
 import { attachTooltip, axes, chartHeight, cssColor, drawValueLabels, toSeconds } from './fund-charts.js';
 import { changeClass, formatChange, formatDate, formatMoney, formatMonth, formatNav, formatNumber, formatPercent } from './format.js';
-import { shariaText, typeLook, typeName } from './fund-types.js';
+import { shariaText, typeName } from './fund-types.js';
 import { icon } from './icons.js';
 import { anchor, localizeHref } from './i18n.js';
 import { readIncludeDividends, showIncludeDividends, writeIncludeDividends } from './dividend-setting.js';
 import { computeReturns, dividendEvents, indexAtOrBefore, pickNavHistory, withDividendsReinvested } from './series.js';
 
-const PICKER_FUND_LIMIT = 8;
-const PICKER_BENCHMARK_LIMIT = 6;
 const QUICK_BENCHMARK_IDS = ['ihsg', 'idx30', 'gold-usd', 'btc-usd', 'eth-usd', 'usd-idr', 'sgd-idr', 'myr-idr'];
 const TABLE_PERIODS = ['1m', 'ytd', '1y', '3y', '5y'];
 const CAGR_PERIODS = ['3y', '5y'];
@@ -39,14 +38,6 @@ const DRAWDOWN_PERIODS = ['1y', '3y'];
 const DEFAULT_RANGE = '1y';
 const CHART_HEIGHT = 320;
 const IDR_STORAGE_KEY = 'compare-in-idr';
-
-const BENCHMARK_LOOK = {
-  stock: { tone: 'equity', icon: 'chart-candlestick' },
-  'fund-category': { tone: 'mixed', icon: 'scale' },
-  commodity: { tone: 'money', icon: 'hand-coins' },
-  crypto: { tone: 'global', icon: 'blocks' },
-  fx: { tone: 'bond', icon: 'arrow-left-right' },
-};
 
 function readConvertInIdr() {
   try {
@@ -70,15 +61,6 @@ export async function mountComparePage() {
   setLocale(locale, { reload: false });
 
   const periodLabels = { '1m': m.period_1m(), '6m': m.period_6m(), ytd: m.period_ytd(), '1y': m.period_1y(), '3y': m.period_3y(), '5y': m.period_5y(), all: m.period_all() };
-  const kindLabels = {
-    stock: m.compare_kind_stock(),
-    'fund-category': m.compare_kind_fund_category(),
-    commodity: m.compare_kind_commodity(),
-    crypto: m.compare_kind_crypto(),
-    fx: m.compare_kind_fx(),
-  };
-  const pickerInput = document.getElementById('picker-input');
-  const pickerResults = document.getElementById('picker-results');
   const pickerNote = document.getElementById('picker-note');
   const notices = document.getElementById('compare-notices');
   const emptyState = document.getElementById('compare-empty');
@@ -87,7 +69,6 @@ export async function mountComparePage() {
   const chartMessage = document.getElementById('chart-message');
   const chartCaption = document.getElementById('chart-caption');
   const chartStart = document.getElementById('chart-start');
-  const picker = document.getElementById('picker');
   const chips = document.getElementById('selected-chips');
   const rangeButtons = [...document.querySelectorAll('[data-range]')];
   const tableSection = document.getElementById('compare-table-section');
@@ -114,7 +95,6 @@ export async function mountComparePage() {
   // Rates (BI-Rate) are interest percentages rather than price levels, so they cannot be indexed on the growth chart.
   const benchmarks = (benchmarkData ?? []).filter((item) => item.kind !== 'rate');
   const benchmarksById = new Map(benchmarks.map((item) => [item.id, item]));
-  const quickBenchmarks = QUICK_BENCHMARK_IDS.map((id) => benchmarksById.get(id)).filter(Boolean);
   const retiredIds = retiredData ?? {};
   const knownIds = new Set([...fundsById.keys(), ...benchmarksById.keys()]);
   const { ids: initialIds, dropped } = resolveSelection(selectionText(location.search, readTrayText()), { knownIds, retiredIds });
@@ -192,19 +172,8 @@ export async function mountComparePage() {
 
     ensureUsdIdr();
     render();
-    renderPicker();
-  }
-
-  function typeTile(fund) {
-    const { tone, icon: iconName } = typeLook(fund.type);
-
-    return `<span class="icon-tile type-${tone}">${icon(iconName, { size: 16 })}</span>`;
-  }
-
-  function benchmarkTile(item) {
-    const { tone, icon: iconName } = BENCHMARK_LOOK[item.kind] ?? { tone: 'other', icon: 'blocks' };
-
-    return `<span class="icon-tile type-${tone}">${icon(iconName, { size: 16 })}</span>`;
+    picker.ids = ids;
+    pickerNote.textContent = ids.length >= MAX_FUNDS ? m.compare_full({ count: MAX_FUNDS }) : m.compare_count({ count: ids.length, max: MAX_FUNDS });
   }
 
   function renderChips() {
@@ -213,77 +182,9 @@ export async function mountComparePage() {
         const name = escapeHtml(itemName(id));
         const label = isBenchmark(id) ? `<span>${name}</span>` : `<a href="${fundHref(id)}">${name}</a>`;
 
-        return `<li class="selected-chip" style="--series: var(--series-${slot + 1})">${label}<button type="button" class="remove" data-remove="${escapeHtml(id)}" aria-label="${escapeHtml(m.compare_remove({ name: itemName(id) }))}">${icon('x', { size: 16 })}</button></li>`;
+        return `<li class="selected-chip"><i class="chip-dot" style="background: var(--series-${slot + 1})"></i>${label}<button type="button" class="remove" data-remove="${escapeHtml(id)}" aria-label="${escapeHtml(m.compare_remove({ name: itemName(id) }))}">${icon('x', { size: 16 })}</button></li>`;
       })
       .join('');
-  }
-
-  function closePicker() {
-    pickerResults.hidden = true;
-    pickerInput.setAttribute('aria-expanded', 'false');
-  }
-
-  function renderBenchmarkPick(item, isFull) {
-    const isSelected = ids.includes(item.id);
-    const kindText = kindLabels[item.kind] ?? item.kind;
-
-    return `<li><button type="button" class="pick" data-add="${escapeHtml(item.id)}"${isSelected || isFull ? ' disabled' : ''}>${benchmarkTile(item)}<span class="pick-text"><span class="pick-name">${escapeHtml(item.name[locale])}</span><span class="pick-sub">${escapeHtml(kindText)} · ${escapeHtml(item.currency)} · ${escapeHtml(item.id)}</span></span><span class="pick-state">${escapeHtml(isSelected ? m.compare_added() : m.compare_add())}</span></button></li>`;
-  }
-
-  function renderFundPick(fund, isFull) {
-    const isSelected = ids.includes(fund.id);
-
-    return `<li><button type="button" class="pick" data-add="${escapeHtml(fund.id)}"${isSelected || isFull ? ' disabled' : ''}>${typeTile(fund)}<span class="pick-text"><span class="pick-name">${escapeHtml(fund.name)}</span><span class="pick-sub">${escapeHtml(fund.manager ?? m.unknown_manager())} · ${escapeHtml(fund.id)}${fund.active ? '' : ` · ${escapeHtml(m.tag_inactive())}`}</span></span><span class="pick-state">${escapeHtml(isSelected ? m.compare_added() : m.compare_add())}</span></button></li>`;
-  }
-
-  function renderPicker({ openOnEmpty = false } = {}) {
-    const query = pickerInput.value.trim();
-    const isFull = ids.length >= MAX_FUNDS;
-
-    pickerNote.textContent = isFull ? m.compare_full({ count: MAX_FUNDS }) : m.compare_count({ count: ids.length, max: MAX_FUNDS });
-
-    if (query === '') {
-      if (!openOnEmpty || quickBenchmarks.length === 0) {
-        closePicker();
-        pickerResults.innerHTML = '';
-
-        return;
-      }
-
-      pickerResults.hidden = false;
-      pickerInput.setAttribute('aria-expanded', 'true');
-      pickerResults.innerHTML = `<li class="picker-section">${escapeHtml(m.compare_section_quick())}</li>${quickBenchmarks.map((item) => renderBenchmarkPick(item, isFull)).join('')}`;
-
-      return;
-    }
-
-    const benchmarkMatches = filterBenchmarks(benchmarks, query).slice(0, PICKER_BENCHMARK_LIMIT);
-    const fundMatches = sortFunds(filterFunds(funds, { ...DEFAULT_STATE, q: query, inactive: true }), 'aum', -1).slice(0, PICKER_FUND_LIMIT);
-
-    pickerResults.hidden = false;
-    pickerInput.setAttribute('aria-expanded', 'true');
-
-    if (benchmarkMatches.length === 0 && fundMatches.length === 0) {
-      pickerResults.innerHTML = `<li class="nil">${escapeHtml(m.compare_no_match())}</li>`;
-
-      return;
-    }
-
-    const sections = [];
-
-    if (benchmarkMatches.length > 0) {
-      sections.push(`<li class="picker-section">${escapeHtml(m.compare_section_benchmarks())}</li>`, ...benchmarkMatches.map((item) => renderBenchmarkPick(item, isFull)));
-    }
-
-    if (fundMatches.length > 0) {
-      if (benchmarkMatches.length > 0) {
-        sections.push(`<li class="picker-section">${escapeHtml(m.compare_section_funds())}</li>`);
-      }
-
-      sections.push(...fundMatches.map((fund) => renderFundPick(fund, isFull)));
-    }
-
-    pickerResults.innerHTML = sections.join('');
   }
 
   function exclusionNotice({ id, reason, date }) {
@@ -543,7 +444,7 @@ export async function mountComparePage() {
     table.innerHTML = `<thead><tr><th scope="col"></th>${columns.map(headCell).join('')}</tr></thead>
       <tbody>
         ${group(m.compare_group_profile())}
-        ${row(m.detail_type(), (column) => (column.isBenchmark ? escapeHtml(kindLabels[column.benchmarkItem.kind] ?? column.benchmarkItem.kind) : column.fund.type ? escapeHtml(typeName(column.fund.type, locale)) : missing))}
+        ${row(m.detail_type(), (column) => (column.isBenchmark ? escapeHtml(benchmarkKindName(column.benchmarkItem.kind)) : column.fund.type ? escapeHtml(typeName(column.fund.type, locale)) : missing))}
         ${row(m.detail_manager(), (column) => (column.isBenchmark ? escapeHtml(column.benchmarkItem.publisher ?? column.benchmarkItem.source) : column.fund.manager ? escapeHtml(column.fund.manager) : missing))}
         ${row(m.detail_currency(), currencyCell)}
         ${row(m.detail_launched(), (column) => (column.isBenchmark ? formatDate(column.benchmarkItem.start_date, locale) : column.status === 'ready' ? formatDate(column.record.fund.launch_date ?? column.record.released_date ?? null, locale) : missing))}
@@ -633,54 +534,6 @@ export async function mountComparePage() {
     commit();
   }
 
-  function pickButtons() {
-    return [...pickerResults.querySelectorAll('.pick:not(:disabled)')];
-  }
-
-  pickerInput.addEventListener('input', () => renderPicker({ openOnEmpty: true }));
-  pickerInput.addEventListener('focus', () => renderPicker({ openOnEmpty: true }));
-  pickerInput.addEventListener('click', () => renderPicker({ openOnEmpty: true }));
-  pickerInput.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowDown') {
-      event.preventDefault();
-      pickButtons()[0]?.focus();
-    } else if (event.key === 'Enter') {
-      pickButtons()[0]?.click();
-    } else if (event.key === 'Escape') {
-      closePicker();
-    }
-  });
-  pickerResults.addEventListener('keydown', (event) => {
-    const buttons = pickButtons();
-    const index = buttons.indexOf(document.activeElement);
-
-    if (event.key === 'ArrowDown') {
-      event.preventDefault();
-      buttons[Math.min(index + 1, buttons.length - 1)]?.focus();
-    } else if (event.key === 'ArrowUp') {
-      event.preventDefault();
-      (index <= 0 ? pickerInput : buttons[index - 1]).focus();
-    } else if (event.key === 'Escape') {
-      closePicker();
-      pickerInput.focus();
-    }
-  });
-  pickerResults.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-add]');
-
-    if (button) {
-      addItem(button.dataset.add);
-      pickerInput.value = '';
-      pickerInput.focus();
-      renderPicker({ openOnEmpty: ids.length < MAX_FUNDS });
-    }
-  });
-  document.addEventListener('click', (event) => {
-    if (!picker.contains(event.target)) {
-      closePicker();
-    }
-  });
-
   for (const container of [chips, table]) {
     container.addEventListener('click', (event) => {
       const button = event.target.closest('[data-remove]');
@@ -720,5 +573,11 @@ export async function mountComparePage() {
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redrawChart);
   window.addEventListener('themechange', redrawChart);
 
+  Object.assign(picker, {
+    funds,
+    benchmarks,
+    quick: QUICK_BENCHMARK_IDS.map((id) => benchmarksById.get(id)).filter(Boolean),
+    add: addItem,
+  });
   commit();
 }

@@ -1,6 +1,6 @@
 // Which columns the table shows and how dense its rows are, kept per viewer in localStorage.
 // Storage can be blocked or full, so a failure falls back to the defaults rather than breaking the page.
-// The inline script in index.astro reads the same two keys before the table paints; keep them in step.
+// The inline script in index.astro reads the same two keys before the grid paints; keep them in step.
 import { COLUMN_KEYS, defaultColumns } from './explorer-columns.js';
 
 const COLUMNS_KEY = 'explorer-columns';

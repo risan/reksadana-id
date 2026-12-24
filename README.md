@@ -138,4 +138,10 @@ This project is independent, not affiliated with any data provider, and **not fi
 | [Yahoo Finance](https://finance.yahoo.com/) | Daily COMEX gold futures (`GC=F`) |
 | [Coinbase](https://www.coinbase.com/) | Daily UTC closing prices for Bitcoin (`BTC-USD`) and Ethereum (`ETH-USD`) |
 
-Built with [Astro](https://astro.build/), [Paraglide JS](https://inlang.com/m/gerre34r/library-inlang-paraglideJs), [uPlot](https://github.com/leeoniya/uPlot), [fflate](https://github.com/101arrowz/fflate), [Lucide](https://lucide.dev/), and [Fontsource](https://fontsource.org/) (Schibsted Grotesk & Fragment Mono).
+### Shared design
+
+This site, [saham-id](https://github.com/risan/saham-id) and [fx](https://github.com/risan/fx) have one design. These files are the same in all three, so change them in all three: `src/styles/global.css` (colors, type, spacing, controls), `src/styles/grid.css` (the explorer: table, sort icons, pager, compare bar), and `GridSelect.vue`, `GridPager.vue`, `SortButton.vue` and `Sparkline.vue` in `src/components`. `CompareBar.vue` is the same here and in saham-id.
+
+`npm run lint` runs Oxlint. `npm run format` runs Oxfmt on the components, `src/styles/grid.css`, and the newer files in `src/lib`.
+
+Built with [Astro](https://astro.build/), [Vue](https://vuejs.org/), [TanStack Table](https://tanstack.com/table), [Reka UI](https://reka-ui.com/), [Tailwind CSS](https://tailwindcss.com/) (utilities only), [Fuse.js](https://www.fusejs.io/), [Paraglide JS](https://inlang.com/m/gerre34r/library-inlang-paraglideJs), [uPlot](https://github.com/leeoniya/uPlot), [fflate](https://github.com/101arrowz/fflate), [Lucide](https://lucide.dev/), and [Fontsource](https://fontsource.org/) (Schibsted Grotesk & Fragment Mono).

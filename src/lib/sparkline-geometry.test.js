@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { sparklineGeometry } from './sparkline-geometry.js';
+
+test('sparkline geometry handles gains, losses, flat prices, and missing data', () => {
+  assert.equal(sparklineGeometry([3, 5]).tone, 'gain');
+  assert.equal(sparklineGeometry([5, 3]).tone, 'loss');
+  assert.equal(sparklineGeometry([4, 4]).tone, 'flat');
+  assert.equal(sparklineGeometry([4, 4]).path, 'M3,12L93,12');
+  assert.equal(sparklineGeometry([]), null);
+  assert.equal(sparklineGeometry([null, null]), null);
+  assert.equal(sparklineGeometry(undefined), null);
+});
+
+test('a missing value leaves a gap and the other points keep their place', () => {
+  const { path, end } = sparklineGeometry([1, 2, null, 4, 5]);
+
+  assert.equal(path, 'M3,21L25.5,16.5M70.5,7.5L93,3');
+  assert.deepEqual(end, { x: 93, y: 3 });
+});
+
+test('rounding noise is a flat line', () => {
+  assert.equal(sparklineGeometry([3.75, 3.7500000000000004, 3.75]).path, 'M3,12L48,12L93,12');
+  assert.equal(sparklineGeometry([3.75, 3.7500000000000004]).tone, 'flat');
+});

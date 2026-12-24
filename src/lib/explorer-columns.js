@@ -1,26 +1,8 @@
 // The columns of the fund table: what each shows, how it sorts, and what it adds to a CSV download.
-// The fund column itself (name, manager, tags) is always there and is drawn by explorer-render.js.
+// The fund column itself (name, manager, tags) is always there and is drawn by FundCell.vue.
 import * as m from '../paraglide/messages.js';
 import { escapeHtml } from './explorer.js';
 import { changeClass, formatChange, formatDate, formatMoney, formatNav, formatNumber, formatPercent, formatShortDate, formatMonth, withCurrency } from './format.js';
-
-const SPARK_SIZE = { width: 88, height: 24 };
-const SPARK_DOT_RADIUS = 2.5;
-
-// A year of NAV as a line, a dashed rule at where it started, and a dot where it ended.
-export function renderSpark(spark, direction, { width, height } = SPARK_SIZE) {
-  if (!spark) {
-    return '';
-  }
-
-  const margin = SPARK_DOT_RADIUS + 0.5;
-  const step = (width - margin) / (spark.length - 1);
-  const y = (value) => (margin + ((100 - value) / 100) * (height - 2 * margin)).toFixed(1);
-  const points = spark.map((value, index) => `${(index * step).toFixed(1)},${y(value)}`).join(' ');
-  const end = spark.length - 1;
-
-  return `<svg class="spark ${direction}" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true"><line x1="0" x2="${width}" y1="${y(spark[0])}" y2="${y(spark[0])}" /><polyline points="${points}" /><circle cx="${(end * step).toFixed(1)}" cy="${y(spark[end])}" r="${SPARK_DOT_RADIUS}" /></svg>`;
-}
 
 const nil = '<span class="nil">&mdash;</span>';
 
@@ -70,7 +52,8 @@ export const COLUMNS = [
   returnColumn('return_6m', () => m.period_6m(), () => m.col_6m_title()),
   returnColumn('return_ytd', () => m.period_ytd(), () => m.col_ytd_title()),
   returnColumn('return_1y', () => m.period_1y(), () => m.col_1y_title(), (fund) => (fund.large_move ? `<span class="flag" title="${escapeHtml(m.flag_large_move())}">!</span>` : '')),
-  { key: 'spark', label: () => m.col_spark(), sortable: false, cell: (fund) => renderSpark(fund.spark, changeClass(fund.return_1y) || 'flat'), csv: [] },
+  // Drawn by Sparkline.vue.
+  { key: 'spark', label: () => m.col_spark(), sortable: false, csv: [] },
   returnColumn('return_3y', () => m.period_3y(), () => m.col_3y_title()),
   returnColumn('return_5y', () => m.period_5y(), () => m.col_5y_title()),
   returnColumn('cagr_3y', () => m.col_cagr_3y(), () => m.col_cagr_3y_title()),
@@ -128,6 +111,14 @@ export const COLUMNS = [
 
 export const COLUMN_KEYS = COLUMNS.map((column) => column.key);
 
+// The sections of the column menu.
+export const COLUMN_GROUPS = [
+  { key: 'profile', label: () => m.compare_group_profile(), columns: ['nav', 'aum', 'launch_date', 'buy'] },
+  { key: 'returns', label: () => m.preset_returns(), columns: ['return_1m', 'return_3m', 'return_6m', 'return_ytd', 'return_1y', 'spark', 'return_3y', 'return_5y', 'cagr_3y', 'cagr_5y'] },
+  { key: 'risk', label: () => m.preset_risk(), columns: ['drawdown_1y', 'drawdown_3y'] },
+  { key: 'costs', label: () => m.preset_costs(), columns: ['expense_ratio', 'operating_expense', 'min_purchase', 'fee_subscription', 'fee_redemption'] },
+];
+
 export const COLUMN_PRESETS = [
   { key: 'standard', label: () => m.preset_standard(), columns: ['return_ytd', 'return_1y', 'spark', 'cagr_3y', 'aum'] },
   { key: 'simple', label: () => m.preset_simple(), columns: ['return_1y', 'spark', 'aum'] },
@@ -140,7 +131,7 @@ export const COLUMN_PRESETS = [
 export const DEFAULT_COLUMNS = COLUMN_PRESETS[0].columns;
 
 // A wide screen has room for a short return, the 5-year rate, and the cost; a narrower one keeps the default.
-// The inline script in index.astro repeats the query before the table paints; keep them in step.
+// FundGrid.vue repeats the query for the rows in the first HTML; keep them in step.
 export const WIDE_COLUMNS = ['return_1m', 'return_ytd', 'return_1y', 'spark', 'cagr_3y', 'cagr_5y', 'aum', 'operating_expense'];
 const WIDE_QUERY = '(min-width: 1280px)';
 

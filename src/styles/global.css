@@ -1,3 +1,5 @@
+/* This file is the same in saham-id, reksadana-id and fx: change all three together. Styles of one site go in its own files. */
+
 /* Tokens. The palette is "nila and soga": indigo and the brown of soga bark on unbleached cotton. */
 
 :root {
@@ -22,6 +24,8 @@
   --down-wash: #f5e2dc;
   --warn: #875b00;
   --warn-wash: #f6ead0;
+  /* The ticked checkbox and the arrow of the sorted column. One value for both themes, so it is not repeated below. */
+  --check: light-dark(#aa450c, #f39550);
 
   --alloc-equity: var(--type-equity);
   --alloc-bonds: var(--type-bond);
@@ -296,7 +300,7 @@ h2 {
 
 input[type='checkbox'],
 input[type='radio'] {
-  accent-color: var(--accent);
+  accent-color: var(--check);
 }
 
 input[type='checkbox']:not([role='switch']) {
@@ -314,8 +318,8 @@ input[type='checkbox']:not([role='switch']) {
 }
 
 input[type='checkbox']:not([role='switch']):checked {
-  border-color: var(--accent);
-  background: var(--accent);
+  border-color: var(--check);
+  background: var(--check);
 }
 
 input[type='checkbox']:not([role='switch']):checked::after {
