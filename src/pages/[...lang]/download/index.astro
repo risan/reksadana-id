@@ -153,7 +153,7 @@ const SOURCES = [
                 <td class="file-what" set:html={file.description} />
                 <td class="num tnum file-size" set:html={tightenSeparators(formatSize(file.bytes))} />
                 <td class="file-format">{file.format}</td>
-                <td class="file-action"><a class="btn btn-sm" href={file.href} download><Fragment set:html={icon('download', { size: 14 })} />{m.download_button()}</a></td>
+                <td class="file-action"><a class="btn btn-sm" href={file.href} download data-pagepulse-click="Download data"><Fragment set:html={icon('download', { size: 14 })} />{m.download_button()}</a></td>
               </tr>
             ))
           }

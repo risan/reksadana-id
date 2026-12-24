@@ -176,7 +176,7 @@ const sortIcons = `<span class="sort-up">${icon('chevron-up', { size: 12 })}</sp
             </div>
           </div>
         </div>
-        <button type="button" class="btn btn-csv" id="csv-button" title={m.csv_title()} aria-label={m.csv_title()} disabled>
+        <button type="button" class="btn btn-csv" id="csv-button" data-pagepulse-click="Download data" title={m.csv_title()} aria-label={m.csv_title()} disabled>
           <Fragment set:html={icon('download', { size: 14 })} /><span class="btn-label">CSV</span>
         </button>
       </div>
