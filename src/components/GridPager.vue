@@ -50,7 +50,7 @@ function turn(step) {
       >
         ‹
       </button>
-      <span class="mono">{{ pageCount ? pagination.pageIndex + 1 : 0 }} / {{ pageCount }}</span>
+      <span class="mono" aria-live="polite">{{ pageCount ? pagination.pageIndex + 1 : 0 }} / {{ pageCount }}</span>
       <button
         class="btn"
         type="button"
