@@ -108,6 +108,8 @@ Errors in the browser are sent to Ooops!, the site owner's own error tracker at 
 
 A report holds the error and its stack, the errors or simple values that caused it, the page address without the query or hash, the browser name, the screen and window size, and up to 15 recent steps on the page: paths visited, the kind of control clicked (such as `button`), failed requests, and that a console warning or error happened. The steps never hold typed text, page text, or the search and filters in the address.
 
+Errors of the Worker go there too, from [`src/lib/worker-errors.js`](src/lib/worker-errors.js), and only when a visitor opened `reksadana.risanb.com`. That includes a failed read of the fund data, which a visitor sees as error 502.
+
 **Source maps** turn the minified stack of a report back into file names and lines. `npm run build` makes them for the browser code, and [`scripts/upload-source-maps.js`](scripts/upload-source-maps.js) then:
 
 1. Uploads them to Ooops!, only in a Workers Builds run on `main` that has the secret `OOOPS_UPLOAD_TOKEN`. Create the token in the Ooops! dashboard. Set it for the production build only: preview builds run code from any branch, so they must not have it. If the upload fails, the build prints a warning and goes on.

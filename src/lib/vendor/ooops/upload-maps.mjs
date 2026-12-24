@@ -1,5 +1,9 @@
 // Written by scripts/export-app.mjs in Ooops. Do not edit.
 
+// scripts/app-maps.mjs
+import { readdir as readdir2, rm } from "node:fs/promises";
+import { join } from "node:path";
+
 // scripts/upload-maps.mjs
 import { readdir, readFile, stat } from "node:fs/promises";
 import { resolve as resolve2, relative, sep } from "node:path";
@@ -503,6 +507,47 @@ async function uploadMaps(token, release, directory, prefix = "/", request = fet
     headers: { Authorization: "Bearer " + token }
   }), request, options);
 }
+
+// scripts/app-maps.mjs
+function buildRelease(env = process.env) {
+  return env.WORKERS_CI_COMMIT_SHA?.slice(0, 7);
+}
+async function uploadFromMain(directory, prefix, env, request) {
+  if (env.WORKERS_CI !== "1" || env.WORKERS_CI_BRANCH !== "main") {
+    return;
+  }
+  if (!env.OOOPS_UPLOAD_TOKEN) {
+    console.log("Source maps are not uploaded: OOOPS_UPLOAD_TOKEN is not set.");
+    return;
+  }
+  try {
+    const release = buildRelease(env);
+    const stored = await uploadMaps(env.OOOPS_UPLOAD_TOKEN, release, directory, prefix, request);
+    console.log(`Uploaded ${stored} source maps for release ${release}.`);
+  } catch (error) {
+    console.warn(`Warning: source maps are missing for this release. ${error.message}`);
+  }
+}
+async function findMaps(directory) {
+  const maps = [];
+  for (const entry of await readdir2(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name);
+    if (/\.map(?:\.(?:gz|br|zst))?$/.test(entry.name)) {
+      maps.push(path);
+    } else if (entry.isDirectory()) {
+      maps.push(...await findMaps(path));
+    }
+  }
+  return maps;
+}
+async function publishMaps(directory, { prefix = "/", env = process.env, request = fetch } = {}) {
+  await uploadFromMain(directory, prefix, env, request);
+  for (const path of await findMaps(directory)) {
+    await rm(path);
+  }
+}
 export {
+  buildRelease,
+  publishMaps,
   uploadMaps
 };
