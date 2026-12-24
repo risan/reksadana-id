@@ -392,8 +392,8 @@ const sources = [
       <div class="fund-actions">
         <button class="btn" type="button" id="compare-toggle" data-fund-id={id} hidden><Fragment set:html={icon('scale', { size: 14 })} /><span id="compare-toggle-label"></span></button>
         <a class="btn btn-primary" id="compare-open" href={href('/compare/')} hidden></a>
-        <button class="btn" type="button" id="share-button"><Fragment set:html={icon('share-2', { size: 14 })} />{m.fund_share()}</button>
-        {buyLinks.length > 0 && <a class="btn btn-primary fund-buy" href={buyLinks[0].url} target="_blank" rel="sponsored noopener">{m.buy_open({ name: buyLinks[0].name })}<Fragment set:html={icon('arrow-up-right', { size: 14 })} /></a>}
+        <button class="btn" type="button" id="share-button" data-pagepulse-click="Share fund"><Fragment set:html={icon('share-2', { size: 14 })} />{m.fund_share()}</button>
+        {buyLinks.length > 0 && <a class="btn btn-primary fund-buy" href={buyLinks[0].url} target="_blank" rel="sponsored noopener" data-pagepulse-click="Open seller">{m.buy_open({ name: buyLinks[0].name })}<Fragment set:html={icon('arrow-up-right', { size: 14 })} /></a>}
         <span class="action-status small muted" id="action-status" role="status"></span>
       </div>
     </div>
@@ -866,9 +866,9 @@ const sources = [
   <section class="fund-section" id="data">
     <h2 class="section-title">{m.data_title()}</h2>
     <div class="downloads">
-      <a class="btn" href={`/api/funds/${id}.json`} download><Fragment set:html={icon('download', { size: 14 })} />JSON</a>
-      {history.points.length > 0 && <a class="btn" href={`/csv/nav/${id}.csv`} download><Fragment set:html={icon('download', { size: 14 })} />{m.data_nav_csv()}</a>}
-      {hasAumChart && <a class="btn" href={`/csv/aum/${id}.csv`} download><Fragment set:html={icon('download', { size: 14 })} />{m.data_aum_csv()}</a>}
+      <a class="btn" href={`/api/funds/${id}.json`} download data-pagepulse-click="Download data"><Fragment set:html={icon('download', { size: 14 })} />JSON</a>
+      {history.points.length > 0 && <a class="btn" href={`/csv/nav/${id}.csv`} download data-pagepulse-click="Download data"><Fragment set:html={icon('download', { size: 14 })} />{m.data_nav_csv()}</a>}
+      {hasAumChart && <a class="btn" href={`/csv/aum/${id}.csv`} download data-pagepulse-click="Download data"><Fragment set:html={icon('download', { size: 14 })} />{m.data_aum_csv()}</a>}
     </div>
     <ul class="source-list">
       {sources.map((source) => (
@@ -899,7 +899,7 @@ const sources = [
           <h2 class="panel-title">{m.buy_title()}</h2>
           {buyLinks.map((link) => (
             <div class="buy-row">
-              <a class="btn btn-primary" href={link.url} target="_blank" rel="sponsored noopener">{m.buy_open({ name: link.name })}<Fragment set:html={icon('arrow-up-right', { size: 14 })} /></a>
+              <a class="btn btn-primary" href={link.url} target="_blank" rel="sponsored noopener" data-pagepulse-click="Open seller">{m.buy_open({ name: link.name })}<Fragment set:html={icon('arrow-up-right', { size: 14 })} /></a>
               <span class="referral">
                 {m.buy_referral_code()} <code>{link.code}</code>
                 <button class="copy" type="button" data-copy={link.code} data-copied={m.buy_copied()} data-failed={m.buy_copy_failed()} hidden><Fragment set:html={icon('copy', { size: 14 })} /><span class="copy-label">{m.buy_copy()}</span></button>
@@ -2076,6 +2076,14 @@ const sources = [
     const isCompared = tray.includes(toggle.dataset.fundId);
 
     toggle.hidden = false;
+
+    // Pagepulse counts only adding a fund, not taking it out again.
+    if (isCompared) {
+      toggle.removeAttribute('data-pagepulse-click');
+    } else {
+      toggle.setAttribute('data-pagepulse-click', 'Compare fund');
+    }
+
     toggleLabel.textContent = isCompared ? m.compare_button_remove() : m.compare_button_add();
     toggle.disabled = !isCompared && tray.length >= MAX_FUNDS;
     toggle.title = toggle.disabled ? m.compare_full({ count: MAX_FUNDS }) : '';
