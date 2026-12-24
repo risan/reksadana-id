@@ -23,3 +23,13 @@ test('rounding noise is a flat line', () => {
   assert.equal(sparklineGeometry([3.75, 3.7500000000000004, 3.75]).path, 'M3,12L48,12L93,12');
   assert.equal(sparklineGeometry([3.75, 3.7500000000000004]).tone, 'flat');
 });
+
+test('a value between two gaps is a dot, wherever it is', () => {
+  const dots = (series) => sparklineGeometry(series).path.match(/M[\d.]+,[\d.]+h0/g)?.length ?? 0;
+
+  assert.equal(dots([1, 2, null, 4, null, 6, 7]), 1);
+  assert.equal(dots([1, null, 3, 4]), 1);
+  assert.equal(dots([1, 2, null, 4]), 1);
+  assert.equal(dots([5]), 1);
+  assert.equal(dots([1, 2, null, 4, 5]), 0);
+});

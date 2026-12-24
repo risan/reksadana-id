@@ -317,6 +317,10 @@ input[type='checkbox']:not([role='switch']) {
   cursor: pointer;
 }
 
+input[type='checkbox']:not([role='switch']):focus-visible {
+  outline-color: var(--check);
+}
+
 input[type='checkbox']:not([role='switch']):checked {
   border-color: var(--check);
   background: var(--check);

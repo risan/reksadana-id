@@ -186,7 +186,7 @@ body:has(.grid-intro) {
 .grid-explorer .compare-checkbox {
   cursor: pointer;
 }
-.grid-explorer .compare-checkbox:disabled {
+.grid-explorer .tbl input.compare-checkbox:disabled {
   cursor: not-allowed;
 }
 

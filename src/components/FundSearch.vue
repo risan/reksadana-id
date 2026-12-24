@@ -1,4 +1,5 @@
 <script setup>
+import { ref } from 'vue';
 import {
   ComboboxAnchor,
   ComboboxContent,
@@ -17,23 +18,44 @@ defineProps({
   // The funds that match, in the order of the table.
   funds: { type: Array, required: true },
   locale: { type: String, required: true },
+  // The text for an empty menu.
+  emptyText: { type: String, required: true },
 });
 const query = defineModel({ type: String, required: true });
+const isOpen = ref(false);
+// The menu marks its first fund by itself. Enter picks a fund only after the reader moved to it; else it keeps the text.
+const hasMoved = ref(false);
+
+function type(text) {
+  hasMoved.value = false;
+  query.value = text;
+}
+
+function onKey(event) {
+  if (['ArrowDown', 'ArrowUp'].includes(event.key)) {
+    hasMoved.value = true;
+  } else if (event.key === 'Enter' && !hasMoved.value) {
+    event.preventDefault();
+    event.stopPropagation();
+    isOpen.value = false;
+  }
+}
 </script>
 
 <template>
   <ComboboxRoot
     class="fund-search"
+    v-model:open="isOpen"
     :model-value="null"
     by="id"
-    @update:model-value="query = $event.name"
+    @update:model-value="type($event.id)"
     ignore-filter
     open-on-click
     :reset-search-term-on-blur="false"
     :reset-search-term-on-select="false"
     :reset-model-value-on-clear="false"
   >
-    <ComboboxAnchor class="combo-anchor">
+    <ComboboxAnchor class="combo-anchor" @keydown.capture="onKey">
       <span class="lens" v-html="icon('search', { size: 15 })"></span>
       <ComboboxInput
         id="q"
@@ -42,7 +64,7 @@ const query = defineModel({ type: String, required: true });
         :aria-label="m.search_label()"
         :placeholder="m.search_placeholder()"
         :model-value="query"
-        @update:model-value="query = $event"
+        @update:model-value="type($event)"
         autocomplete="off"
         spellcheck="false"
       />
@@ -62,7 +84,7 @@ const query = defineModel({ type: String, required: true });
     </ComboboxAnchor>
     <ComboboxPortal>
       <ComboboxContent class="combo-menu fund-menu" position="popper" :side-offset="5" :collision-padding="8">
-        <div v-if="!funds.length" class="combo-empty" role="status">{{ m.compare_no_match() }}</div>
+        <div v-if="!funds.length" class="combo-empty" role="status">{{ emptyText }}</div>
         <ComboboxVirtualizer
           v-else
           v-slot="{ option }"
@@ -72,7 +94,10 @@ const query = defineModel({ type: String, required: true });
         >
           <ComboboxItem class="combo-option fund-option" :value="option" :text-value="option.name">
             <span class="fund-option-name">{{ option.name }}</span>
-            <span class="fund-option-type muted">{{ option.type ? typeName(option.type, locale) : '' }}</span>
+            <span class="fund-option-type muted"
+              ><template v-if="option.type">{{ typeName(option.type, locale) }} · </template
+              ><span class="mono">{{ option.id }}</span></span
+            >
           </ComboboxItem>
         </ComboboxVirtualizer>
       </ComboboxContent>

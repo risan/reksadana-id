@@ -106,7 +106,17 @@ const found = computed(() => search.value(state.q));
 // The search has its own step, so the filters after it must not match the words again.
 const filters = computed(() => ({ ...state, q: '' }));
 const matching = computed(() => sortFunds(filterFunds(found.value, filters.value), state.sort, state.dir));
-const total = computed(() => (funds.value ? matching.value.length : initial.total));
+// The rows and figures of the first HTML are the default view: they cannot stand in for another one.
+const needsData = computed(
+  () => !funds.value && isMounted.value && (serializeState(state) !== '' || includeDividends.value),
+);
+const total = computed(() => {
+  if (funds.value) {
+    return matching.value.length;
+  }
+
+  return needsData.value ? 0 : initial.total;
+});
 const page = computed(() => Math.min(state.page, Math.max(0, Math.ceil(total.value / state.size) - 1)));
 const typeSummary = computed(() =>
   funds.value
@@ -120,8 +130,6 @@ const advancedCount = computed(() => advancedFilterCount(state));
 const terms = computed(() => searchTerms(state.q));
 // A link can point past the last page; the address then follows the page that shows.
 const query = computed(() => serializeState({ ...state, page: funds.value ? page.value : state.page }));
-// The rows of the first HTML are the default view: they cannot stand in for another one.
-const needsData = computed(() => !funds.value && isMounted.value && (query.value !== '' || includeDividends.value));
 const isWaiting = computed(() => needsData.value && !hasFailed.value);
 const pageRows = computed(() => {
   if (funds.value) {
@@ -130,7 +138,21 @@ const pageRows = computed(() => {
 
   return needsData.value ? [] : initial.funds;
 });
-const countLabel = computed(() => (hasFailed.value ? m.fund_list_failed() : fundCountLabel(total.value, locale)));
+const countLabel = computed(() => {
+  if (needsData.value) {
+    return hasFailed.value ? '' : m.compare_loading();
+  }
+
+  return fundCountLabel(total.value, locale);
+});
+// What an empty menu or list says: nothing matches, or the funds are not there.
+const emptyText = (noMatch) => {
+  if (funds.value) {
+    return noMatch;
+  }
+
+  return hasFailed.value ? m.fund_list_failed() : m.compare_loading();
+};
 const cellContext = computed(() => ({ locale, dataDate: initial.date, latestAumDate: newestAumDate.value }));
 
 const resolve = (updater, current) => (typeof updater === 'function' ? updater(current) : updater);
@@ -190,7 +212,7 @@ const fundHref = (fund) => localizeHref(`/funds/${encodeURIComponent(fund.id)}/`
 
 function openFund(event, fund) {
   // A click on the link or the checkbox, or one that ends a text selection, keeps its normal behaviour.
-  if (event.target.closest('a, input') || getSelection().toString()) {
+  if (event.target.closest('a, label') || getSelection().toString()) {
     return;
   }
 
@@ -258,6 +280,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', focusSearch));
     <div data-needs-js>
       <TypeStrip
         :summary="typeSummary"
+        :is-unknown="needsData"
         :locale="locale"
         :model-value="state.type"
         @update:model-value="update({ type: $event })"
@@ -268,6 +291,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', focusSearch));
         <FundSearch
           :funds="matching"
           :locale="locale"
+          :empty-text="emptyText(m.empty_text({ hint: '' }).trim())"
           :model-value="state.q"
           @update:model-value="update({ q: $event })"
         />
@@ -358,6 +382,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', focusSearch));
       </button>
     </div>
 
+    <p v-if="hasFailed" class="load-failed" role="alert">{{ m.fund_list_failed() }}</p>
     <div class="table-scroll">
       <table :class="['tbl', density]" id="table" :aria-label="m.table_label()">
         <thead>
@@ -382,15 +407,17 @@ onBeforeUnmount(() => document.removeEventListener('keydown', focusSearch));
             <template v-for="column in visible" :key="column.id">
               <td v-if="column.id === 'name'" class="fund">
                 <div class="flex items-center">
-                  <input
-                    class="compare-checkbox"
-                    type="checkbox"
-                    :checked="compared.includes(id)"
-                    :disabled="isCompareDisabled(id)"
-                    :title="isCompareDisabled(id) ? m.compare_full({ count: MAX_FUNDS }) : undefined"
-                    :aria-label="m.compare_checkbox_label({ name: fund.name })"
-                    @change="compared = toggleInTray(id)"
-                  />
+                  <label class="compare-hit">
+                    <input
+                      class="compare-checkbox"
+                      type="checkbox"
+                      :checked="compared.includes(id)"
+                      :disabled="isCompareDisabled(id)"
+                      :title="isCompareDisabled(id) ? m.compare_full({ count: MAX_FUNDS }) : undefined"
+                      :aria-label="m.compare_checkbox_label({ name: fund.name })"
+                      @change="compared = toggleInTray(id)"
+                    />
+                  </label>
                   <FundCell :fund="fund" :href="fundHref(fund)" :terms="terms" />
                 </div>
               </td>
@@ -414,8 +441,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', focusSearch));
           </template>
           <tr v-else-if="!pageRows.length">
             <td :colspan="visible.length" class="empty">
-              <template v-if="hasFailed">{{ m.fund_list_failed() }}</template>
-              <template v-else>
+              <template v-if="!hasFailed">
                 {{ m.empty_text({ hint: state.inactive ? m.empty_hint() : m.empty_hint_inactive() }) }}
                 <button type="button" class="btn" @click="update(clearedFilters(state))">
                   {{ m.reset_filters() }}
@@ -445,7 +471,8 @@ onBeforeUnmount(() => document.removeEventListener('keydown', focusSearch));
       ref="filterPanel"
       :state="state"
       :managers="managers"
-      :show-label="m.filters_show({ funds: fundCountLabel(total, locale) })"
+      :empty-text="emptyText(m.manager_none())"
+      :show-label="needsData ? m.filters_close() : m.filters_show({ funds: fundCountLabel(total, locale) })"
       @update="update"
     />
   </section>
@@ -548,9 +575,24 @@ onBeforeUnmount(() => document.removeEventListener('keydown', focusSearch));
 .tbl tr:hover td.fund {
   background: var(--panel);
 }
-.tbl td .compare-checkbox {
+/* A tap beside the box still means the box, because a tap on the row opens the fund. The cell is the sticky parent. */
+.compare-hit {
+  display: flex;
   flex: none;
   margin-right: 7px;
+}
+.compare-hit::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 27px;
+  content: '';
+}
+.compare-checkbox {
+  position: relative;
+}
+.load-failed {
+  margin: 0 0 var(--s-3);
+  color: var(--down);
 }
 .tbl th:first-child :deep(.sort) {
   padding-left: 21px;

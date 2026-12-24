@@ -27,9 +27,15 @@ export function sparklineGeometry(series, width = 96, height = 24, padding = 3) 
 
     const x = round(values.length === 1 ? width / 2 : padding + (index * plotWidth) / (values.length - 1));
     const y = round(isFlat ? height / 2 : padding + ((max - value) * plotHeight) / (max - min));
-    const startsLine = index === 0 || values[index - 1] === null;
+    const isKnown = (other) => typeof values[other] === 'number';
 
-    path += `${startsLine ? 'M' : 'L'}${x},${y}`;
+    path += `${isKnown(index - 1) ? 'L' : 'M'}${x},${y}`;
+
+    // A move alone draws nothing. A line without length draws a dot, because the line has round ends.
+    if (!isKnown(index - 1) && !isKnown(index + 1)) {
+      path += 'h0';
+    }
+
     end = { x, y };
   });
 

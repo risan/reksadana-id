@@ -35,7 +35,7 @@ const tags = computed(() =>
     <span :class="['icon-tile', `type-${look.tone}`]" v-html="icon(look.icon, { size: 14 })"></span>
     <div class="fund-text">
       <div class="fund-line">
-        <a :href="href"
+        <a :href="href" :title="fund.name"
           ><template v-for="(part, index) in highlightParts(fund.name, terms)" :key="index"
             ><mark v-if="part.isMatch">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template
           ></a
@@ -71,6 +71,8 @@ const tags = computed(() =>
   display: flex;
   align-items: center;
   gap: var(--s-3);
+  /* The column stays in place while the table scrolls, so a long name must leave room for the figures. */
+  max-width: clamp(240px, 42vw, 620px);
   min-width: 0;
 }
 .fund-text {
@@ -80,14 +82,17 @@ const tags = computed(() =>
   display: flex;
   align-items: center;
   gap: var(--s-3);
+  min-width: 0;
 }
 .fund-line a {
+  min-width: 0;
   overflow: hidden;
   font-weight: var(--fw-label);
   text-overflow: ellipsis;
 }
 .fund-tags {
   display: inline-flex;
+  flex: none;
   gap: var(--s-2);
 }
 .fund-sub {
@@ -102,6 +107,7 @@ const tags = computed(() =>
   text-overflow: ellipsis;
 }
 .fund-sub .mono {
+  flex: none;
   font-size: var(--fs-2xs);
 }
 .fund-sub .mono::before {
@@ -113,14 +119,20 @@ const tags = computed(() =>
   align-items: center;
   gap: var(--s-3);
 }
-.compact .fund-line a {
-  flex: none;
+/* The manager gives way before the name does. */
+.compact .fund-line {
+  flex: 0 1 auto;
+}
+.compact .fund-sub {
+  flex: 0 1000 auto;
+  min-width: 80px;
 }
 @media (max-width: 719px) {
   .icon-tile {
     display: none;
   }
-  .fund-text {
+  .fund-text,
+  .compact .fund-text {
     display: block;
     width: 168px;
     padding-block: 5px;
@@ -134,6 +146,7 @@ const tags = computed(() =>
     white-space: normal;
   }
   .fund-tags {
+    flex: 0 1 auto;
     flex-wrap: wrap;
   }
   .fund-sub {

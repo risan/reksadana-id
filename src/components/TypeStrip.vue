@@ -9,6 +9,8 @@ const props = defineProps({
   // One entry per type group: its key, how many funds match, and their median 1-year return.
   summary: { type: Array, required: true },
   locale: { type: String, required: true },
+  // The figures of the view are not known yet.
+  isUnknown: { type: Boolean, default: false },
 });
 const type = defineModel({ type: String, required: true });
 
@@ -80,9 +82,10 @@ watch(type, async () => {
         <span class="type-seg-top">
           <span class="flex" v-html="icon(segment.group.icon, { size: 14 })"></span>
           <span class="type-name">{{ segment.name }}</span>
-          <span class="type-count">{{ formatCount(segment.count, locale) }}</span>
+          <span class="type-count">{{ isUnknown ? '…' : formatCount(segment.count, locale) }}</span>
         </span>
-        <span :class="['type-median', changeClass(segment.median)]" :title="segment.medianTitle"
+        <span v-if="isUnknown" class="type-median">…<small>{{ m.type_median() }}</small></span>
+        <span v-else :class="['type-median', changeClass(segment.median)]" :title="segment.medianTitle"
           >{{ segment.median === null ? '—' : formatChange(segment.median, locale, 1)
           }}<small>{{ m.type_median() }}</small></span
         >

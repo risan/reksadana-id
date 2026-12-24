@@ -1,5 +1,5 @@
 <script setup>
-import { computed, reactive, ref } from 'vue';
+import { computed, onBeforeUnmount, reactive, ref } from 'vue';
 import { icon } from '../lib/icons.js';
 import * as m from '../paraglide/messages.js';
 
@@ -7,6 +7,8 @@ const props = defineProps({
   // The state of the explorer; the limits are named like the parameters in the URL.
   state: { type: Object, required: true },
   managers: { type: Array, required: true },
+  // The text for an empty list of managers.
+  emptyText: { type: String, required: true },
   showLabel: { type: String, required: true },
 });
 const emit = defineEmits(['update']);
@@ -72,7 +74,9 @@ const managerQuery = ref('');
 // The texts of the fields are filled when the panel opens: writing to a field that is being typed in would eat the keys.
 const texts = reactive({});
 const pinned = ref([]);
-const timers = {};
+// The limits that were typed and not applied yet.
+let pending = {};
+let timer;
 
 const shownManagers = computed(() => {
   const words = managerQuery.value.toLowerCase().split(/\s+/).filter(Boolean);
@@ -88,7 +92,6 @@ function fill() {
   pinned.value = [...props.state.managers];
 
   for (const name of LIMITS) {
-    clearTimeout(timers[name]);
     texts[name] = props.state[name] ?? '';
   }
 }
@@ -98,14 +101,28 @@ function open() {
   dialog.value.showModal();
 }
 
+function discardPending() {
+  clearTimeout(timer);
+  pending = {};
+}
+
+function applyPending() {
+  const changes = pending;
+
+  discardPending();
+
+  if (Object.keys(changes).length > 0) {
+    emit('update', changes);
+  }
+}
+
 function setLimit(name, event) {
   const text = event.target.value;
 
   texts[name] = text;
-  clearTimeout(timers[name]);
-  timers[name] = setTimeout(() => {
-    emit('update', { [name]: text.trim() === '' || !Number.isFinite(Number(text)) ? null : Number(text) });
-  }, TYPING_DELAY);
+  pending[name] = text.trim() === '' || !Number.isFinite(Number(text)) ? null : Number(text);
+  clearTimeout(timer);
+  timer = setTimeout(applyPending, TYPING_DELAY);
 }
 
 function toggleManager(name) {
@@ -117,14 +134,16 @@ function toggleManager(name) {
 }
 
 function reset() {
+  discardPending();
+
   for (const name of LIMITS) {
-    clearTimeout(timers[name]);
     texts[name] = '';
   }
 
   emit('update', { managers: [], ...Object.fromEntries(LIMITS.map((name) => [name, null])) });
 }
 
+onBeforeUnmount(discardPending);
 defineExpose({ open });
 </script>
 
@@ -135,6 +154,7 @@ defineExpose({ open });
     class="filters-dialog"
     aria-labelledby="filters-title"
     @click.self="dialog.close()"
+    @close="applyPending"
   >
     <form method="dialog" class="sheet">
       <header class="sheet-head">
@@ -174,7 +194,7 @@ defineExpose({ open });
               </label>
             </li>
           </ul>
-          <p v-if="!shownManagers.length" class="muted small">{{ m.manager_none() }}</p>
+          <p v-if="!shownManagers.length" class="muted small">{{ emptyText }}</p>
         </fieldset>
         <fieldset v-for="section in SECTIONS" :key="section.title" class="filter-section">
           <legend>{{ section.title }}</legend>

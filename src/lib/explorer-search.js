@@ -2,6 +2,7 @@ import Fuse from 'fuse.js';
 import { searchTerms } from './explorer.js';
 
 // Every word must be in the fund's names, ID or manager. When no fund has them all, words with typing mistakes count too.
+// An ID must be typed right: a similar number is another fund.
 export function createFundSearch(funds) {
   let index;
 
@@ -12,6 +13,13 @@ export function createFundSearch(funds) {
       return funds;
     }
 
+    // A whole ID means that fund, not every ID that contains it.
+    const byId = funds.find((fund) => fund.id.toLowerCase() === terms.join(' '));
+
+    if (byId) {
+      return [byId];
+    }
+
     const exact = funds.filter((fund) => terms.every((term) => fund.search.includes(term)));
 
     if (exact.length > 0) {
@@ -20,9 +28,11 @@ export function createFundSearch(funds) {
 
     index ??= new Fuse(funds, { keys: ['names', 'manager'], threshold: 0.28, ignoreLocation: true });
 
-    const matches = terms.map((term) => new Set(index.search(term).map(({ item }) => item)));
+    const matches = terms.map((term) => ({ term, similar: new Set(index.search(term).map(({ item }) => item)) }));
 
-    return funds.filter((fund) => matches.every((match) => match.has(fund)));
+    return funds.filter((fund) =>
+      matches.every(({ term, similar }) => fund.search.includes(term) || similar.has(fund)),
+    );
   };
 }
 

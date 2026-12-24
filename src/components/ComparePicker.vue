@@ -35,7 +35,7 @@ const isFull = computed(() => picker.ids.length >= MAX_FUNDS);
 const benchmarkOption = (item) => ({
   id: item.id,
   name: item.name[locale],
-  note: `${benchmarkKindName(item.kind)} · ${item.currency}`,
+  note: `${benchmarkKindName(item.kind)} · ${item.currency} · ${item.id}`,
   look: benchmarkLook(item.kind),
 });
 const fundOption = (fund) => ({

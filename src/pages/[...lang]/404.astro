@@ -12,6 +12,24 @@ const locale = Astro.currentLocale ?? 'id';
   <section>
     <h1 class="page-title">{m.not_found_title()}</h1>
     <p class="lede">{m.not_found_text()}</p>
-    <a class="btn btn-primary" href={localizeHref('/', locale)}>{m.back_home()}</a>
+    <form class="not-found-search" action={localizeHref('/', locale)} method="get" role="search">
+      <input name="q" type="search" aria-label={m.search_label()} placeholder={m.search_placeholder()} autocomplete="off" spellcheck="false" />
+      <button class="btn btn-primary" type="submit">{m.search_button()}</button>
+    </form>
+    <a class="btn" href={localizeHref('/', locale)}>{m.back_home()}</a>
   </section>
 </Base>
+
+<style>
+  .not-found-search {
+    display: flex;
+    gap: var(--s-3);
+    max-width: 520px;
+    margin-block: var(--s-4);
+  }
+
+  .not-found-search input {
+    flex: 1;
+    min-width: 0;
+  }
+</style>
