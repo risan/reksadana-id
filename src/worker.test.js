@@ -203,18 +203,19 @@ test('errors of the live Worker are reported, also those with an answer for the 
       throw new Error('no assets');
     },
   };
-  const visit = (host, path, assets) => worker.fetch(new Request(`https://${host}${path}`), { ASSETS: assets }, context);
+  const visit = (origin, path, assets) => worker.fetch(new Request(`${origin}${path}`), { ASSETS: assets }, context);
 
-  for (const host of ['localhost:8787', 'preview.reksadana-id.workers.dev', 'reksadana.risanb.com']) {
-    assert.equal((await visit(host, '/csv/nav/RD1983.csv', down)).status, 502);
-    assert.equal((await visit(host, '/funds/RD1/', missing)).status, 404);
-    await assert.rejects(visit(host, '/', broken), /no assets/);
+  for (const origin of ['http://localhost:8787', 'http://reksadana.risanb.com:8787', 'https://preview.reksadana-id.workers.dev', 'https://reksadana.risanb.com']) {
+    assert.equal((await visit(origin, '/csv/nav/RD1983.csv', down)).status, 502);
+    assert.equal((await visit(origin, '/funds/RD1/', missing)).status, 404);
+    await assert.rejects(visit(origin, '/', broken), /no assets/);
 
-    if (host !== 'reksadana.risanb.com') {
+    if (origin !== 'https://reksadana.risanb.com') {
       assert.deepEqual([requests, waiting], [[], []]);
     }
   }
 
+  assert.equal(waiting.length, 3);
   await Promise.all(waiting);
   assert.deepEqual(requests.map(({ body }) => body.items[0].message), ['/api/funds/RD1983.json answered 503', '/fund-ids.json answered 503', 'no assets']);
   assert.match(requests[0].url, /^https:\/\/errors\.risanb\.com\/api\/ingest\?key=/);
