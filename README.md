@@ -72,7 +72,7 @@ npm test         # Compile i18n messages and run all unit tests
 
 GitHub Actions ([`.github/workflows/scrape.yml`](.github/workflows/scrape.yml)) runs automatically every day at **22:17 UTC (05:17 WIB)**. `scripts/decide-sources.sh` picks which scrapers run on a given day, rebuilds `data/funds.csv` with `npm run link`, and commits any changes to `data/`.
 
-A scheduled run in which every step succeeds reports to [Ooops!](https://github.com/risan/ooops), the site owner's own error tracker ([`scripts/report-run.js`](scripts/report-run.js)). When no report comes for 37 hours, Ooops! sends one email. So one missed or failed day gives an email, and a run that GitHub starts some hours late does not. A run started by hand does not count.
+A scheduled run in which every step succeeds reports to [Ooops!](https://github.com/risan/ooops), the site owner's own error tracker ([`scripts/report-run.js`](scripts/report-run.js)). When no report comes for 37 hours, Ooops! sends one email. So one missed or failed day gives an email, and a run that GitHub starts some hours late does not. A run started by hand does not count, but a scheduled run that you start again does.
 
 You can also run any scraper locally:
 

@@ -51,7 +51,10 @@ jobs:
       # `inputs.sources` is empty on a scheduled run.
       - name: Decide which sources to scrape
         id: decide
-        run: scripts/decide-sources.sh "${{ inputs.sources }}" | tee -a "$GITHUB_OUTPUT"
+        run: |
+          # Without this, a failed script looks like a day without sources.
+          set -o pipefail
+          scripts/decide-sources.sh "${{ inputs.sources }}" | tee -a "$GITHUB_OUTPUT"
 
       - name: Scrape Bibit
         id: bibit
@@ -183,7 +186,9 @@ jobs:
       - name: Commit and push changes
         if: (success() || failure()) && steps.link.outcome == 'success'
         run: |
-          if [ -z "$(git status --porcelain data)" ]; then
+          changes="$(git status --porcelain data)"
+
+          if [ -z "$changes" ]; then
             echo "No data changes."
             exit 0
           fi
@@ -203,4 +208,7 @@ jobs:
 
       # When no report comes for 37 hours, Ooops! sends an email. A failed step above also means no report.
       - name: Tell Ooops! that the run ended well
+        # The data is saved by now, so a problem here must not make the run fail.
+        continue-on-error: true
+        timeout-minutes: 2
         run: node scripts/report-run.js
