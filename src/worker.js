@@ -1,3 +1,5 @@
+import { workerErrors } from './lib/worker-errors.js';
+
 // Does three jobs, and everything else is served as a static asset without running this Worker (see
 // `run_worker_first` in wrangler.toml).
 // 1. Sends a first-time visitor of "/" to the English page when Cloudflare says they are outside Indonesia.
@@ -96,7 +98,7 @@ async function readFundRecord(env, request, id) {
 
 // A live fund page is a static asset. Only when the asset is missing does the registry decide: a retired ID
 // goes to the fund that holds its record, in the same language, and anything else keeps the 404 page.
-async function serveFundPage(request, env) {
+async function serveFundPage(request, env, context) {
   const response = await env.ASSETS.fetch(request);
 
   if (response.status !== 404) {
@@ -108,7 +110,9 @@ async function serveFundPage(request, env) {
 
   try {
     retiredIds = await readJsonAsset(env, request, '/fund-ids.json');
-  } catch {
+  } catch (error) {
+    workerErrors(request).captureException(error, context);
+
     return response;
   }
 
@@ -121,8 +125,8 @@ async function serveFundPage(request, env) {
 
 const toCsv = (kind, points) => `date,${kind},source\n${points.map((point) => `${point.date},${point.value},${point.source}`).join('\n')}\n`;
 
-export default {
-  async fetch(request, env) {
+const site = {
+  async fetch(request, env, context) {
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response('Method not allowed\n', { status: 405, headers: { ...TEXT_HEADERS, Allow: 'GET, HEAD' } });
     }
@@ -134,7 +138,7 @@ export default {
     }
 
     if (FUND_PAGE_PATH.test(pathname)) {
-      return serveFundPage(request, env);
+      return serveFundPage(request, env, context);
     }
 
     const match = CSV_PATH.exec(pathname);
@@ -148,7 +152,9 @@ export default {
 
     try {
       record = await readFundRecord(env, request, id);
-    } catch {
+    } catch (error) {
+      workerErrors(request).captureException(error, context);
+
       return textResponse('The fund data is not available right now', 502, request.method);
     }
 
@@ -160,4 +166,8 @@ export default {
 
     return new Response(request.method === 'HEAD' ? null : toCsv(kind, points), { headers: CSV_HEADERS });
   },
+};
+
+export default {
+  fetch: (request, env, context) => workerErrors(request).watch(site).fetch(request, env, context),
 };

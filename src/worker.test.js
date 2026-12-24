@@ -184,3 +184,40 @@ test('crawlers always get the Indonesian home page', async () => {
     assert.equal(response.status, 200, userAgent);
   }
 });
+
+test('errors of the live Worker are reported, also those with an answer for the visitor', async (t) => {
+  const requests = [];
+  const waiting = [];
+
+  t.mock.method(globalThis, 'fetch', async (url, { body }) => {
+    requests.push({ url, body: JSON.parse(body) });
+
+    return new Response('{}', { status: 202 });
+  });
+
+  const context = { waitUntil: (promise) => waiting.push(promise) };
+  const down = { fetch: async () => new Response('down', { status: 503 }) };
+  const missing = { fetch: async (url) => new Response('', { status: String(url.url ?? url).endsWith('.json') ? 503 : 404 }) };
+  const broken = {
+    fetch: async () => {
+      throw new Error('no assets');
+    },
+  };
+  const visit = (origin, path, assets) => worker.fetch(new Request(`${origin}${path}`), { ASSETS: assets }, context);
+
+  for (const origin of ['http://localhost:8787', 'http://reksadana.risanb.com:8787', 'https://preview.reksadana-id.workers.dev', 'https://reksadana.risanb.com']) {
+    assert.equal((await visit(origin, '/csv/nav/RD1983.csv', down)).status, 502);
+    assert.equal((await visit(origin, '/funds/RD1/', missing)).status, 404);
+    await assert.rejects(visit(origin, '/', broken), /no assets/);
+
+    if (origin !== 'https://reksadana.risanb.com') {
+      assert.deepEqual([requests, waiting], [[], []]);
+    }
+  }
+
+  assert.equal(waiting.length, 3);
+  await Promise.all(waiting);
+  assert.deepEqual(requests.map(({ body }) => body.items[0].message), ['/api/funds/RD1983.json answered 503', '/fund-ids.json answered 503', 'no assets']);
+  assert.match(requests[0].url, /^https:\/\/errors\.risanb\.com\/api\/ingest\?key=/);
+  assert.equal(requests[2].body.environment, 'production');
+});

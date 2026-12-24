@@ -1,3 +1,4 @@
+import { isNoise } from "./noise.js";
 const EXIT_FLUSH_MS = 2000;
 export function safeString(value) {
     try {
@@ -13,23 +14,37 @@ export function safeString(value) {
         return "[unprintable]";
     }
 }
-export function installDefaultHooks(client) {
+export function installDefaultHooks(client, captureNoise = false) {
     const scope = globalThis;
     if (scope.window && scope.document && typeof scope.window.addEventListener === "function") {
-        return installBrowserHooks(client, scope.window);
+        return installBrowserHooks(client, scope.window, captureNoise);
     }
     if (scope.process && typeof scope.process.on === "function") {
         return installNodeHooks(client, scope.process);
     }
     return () => { };
 }
-export function installBrowserHooks(client, win) {
+export function installBrowserHooks(client, win, captureNoise = false) {
+    const capture = (error, file) => {
+        try {
+            // Only texts: turning a big object into text here would block the page.
+            const { message, stack } = Object(error);
+            const text = typeof error === "string" ? error : message;
+            if (!captureNoise && isNoise(typeof text === "string" ? text : "", typeof stack === "string" ? stack : "", file)) {
+                return;
+            }
+        }
+        catch {
+            // An error that cannot be read is still an error.
+        }
+        client.captureException(error);
+    };
     const onError = (event) => {
         const errorEvent = event;
-        client.captureException(errorEvent.error ?? errorEvent.message);
+        capture(errorEvent.error ?? errorEvent.message, errorEvent.filename);
     };
     const onRejection = (event) => {
-        client.captureException(event.reason);
+        capture(event.reason);
     };
     const sendOnHide = () => {
         try {
