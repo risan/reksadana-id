@@ -200,3 +200,7 @@ jobs:
           done
 
           exit 1
+
+      # When no report comes for 37 hours, Ooops! sends an email. A failed step above also means no report.
+      - name: Tell Ooops! that the run ended well
+        run: node scripts/report-run.js
