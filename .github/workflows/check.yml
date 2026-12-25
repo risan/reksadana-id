@@ -3,12 +3,10 @@ name: Check
 on:
   pull_request:
     branches: [main]
-  # Pull requests can only share a cache that main saved, and GitHub deletes one that nobody used for 7 days.
-  # So each merge saves or renews it; else every pull request keeps its own copy of 200 MB, of the 10 GB for the repo.
+  # A merge saves the cache for the pull requests. The daily data commits do not start this: GitHub ignores
+  # the pushes of its own workflows.
   push:
     branches: [main]
-    paths-ignore:
-      - data/**
 
 permissions:
   contents: read
@@ -30,9 +28,23 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
-          cache: npm
+
+      # Only main saves the cache of about 200 MB. With `cache: npm` above, a pull request can save a copy
+      # that no other one can use, and the repo has 10 GB for free.
+      - uses: actions/cache/restore@v6
+        id: cache
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
 
       - run: npm ci
+
+      - uses: actions/cache/save@v6
+        if: github.event_name == 'push' && steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: ~/.npm
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+
       - run: npm run lint
       - run: npm run format:check
       - run: npm test
