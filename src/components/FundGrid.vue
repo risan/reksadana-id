@@ -69,12 +69,13 @@ const QUICK_FILTERS = [
     icon: 'archive',
   },
 ];
+const SOURCES = ['Bibit', 'Bareksa', 'Kontan', 'Makmur', 'OJK'];
 const bold = (text) => `<b>${text}</b>`;
 const FACTS = [
   m.stat_funds({ count: bold(formatCount(initial.fundCount, locale)) }),
   m.stat_active({ count: bold(formatCount(initial.fundCount - initial.inactiveCount, locale)) }),
   m.stat_updated({ date: bold(formatDate(initial.date, locale)) }),
-  m.stat_sources({ count: bold('4') }),
+  m.stat_sources({ count: bold(formatCount(SOURCES.length, locale)) }),
 ];
 const CURRENCIES = [
   { value: '', label: m.currency_all() },
@@ -278,7 +279,12 @@ function exportCsv() {
   URL.revokeObjectURL(link.href);
 }
 
-const { showTop } = useGrid(root);
+// Everything that decides the rows and their order, without the page.
+const { showTop } = useGrid(root, () => serializeState({ ...state, page: 0, size: DEFAULT_STATE.size }));
+
+function showResults() {
+  root.value.querySelector('.grid-body').scrollIntoView({ block: 'start' });
+}
 
 onMounted(async () => {
   Object.assign(state, parseState(location.search));
@@ -297,7 +303,12 @@ onMounted(async () => {
   document.documentElement.classList.remove('grid-pending');
 
   data.value = await getJson('/explorer.json');
-  hasFailed.value = data.value === null;
+
+  // Only the first page is in the HTML, so there is no other page to show.
+  if (data.value === null) {
+    hasFailed.value = true;
+    Object.assign(state, { page: 0, size: DEFAULT_STATE.size });
+  }
 });
 </script>
 
@@ -312,8 +323,10 @@ onMounted(async () => {
         :funds="matching"
         :locale="locale"
         :empty-text="emptyText(m.empty_text({ hint: '' }).trim())"
-        :model-value="state.q"
-        @update:model-value="update({ q: $event })"
+        :model-value="state.fund || state.q"
+        @update:model-value="update({ q: $event, fund: '' })"
+        @pick="update({ q: '', fund: $event })"
+        @submit="showResults"
       />
     </GridIntro>
     <StatStrip
@@ -518,7 +531,14 @@ onMounted(async () => {
       :status="m.compare_count({ count: compared.length, max: MAX_FUNDS })"
       @clear="clearCompare"
     />
-    <GridPager data-needs-js :table="table" :count="countLabel" :labels="PAGER_LABELS" @turn="showTop" />
+    <GridPager
+      v-if="!hasFailed"
+      data-needs-js
+      :table="table"
+      :count="countLabel"
+      :labels="PAGER_LABELS"
+      @turn="showTop"
+    />
     <FilterPanel
       ref="filterPanel"
       :state="state"
@@ -631,7 +651,7 @@ onMounted(async () => {
   white-space: normal;
 }
 /* The inline script of the page sets this when the reader's own view differs from the first HTML. */
-.grid-pending .fund-grid .table-scroll {
+.grid-pending .fund-grid :is(.table-scroll, .result-count, .strip-count, .strip-figure, .pager) {
   visibility: hidden;
   animation: grid-reveal 0s 3s forwards;
 }

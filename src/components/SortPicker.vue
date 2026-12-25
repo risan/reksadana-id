@@ -6,15 +6,15 @@ import { icon } from '../lib/icons.js';
 const props = defineProps({
   // A TanStack Table instance.
   table: { type: Object, required: true },
-  // The columns to choose from: the id and the label of each. The first one is the order without a choice.
+  // The columns to choose from: the id and the label of each. An empty id is the order without a choice.
   options: { type: Array, required: true },
   labels: { type: Object, required: true },
 });
 
-const sorting = computed(() => props.table.getState().sorting[0] ?? { id: props.options[0].id, desc: false });
+const sorting = computed(() => props.table.getState().sorting[0] ?? { id: '', desc: false });
 
 function choose(id) {
-  props.table.setSorting([{ id, desc: Boolean(props.table.getColumn(id).columnDef.sortDescFirst) }]);
+  props.table.setSorting(id ? [{ id, desc: Boolean(props.table.getColumn(id).columnDef.sortDescFirst) }] : []);
 }
 </script>
 
@@ -26,6 +26,7 @@ function choose(id) {
     <button
       type="button"
       class="icon-btn"
+      :disabled="!sorting.id"
       :aria-label="labels.sortDirection"
       :title="sorting.desc ? labels.sortDesc : labels.sortAsc"
       @click="table.setSorting([{ id: sorting.id, desc: !sorting.desc }])"

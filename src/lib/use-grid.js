@@ -1,5 +1,5 @@
 // The behaviour that every grid shares. This file is the same in saham-id, reksadana-id and fx: change all three together.
-import { onBeforeUnmount, onMounted } from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, watch } from 'vue';
 
 const FIELDS = 'input, textarea, select';
 
@@ -14,8 +14,12 @@ function followToolbar(root) {
     root.style.setProperty('--toolbar-h', `${toolbar.offsetHeight}px`);
     frame.dataset.wide = String(table.offsetWidth > frame.clientWidth);
   };
-  const markStuck = () => {
-    toolbar.dataset.stuck = String(toolbar.getBoundingClientRect().top <= header.offsetHeight + 1);
+  const follow = () => {
+    const { top, bottom } = toolbar.getBoundingClientRect();
+
+    toolbar.dataset.stuck = String(top <= header.offsetHeight + 1);
+    // The head of a wide table sticks to its frame, so it needs to know how far the frame is under the toolbar.
+    root.style.setProperty('--head-offset', `${Math.max(0, bottom - frame.getBoundingClientRect().top)}px`);
   };
   const observer = new ResizeObserver(measure);
 
@@ -24,15 +28,34 @@ function followToolbar(root) {
   }
 
   measure();
-  addEventListener('scroll', markStuck, { passive: true });
+  addEventListener('scroll', follow, { passive: true });
 
   return () => {
     observer.disconnect();
-    removeEventListener('scroll', markStuck);
+    removeEventListener('scroll', follow);
   };
 }
 
-export function useGrid(root) {
+// Scrolls a row of choices sideways, never the page, until the selected one is in view.
+export function showSelected(list) {
+  const selected = list.querySelector('[aria-pressed="true"]');
+
+  if (!selected) {
+    return;
+  }
+
+  const left = selected.offsetLeft - list.scrollLeft;
+  const right = left + selected.offsetWidth - list.clientWidth;
+
+  if (left < 0) {
+    list.scrollLeft += left;
+  } else if (right > 0) {
+    list.scrollLeft += right;
+  }
+}
+
+// `getOrder` returns what decides the rows and their order: the filters and the sorting.
+export function useGrid(root, getOrder) {
   let stopFollowing;
 
   function focusSearch(event) {
@@ -51,18 +74,29 @@ export function useGrid(root) {
     document.removeEventListener('keydown', focusSearch);
   });
 
-  // After a page turn, the first row of the new page is in view.
+  // Brings the first row back in view when the reader has scrolled past it.
   function showTop() {
+    const body = root.value.querySelector('.grid-body');
+
     root.value.querySelector('.table-scroll').scrollTop = 0;
-    root.value.querySelector('.grid-body').scrollIntoView({ block: 'start' });
+
+    if (body.getBoundingClientRect().top < 0) {
+      body.scrollIntoView({ block: 'start' });
+    }
   }
+
+  // Starts after the first render, because the address can set the filters then.
+  onMounted(async () => {
+    await nextTick();
+    watch(getOrder, showTop, { flush: 'post' });
+  });
 
   return { showTop };
 }
 
 // A click on a row opens its item. A link, a field, or the end of a text selection keeps its own meaning.
 export function openRow(event, href) {
-  if (event.target.closest('a, button, label, input') || getSelection().toString()) {
+  if (event.target.closest('a, button, label, input, .c-compare') || getSelection().toString()) {
     return;
   }
 

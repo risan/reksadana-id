@@ -13,13 +13,6 @@ export function createFundSearch(funds) {
       return funds;
     }
 
-    // A whole ID means that fund, not every ID that contains it.
-    const byId = funds.find((fund) => fund.id.toLowerCase() === terms.join(' '));
-
-    if (byId) {
-      return [byId];
-    }
-
     const exact = funds.filter((fund) => terms.every((term) => fund.search.includes(term)));
 
     if (exact.length > 0) {

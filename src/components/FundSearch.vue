@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import {
   ComboboxAnchor,
   ComboboxContent,
@@ -20,7 +20,9 @@ defineProps({
   // The text for an empty menu.
   emptyText: { type: String, required: true },
 });
+// The text in the field: the search, or the ID of the picked fund.
 const query = defineModel({ type: String, required: true });
+const emit = defineEmits(['pick', 'submit']);
 const isOpen = ref(false);
 // The menu marks its first fund by itself. Enter picks a fund only after the reader moved to it; else it keeps the text.
 const hasMoved = ref(false);
@@ -30,13 +32,25 @@ function type(text) {
   query.value = text;
 }
 
+watch(isOpen, (open) => {
+  if (!open) {
+    hasMoved.value = false;
+  }
+});
+
+// Runs before the menu sees the key. The clear button keeps its own meaning of Enter.
 function onKey(event) {
+  if (event.target.id !== 'q') {
+    return;
+  }
+
   if (['ArrowDown', 'ArrowUp'].includes(event.key)) {
     hasMoved.value = true;
   } else if (event.key === 'Enter' && !hasMoved.value) {
     event.preventDefault();
     event.stopPropagation();
     isOpen.value = false;
+    emit('submit');
   }
 }
 </script>
@@ -47,7 +61,7 @@ function onKey(event) {
     v-model:open="isOpen"
     :model-value="null"
     by="id"
-    @update:model-value="type($event.id)"
+    @update:model-value="$emit('pick', $event.id)"
     ignore-filter
     open-on-click
     :reset-search-term-on-blur="false"
@@ -91,10 +105,8 @@ function onKey(event) {
         >
           <ComboboxItem class="combo-option fund-option" :value="option" :text-value="option.name">
             <span class="fund-option-name">{{ option.name }}</span>
-            <span class="fund-option-type muted"
-              ><template v-if="option.type">{{ typeName(option.type, locale) }} · </template
-              ><span class="mono">{{ option.id }}</span></span
-            >
+            <span class="fund-option-type muted">{{ option.type && typeName(option.type, locale) }}</span>
+            <span class="fund-option-id muted mono">{{ option.id }}</span>
           </ComboboxItem>
         </ComboboxVirtualizer>
       </ComboboxContent>
@@ -123,9 +135,12 @@ function onKey(event) {
   white-space: nowrap;
 }
 .fund-option-type {
-  flex: none;
-  max-width: 40%;
+  flex: 0 1000 auto;
   margin-left: auto;
   font-size: var(--fs-xs);
+}
+/* Funds can have the same name, so the ID is never cut off. */
+.fund-option-id {
+  flex: none;
 }
 </style>

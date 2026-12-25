@@ -99,7 +99,7 @@
 .combo-clear ~ kbd {
   display: none;
 }
-.combo-anchor:has(.combo-search) .combo-clear {
+.combo-anchor:has(kbd) .combo-clear {
   right: 5px;
 }
 .combo-anchor button:hover {
@@ -175,6 +175,9 @@
 .grid-explorer .toolbar[data-stuck='true'] {
   border-bottom-color: var(--rule);
 }
+.grid-explorer .seg {
+  position: relative;
+}
 .result-count {
   min-width: 64px;
   font-weight: var(--fw-strong);
@@ -245,7 +248,7 @@
 .grid-explorer .table-scroll[data-wide='true'] {
   overflow: auto;
   max-height: calc(100dvh - var(--header-h) - var(--toolbar-h, 0px) - var(--s-3));
-  overscroll-behavior: contain;
+  overscroll-behavior-x: contain;
 }
 .grid-explorer .tbl {
   border-collapse: separate;
@@ -266,10 +269,20 @@
   z-index: 2;
 }
 .grid-explorer [data-wide='true'] .tbl thead th {
-  top: 0;
+  top: var(--head-offset, 0px);
 }
 .grid-explorer .tbl td.num {
   font-variant-numeric: tabular-nums;
+}
+/* A second, smaller line under a figure. */
+.grid-explorer .tbl td .sub {
+  color: var(--muted);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-body);
+}
+.sort-pair-group {
+  display: flex;
+  gap: var(--s-4);
 }
 .grid-explorer .tbl td.is-sorted {
   font-weight: var(--fw-strong);
@@ -294,13 +307,14 @@
 .grid-explorer .tbl .c-compare {
   width: 32px;
   min-width: 32px;
-  padding: 0 0 0 var(--s-3);
+  padding: 0;
 }
 .compare-hit {
   display: grid;
   place-items: center;
   width: 100%;
   min-height: 44px;
+  padding-left: var(--s-3);
   cursor: pointer;
 }
 .compare-hit:has(:disabled),
@@ -346,11 +360,14 @@
 }
 .item-line {
   display: flex;
+  /* The tags go below a long name instead of over the figures. */
+  flex-wrap: wrap;
   align-items: center;
   gap: 0 var(--s-3);
 }
 .item-line a {
   min-width: 0;
+  max-width: 100%;
   overflow: hidden;
   color: var(--ink);
   font-size: 0.84375rem;
@@ -370,8 +387,15 @@
 }
 .item-tags {
   display: inline-flex;
-  flex: none;
+  flex-wrap: wrap;
+  min-width: 0;
   gap: var(--s-2);
+}
+.item-tags .tag {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .card-main,
 .card-line,
@@ -499,6 +523,15 @@ th[aria-sort] .sort-indicator {
   opacity: 0;
 }
 
+@media (min-width: 720px) and (max-width: 899px) {
+  .grid-explorer .tbl td,
+  .grid-explorer .tbl th {
+    padding-inline: var(--s-3);
+  }
+  .grid-explorer .tbl .c-main {
+    min-width: 180px;
+  }
+}
 /* Phones: each row becomes a card in one panel, and a select above the list sorts it. */
 @media (max-width: 719px) {
   .grid-intro .page-title {
@@ -609,6 +642,7 @@ th[aria-sort] .sort-indicator {
   }
   .compare-hit {
     height: 100%;
+    padding: 0;
   }
   .grid-explorer .tbl tbody td.c-main {
     position: static;

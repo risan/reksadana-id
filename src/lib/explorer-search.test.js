@@ -27,17 +27,8 @@ test('a word with a typing mistake still finds the fund, but only when nothing m
   assert.deepEqual(ids('zzzzzz'), []);
 });
 
-test('a whole ID finds only that fund, also when its name or ID is part of another', () => {
-  const twins = createFundSearch([fund('RD6', 'Dana Kembar', 'A'), fund('RD66', 'Dana Kembar', 'A')]);
-
-  assert.deepEqual(
-    twins('rd6').map(({ id }) => id),
-    ['RD6'],
-  );
-  assert.deepEqual(
-    twins('kembar').map(({ id }) => id),
-    ['RD6', 'RD66'],
-  );
+test('an ID also finds the longer IDs that contain it, as in the links of the old site', () => {
+  assert.deepEqual(ids('rd6'), ['RD66', 'RD67']);
 });
 
 test('an ID as typed goes together with a word that has a typing mistake', () => {

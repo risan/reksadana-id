@@ -1,6 +1,7 @@
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { icon } from '../lib/icons.js';
+import { showSelected } from '../lib/use-grid.js';
 
 // One framed row of choices, each with a count and a figure.
 defineProps({
@@ -8,6 +9,8 @@ defineProps({
   items: { type: Array, required: true },
   label: { type: String, required: true },
   note: { type: String, default: undefined },
+  // A phone hides the note, unless it says something that is nowhere else.
+  keepNote: Boolean,
 });
 const value = defineModel({ type: String, required: true });
 
@@ -23,35 +26,17 @@ function syncFades() {
   atEnd.value = list.value.scrollLeft >= maxScroll - 1;
 }
 
-// On a phone the strip scrolls; a choice that comes from a shared link must not sit out of sight.
-function showSelected() {
-  const selected = list.value.querySelector('[aria-pressed="true"]');
-
-  if (!selected) {
-    return;
-  }
-
-  const left = selected.offsetLeft - list.value.scrollLeft;
-  const right = left + selected.offsetWidth - list.value.clientWidth;
-
-  if (left < 0) {
-    list.value.scrollLeft += left;
-  } else if (right > 0) {
-    list.value.scrollLeft += right;
-  }
-}
-
 let observer;
 
 onMounted(() => {
   observer = new ResizeObserver(syncFades);
   observer.observe(list.value);
-  showSelected();
+  showSelected(list.value);
 });
 onBeforeUnmount(() => observer?.disconnect());
 watch(value, async () => {
   await nextTick();
-  showSelected();
+  showSelected(list.value);
 });
 </script>
 
@@ -87,7 +72,7 @@ watch(value, async () => {
         </button>
       </div>
     </div>
-    <p v-if="note" class="strip-note">{{ note }}</p>
+    <p v-if="note" :class="['strip-note', { 'keep-note': keepNote }]" aria-live="polite">{{ note }}</p>
   </div>
 </template>
 
@@ -238,9 +223,15 @@ watch(value, async () => {
 }
 @media (max-width: 719px) {
   .strip-list {
-    grid-auto-columns: 160px;
+    grid-auto-columns: max-content;
   }
-  .strip-note {
+  .strip-item {
+    min-width: 160px;
+  }
+  .strip-detail {
+    max-width: 90px;
+  }
+  .strip-note:not(.keep-note) {
     display: none;
   }
 }

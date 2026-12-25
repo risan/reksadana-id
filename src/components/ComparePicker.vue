@@ -35,13 +35,13 @@ const isFull = computed(() => picker.ids.length >= MAX_FUNDS);
 const benchmarkOption = (item) => ({
   id: item.id,
   name: item.name[locale],
-  note: `${benchmarkKindName(item.kind)} · ${item.currency} · ${item.id}`,
+  note: `${benchmarkKindName(item.kind)} · ${item.currency}`,
   look: benchmarkLook(item.kind),
 });
 const fundOption = (fund) => ({
   id: fund.id,
   name: fund.name,
-  note: [fund.manager ?? m.unknown_manager(), fund.id, !fund.active && m.tag_inactive()].filter(Boolean).join(' · '),
+  note: [!fund.active && m.tag_inactive(), fund.manager ?? m.unknown_manager()].filter(Boolean).join(' · '),
   look: typeLook(fund.type),
 });
 
@@ -129,7 +129,9 @@ function choose(option) {
             ></span>
             <span class="compare-option">
               <span>{{ option.name }}</span>
-              <span class="muted">{{ option.note }}</span>
+              <span class="compare-note muted"
+                ><span>{{ option.note }}</span><span class="compare-id">{{ option.id }}</span></span
+              >
             </span>
             <span v-if="picker.ids.includes(option.id)" class="muted">{{ m.compare_added() }}</span>
           </ComboboxItem>
@@ -163,8 +165,17 @@ function choose(option) {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.compare-option .muted {
+.compare-option .compare-note {
+  display: flex;
   font-size: var(--fs-xs);
+}
+/* Funds can have the same name, so the ID is never cut off. */
+.compare-option .compare-id {
+  flex: none;
+}
+.compare-id::before {
+  content: '·';
+  margin: 0 var(--s-2);
 }
 .compare-menu .combo-option[data-disabled] {
   color: var(--muted);
