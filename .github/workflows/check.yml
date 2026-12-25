@@ -50,3 +50,5 @@ jobs:
       - run: npm test
       # Also checks the pages, the redirects and the fund list. The result is not kept: Cloudflare builds the site itself.
       - run: npm run build
+      # In Chrome without a window, on the site that was just built. The runner has Chrome already.
+      - run: npm run test:e2e
