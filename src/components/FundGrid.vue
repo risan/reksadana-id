@@ -117,6 +117,8 @@ const COLUMN_DEFS = [
 const root = ref(null);
 const filterPanel = ref(null);
 const state = reactive({ ...DEFAULT_STATE });
+// On a slow phone, a reader can type before Vue starts, which then empties the box.
+const typed = import.meta.env.SSR ? '' : (document.querySelector('#q')?.value ?? '');
 const isMounted = ref(false);
 const hasFailed = ref(false);
 const data = shallowRef(null);
@@ -305,6 +307,11 @@ onMounted(async () => {
   watch(density, writeDensity);
   watch(query, (text) => history.replaceState(history.state, '', text ? `?${text}` : location.pathname));
   document.documentElement.classList.remove('grid-pending');
+
+  // A browser can restore the same words, or the ID of the picked fund, after a reload.
+  if (typed && typed !== (state.fund || state.q)) {
+    update({ q: typed, fund: '' });
+  }
 
   data.value = await getJson('/explorer.json');
   hasFailed.value = data.value === null;

@@ -50,6 +50,43 @@ test('the search forgives a typing mistake, and a pick shows one fund', async ({
   await expect(page.locator('#count')).toHaveText('1 dana');
 });
 
+// Opens a page, and types before its scripts start, as on a slow phone.
+async function typeEarly(page, path, words) {
+  let start;
+  const held = new Promise((resolve) => {
+    start = resolve;
+  });
+
+  await page.route(/\/_astro\/FundGrid[^/]*\.js$/, async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto(path, { waitUntil: 'commit' });
+  await page.locator('#q').fill(words);
+  await expect(page.locator('astro-island[ssr]')).not.toHaveCount(0);
+  start();
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+}
+
+test('words typed before the scripts start are searched', async ({ page }) => {
+  await typeEarly(page, '/', 'schroder');
+  await expect(page.locator('#q')).toHaveValue('schroder');
+  await expect(page).toHaveURL('/?q=schroder');
+  await expect(rows(page).first()).toContainText(/schroder/i);
+});
+
+test('words typed before the scripts start replace the fund of the address', async ({ page }) => {
+  await typeEarly(page, '/?fund=none', 'schroder');
+  await expect(page.locator('#q')).toHaveValue('schroder');
+  await expect(page).toHaveURL('/?q=schroder');
+});
+
+test('a fund that the browser restores with the address stays picked', async ({ page }) => {
+  await typeEarly(page, '/?fund=none', 'none');
+  await expect(page.locator('#q')).toHaveValue('none');
+  await expect(page).toHaveURL('/?fund=none');
+});
+
 test('the columns that a reader chose stay, and the CSV has every fund of the list', async ({ page, open }) => {
   await open('/?type=Saham');
   await expect(head(page)).toContainText(/biaya operasi/i);
