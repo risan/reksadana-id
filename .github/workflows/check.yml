@@ -3,13 +3,12 @@ name: Check
 on:
   pull_request:
     branches: [main]
-  # Pull requests can only share a cache that main saved. This run saves it when the packages change,
-  # so that not every pull request keeps its own copy of 200 MB. The limit is 10 GB per repository.
+  # Pull requests can only share a cache that main saved, and GitHub deletes one that nobody used for 7 days.
+  # So each merge saves or renews it; else every pull request keeps its own copy of 200 MB, of the 10 GB for the repo.
   push:
     branches: [main]
-    paths:
-      - package-lock.json
-      - .github/workflows/check.yml
+    paths-ignore:
+      - data/**
 
 permissions:
   contents: read
