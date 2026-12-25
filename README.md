@@ -74,6 +74,8 @@ GitHub Actions ([`.github/workflows/scrape.yml`](.github/workflows/scrape.yml)) 
 
 A scheduled run in which every step succeeds reports to [Ooops!](https://github.com/risan/ooops), the site owner's own error tracker ([`scripts/report-run.js`](scripts/report-run.js)). When no report comes for 37 hours, Ooops! sends one email. So one missed or failed day gives an email, and a run that GitHub starts some hours late does not. A run started by hand does not count, but a scheduled run that you start again does.
 
+Every pull request to `main`, and every merge that changes more than data, runs the lint, the format check, the tests and a full build ([`.github/workflows/check.yml`](.github/workflows/check.yml)).
+
 You can also run any scraper locally:
 
 ```bash
