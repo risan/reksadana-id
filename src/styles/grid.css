@@ -311,7 +311,7 @@
 /* The first column: a tile, a name, and a line below it. */
 .grid-explorer .tbl .c-main {
   width: 100%;
-  min-width: 260px;
+  min-width: 240px;
 }
 .grid-explorer [data-wide='true'] .tbl :is(.c-compare, .c-main) {
   position: sticky;

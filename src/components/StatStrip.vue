@@ -4,7 +4,7 @@ import { icon } from '../lib/icons.js';
 
 // One framed row of choices, each with a count and a figure.
 defineProps({
-  // Each item: key, name, title, icon or image, tone, count, figure, figureClass, figureNote and figureTitle.
+  // Each item: key, name, title, icon or image, tone, count or detail, figure, figureClass, figureNote and figureTitle.
   items: { type: Array, required: true },
   label: { type: String, required: true },
   note: { type: String, default: undefined },
@@ -78,7 +78,8 @@ watch(value, async () => {
             <img v-if="item.image" :src="item.image" alt="" width="16" height="16" />
             <span v-else class="flex" v-html="icon(item.icon, { size: 14 })"></span>
             <span class="strip-name">{{ item.name }}</span>
-            <span class="strip-count">{{ item.count }}</span>
+            <span v-if="item.detail" class="strip-detail">{{ item.detail }}</span
+            ><span v-else class="strip-count">{{ item.count }}</span>
           </span>
           <span :class="['strip-figure', item.figureClass]" :title="item.figureTitle"
             >{{ item.figure }}<small>{{ item.figureNote }}</small></span
@@ -183,10 +184,21 @@ watch(value, async () => {
 .strip-item[aria-pressed='true'] .strip-name {
   color: var(--accent);
 }
-.strip-count {
+.strip-count,
+.strip-detail {
   margin-left: auto;
   color: var(--muted);
   font-size: var(--fs-xs);
+}
+/* A long detail is cut off before the name is. */
+.strip-detail {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.strip-name:has(+ .strip-detail) {
+  flex: none;
 }
 .strip-figure {
   font-size: var(--fs-xs);

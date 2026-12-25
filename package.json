@@ -28,7 +28,7 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/upload-source-maps.js && node scripts/write-redirects.js && node scripts/check-dist.js && node scripts/check-funds.js",
     "lint": "oxlint src scrapers scripts astro.config.mjs",
-    "format": "oxfmt src/components src/lib/explorer-search*.js src/lib/sparkline*.js src/styles/grid.css astro.config.mjs",
+    "format": "oxfmt src/components src/lib/explorer-search*.js src/lib/sparkline*.js src/lib/use-grid.js src/styles/grid.css astro.config.mjs",
     "format:check": "npm run format -- --check",
     "preview": "wrangler dev"
   },
