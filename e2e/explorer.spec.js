@@ -87,6 +87,19 @@ test('a fund that the browser restores with the address stays picked', async ({ 
   await expect(page).toHaveURL('/?fund=none');
 });
 
+test('words typed before the scripts start replace the words of the address', async ({ page }) => {
+  await typeEarly(page, '/?q=mandiri&page=2', 'schroder');
+  await expect(page.locator('#q')).toHaveValue('schroder');
+  await expect(page).toHaveURL('/?q=schroder');
+});
+
+test('words that the browser restores with the address keep the page', async ({ page }) => {
+  await typeEarly(page, '/?q=dana&page=2', 'dana');
+  await expect(page.locator('.pager .mono')).toHaveText(/^2 \/ /);
+  await expect(page.locator('#q')).toHaveValue('dana');
+  await expect(page).toHaveURL('/?q=dana&page=2');
+});
+
 test('the columns that a reader chose stay, and the CSV has every fund of the list', async ({ page, open }) => {
   await open('/?type=Saham');
   await expect(head(page)).toContainText(/biaya operasi/i);
