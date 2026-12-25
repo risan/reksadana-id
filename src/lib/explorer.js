@@ -5,7 +5,8 @@ import { decodeSummaries } from './explorer-data.js';
 import { escapeHtml, formatCount, formatNumber } from './format.js';
 import { typeLook } from './fund-types.js';
 
-export const PAGE_SIZES = [25, 50, 100];
+// The sizes that GridPager.vue offers.
+export const PAGE_SIZES = [10, 25, 50, 100];
 
 const MAIN_TYPES = [
   { key: 'Pasar Uang', label: 'Pasar Uang', english: 'Money market', description: () => m.type_desc_money() },
@@ -45,6 +46,8 @@ const NUMBER_PARAMS = ['r1y_min', 'r1y_max', 'r3y_min', 'dd_max', 'dd_min', 'aum
 
 export const DEFAULT_STATE = {
   q: '',
+  // The ID of the one fund that the reader picked from the suggestions.
+  fund: '',
   type: '',
   currency: '',
   sharia: false,
@@ -94,6 +97,7 @@ export function parseState(search) {
   return {
     ...DEFAULT_STATE,
     q: params.get('q') ?? '',
+    fund: params.get('fund') ?? '',
     type: TYPE_KEYS.has(params.get('type')) ? params.get('type') : '',
     currency: ['IDR', 'USD'].includes(params.get('currency')) ? params.get('currency') : '',
     ...Object.fromEntries(Object.entries(YES_NO_PARAMS).map(([key, param]) => [key, params.get(param) === '1'])),
@@ -110,7 +114,7 @@ export function parseState(search) {
 export function serializeState(state) {
   const params = new URLSearchParams();
 
-  for (const key of ['q', 'type', 'currency']) {
+  for (const key of ['q', 'fund', 'type', 'currency']) {
     if (state[key] !== DEFAULT_STATE[key]) {
       params.set(key, state[key]);
     }
@@ -210,6 +214,7 @@ export function filterFunds(funds, state, { ignoreType = false } = {}) {
 
   return funds.filter(
     (fund) =>
+      (!state.fund || fund.id === state.fund) &&
       (state.inactive || fund.active) &&
       (ignoreType || matchesType(fund, state.type)) &&
       (!state.currency || fund.currency === state.currency) &&
@@ -348,6 +353,10 @@ export function activeFilters(state, locale) {
     chips.push({ label: m.chip_search({ query: state.q.trim() }), clear: { q: '' } });
   }
 
+  if (state.fund !== '') {
+    chips.push({ label: m.chip_search({ query: state.fund }), clear: { fund: '' } });
+  }
+
   if (state.type !== '') {
     const group = TYPE_GROUPS.find((candidate) => candidate.key === state.type);
 
@@ -369,7 +378,7 @@ export function activeFilters(state, locale) {
 export function hasActiveFilters(state) {
   const unchanged = (key) => JSON.stringify(state[key]) === JSON.stringify(DEFAULT_STATE[key]);
 
-  return !['q', 'type', 'currency', 'sharia', 'bibit', 'makmur', 'dividends', 'inactive', 'managers', ...NUMBER_PARAMS].every(unchanged);
+  return !['q', 'fund', 'type', 'currency', 'sharia', 'bibit', 'makmur', 'dividends', 'inactive', 'managers', ...NUMBER_PARAMS].every(unchanged);
 }
 
 // Every filter back to its default; the sort and the page size stay.

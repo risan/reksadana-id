@@ -157,3 +157,18 @@ test('data in the compact shape of explorer.json is prepared like the loaded sum
   assert.equal(fromCompact[0].aum_idr, 100e9);
   assert.equal(Math.round(fromCompact[0].history_years), 11);
 });
+
+test('a picked fund has its own part of the address, and is the only one in the list', () => {
+  const state = parseState('?fund=RD6');
+  const twins = [
+    { id: 'RD6', active: true, search: 'dana kembar rd6' },
+    { id: 'RD66', active: true, search: 'dana kembar rd66' },
+  ];
+
+  assert.equal(serializeState(state), 'fund=RD6');
+  assert.deepEqual(filterFunds(twins, state).map(({ id }) => id), ['RD6']);
+  assert.deepEqual(filterFunds(twins, parseState('?q=RD6')).map(({ id }) => id), ['RD6', 'RD66']);
+  assert.equal(hasActiveFilters(state), true);
+  assert.deepEqual(activeFilters(state, 'id')[0].clear, { fund: '' });
+  assert.equal(clearedFilters(state).fund, '');
+});

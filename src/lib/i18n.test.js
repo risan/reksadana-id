@@ -57,8 +57,8 @@ test('a message uses the same parameters in both languages', () => {
 
 test('every message the code uses exists, and every message is used', () => {
   const sourceDirectory = new URL('../', import.meta.url);
-  const files = readdirSync(sourceDirectory, { recursive: true }).filter((file) => /\.(astro|js)$/.test(file) && !file.startsWith('paraglide') && !file.endsWith('.test.js'));
-  const used = new Set(files.flatMap((file) => [...readFileSync(new URL(file, sourceDirectory), 'utf8').matchAll(/\bm\.([a-z0-9_]+)\(/g)].map((match) => match[1])));
+  const files = readdirSync(sourceDirectory, { recursive: true }).filter((file) => /\.(astro|js|vue)$/.test(file) && !file.startsWith('paraglide') && !file.endsWith('.test.js'));
+  const used = new Set(files.flatMap((file) => [...readFileSync(new URL(file, sourceDirectory), 'utf8').matchAll(/\bm\.([a-z0-9_]+)\b/g)].map((match) => match[1])));
   const defined = new Set(Object.keys(JSON.parse(readFileSync(new URL('../../messages/id.json', import.meta.url), 'utf8'))));
 
   assert.deepEqual([...used].filter((key) => !defined.has(key)), []);

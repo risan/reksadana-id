@@ -74,15 +74,20 @@ const themeLabel = (mode) => m.theme_label({ mode });
     <link rel="icon" href={`data:image/svg+xml,${encodeURIComponent(faviconSvg)}`} />
     <link rel="preload" href={mainFont} as="font" type="font/woff2" crossorigin />
     <title>{title === 'Reksadana ID' ? title : `${title} · Reksadana ID`}</title>
-    {/* The 404 pages report the address as a missing page instead of counting a view. */}
-    <script
-      is:inline
-      defer
-      src="https://stats.risanb.com/script.js"
-      data-site="reksadana.risanb.com"
-      data-auto={missing ? 'false' : undefined}
-      data-missing={missing ? '' : undefined}
-    ></script>
+    {
+      // Not `defer`: the scripts of the page would then wait for it.
+      // The 404 pages report the address as a missing page instead of counting a view.
+      import.meta.env.PROD && (
+        <script
+          is:inline
+          async
+          src="https://stats.risanb.com/script.js"
+          data-site="reksadana.risanb.com"
+          data-auto={missing ? 'false' : undefined}
+          data-missing={missing ? '' : undefined}
+        />
+      )
+    }
   </head>
   <body>
     <a class="skip-link" href="#main">{m.skip_to_content()}</a>
@@ -132,16 +137,17 @@ const themeLabel = (mode) => m.theme_label({ mode });
         <div class="footer-top">
           <p>{m.footer_disclaimer()}</p>
           <nav class="footer-links" aria-label={m.nav_footer()}>
+            <a href={localizeHref('/compare/', locale)}>{m.nav_compare()}</a>
             <a href={localizeHref('/download/', locale)}>{m.nav_download()}</a>
             <a href={localizeHref('/api/', locale)}>{m.nav_api()}</a>
             <a href="https://github.com/risan/reksadana-id">{m.footer_source()}</a>
           </nav>
         </div>
         <p class="footer-credits">
-          <span>{m.footer_data_from()}</span>
-          {CREDITS.map(([name, url]) => <a href={url} rel="noopener">{name}</a>)}
-          <span>{m.footer_icons_from()}</span>
-          <a href="https://lucide.dev" rel="noopener">Lucide</a>
+          {m.footer_credits_label()}{' '}
+          {CREDITS.map(([name, url], index) => (
+            <>{index > 0 ? ' · ' : ''}<a href={url} rel="noopener">{name}</a></>
+          ))}
         </p>
       </div>
     </footer>

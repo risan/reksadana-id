@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const SCRIPT = fileURLToPath(new URL('check-dist.js', import.meta.url));
 
-const VIEW = '<script defer src="https://stats.risanb.com/script.js" data-site="reksadana.risanb.com"></script>';
+const VIEW = '<script async src="https://stats.risanb.com/script.js" data-site="reksadana.risanb.com"></script>';
 const MISSING = VIEW.replace('></script>', ' data-auto="false" data-missing></script>');
 
 function validDist(t) {
