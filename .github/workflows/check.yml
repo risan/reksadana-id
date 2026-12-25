@@ -1,0 +1,41 @@
+name: Check
+
+on:
+  pull_request:
+    branches: [main]
+  # Pull requests can only share a cache that main saved. This run saves it when the packages change,
+  # so that not every pull request keeps its own copy of 200 MB. The limit is 10 GB per repository.
+  push:
+    branches: [main]
+    paths:
+      - package-lock.json
+      - .github/workflows/check.yml
+
+permissions:
+  contents: read
+
+# A new commit makes the run of the one before it useless.
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      # Also checks the pages, the redirects and the fund list. The result is not kept: Cloudflare builds the site itself.
+      - run: npm run build
