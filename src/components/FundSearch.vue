@@ -7,7 +7,6 @@ import {
   ComboboxItem,
   ComboboxPortal,
   ComboboxRoot,
-  ComboboxTrigger,
   ComboboxVirtualizer,
 } from 'reka-ui';
 import { typeName } from '../lib/fund-types.js';
@@ -56,7 +55,7 @@ function onKey(event) {
     :reset-model-value-on-clear="false"
   >
     <ComboboxAnchor class="combo-anchor" @keydown.capture="onKey">
-      <span class="lens" v-html="icon('search', { size: 15 })"></span>
+      <span class="lens" v-html="icon('search', { size: 16 })"></span>
       <ComboboxInput
         id="q"
         class="combo-search"
@@ -78,9 +77,7 @@ function onKey(event) {
         @click="query = ''"
         v-html="icon('x', { size: 15 })"
       ></button>
-      <ComboboxTrigger :aria-label="m.search_label()">
-        <span class="flex" v-html="icon('chevron-down', { size: 16 })"></span>
-      </ComboboxTrigger>
+      <kbd aria-hidden="true">/</kbd>
     </ComboboxAnchor>
     <ComboboxPortal>
       <ComboboxContent class="combo-menu fund-menu" position="popper" :side-offset="5" :collision-padding="8">

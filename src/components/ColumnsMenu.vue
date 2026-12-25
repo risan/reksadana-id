@@ -32,8 +32,8 @@ function toggle(key) {
 
 <template>
   <PopoverRoot>
-    <PopoverTrigger id="columns-btn" class="btn"
-      ><span v-html="icon('columns-3', { size: 15 })"></span>{{ m.columns_button() }}</PopoverTrigger
+    <PopoverTrigger id="columns-btn" class="btn btn-columns"
+      ><span v-html="icon('columns-3', { size: 14 })"></span>{{ m.columns_button() }}</PopoverTrigger
     >
     <PopoverPortal>
       <PopoverContent

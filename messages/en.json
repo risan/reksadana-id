@@ -571,11 +571,20 @@
   "prev_page": "Previous page",
   "next_page": "Next page",
   "last_page": "Last page",
-  "export_csv": "Export CSV",
   "reset_filters": "Reset filters",
   "search_button": "Search",
-  "back_home": "Back to the fund list",
   "download_archives_title": "ZIP archives",
   "download_col_files": "Files",
-  "download_direct_title": "Direct files"
+  "download_direct_title": "Direct files",
+  "home_lede_download": "Download all",
+  "stat_funds": "{count} funds",
+  "stat_active": "{count} active",
+  "stat_updated": "data {date}",
+  "stat_sources": "{count} sources",
+  "sort_by": "Sort by",
+  "sort_direction": "Reverse the order",
+  "sort_asc": "Ascending: smallest first",
+  "sort_desc": "Descending: largest first",
+  "freshness_hint": "The newest NAV date in the data",
+  "compare_col_header": "Compare"
 }

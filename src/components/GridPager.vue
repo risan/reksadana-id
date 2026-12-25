@@ -23,7 +23,7 @@ function turn(step) {
 
 <template>
   <div class="pager flex flex-wrap items-center gap-2">
-    <span id="count" aria-live="polite" class="pager-count muted">{{ count }}</span>
+    <span class="pager-count muted">{{ count }}</span>
     <GridSelect
       id="size"
       :label="labels.pageSize"

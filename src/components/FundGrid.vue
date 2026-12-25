@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue';
+import { computed, nextTick, onMounted, reactive, ref, shallowRef, watch } from 'vue';
 import { getCoreRowModel, useVueTable } from '@tanstack/vue-table';
 import { readTray, toggleInTray, writeTray } from '../lib/compare-tray.js';
 import { MAX_FUNDS, selectionQuery } from '../lib/compare.js';
@@ -10,6 +10,7 @@ import { DENSITIES, readColumns, readDensity, writeColumns, writeDensity } from 
 import { createFundSearch } from '../lib/explorer-search.js';
 import {
   DEFAULT_STATE,
+  TYPE_GROUPS,
   activeFilters,
   advancedFilterCount,
   clearedFilters,
@@ -25,12 +26,14 @@ import {
   serializeState,
   sortFunds,
   summarizeTypes,
+  typeNames,
 } from '../lib/explorer.js';
 import { getJson } from '../lib/fetch-json.js';
-import { formatCount, tightenSeparators } from '../lib/format.js';
+import { changeClass, formatChange, formatCount, formatDate, tightenSeparators } from '../lib/format.js';
 import { localizeHref } from '../lib/i18n.js';
 import { icon } from '../lib/icons.js';
 import { mountInfoPopovers } from '../lib/info-popover.js';
+import { openRow, useGrid } from '../lib/use-grid.js';
 import * as m from '../paraglide/messages.js';
 import { setLocale } from '../paraglide/runtime.js';
 import ColumnsMenu from './ColumnsMenu.vue';
@@ -38,11 +41,13 @@ import CompareBar from './CompareBar.vue';
 import FilterPanel from './FilterPanel.vue';
 import FundCell from './FundCell.vue';
 import FundSearch from './FundSearch.vue';
+import GridIntro from './GridIntro.vue';
 import GridPager from './GridPager.vue';
-import GridSelect from './GridSelect.vue';
+import SegFilter from './SegFilter.vue';
 import SortButton from './SortButton.vue';
+import SortPicker from './SortPicker.vue';
 import Sparkline from './Sparkline.vue';
-import TypeStrip from './TypeStrip.vue';
+import StatStrip from './StatStrip.vue';
 
 const { locale, initial } = defineProps({
   locale: { type: String, required: true },
@@ -64,8 +69,15 @@ const QUICK_FILTERS = [
     icon: 'archive',
   },
 ];
+const bold = (text) => `<b>${text}</b>`;
+const FACTS = [
+  m.stat_funds({ count: bold(formatCount(initial.fundCount, locale)) }),
+  m.stat_active({ count: bold(formatCount(initial.fundCount - initial.inactiveCount, locale)) }),
+  m.stat_updated({ date: bold(formatDate(initial.date, locale)) }),
+  m.stat_sources({ count: bold('4') }),
+];
 const CURRENCIES = [
-  { value: 'all', label: m.currency_all() },
+  { value: '', label: m.currency_all() },
   { value: 'IDR', label: 'IDR' },
   { value: 'USD', label: 'USD' },
 ];
@@ -76,6 +88,19 @@ const PAGER_LABELS = {
   next: m.next_page(),
   last: m.last_page(),
 };
+const SORT_LABELS = {
+  sortBy: m.sort_by(),
+  sortDirection: m.sort_direction(),
+  sortAsc: m.sort_asc(),
+  sortDesc: m.sort_desc(),
+};
+const SORT_OPTIONS = [
+  { id: 'name', label: m.col_fund() },
+  ...COLUMNS.filter((column) => column.sortable !== false).map((column) => ({
+    id: column.key,
+    label: column.label(),
+  })),
+];
 const COLUMN_DEFS = [
   { id: 'name', accessorKey: 'name', header: m.col_fund(), enableHiding: false, sortDescFirst: false, meta: {} },
   ...COLUMNS.map((column) => ({
@@ -123,6 +148,27 @@ const typeSummary = computed(() =>
     ? summarizeTypes(found.value, filters.value).map(({ group, ...figures }) => ({ key: group.key, ...figures }))
     : initial.types,
 );
+const strip = computed(() =>
+  typeSummary.value.map(({ key, count, returnCount, median }) => {
+    const group = TYPE_GROUPS.find((candidate) => candidate.key === key);
+    const { name, note } = typeNames(group, locale);
+    const isKnown = !needsData.value && median !== null;
+
+    return {
+      key,
+      name,
+      icon: group.icon,
+      tone: group.tone,
+      title: [note && `${name} (${note})`, group.description()].filter(Boolean).join(': '),
+      count: needsData.value ? '…' : formatCount(count, locale),
+      figure: needsData.value ? '…' : isKnown ? formatChange(median, locale, 1) : '—',
+      figureClass: isKnown ? changeClass(median) : '',
+      figureNote: m.type_median(),
+      figureTitle: needsData.value ? undefined : m.type_median_title({ count: formatCount(returnCount, locale) }),
+    };
+  }),
+);
+const typeNote = computed(() => TYPE_GROUPS.find((group) => group.key === state.type).description());
 const newestAumDate = computed(() => (funds.value ? latestAumDate(funds.value) : initial.latestAumDate));
 const managers = computed(() => managerOptions(funds.value ?? []));
 const chips = computed(() => activeFilters(state, locale));
@@ -210,19 +256,6 @@ function cellHtml(column, fund) {
 
 const fundHref = (fund) => localizeHref(`/funds/${encodeURIComponent(fund.id)}/`, locale);
 
-function openFund(event, fund) {
-  // A click on the link or the checkbox, or one that ends a text selection, keeps its normal behaviour.
-  if (event.target.closest('a, label') || getSelection().toString()) {
-    return;
-  }
-
-  if (event.metaKey || event.ctrlKey) {
-    window.open(fundHref(fund), '_blank');
-  } else {
-    location.href = fundHref(fund);
-  }
-}
-
 const isCompareDisabled = (id) => !compared.value.includes(id) && compared.value.length >= MAX_FUNDS;
 
 function clearCompare() {
@@ -245,12 +278,7 @@ function exportCsv() {
   URL.revokeObjectURL(link.href);
 }
 
-function focusSearch(event) {
-  if (event.key === '/' && !event.target.closest('input, textarea, select')) {
-    event.preventDefault();
-    root.value.querySelector('#q').focus();
-  }
-}
+const { showTop } = useGrid(root);
 
 onMounted(async () => {
   Object.assign(state, parseState(location.search));
@@ -259,7 +287,6 @@ onMounted(async () => {
   includeDividends.value = readIncludeDividends();
   compared.value = readTray();
   isMounted.value = true;
-  document.addEventListener('keydown', focusSearch);
   mountInfoPopovers();
 
   // These run on a change by the reader, not on the values that were just read.
@@ -272,56 +299,40 @@ onMounted(async () => {
   data.value = await getJson('/explorer.json');
   hasFailed.value = data.value === null;
 });
-onBeforeUnmount(() => document.removeEventListener('keydown', focusSearch));
 </script>
 
 <template>
   <section ref="root" class="grid-explorer fund-grid" :aria-label="m.search_label()">
-    <div data-needs-js>
-      <TypeStrip
-        :summary="typeSummary"
-        :is-unknown="needsData"
+    <GridIntro
+      :facts="FACTS"
+      :download-href="localizeHref('/download/', locale)"
+      :download-label="m.home_lede_download()"
+    >
+      <FundSearch
+        :funds="matching"
         :locale="locale"
-        :model-value="state.type"
-        @update:model-value="update({ type: $event })"
+        :empty-text="emptyText(m.empty_text({ hint: '' }).trim())"
+        :model-value="state.q"
+        @update:model-value="update({ q: $event })"
       />
-    </div>
-    <div class="toolbar flex flex-wrap items-center gap-2" data-needs-js>
-      <div class="search">
-        <FundSearch
-          :funds="matching"
-          :locale="locale"
-          :empty-text="emptyText(m.empty_text({ hint: '' }).trim())"
-          :model-value="state.q"
-          @update:model-value="update({ q: $event })"
+    </GridIntro>
+    <StatStrip
+      data-needs-js
+      :items="strip"
+      :label="m.type_strip_label()"
+      :note="typeNote"
+      :model-value="state.type"
+      @update:model-value="update({ type: $event })"
+    />
+    <div class="grid-body">
+      <div class="toolbar" data-needs-js>
+        <span id="count" class="result-count" aria-live="polite">{{ countLabel }}</span>
+        <SegFilter
+          :label="m.currency_label()"
+          :options="CURRENCIES"
+          :model-value="state.currency"
+          @update:model-value="update({ currency: $event })"
         />
-      </div>
-      <GridSelect
-        id="currency"
-        :label="m.currency_label()"
-        :options="CURRENCIES"
-        :model-value="state.currency || 'all'"
-        @update:model-value="update({ currency: $event === 'all' ? '' : $event })"
-      />
-      <div class="actions flex items-center gap-2">
-        <button type="button" class="btn" id="filters-open" aria-haspopup="dialog" @click="filterPanel.open()">
-          <span v-html="icon('sliders-horizontal', { size: 15 })"></span>{{ m.filters_button()
-          }}<b v-if="advancedCount" class="badge">{{ advancedCount }}</b>
-        </button>
-        <ColumnsMenu v-model:columns="columns" v-model:density="density" />
-        <button
-          type="button"
-          class="btn"
-          id="export"
-          data-pagepulse-click="Download data"
-          :title="m.csv_title()"
-          :disabled="!matching.length"
-          @click="exportCsv"
-        >
-          <span v-html="icon('download', { size: 15 })"></span>{{ m.export_csv() }}
-        </button>
-      </div>
-      <div class="quick-row">
         <div class="quick-filters" role="group" :aria-label="m.quick_filters_label()">
           <button
             v-for="filter in QUICK_FILTERS"
@@ -340,7 +351,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', focusSearch));
             {{ filter.label }}
           </button>
         </div>
-        <span class="dividends-switch">
+        <span class="toolbar-item dividends-switch">
           <label class="switch">
             <input
               type="checkbox"
@@ -362,95 +373,142 @@ onBeforeUnmount(() => document.removeEventListener('keydown', focusSearch));
             m.dividends_toggle_help({ count: formatCount(initial.dividendFundCount, locale) })
           }}</span>
         </span>
+        <SortPicker :table="table" :options="SORT_OPTIONS" :labels="SORT_LABELS" />
+        <div class="toolbar-actions">
+          <button
+            type="button"
+            class="btn"
+            id="filters-open"
+            aria-haspopup="dialog"
+            :aria-label="m.filters_button()"
+            @click="filterPanel.open()"
+          >
+            <span v-html="icon('sliders-horizontal', { size: 14 })"></span
+            ><span class="btn-label">{{ m.filters_button() }}</span
+            ><b v-if="advancedCount" class="badge">{{ advancedCount }}</b>
+          </button>
+          <ColumnsMenu v-model:columns="columns" v-model:density="density" />
+          <button
+            type="button"
+            class="btn"
+            id="export"
+            data-pagepulse-click="Download data"
+            :title="m.csv_title()"
+            :aria-label="m.csv_title()"
+            :disabled="!matching.length"
+            @click="exportCsv"
+          >
+            <span v-html="icon('download', { size: 14 })"></span><span class="btn-label">CSV</span>
+          </button>
+        </div>
       </div>
-    </div>
 
-    <div v-if="hasActiveFilters(state)" class="active-bar" role="group" :aria-label="m.filter_chips_label()">
-      <button
-        v-for="chip in chips"
-        :key="chip.label"
-        type="button"
-        class="chip"
-        aria-pressed="true"
-        :aria-label="m.remove_filter({ label: chip.label })"
-        @click="update(chip.clear)"
-      >
-        {{ chip.label }}<span class="flex" v-html="icon('x', { size: 12 })"></span>
-      </button>
-      <button type="button" class="link-button" id="clear-all" @click="update(clearedFilters(state))">
-        {{ m.clear_all() }}
-      </button>
-    </div>
+      <div v-if="hasActiveFilters(state)" class="active-bar" role="group" :aria-label="m.filter_chips_label()">
+        <button
+          v-for="chip in chips"
+          :key="chip.label"
+          type="button"
+          class="chip"
+          aria-pressed="true"
+          :aria-label="m.remove_filter({ label: chip.label })"
+          @click="update(chip.clear)"
+        >
+          {{ chip.label }}<span class="flex" v-html="icon('x', { size: 12 })"></span>
+        </button>
+        <button type="button" class="link-button" id="clear-all" @click="update(clearedFilters(state))">
+          {{ m.clear_all() }}
+        </button>
+      </div>
 
-    <p v-if="hasFailed" class="load-failed" role="alert">{{ m.fund_list_failed() }}</p>
-    <div class="table-scroll">
-      <table :class="['tbl', density]" id="table" :aria-label="m.table_label()">
-        <thead>
-          <tr>
-            <th
-              v-for="column in visible"
-              :key="column.id"
-              scope="col"
-              :class="{ num: column.columnDef.meta.numeric, 'wide-only': isWideOnly(column.id) }"
-              :title="column.columnDef.meta.title?.()"
-              :aria-sort="
-                column.getIsSorted() ? (column.getIsSorted() === 'asc' ? 'ascending' : 'descending') : undefined
-              "
-            >
-              <SortButton v-if="column.getCanSort()" :column="column">{{ column.columnDef.header }}</SortButton>
-              <template v-else>{{ column.columnDef.header }}</template>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="{ id, original: fund } in table.getRowModel().rows" :key="id" @click="openFund($event, fund)">
-            <template v-for="column in visible" :key="column.id">
-              <td v-if="column.id === 'name'" class="fund">
-                <div class="flex items-center">
-                  <label class="compare-hit">
-                    <input
-                      class="compare-checkbox"
-                      type="checkbox"
-                      :checked="compared.includes(id)"
-                      :disabled="isCompareDisabled(id)"
-                      :title="isCompareDisabled(id) ? m.compare_full({ count: MAX_FUNDS }) : undefined"
-                      :aria-label="m.compare_checkbox_label({ name: fund.name })"
-                      @change="compared = toggleInTray(id)"
-                    />
-                  </label>
-                  <FundCell :fund="fund" :href="fundHref(fund)" :terms="terms" />
-                </div>
-              </td>
-              <td v-else-if="column.id === 'spark'" :class="{ 'wide-only': isWideOnly(column.id) }">
-                <Sparkline :series="fund.spark ?? []" :label="`${fund.name} · ${m.col_spark()}`" />
-              </td>
-              <td
-                v-else
-                :class="[
-                  { 'num mono': column.columnDef.meta.numeric, 'wide-only': isWideOnly(column.id) },
-                  column.columnDef.meta.cellClass?.(fund),
-                ]"
-                v-html="cellHtml(column.columnDef.meta, fund)"
-              ></td>
-            </template>
-          </tr>
-          <template v-if="isWaiting">
-            <tr v-for="row in state.size" :key="row" class="waiting" aria-hidden="true">
-              <td v-for="column in visible" :key="column.id"><span class="waiting-bar"></span></td>
+      <p v-if="hasFailed" class="load-failed" role="alert">{{ m.fund_list_failed() }}</p>
+      <div class="table-scroll">
+        <table :class="['tbl', density]" id="table" :aria-label="m.table_label()">
+          <thead>
+            <tr>
+              <th class="c-compare" scope="col">
+                <span class="visually-hidden">{{ m.compare_col_header() }}</span>
+              </th>
+              <th
+                v-for="column in visible"
+                :key="column.id"
+                scope="col"
+                :class="{
+                  'c-main': column.id === 'name',
+                  num: column.columnDef.meta.numeric,
+                  'wide-only': isWideOnly(column.id),
+                }"
+                :title="column.columnDef.meta.title?.()"
+                :aria-sort="
+                  column.getIsSorted() ? (column.getIsSorted() === 'asc' ? 'ascending' : 'descending') : undefined
+                "
+              >
+                <SortButton v-if="column.getCanSort()" :column="column">{{ column.columnDef.header }}</SortButton>
+                <template v-else>{{ column.columnDef.header }}</template>
+              </th>
             </tr>
-          </template>
-          <tr v-else-if="!pageRows.length">
-            <td :colspan="visible.length" class="empty">
-              <template v-if="!hasFailed">
-                {{ m.empty_text({ hint: state.inactive ? m.empty_hint() : m.empty_hint_inactive() }) }}
-                <button type="button" class="btn" @click="update(clearedFilters(state))">
-                  {{ m.reset_filters() }}
-                </button>
+          </thead>
+          <tbody>
+            <tr
+              v-for="{ id, original: fund } in table.getRowModel().rows"
+              :key="id"
+              :data-href="fundHref(fund)"
+              @click="openRow($event, fundHref(fund))"
+            >
+              <td class="c-compare">
+                <label class="compare-hit">
+                  <input
+                    class="compare-checkbox"
+                    type="checkbox"
+                    :checked="compared.includes(id)"
+                    :disabled="isCompareDisabled(id)"
+                    :title="isCompareDisabled(id) ? m.compare_full({ count: MAX_FUNDS }) : undefined"
+                    :aria-label="m.compare_checkbox_label({ name: fund.name })"
+                    @change="compared = toggleInTray(id)"
+                  />
+                </label>
+              </td>
+              <template v-for="column in visible" :key="column.id">
+                <td v-if="column.id === 'name'" class="c-main">
+                  <FundCell :fund="fund" :href="fundHref(fund)" :locale="locale" :terms="terms" />
+                </td>
+                <td v-else-if="column.id === 'spark'" :class="{ 'wide-only': isWideOnly(column.id) }">
+                  <Sparkline :series="fund.spark ?? []" :label="`${fund.name} · ${m.col_spark()}`" />
+                </td>
+                <td
+                  v-else
+                  :class="[
+                    {
+                      num: column.columnDef.meta.numeric,
+                      'is-sorted': state.sort === column.id,
+                      'wide-only': isWideOnly(column.id),
+                    },
+                    column.columnDef.meta.cellClass?.(fund),
+                  ]"
+                  v-html="cellHtml(column.columnDef.meta, fund)"
+                ></td>
               </template>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+            </tr>
+            <template v-if="isWaiting">
+              <tr v-for="row in state.size" :key="row" class="waiting" aria-hidden="true">
+                <td class="c-compare"></td>
+                <td v-for="column in visible" :key="column.id" :class="{ 'c-main': column.id === 'name' }">
+                  <span class="waiting-bar"></span>
+                </td>
+              </tr>
+            </template>
+            <tr v-else-if="!pageRows.length">
+              <td :colspan="visible.length + 1" class="empty">
+                <template v-if="!hasFailed">
+                  {{ m.empty_text({ hint: state.inactive ? m.empty_hint() : m.empty_hint_inactive() }) }}
+                  <button type="button" class="btn" @click="update(clearedFilters(state))">
+                    {{ m.reset_filters() }}
+                  </button>
+                </template>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
     <CompareBar
       :count="compared.length"
@@ -460,13 +518,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', focusSearch));
       :status="m.compare_count({ count: compared.length, max: MAX_FUNDS })"
       @clear="clearCompare"
     />
-    <GridPager
-      data-needs-js
-      :table="table"
-      :count="countLabel"
-      :labels="PAGER_LABELS"
-      @turn="root.scrollIntoView({ block: 'start' })"
-    />
+    <GridPager data-needs-js :table="table" :count="countLabel" :labels="PAGER_LABELS" @turn="showTop" />
     <FilterPanel
       ref="filterPanel"
       :state="state"
@@ -479,28 +531,6 @@ onBeforeUnmount(() => document.removeEventListener('keydown', focusSearch));
 </template>
 
 <style scoped>
-.fund-grid {
-  scroll-margin-top: calc(var(--header-h) + var(--s-3));
-}
-.quick-row {
-  display: flex;
-  flex: 1 1 100%;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.quick-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2);
-}
-.chip :deep(.icon) {
-  color: var(--muted);
-}
-.chip[aria-pressed='true'] :deep(.icon) {
-  color: inherit;
-}
 .badge {
   display: inline-grid;
   place-items: center;
@@ -517,13 +547,17 @@ onBeforeUnmount(() => document.removeEventListener('keydown', focusSearch));
   display: inline-flex;
   align-items: center;
   gap: var(--s-2);
+  margin-left: auto;
+}
+.dividends-switch + .sort-picker + .toolbar-actions {
+  margin-left: 0;
 }
 .active-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--s-2) var(--s-3);
-  margin: 12px 0;
+  margin-bottom: var(--s-3);
 }
 .active-bar .chip {
   min-height: 24px;
@@ -543,78 +577,23 @@ onBeforeUnmount(() => document.removeEventListener('keydown', focusSearch));
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-
-.tbl tbody tr:not(.waiting) {
-  cursor: pointer;
-}
-.tbl td {
-  line-height: 1.25;
-}
-.tbl.comfortable tbody td:not(.empty) {
-  height: 42px;
-}
-.tbl td :deep(.sub) {
-  color: var(--muted);
-  font-family: var(--sans);
-  font-size: var(--fs-2xs);
-  font-weight: var(--fw-body);
-}
-.tbl.compact td :deep(.sub) {
-  display: none;
-}
-.tbl td.fund,
-.tbl th:first-child {
-  position: sticky;
-  left: 0;
-  z-index: 1;
-  border-right: 1px solid var(--rule);
-}
-.tbl td.fund {
-  background: var(--surface);
-}
-.tbl tr:hover td.fund {
-  background: var(--panel);
-}
-/* A tap beside the box still means the box, because a tap on the row opens the fund. The cell is the sticky parent. */
-.compare-hit {
-  display: flex;
-  flex: none;
-  margin-right: 7px;
-}
-.compare-hit::before {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 27px;
-  content: '';
-}
-.compare-checkbox {
-  position: relative;
-}
 .load-failed {
   margin: 0 0 var(--s-3);
   color: var(--down);
 }
-.tbl th:first-child :deep(.sort) {
-  padding-left: 21px;
+.tbl td :deep(.sub) {
+  color: var(--muted);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-body);
 }
-.waiting-bar {
-  display: block;
-  width: 60%;
-  min-width: 48px;
-  height: 12px;
-  border-radius: var(--r-1);
-  background: var(--panel);
-  animation: waiting 1.4s ease-in-out infinite;
+.tbl.compact td {
+  padding-block: var(--s-1);
 }
-@keyframes waiting {
-  50% {
-    opacity: 0.5;
-  }
+.tbl.compact .compare-hit {
+  min-height: 28px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .waiting-bar {
-    animation: none;
-  }
+.tbl.compact td :deep(.sub) {
+  display: none;
 }
 /* The same width as the wide columns in explorer-columns.js. */
 @media (max-width: 1279px) {
@@ -622,30 +601,27 @@ onBeforeUnmount(() => document.removeEventListener('keydown', focusSearch));
     display: none;
   }
 }
+/* The toolbar needs two rows here; the buttons go to the end of the second. */
+@media (max-width: 1199px) {
+  .dividends-switch {
+    margin-left: 0;
+  }
+  .dividends-switch + .sort-picker + .toolbar-actions {
+    margin-left: auto;
+  }
+}
 @media (max-width: 719px) {
-  .toolbar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+  .dividends-switch {
+    margin-left: auto;
   }
-  .search,
-  .actions,
-  .quick-row {
-    grid-column: 1 / -1;
+  .dividends-switch + .sort-picker + .toolbar-actions {
+    margin-left: 0;
   }
-  .quick-row {
-    min-width: 0;
+  .tbl.compact .compare-hit {
+    min-height: 44px;
   }
-  .toolbar :deep(.actions .btn) {
-    flex: 1;
-    padding-inline: var(--s-3);
-  }
-  .quick-filters {
-    max-width: calc(100% + 2 * var(--gutter));
-    margin-inline: calc(var(--gutter) * -1);
-    padding-inline: var(--gutter);
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
+  .waiting {
+    height: 98px;
   }
 }
 </style>

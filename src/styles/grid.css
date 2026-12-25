@@ -23,7 +23,7 @@
   overflow: auto;
   overscroll-behavior: contain;
   border: 1px solid var(--rule-strong);
-  border-radius: 12px;
+  border-radius: var(--r-2);
   box-shadow: var(--shadow-pop);
   background: var(--surface);
   color: var(--ink);
@@ -35,7 +35,7 @@
   gap: 8px;
   min-height: 34px;
   padding: 6px 9px;
-  border-radius: 7px;
+  border-radius: var(--r-1);
   outline: none;
   cursor: pointer;
 }
@@ -64,15 +64,13 @@
   pointer-events: none;
 }
 .combo-anchor .combo-search {
-  height: var(--control-h);
+  height: 36px;
   width: 100%;
   padding: 0 60px 0 32px;
-  border-radius: 7px;
 }
 .combo-anchor .combo-pick {
   width: 100%;
   padding: 0 30px 0 10px;
-  border-radius: 7px;
   text-overflow: ellipsis;
 }
 .combo-anchor .combo-pick:has(+ .combo-clear) {
@@ -86,39 +84,119 @@
   right: 3px;
   width: 26px;
   height: 26px;
-  border-radius: 5px;
+  border-radius: var(--r-1);
 }
 .combo-anchor .combo-clear {
   right: 30px;
+}
+/* A search field has the key that focuses it where a picker has its arrow. */
+.combo-anchor kbd {
+  position: absolute;
+  right: 8px;
+  pointer-events: none;
+}
+.combo-search:focus ~ kbd,
+.combo-clear ~ kbd {
+  display: none;
+}
+.combo-anchor:has(.combo-search) .combo-clear {
+  right: 5px;
 }
 .combo-anchor button:hover {
   background: var(--panel);
   color: var(--ink);
 }
 
-/* The grid: toolbar, table, compare bar and pager. A site adds only the widths and the cells of its own columns. */
-
-/* The heading is in the first HTML, and the grid may come later: the page must not change its width then. */
-body:has(.grid-intro) {
-  --page-max: 1600px;
-}
+/* The top of the grid: the search, a line of facts, and the strip. */
 
 .grid-explorer {
   font-size: var(--fs-sm);
 }
-.grid-explorer .toolbar,
-.grid-explorer .pager {
-  margin: 12px 0;
+.grid-body {
+  scroll-margin-top: var(--header-h);
 }
-.grid-explorer .toolbar .search {
-  min-width: 0;
-  flex: 1 1 240px;
+.intro.grid-intro {
+  margin-bottom: var(--s-3);
 }
-.grid-explorer .btn,
-.grid-explorer .table-scroll {
-  border-radius: 7px;
+.grid-intro .page-title {
+  font-size: var(--fs-2xl);
 }
-.grid-explorer .actions span {
+.intro-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+  margin-bottom: var(--s-4);
+}
+.intro-bar .search {
+  flex: 0 1 480px;
+  min-width: 240px;
+}
+.intro-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0 0 0 auto;
+  color: var(--ink-2);
+}
+.intro-stats > * + *::before {
+  content: '·';
+  margin: 0 var(--s-3);
+  color: var(--faint);
+  font-weight: var(--fw-body);
+}
+.intro-stats b {
+  color: var(--ink);
+  font-weight: var(--fw-strong);
+}
+.intro-stats a {
+  display: inline-flex;
+  align-items: center;
+  font-weight: var(--fw-label);
+}
+.intro-stats a .icon {
+  margin-right: var(--s-2);
+}
+
+/* The toolbar sticks under the page header, and the head of the table sticks under the toolbar. */
+
+.grid-explorer .toolbar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid transparent;
+  background: var(--paper);
+}
+.grid-explorer .toolbar[data-stuck='true'] {
+  border-bottom-color: var(--rule);
+}
+.result-count {
+  min-width: 64px;
+  font-weight: var(--fw-strong);
+  white-space: nowrap;
+}
+.quick-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.chip .icon {
+  color: var(--muted);
+}
+.chip[aria-pressed='true'] .icon {
+  color: inherit;
+}
+.toolbar-actions {
+  display: flex;
+  gap: var(--s-3);
+  margin-left: auto;
+}
+.toolbar-actions span {
   display: flex;
 }
 
@@ -131,7 +209,7 @@ body:has(.grid-intro) {
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--rule);
-  border-radius: 10px;
+  border-radius: var(--r-2);
   padding: 5px;
   font-size: var(--fs-sm);
   box-shadow: var(--shadow-pop);
@@ -154,40 +232,151 @@ body:has(.grid-intro) {
 .columns-pop label {
   padding: 6px 10px;
   cursor: pointer;
-  border-radius: 5px;
+  border-radius: var(--r-1);
 }
-.columns-pop label:hover,
-.grid-explorer .tbl tbody tr:hover {
+.columns-pop label:hover {
   background: var(--panel);
 }
 
+.grid-explorer .table-scroll {
+  overflow: clip;
+}
+/* A table that is wider than the page scrolls in its own frame, and its head sticks to the frame. */
+.grid-explorer .table-scroll[data-wide='true'] {
+  overflow: auto;
+  max-height: calc(100dvh - var(--header-h) - var(--toolbar-h, 0px) - var(--s-3));
+  overscroll-behavior: contain;
+}
 .grid-explorer .tbl {
   border-collapse: separate;
   border-spacing: 0;
 }
 .grid-explorer .tbl td,
 .grid-explorer .tbl th {
-  padding: 0 6px;
+  padding-inline: var(--s-4);
   vertical-align: middle;
   white-space: nowrap;
 }
 .grid-explorer .tbl td {
-  height: 32px;
+  padding-block: 6px;
 }
 .grid-explorer .tbl thead th {
-  height: 36px;
-  background: color-mix(in srgb, var(--panel) 94%, var(--ink));
-  color: var(--ink-2);
+  position: sticky;
+  top: calc(var(--header-h) + var(--toolbar-h, 0px));
+  z-index: 2;
 }
-.grid-explorer .tbl td.empty {
-  height: 100px;
-  text-align: center;
+.grid-explorer [data-wide='true'] .tbl thead th {
+  top: 0;
 }
-.grid-explorer .compare-checkbox {
+.grid-explorer .tbl td.num {
+  font-variant-numeric: tabular-nums;
+}
+.grid-explorer .tbl td.is-sorted {
+  font-weight: var(--fw-strong);
+}
+.grid-explorer .tbl tbody tr[data-href] {
   cursor: pointer;
 }
+.grid-explorer .tbl tbody tr:hover {
+  background: var(--panel);
+}
+.grid-explorer .tbl td.empty {
+  height: 160px;
+  color: var(--ink-2);
+  text-align: center;
+  white-space: normal;
+}
+.empty .btn {
+  margin-left: var(--s-3);
+}
+
+/* The box fills its cell, because a tap on the rest of the row opens the item. */
+.grid-explorer .tbl .c-compare {
+  width: 32px;
+  min-width: 32px;
+  padding: 0 0 0 var(--s-3);
+}
+.compare-hit {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 44px;
+  cursor: pointer;
+}
+.compare-hit:has(:disabled),
 .grid-explorer .tbl input.compare-checkbox:disabled {
   cursor: not-allowed;
+}
+
+/* The first column: a tile, a name, and a line below it. */
+.grid-explorer .tbl .c-main {
+  width: 100%;
+  min-width: 260px;
+}
+.grid-explorer [data-wide='true'] .tbl :is(.c-compare, .c-main) {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--surface);
+}
+.grid-explorer [data-wide='true'] .tbl .c-compare + .c-main {
+  left: 32px;
+}
+.grid-explorer [data-wide='true'] .tbl .c-main {
+  box-shadow: 1px 0 0 var(--rule);
+}
+.grid-explorer [data-wide='true'] .tbl tbody tr:hover :is(.c-compare, .c-main) {
+  background: var(--panel);
+}
+.grid-explorer [data-wide='true'] .tbl thead :is(.c-compare, .c-main) {
+  z-index: 3;
+  background: var(--panel);
+}
+.item-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  /* A long name must not widen the table: the column gets the space that the figures leave. */
+  width: 0;
+  min-width: 100%;
+}
+.item-text,
+.item-line {
+  min-width: 0;
+}
+.item-line {
+  display: flex;
+  align-items: center;
+  gap: 0 var(--s-3);
+}
+.item-line a {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 0.84375rem;
+  font-weight: 550;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+}
+.item-sub {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  line-height: 1.25;
+  text-overflow: ellipsis;
+}
+.item-sub .mono {
+  font-size: var(--fs-2xs);
+}
+.item-tags {
+  display: inline-flex;
+  flex: none;
+  gap: var(--s-2);
+}
+.card-main,
+.card-line,
+.sort-picker {
+  display: none;
 }
 
 .grid-explorer .tbl .sort {
@@ -232,6 +421,32 @@ th[aria-sort] .sort-indicator {
   color: var(--check);
 }
 
+.waiting-bar {
+  display: block;
+  width: 60%;
+  min-width: 48px;
+  height: 12px;
+  border-radius: var(--r-1);
+  background: var(--panel);
+  animation: waiting 1.4s ease-in-out infinite;
+}
+@keyframes waiting {
+  50% {
+    opacity: 0.5;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .waiting-bar {
+    animation: none;
+  }
+}
+
+.grid-explorer .pager {
+  margin: 12px 0;
+}
+.grid-explorer .pager .btn {
+  border-radius: 7px;
+}
 .grid-explorer .pager-count {
   margin-right: auto;
 }
@@ -284,13 +499,202 @@ th[aria-sort] .sort-indicator {
   opacity: 0;
 }
 
+/* Phones: each row becomes a card in one panel, and a select above the list sorts it. */
 @media (max-width: 719px) {
+  .grid-intro .page-title {
+    font-size: 1.375rem;
+  }
+  .grid-intro .lede {
+    display: none;
+  }
+  .intro-bar .search {
+    flex-basis: 100%;
+  }
+  .combo-anchor kbd {
+    display: none;
+  }
+  .intro-stats {
+    margin-left: 0;
+    font-size: var(--fs-xs);
+  }
+
+  .grid-explorer .toolbar {
+    position: static;
+  }
+  .result-count {
+    order: 1;
+    min-width: 0;
+    margin-right: auto;
+  }
+  .sort-picker {
+    order: 2;
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+  .sort-picker select {
+    max-width: 150px;
+  }
+  .toolbar-actions {
+    order: 3;
+    margin-left: 0;
+  }
+  .toolbar > .quick-filters {
+    order: 4;
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 0 var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .toolbar > .seg,
+  .toolbar > .toolbar-item {
+    order: 5;
+  }
+  .toolbar > .seg {
+    scrollbar-width: none;
+  }
+  .toolbar-actions .btn {
+    padding: 0 var(--s-3);
+  }
+  .grid-explorer .toolbar .btn-label,
+  .grid-explorer .toolbar .btn-columns {
+    display: none;
+  }
+
+  .grid-explorer .table-scroll[data-wide='true'] {
+    overflow: clip;
+    max-height: none;
+  }
+  .grid-explorer .tbl,
+  .grid-explorer .tbl tbody,
+  .grid-explorer .tbl tr {
+    display: block;
+  }
+  .grid-explorer .tbl thead {
+    display: none;
+  }
+  .grid-explorer .tbl tbody tr {
+    position: relative;
+    padding: var(--panel-pad) var(--panel-pad);
+    border-bottom: 1px solid var(--rule);
+  }
+  .grid-explorer .tbl tbody tr:has(.c-compare) {
+    padding-right: 44px;
+  }
+  .grid-explorer .tbl tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .grid-explorer .tbl tbody td {
+    display: none;
+    padding: 0;
+    border: 0;
+  }
+  .grid-explorer .tbl tbody td.empty {
+    display: grid;
+    place-content: center;
+    gap: var(--s-3);
+  }
+  .grid-explorer .tbl tbody td.c-compare {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    display: block;
+    width: 44px;
+    padding: 0;
+    background: none;
+  }
+  .compare-hit {
+    height: 100%;
+  }
+  .grid-explorer .tbl tbody td.c-main {
+    position: static;
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    grid-template-areas:
+      'tile text main'
+      '. line line';
+    gap: var(--s-2) var(--s-3);
+    min-width: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .item-cell {
+    display: contents;
+  }
+  .item-cell > :first-child {
+    grid-area: tile;
+  }
+  .item-text {
+    display: flex;
+    flex-direction: column;
+    grid-area: text;
+  }
+  .item-line {
+    display: contents;
+  }
+  .item-line a {
+    display: -webkit-box;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .item-tags {
+    flex-wrap: wrap;
+    align-self: flex-start;
+    margin-top: var(--s-2);
+  }
+  .card-main {
+    display: grid;
+    grid-area: main;
+    align-content: start;
+    justify-items: end;
+    gap: var(--s-2);
+  }
+  .card-main b {
+    font-size: var(--fs-md);
+    font-weight: 650;
+    line-height: 1.2;
+  }
+  .card-line {
+    display: flex;
+    flex-wrap: wrap;
+    grid-area: line;
+    gap: 0 var(--s-4);
+    color: var(--muted);
+    font-size: var(--fs-xs);
+  }
+  .card-line b {
+    font-weight: var(--fw-strong);
+  }
+  .card-tags {
+    display: inline-flex;
+    gap: var(--s-2);
+  }
+
   .compare-actions .btn {
     padding-inline: 8px;
     gap: 5px;
   }
   .grid-explorer .pager {
     justify-content: center;
+  }
+}
+/* On the narrowest phones the count, the sort select and the buttons do not fit in one row. */
+@media (max-width: 379px) {
+  .toolbar-actions {
+    order: 2;
+  }
+  .sort-picker {
+    order: 3;
+    flex: 1 1 100%;
+  }
+  .sort-picker select {
+    flex: 1;
+    max-width: none;
   }
 }
 @media (max-width: 560px) {

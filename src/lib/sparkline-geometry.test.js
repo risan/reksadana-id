@@ -33,3 +33,8 @@ test('a value between two gaps is a dot, wherever it is', () => {
   assert.equal(dots([5]), 1);
   assert.equal(dots([1, 2, null, 4, 5]), 0);
 });
+
+test('the first known value is the level that the others are compared with', () => {
+  assert.equal(sparklineGeometry([null, 1, 3, 2]).start.y, 21);
+  assert.equal(sparklineGeometry([3, 1]).start.y, 3);
+});

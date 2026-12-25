@@ -1,13 +1,16 @@
 <script setup>
 import { computed } from 'vue';
 import { highlightParts } from '../lib/explorer-search.js';
+import { changeClass, formatChange, formatMoney } from '../lib/format.js';
 import { typeLook } from '../lib/fund-types.js';
 import { icon } from '../lib/icons.js';
 import * as m from '../paraglide/messages.js';
+import Sparkline from './Sparkline.vue';
 
 const props = defineProps({
   fund: { type: Object, required: true },
   href: { type: String, required: true },
+  locale: { type: String, required: true },
   // The words of the search, to mark in the text.
   terms: { type: Array, required: true },
 });
@@ -28,19 +31,29 @@ const tags = computed(() =>
     },
   ].filter(Boolean),
 );
+const change = (value) => ({
+  text: value === null ? '—' : formatChange(value, props.locale, 1),
+  tone: changeClass(value),
+});
+// The same figures as the columns, for a phone: each row is a card there.
+const yearReturn = computed(() => change(props.fund.return_1y));
+const cardFigures = computed(() => [
+  { label: m.period_ytd(), ...change(props.fund.return_ytd) },
+  { label: m.col_cagr_3y(), ...change(props.fund.cagr_3y) },
+]);
 </script>
 
 <template>
-  <div class="fund-cell">
+  <div class="item-cell">
     <span :class="['icon-tile', `type-${look.tone}`]" v-html="icon(look.icon, { size: 14 })"></span>
-    <div class="fund-text">
-      <div class="fund-line">
+    <div class="item-text">
+      <div class="item-line">
         <a :href="href" :title="fund.name"
           ><template v-for="(part, index) in highlightParts(fund.name, terms)" :key="index"
             ><mark v-if="part.isMatch">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template
           ></a
         >
-        <span v-if="tags.length" class="fund-tags">
+        <span v-if="tags.length" class="item-tags">
           <span
             v-for="tag in tags"
             :key="tag.label"
@@ -50,13 +63,13 @@ const tags = computed(() =>
           >
         </span>
       </div>
-      <div class="fund-sub">
+      <div class="item-sub fund-sub">
         <span class="fund-manager"
           ><template v-for="(part, index) in highlightParts(manager, terms)" :key="index"
             ><mark v-if="part.isMatch">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template
           ></span
         >
-        <span class="mono"
+        <span class="mono fund-id"
           ><template v-for="(part, index) in highlightParts(fund.id, terms)" :key="index"
             ><mark v-if="part.isMatch">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template
           ></span
@@ -64,63 +77,46 @@ const tags = computed(() =>
       </div>
     </div>
   </div>
+  <div class="card-main">
+    <b :class="yearReturn.tone">{{ yearReturn.text }}</b>
+    <Sparkline v-if="fund.spark" :series="fund.spark" :label="m.col_spark()" :width="64" :height="18" />
+    <span v-if="fund.bibit || fund.makmur" class="card-tags">
+      <span v-if="fund.bibit" class="tag">Bibit</span>
+      <span v-if="fund.makmur" class="tag">Makmur</span>
+    </span>
+  </div>
+  <div class="card-line">
+    <span v-for="figure in cardFigures" :key="figure.label"
+      >{{ figure.label }} <b :class="figure.tone">{{ figure.text }}</b></span
+    >
+    <span v-html="formatMoney(fund.aum, locale, fund.aum_currency)"></span>
+  </div>
 </template>
 
 <style scoped>
-.fund-cell {
-  display: flex;
-  align-items: center;
-  gap: var(--s-3);
-  /* The column stays in place while the table scrolls, so a long name must leave room for the figures. */
-  max-width: clamp(240px, 42vw, 620px);
-  min-width: 0;
-}
-.fund-text {
-  min-width: 0;
-}
-.fund-line {
-  display: flex;
-  align-items: center;
-  gap: var(--s-3);
-  min-width: 0;
-}
-.fund-line a {
-  min-width: 0;
-  overflow: hidden;
-  font-weight: var(--fw-label);
-  text-overflow: ellipsis;
-}
-.fund-tags {
-  display: inline-flex;
-  flex: none;
-  gap: var(--s-2);
-}
 .fund-sub {
   display: flex;
-  gap: var(--s-2);
-  color: var(--muted);
-  font-size: var(--fs-xs);
-  line-height: 1.25;
 }
 .fund-manager {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.fund-sub .mono {
+.fund-id {
   flex: none;
-  font-size: var(--fs-2xs);
 }
-.fund-sub .mono::before {
+.fund-id::before {
   content: '·';
-  margin-right: var(--s-2);
+  margin: 0 var(--s-2);
+  font-family: var(--sans);
 }
-.compact .fund-text {
+.compact .item-text {
   display: flex;
   align-items: center;
   gap: var(--s-3);
 }
 /* The manager gives way before the name does. */
-.compact .fund-line {
+.compact .item-line {
   flex: 0 1 auto;
 }
 .compact .fund-sub {
@@ -128,36 +124,21 @@ const tags = computed(() =>
   min-width: 80px;
 }
 @media (max-width: 719px) {
-  .icon-tile {
-    display: none;
+  .compact .item-text {
+    align-items: stretch;
+    gap: 0;
   }
-  .fund-text,
-  .compact .fund-text {
-    display: block;
-    width: 168px;
-    padding-block: 5px;
+  /* The ID goes first, so a long manager name is what gets cut. */
+  .fund-id {
+    order: -1;
   }
-  .fund-line {
-    flex-wrap: wrap;
-    gap: 2px var(--s-3);
-  }
-  .fund-line a {
-    line-height: 1.25;
-    white-space: normal;
-  }
-  .fund-tags {
-    flex: 0 1 auto;
-    flex-wrap: wrap;
-  }
-  .fund-sub {
-    flex-direction: row-reverse;
-    justify-content: flex-end;
-  }
-  .fund-sub .mono::before {
+  .fund-id::before {
     content: none;
   }
-  .fund-manager::before {
-    content: '· ';
+  .fund-id::after {
+    content: '·';
+    margin: 0 var(--s-2);
+    font-family: var(--sans);
   }
 }
 </style>

@@ -571,11 +571,20 @@
   "prev_page": "Halaman sebelumnya",
   "next_page": "Halaman berikutnya",
   "last_page": "Halaman terakhir",
-  "export_csv": "Ekspor CSV",
   "reset_filters": "Atur ulang filter",
   "search_button": "Cari",
-  "back_home": "Kembali ke daftar reksa dana",
   "download_archives_title": "Arsip ZIP",
   "download_col_files": "File",
-  "download_direct_title": "File langsung"
+  "download_direct_title": "File langsung",
+  "home_lede_download": "Unduh semua",
+  "stat_funds": "{count} dana",
+  "stat_active": "{count} aktif",
+  "stat_updated": "data {date}",
+  "stat_sources": "{count} sumber",
+  "sort_by": "Urutkan menurut",
+  "sort_direction": "Balik urutan",
+  "sort_asc": "Naik: terkecil dulu",
+  "sort_desc": "Turun: terbesar dulu",
+  "freshness_hint": "Tanggal NAB terbaru di data",
+  "compare_col_header": "Bandingkan"
 }
