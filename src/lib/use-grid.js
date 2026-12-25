@@ -10,10 +10,6 @@ function followToolbar(root) {
   const table = frame.querySelector('table');
   const header = document.querySelector('.site-header');
 
-  const measure = () => {
-    root.style.setProperty('--toolbar-h', `${toolbar.offsetHeight}px`);
-    frame.dataset.wide = String(table.offsetWidth > frame.clientWidth);
-  };
   const follow = () => {
     const { top, bottom } = toolbar.getBoundingClientRect();
 
@@ -21,9 +17,15 @@ function followToolbar(root) {
     // The head of a wide table sticks to its frame, so it needs to know how far the frame is under the toolbar.
     root.style.setProperty('--head-offset', `${Math.max(0, bottom - frame.getBoundingClientRect().top)}px`);
   };
+  const measure = () => {
+    root.style.setProperty('--toolbar-h', `${toolbar.offsetHeight}px`);
+    frame.dataset.wide = String(table.offsetWidth > frame.clientWidth);
+    follow();
+  };
   const observer = new ResizeObserver(measure);
 
-  for (const element of [toolbar, frame, table]) {
+  // The size of the root changes when something above the table does, which moves the table too.
+  for (const element of [root, toolbar, frame, table]) {
     observer.observe(element);
   }
 
@@ -80,7 +82,7 @@ export function useGrid(root, getOrder) {
 
     root.value.querySelector('.table-scroll').scrollTop = 0;
 
-    if (body.getBoundingClientRect().top < 0) {
+    if (body.getBoundingClientRect().top < document.querySelector('.site-header').offsetHeight) {
       body.scrollIntoView({ block: 'start' });
     }
   }
@@ -88,7 +90,8 @@ export function useGrid(root, getOrder) {
   // Starts after the first render, because the address can set the filters then.
   onMounted(async () => {
     await nextTick();
-    watch(getOrder, showTop, { flush: 'post' });
+    // As text, because a change of anything else in the table can give a new object with the same content.
+    watch(() => JSON.stringify(getOrder()), showTop, { flush: 'post' });
   });
 
   return { showTop };

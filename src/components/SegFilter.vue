@@ -1,5 +1,5 @@
 <script setup>
-import { nextTick, onMounted, ref, watch } from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { showSelected } from '../lib/use-grid.js';
 
 defineProps({
@@ -11,7 +11,14 @@ const value = defineModel({ type: String, required: true });
 const list = ref(null);
 
 // On a phone the buttons can scroll; a choice that comes from a shared link must not sit out of sight.
-onMounted(() => showSelected(list.value));
+// The observer also runs at the start, and when the phone turns.
+let observer;
+
+onMounted(() => {
+  observer = new ResizeObserver(() => showSelected(list.value));
+  observer.observe(list.value);
+});
+onBeforeUnmount(() => observer?.disconnect());
 watch(value, async () => {
   await nextTick();
   showSelected(list.value);

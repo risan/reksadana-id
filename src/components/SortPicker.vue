@@ -24,9 +24,9 @@ function choose(id) {
       <option v-for="option in options" :key="option.id" :value="option.id">{{ option.label }}</option>
     </select>
     <button
+      v-if="sorting.id"
       type="button"
       class="icon-btn"
-      :disabled="!sorting.id"
       :aria-label="labels.sortDirection"
       :title="sorting.desc ? labels.sortDesc : labels.sortAsc"
       @click="table.setSorting([{ id: sorting.id, desc: !sorting.desc }])"

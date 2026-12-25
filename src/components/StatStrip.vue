@@ -29,9 +29,11 @@ function syncFades() {
 let observer;
 
 onMounted(() => {
-  observer = new ResizeObserver(syncFades);
+  observer = new ResizeObserver(() => {
+    showSelected(list.value);
+    syncFades();
+  });
   observer.observe(list.value);
-  showSelected(list.value);
 });
 onBeforeUnmount(() => observer?.disconnect());
 watch(value, async () => {

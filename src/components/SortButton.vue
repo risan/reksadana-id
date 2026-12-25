@@ -15,7 +15,7 @@ const direction = computed(() => props.column.getIsSorted());
 </script>
 
 <template>
-  <button class="sort" type="button" @click="column.toggleSorting()">
+  <button class="sort" type="button" :aria-pressed="Boolean(direction)" @click="column.toggleSorting()">
     <slot></slot>
     <span class="sort-indicator" aria-hidden="true">
       <svg v-if="!direction" class="sort-pair" viewBox="0 0 14 14" focusable="false">

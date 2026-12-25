@@ -402,6 +402,13 @@
 .sort-picker {
   display: none;
 }
+.sort-picker {
+  align-items: center;
+  gap: var(--s-2);
+}
+.sort-picker select {
+  max-width: 150px;
+}
 
 .grid-explorer .tbl .sort {
   display: inline-flex;
@@ -437,11 +444,11 @@
 .sort-indicator .sort-pair {
   stroke-width: 1;
 }
-.grid-explorer .tbl th[aria-sort] .sort,
+.grid-explorer .tbl .sort[aria-pressed='true'],
 .grid-explorer .tbl .sort:hover {
   color: var(--ink);
 }
-th[aria-sort] .sort-indicator {
+.sort[aria-pressed='true'] .sort-indicator {
   color: var(--check);
 }
 
@@ -562,11 +569,6 @@ th[aria-sort] .sort-indicator {
   .sort-picker {
     order: 2;
     display: flex;
-    align-items: center;
-    gap: var(--s-2);
-  }
-  .sort-picker select {
-    max-width: 150px;
   }
   .toolbar-actions {
     order: 3;
