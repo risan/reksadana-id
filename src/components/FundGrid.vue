@@ -276,7 +276,8 @@ function exportCsv() {
   link.href = URL.createObjectURL(file);
   link.download = `reksadana-id-${data.value.date}.csv`;
   link.click();
-  URL.revokeObjectURL(link.href);
+  // Safari reads the file only after its own question to the reader.
+  setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
 }
 
 // Everything that decides the rows and their order, without the page.

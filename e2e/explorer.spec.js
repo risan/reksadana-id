@@ -82,7 +82,9 @@ test('ticked funds open in the comparison, also when the click is beside the box
   const picked = (await names(page)).slice(0, 2);
 
   await page.locator('.compare-actions a').click();
-  await expect(page).toHaveURL(/\/compare\/\?f=[^,]+,[^,]+$/);
+  await expect(page).toHaveURL(
+    (url) => url.pathname === '/compare/' && url.searchParams.get('f')?.split(',').length === 2,
+  );
 
   for (const name of picked) {
     await expect(page.locator('main')).toContainText(name.trim());

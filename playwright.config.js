@@ -17,10 +17,11 @@ export default defineConfig({
     actionTimeout: 10_000,
   },
   // Without --ignore-lock, Astro moves the server to the background when an AI agent runs the tests.
-  // It waits for the text and not for the address, because a closed port never answers in WSL with a mirrored network.
+  // It waits for the text, because a closed port never answers in WSL with a mirrored network. The text has the port:
+  // when another server has it, Astro takes the next one, and the tests would run on that other server.
   webServer: {
     command: 'npx astro preview --host 127.0.0.1 --port 4420 --ignore-lock',
-    wait: { stdout: /ready in/ },
+    wait: { stdout: /127\.0\.0\.1:4420/ },
     timeout: 60_000,
   },
 });

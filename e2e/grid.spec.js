@@ -13,19 +13,37 @@ const edges = (page) =>
     };
   });
 
+// The wheel moves the page over several frames, so wait until the first row is above the head.
+async function scrollDown(page) {
+  await page.mouse.move(500, 600);
+  await page.mouse.wheel(0, 1200);
+  await expect(async () => {
+    const { head, row } = await edges(page);
+
+    expect(row.top).toBeLessThan(head.top);
+  }).toPass();
+}
+
+async function expectFirstRowBelowHead(page) {
+  await expect(async () => {
+    const { head, row } = await edges(page);
+
+    expect(row.top).toBeGreaterThanOrEqual(head.bottom - 2);
+    expect(row.top).toBeLessThan(head.bottom + 100);
+  }).toPass();
+}
+
 for (const width of [768, 1024, 1440]) {
   test(`the table fits and its head stays under the toolbar at ${width} px`, async ({ page, open }) => {
     await open('/', { width, height: 800 });
     await expect(page.locator('.table-scroll')).toHaveAttribute('data-wide', 'false');
-    await page.mouse.move(width / 2, 600);
-    await page.mouse.wheel(0, 1200);
+    await scrollDown(page);
     await expect(page.locator('.toolbar')).toHaveAttribute('data-stuck', 'true');
 
-    const { header, toolbar, head, row } = await edges(page);
+    const { header, toolbar, head } = await edges(page);
 
     expect(Math.abs(toolbar.top - header)).toBeLessThanOrEqual(2);
     expect(Math.abs(head.top - toolbar.bottom)).toBeLessThanOrEqual(2);
-    expect(row.top).toBeLessThan(head.top);
   });
 }
 
@@ -34,7 +52,9 @@ test('a phone shows cards, and nothing is wider than the screen', async ({ page,
     await open('/', { ...PHONE, width });
     await expect(page.locator('.card-main').first()).toBeVisible();
     await expect(page.locator('.tbl thead')).not.toBeInViewport();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(
+      0,
+    );
   }
 });
 
@@ -54,16 +74,14 @@ test('the select of a phone sorts the cards', async ({ page, open }) => {
 
 test('sorting by a column marks it and goes back to the first row', async ({ page, open }) => {
   await open();
-  await page.mouse.move(700, 600);
-  await page.mouse.wheel(0, 1200);
-  await expect(page.locator('.toolbar')).toHaveAttribute('data-stuck', 'true');
-  await page.locator('.tbl th .sort').nth(2).click();
-  await expect(page.locator('.tbl th[aria-sort]')).toHaveCount(1);
-  await expect(async () => {
-    const { head, row } = await edges(page);
+  await scrollDown(page);
 
-    expect(row.top).toBeGreaterThanOrEqual(head.bottom - 2);
-  }).toPass();
+  const column = page.locator('.tbl th:not([aria-sort]):has(.sort)').nth(1);
+  const title = await column.innerText();
+
+  await column.locator('.sort').first().click();
+  await expect(page.locator('.tbl th[aria-sort]')).toHaveText(title, { ignoreCase: true });
+  await expectFirstRowBelowHead(page);
 });
 
 test('the next page starts at its first row', async ({ page, open }) => {
@@ -75,7 +93,7 @@ test('the next page starts at its first row', async ({ page, open }) => {
   // The last two buttons are the next and the last page.
   await page.locator('.pager .btn').nth(-2).click();
   await expect(first).not.toHaveText(before);
-  await expect(first).toBeInViewport();
+  await expectFirstRowBelowHead(page);
 });
 
 test('the slash key goes to the search, and a click on a row opens it', async ({ page, open }) => {
@@ -87,5 +105,5 @@ test('the slash key goes to the search, and a click on a row opens it', async ({
   const href = await row.locator('.item-line a').getAttribute('href');
 
   await row.locator('td').last().click();
-  await expect(page).toHaveURL(new RegExp(`${href}$`));
+  await expect(page).toHaveURL(href);
 });
