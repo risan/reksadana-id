@@ -29,6 +29,14 @@ export function createFundSearch(funds) {
   };
 }
 
+// The fund whose whole ID is the search comes first; else a list that is cut off can miss it.
+export function exactIdFirst(funds, query) {
+  const id = query.trim().toLowerCase();
+  const isExact = (fund) => fund.id.toLowerCase() === id;
+
+  return [...funds.filter(isExact), ...funds.filter((fund) => !isExact(fund))];
+}
+
 // The text in pieces, so that the page can mark the ones that match the search.
 export function highlightParts(text, terms) {
   if (terms.length === 0) {

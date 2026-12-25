@@ -280,7 +280,10 @@ function exportCsv() {
 }
 
 // Everything that decides the rows and their order, without the page.
-const { showTop } = useGrid(root, () => serializeState({ ...state, page: 0, size: DEFAULT_STATE.size }));
+const { showTop } = useGrid(root, () => [
+  serializeState({ ...state, page: 0, size: DEFAULT_STATE.size }),
+  includeDividends.value,
+]);
 
 function showResults() {
   root.value.querySelector('.grid-body').scrollIntoView({ block: 'start' });
@@ -303,12 +306,7 @@ onMounted(async () => {
   document.documentElement.classList.remove('grid-pending');
 
   data.value = await getJson('/explorer.json');
-
-  // Only the first page is in the HTML, so there is no other page to show.
-  if (data.value === null) {
-    hasFailed.value = true;
-    Object.assign(state, { page: 0, size: DEFAULT_STATE.size });
-  }
+  hasFailed.value = data.value === null;
 });
 </script>
 
@@ -531,14 +529,8 @@ onMounted(async () => {
       :status="m.compare_count({ count: compared.length, max: MAX_FUNDS })"
       @clear="clearCompare"
     />
-    <GridPager
-      v-if="!hasFailed"
-      data-needs-js
-      :table="table"
-      :count="countLabel"
-      :labels="PAGER_LABELS"
-      @turn="showTop"
-    />
+    <!-- Only the first page is in the HTML, so there is no other page to show before the data. -->
+    <GridPager v-if="funds" data-needs-js :table="table" :count="countLabel" :labels="PAGER_LABELS" @turn="showTop" />
     <FilterPanel
       ref="filterPanel"
       :state="state"

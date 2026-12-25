@@ -14,7 +14,7 @@ import {
 import { benchmarkKindName, benchmarkLook } from '../lib/benchmark-kinds.js';
 import { picker } from '../lib/compare-picker.js';
 import { MAX_FUNDS, filterBenchmarks } from '../lib/compare.js';
-import { createFundSearch } from '../lib/explorer-search.js';
+import { createFundSearch, exactIdFirst } from '../lib/explorer-search.js';
 import { sortFunds } from '../lib/explorer.js';
 import { typeLook } from '../lib/fund-types.js';
 import { icon } from '../lib/icons.js';
@@ -59,7 +59,9 @@ const groups = computed(() => {
     },
     {
       label: m.compare_section_funds(),
-      options: sortFunds(search.value(text), 'aum', -1).slice(0, FUND_LIMIT).map(fundOption),
+      options: exactIdFirst(sortFunds(search.value(text), 'aum', -1), text)
+        .slice(0, FUND_LIMIT)
+        .map(fundOption),
     },
   ].filter((group) => group.options.length > 0);
 });

@@ -13,7 +13,7 @@ import { typeName } from '../lib/fund-types.js';
 import { icon } from '../lib/icons.js';
 import * as m from '../paraglide/messages.js';
 
-defineProps({
+const props = defineProps({
   // The funds that match, in the order of the table.
   funds: { type: Array, required: true },
   locale: { type: String, required: true },
@@ -44,8 +44,8 @@ function onKey(event) {
     return;
   }
 
-  if (['ArrowDown', 'ArrowUp'].includes(event.key)) {
-    hasMoved.value = true;
+  if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+    hasMoved.value = props.funds.length > 0;
   } else if (event.key === 'Enter' && !hasMoved.value) {
     event.preventDefault();
     event.stopPropagation();
@@ -88,7 +88,7 @@ function onKey(event) {
         class="combo-clear"
         :aria-label="m.search_clear()"
         @mousedown.prevent
-        @click="query = ''"
+        @click="type('')"
         v-html="icon('x', { size: 15 })"
       ></button>
       <kbd aria-hidden="true">/</kbd>

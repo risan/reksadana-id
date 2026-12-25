@@ -32,13 +32,15 @@ const initial = {
   <script is:inline>
     // Until the grid has started, it hides the default view from a reader whose own view is another one.
     // The keys are the ones of explorer-preferences.js and dividend-setting.js.
-    try {
-      const saved = ['explorer-columns', 'explorer-density', 'include-dividends'].map((key) => localStorage.getItem(key));
+    let saved = [];
 
-      if (location.search || saved[0] || saved[1] === 'compact' || saved[2] === '1') {
-        document.documentElement.classList.add('grid-pending');
-      }
+    try {
+      saved = ['explorer-columns', 'explorer-density', 'include-dividends'].map((key) => localStorage.getItem(key));
     } catch {}
+
+    if (location.search || saved[0] || saved[1] === 'compact' || saved[2] === '1') {
+      document.documentElement.classList.add('grid-pending');
+    }
   </script>
 
   <div class="intro grid-intro">
