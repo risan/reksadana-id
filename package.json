@@ -25,10 +25,11 @@
     "link": "node scripts/link-funds.js",
     "pretest": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --strategy globalVariable baseLocale --silent",
     "test": "node --test scrapers/*.test.js scripts/*.test.js src/*.test.js src/lib/*.test.js",
+    "test:e2e": "playwright test",
     "dev": "astro dev",
     "build": "astro build && node scripts/upload-source-maps.js && node scripts/write-redirects.js && node scripts/check-dist.js && node scripts/check-funds.js",
-    "lint": "oxlint src scrapers scripts astro.config.mjs",
-    "format": "oxfmt src/components src/lib/explorer-search*.js src/lib/sparkline*.js src/lib/use-grid.js src/styles/grid.css astro.config.mjs",
+    "lint": "oxlint src scrapers scripts e2e astro.config.mjs playwright.config.js",
+    "format": "oxfmt src/components src/lib/explorer-search*.js src/lib/sparkline*.js src/lib/use-grid.js src/styles/grid.css e2e astro.config.mjs playwright.config.js",
     "format:check": "npm run format -- --check",
     "preview": "wrangler dev"
   },
@@ -47,6 +48,7 @@
   },
   "devDependencies": {
     "@inlang/plugin-message-format": "4.4.0",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.99.0",
