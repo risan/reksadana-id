@@ -20,6 +20,7 @@
   },
   "released_date": "2020-03-17",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -208,7 +209,7 @@
     "3y": 0.05121968858925552,
     "5y": 0.04441657349787165,
     "10y": null,
-    "all": 0.042653832370097344
+    "all": 0.04263624332526539
   },
   "cagr_adjusted": {
     "1y": 0.04847398186471219,
@@ -264,7 +265,7 @@
     "value": 1327.41
   },
   "trade": {
-    "total_trades": 2592,
+    "total_trades": 2531,
     "period": "1d"
   }
 }
