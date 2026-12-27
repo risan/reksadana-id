@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { SNAG_ENDPOINT, SNAG_PROD_HOST, SNAG_PUBLIC_KEY, initSnag } from './snag.js';
+import { PATROL_ENDPOINT, PATROL_PUBLIC_KEY, SNAG_ENDPOINT, SNAG_PROD_HOST, SNAG_PUBLIC_KEY, initSnag, patrol } from './snag.js';
 
 test('initSnag stays off outside the production host', () => {
   assert.equal(initSnag({ hostname: 'localhost' }), null);
@@ -41,6 +41,33 @@ test('initSnag sends events to Snag on the production host', async (t) => {
   assert.equal(body.items.length, 1);
   assert.equal(body.items[0].message, 'smoke error');
   assert.equal(body.items[0].level, 'warning');
+});
+
+test('an error of an Astro component goes to Ooops! and to PagePatrol', async (t) => {
+  const urls = [];
+  const listeners = {};
+
+  t.mock.method(globalThis, 'fetch', async (url, { body }) => {
+    urls.push(`${url} ${JSON.parse(body).items[0].message}`);
+
+    return new Response(JSON.stringify({ accepted: 1 }), { status: 202 });
+  });
+  globalThis.addEventListener = (type, listener) => {
+    listeners[type] = listener;
+  };
+  t.after(() => delete globalThis.addEventListener);
+
+  const client = initSnag({ hostname: SNAG_PROD_HOST });
+
+  try {
+    listeners['astro:hydration-error']({ detail: { error: new Error('no start') } });
+    await Promise.all([client.flush(), patrol.flush()]);
+  } finally {
+    client.close();
+    patrol.close();
+  }
+
+  assert.deepEqual(urls, [`${SNAG_ENDPOINT}?key=${SNAG_PUBLIC_KEY} no start`, `${PATROL_ENDPOINT}?key=${PATROL_PUBLIC_KEY} no start`]);
 });
 
 test('initSnag groups Astro errors across builds while preserving distinct sources and samples', async (t) => {
