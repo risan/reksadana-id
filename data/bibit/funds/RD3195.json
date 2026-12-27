@@ -10,7 +10,7 @@
   "tradeable": 1,
   "notbuyable": 0,
   "status": 1,
-  "dividend_date": "2026-10-01",
+  "dividend_date": "2027-01-06",
   "robocategory": "fixincome",
   "bank_redeem": {
     "id": 31,
@@ -20,6 +20,7 @@
   },
   "released_date": "2019-05-23",
   "is_top_product": 0,
+  "is_featured_product": 0,
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
@@ -213,7 +214,7 @@
     "3y": 0.007460327719630566,
     "5y": 0.011885081939178033,
     "10y": null,
-    "all": 0.020614554422427434
+    "all": 0.020607049733206262
   },
   "cagr_adjusted": {
     "1y": 0.009522567160421769,

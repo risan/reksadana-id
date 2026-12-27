@@ -126,8 +126,8 @@ bareksa_id,name,slug,type,manager,launch_date,bibit_symbol,currency,custodian,mi
 218,Maybank Dana Fleksi,maybank-dana-fleksi,Campuran,"Maybank Asset Management, PT",2006-11-26,,IDR,Deutsche Bank AG,100000,,100000,-0.02,-0.02,-0.02,2026-12-23,IDR,,IDR
 219,Maybank Dana Unggulan,maybank-dana-unggulan,Campuran,"Maybank Asset Management, PT",2013-01-08,RD1032,IDR,The Hongkong And Shanghai Banking Corporation,500000000,,,-0.02,-0.02,-0.02,2026-12-23,IDR,,
 221,Guru,guru,Campuran,"Insight Investments Management, PT",2006-11-15,RD682,IDR,PT Bank Mandiri (Persero) Tbk,500000,,,-0.01,-0.005,,2026-12-23,IDR,,
-222,Harvestindo Istimewa,harvestindo-istimewa,Campuran,,2007-03-28,,IDR,PT Bank Maybank Indonesia Tbk,,,,-0.005,,,2026-12-18,,,
-223,Harvestindo Maxima,harvestindo-maxima,Campuran,,2007-03-28,,IDR,PT Bank CIMB Niaga Tbk,,,,-0.015,,,2026-12-18,,,
+222,Harvestindo Istimewa,harvestindo-istimewa,Campuran,,2007-03-28,,IDR,PT Bank Maybank Indonesia Tbk,,,,-0.005,,,2026-12-27,,,
+223,Harvestindo Maxima,harvestindo-maxima,Campuran,,2007-03-28,,IDR,PT Bank CIMB Niaga Tbk,,,,-0.015,,,2026-12-27,,,
 224,HPAM Flexi Indonesia Sehat Kelas A,hpam-flexi-indonesia-sehat-kelas-a,Campuran,"Henan Putihrai Asset Management, PT",2011-07-18,,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,50000,,50000,-0.02,-0.05,-0.02,2026-12-23,IDR,,IDR
 225,HPAM Premium-1,hpam-premium-1,Campuran,"Henan Putihrai Asset Management, PT",2007-04-23,RD687,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,50000,,50000,-0.02,,,2026-12-23,IDR,,IDR
 228,Insight Syariah Berimbang ( I-SHARE ),insight-syariah-berimbang-i-share,Campuran,"Insight Investments Management, PT",2013-07-08,RD742,IDR,Bank Permata Tbk,100000,,100000,-0.01,-0.005,-0.005,2026-12-23,IDR,,IDR
@@ -546,9 +546,9 @@ bareksa_id,name,slug,type,manager,launch_date,bibit_symbol,currency,custodian,mi
 1661,Principal Strategic IDR Fixed Income Fund,principal-strategic-idr-fixed-income-fund,Pendapatan Tetap,"Principal Asset Management, PT",2014-06-26,RD490,IDR,Deutsche Bank AG,100000000,,100000000,-0.01,-0.01,-0.01,2026-12-26,IDR,,IDR
 1662,CIMB-Principal Balanced Growth Syariah,cimb-principal-balanced-growth-syariah,Campuran,"Principal Asset Management, PT",2014-06-04,,IDR,Deutsche Bank AG,100000,,100000,-0.01,-0.01,-0.01,2026-12-26,IDR,,IDR
 1664,DIRE Ciptadana Properti Ritel Indonesia,dire-ciptadana-properti-ritel-indonesia,DIRE,"Ciptadana Asset Management, PT",2012-11-28,RD4244,IDR,Standard Chartered Bank,,,,,,,2026-12-26,,,
-1665,DPLK BRI Pasar Uang,dplk-bri-pasar-uang,DPLK,,1970-01-01,,,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-18,,,
-1666,DPLK BRI Fix,dplk-bri-fix,DPLK,,1970-01-01,,,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-18,,,
-1667,DPLK BRI Saham,dplk-bri-saham,DPLK,,1970-01-01,,,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-18,,,
+1665,DPLK BRI Pasar Uang,dplk-bri-pasar-uang,DPLK,,1970-01-01,,,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+1666,DPLK BRI Fix,dplk-bri-fix,DPLK,,1970-01-01,,,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+1667,DPLK BRI Saham,dplk-bri-saham,DPLK,,1970-01-01,,,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
 1671,Danareksa Proteksi XVIII,danareksa-proteksi-xviii,Terproteksi,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2014-06-09,,IDR,PT Bank Mega Tbk,,,,,,,2026-12-26,,,
 1672,Schroder Dynamic Balanced Fund,schroder-dynamic-balanced-fund,Campuran,"Schroder Investment Management Indonesia, PT",2014-06-10,RD1551,IDR,The Hongkong And Shanghai Banking Corporation,10000,,10000,-0.02,-0.01,,2026-12-26,IDR,,IDR
 1673,Panin Dana Ultima,panin-dana-ultima,Saham,"Panin Asset Management, PT",2014-06-13,RD1215,IDR,PT Bank Central Asia Tbk,100000,,100000,-0.04,,-0.02,2026-12-26,IDR,,IDR
@@ -674,175 +674,175 @@ bareksa_id,name,slug,type,manager,launch_date,bibit_symbol,currency,custodian,mi
 1824,Pacific Equity Progresif Fund,pacific-equity-progresif-fund,Saham,"Pacific Capital Investment, PT",2015-03-02,RD1176,IDR,PT Bank Danamon Indonesia Tbk,,,,,,,2026-12-26,,,
 1825,Cipta GTWS Equity,cipta-gtws-equity,Saham,"Ciptadana Asset Management, PT",2015-03-03,RD500,IDR,PT Bank CIMB Niaga Tbk,100000,,,-0.02,-0.01,,2026-12-26,IDR,,
 1826,HPAM Smart Protected IV,hpam-smart-protected-iv,Terproteksi,"Henan Putihrai Asset Management, PT",2015-02-24,RD691,IDR,PT Bank Mega Tbk,,,,,,,2026-12-26,,,
-1827,Mega Dana Kas Syariah,mega-dana-kas-syariah,Pasar Uang,"Mega Asset Management, PT",2015-02-27,RD1056,IDR,PT Bank Mandiri (Persero) Tbk,100000,,,,,,2026-12-17,IDR,,
-1828,PNM Dana Tunai,pnm-dana-tunai,Pasar Uang,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2015-03-03,RD1270,IDR,PT Bank Mega Tbk,100000,,100000,,,,2026-12-17,IDR,,IDR
-1830,Pratama Dana Optimum Saham,pratama-dana-optimum-saham,Saham,"Pratama Capital Assets Management, PT",2015-03-06,RD1305,IDR,Deutsche Bank AG,,,,,,,2026-12-17,,,
-1831,Bahana Optima Protected Fund H 82,bahana-optima-protected-fund-h-82,Terproteksi,"Bahana TCW Investment Management, PT",2015-03-11,,IDR,Standard Chartered Bank,,,,,,,2026-12-17,,,
-1832,Syailendra Dana Ekuitas Plus,syailendra-dana-ekuitas-plus,Saham,"Syailendra Capital, PT",2015-03-12,RD1691,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-17,,,
-1833,SAM Dana Cerdas,sam-dana-cerdas,Saham,"Samuel Aset Manajemen, PT",2015-03-17,RD1512,IDR,PT Bank CIMB Niaga Tbk,100000,,,-0.02,-0.02,-0.02,2026-12-17,IDR,,
-1834,BNI AM Dana Pasar Uang Kemilau Kelas A,bni-am-dana-pasar-uang-kemilau-kelas-a,Pasar Uang,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-03-18,RD325,IDR,PT Bank DBS Indonesia,100000,,100000,,,,2026-12-17,IDR,,IDR
-1835,Mandiri Seri 17,mandiri-seri-17,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-03-16,,IDR,Citibank N.A,,,,,,,2026-12-17,,,
-1836,EMCO VII,emco-vii,Terproteksi,"Emco Asset Management, PT",2015-03-18,RD646,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-17,,,
-1837,Danakita Proteksi Seri I,danakita-proteksi-seri-i,Terproteksi,"Danakita Investama, PT",2015-03-23,,IDR,Bank Permata Tbk,50000000,,50000000,-0.01,-0.1,,2026-12-17,IDR,,IDR
-1838,Danakita Proteksi Seri II,danakita-proteksi-seri-ii,Terproteksi,"Danakita Investama, PT",2015-03-20,,IDR,Bank Permata Tbk,50000000,,50000000,-0.01,-0.1,,2026-12-17,IDR,,IDR
-1839,BNI-AM Proteksi XLIV,bni-am-proteksi-xliv,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-03-20,,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-17,,,
-1840,BNI-AM Proteksi XLV,bni-am-proteksi-xlv,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-03-11,,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-17,,,
-1841,First State Ind Short Tenor Bond Fund,first-state-ind-short-tenor-bond-fund,Pendapatan Tetap,"FWD Asset Management, PT",2015-03-27,,IDR,Deutsche Bank AG,,,,,,,2026-12-17,,,
-1842,SAM Sukuk Syariah Berkembang,sam-sukuk-syariah-berkembang,Pendapatan Tetap,"Samuel Aset Manajemen, PT",2015-03-09,RD1534,IDR,Citibank N.A,,,,,,,2026-12-17,,,
-1843,Maybank Syariah Money Market Fund,maybank-syariah-money-market-fund,Pasar Uang,"Maybank Asset Management, PT",2015-03-26,,IDR,PT Bank DBS Indonesia,1000000,,1000000,-0,-0,-0,2026-12-17,IDR,,IDR
-1844,Syailendra Capital Protected Fund 7,syailendra-capital-protected-fund-7,Terproteksi,"Syailendra Capital, PT",2015-03-25,RD1686,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-17,,,
-1845,Insight Terproteksi 4,insight-terproteksi-4,Terproteksi,"Insight Investments Management, PT",2015-03-30,,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-17,,,
-1846,Indeks MNC 36,indeks-mnc-36,Indeks & ETF,"MNC Asset Management, PT",2015-04-01,,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,1000000,,1000000,-0.03,,-0.01,2026-12-17,IDR,,IDR
-1847,PNM Dana Investa 2,pnm-dana-investa-2,Terproteksi,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2015-04-08,,IDR,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-18,,,
-1848,MNC Dana Terproteksi IV,mnc-dana-terproteksi-iv,Terproteksi,"MNC Asset Management, PT",2015-04-08,,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-18,,,
-1849,BNI-AM PROTEKSI LII,bni-am-proteksi-lii,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-03-27,RD355,IDR,PT Bank Mega Tbk,,,,,,,2026-12-18,,,
-1850,Batavia Dana Kas Cemerlang,batavia-dana-kas-cemerlang,Pasar Uang,"Batavia Prosperindo Aset Manajemen, PT",2015-04-08,,IDR,Bank Bukopin Tbk,100000,,100000,,,,2026-12-18,IDR,,IDR
-1851,GAP Dana Kombinasi,gap-dana-kombinasi,Campuran,"GAP Capital, PT",2015-04-10,RD672,IDR,PT Bank Maybank Indonesia Tbk,100000,,100000,-0.02,-0.02,-0.02,2026-12-18,IDR,,IDR
-1852,Pratama Investa Mandiri Saham,pratama-investa-mandiri-saham,Saham,"Pratama Capital Assets Management, PT",2015-03-23,RD1309,IDR,Deutsche Bank AG,,,,,,,2026-12-18,,,
-1853,BRI Mawar Ekuitas Plus,bri-mawar-ekuitas-plus,Saham,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2015-04-14,,IDR,PT Bank CIMB Niaga Tbk,100000,,100000,,-0.03,,2026-12-18,IDR,,IDR
-1854,Panin Dana Teladan,panin-dana-teladan,Saham,"Panin Asset Management, PT",2015-04-14,RD1214,IDR,PT Bank Central Asia Tbk,100000,,100000,-0.04,,-0.02,2026-12-18,IDR,,IDR
-1855,EMCO VIII,emco-viii,Terproteksi,"Emco Asset Management, PT",2015-04-10,RD647,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-18,,,
-1856,Schroder IDR Income Plan I,schroder-idr-income-plan-i,Terproteksi,"Schroder Investment Management Indonesia, PT",2015-04-09,RD1554,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-18,,,
-1857,Phillip Prime Equity,phillip-prime-equity,Saham,"Phillip Asset Management, PT",2015-04-20,,IDR,Deutsche Bank AG,100000,,100000,-0.025,-0.025,-0.01,2026-12-18,IDR,,IDR
-1858,Pratama Dana Ultima Saham,pratama-dana-ultima-saham,Saham,"Pratama Capital Assets Management, PT",2015-04-20,RD1307,IDR,Deutsche Bank AG,,,,,,,2026-12-18,,,
-1859,Bahana Sukuk Syariah Kelas G,bahana-sukuk-syariah-kelas-g,Pendapatan Tetap,"Bahana TCW Investment Management, PT",2015-04-16,,IDR,Standard Chartered Bank,100000,,,-0.02,-0.01,,2026-12-18,IDR,,
-1860,Batavia Dana Obligasi Optimal,batavia-dana-obligasi-optimal,Pendapatan Tetap,"Batavia Prosperindo Aset Manajemen, PT",2015-04-28,RD210,IDR,PT Bank DBS Indonesia,100000,,100000,-0.03,-0.03,-0.005,2026-12-18,IDR,,IDR
-1861,BNP Paribas Selaras IV,bnp-paribas-selaras-iv,Terproteksi,"BNP Paribas Asset Management, PT",2015-04-27,RD430,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-18,,,
-1862,Batavia Proteksi Cemerlang 1,batavia-proteksi-cemerlang-1,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-04-27,,IDR,Standard Chartered Bank,,,,,,,2026-12-18,,,
-1863,Mandiri Seri 19,mandiri-seri-19,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-04-27,,IDR,Citibank N.A,,,,,,,2026-12-18,,,
-1864,Lippo Terproteksi II,lippo-terproteksi-ii,Terproteksi,"Lippo Securities Tbk, PT",2015-04-28,,IDR,Bank Bukopin Tbk,,,,,,,2026-12-18,,,
-1865,Cipta Equity Plus,cipta-equity-plus,Saham,"Ciptadana Asset Management, PT",2015-04-30,RD3667,IDR,Bank Bukopin Tbk,50000,,50000,-0.01,,-0.005,2026-12-18,IDR,,IDR
-1866,Sentra Dana Ekuitas,sentra-dana-ekuitas,Saham,"Anugerah Sentra Investama, PT",2015-05-08,RD1570,IDR,PT Bank Danamon Indonesia Tbk,1000000,,1000000,-0.01,-0.01,,2026-12-18,IDR,,IDR
-1868,Emco Barokah Syariah,emco-barokah-syariah,Pasar Uang,"Emco Asset Management, PT",2015-05-15,RD636,IDR,PT Bank Mandiri (Persero) Tbk,100000,,100000,,,,2026-12-18,IDR,,IDR
-1869,Cipta Prima,cipta-prima,Saham,"Ciptadana Asset Management, PT",2015-05-25,RD506,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-18,,,
-1870,PNM Wika Realty,pnm-wika-realty,Penyertaan Terbatas,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2015-05-07,,,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-18,,,
-1871,Eastspring IDR Fixed Income Fund Kelas A,eastspring-idr-fixed-income-fund-kelas-a,Pendapatan Tetap,"Eastspring Investments Indonesia, PT",2015-03-16,RD3447,IDR,Standard Chartered Bank,10000,,10000,-0.01,-0.005,,2026-12-18,IDR,,IDR
-1872,Ashmore Dana USD Equity Nusantara,ashmore-dana-usd-equity-nusantara,Saham,"Ashmore Asset Management Indonesia, PT",2015-05-18,RD46,USD,The Hongkong And Shanghai Banking Corporation,100,,100,-0.02,-0.02,-0.01,2026-12-18,USD,,USD
-1873,Prospera BUMN Growth Fund,prospera-bumn-growth-fund,Saham,"Prospera Asset Management, PT",2015-05-08,RD1338,IDR,PT Bank CIMB Niaga Tbk,100000,,100000,-0.02,-0.02,-0.01,2026-12-18,IDR,,IDR
-1874,Bahana Income Stream,bahana-income-stream,Pendapatan Tetap,"Bahana TCW Investment Management, PT",2015-06-10,RD137,IDR,PT Bank Mega Tbk,100000,,,-0.02,-0.01,,2026-12-18,IDR,,
-1875,GAP Equity Focus Fund,gap-equity-focus-fund,Saham,"GAP Capital, PT",2015-06-17,RD674,IDR,PT Bank Maybank Indonesia Tbk,100000000,,100000,-0.02,-0.02,-0.01,2026-12-18,IDR,,IDR
-1876,Bahana Liquid Cash,bahana-liquid-cash,Pasar Uang,"Bahana TCW Investment Management, PT",2015-05-13,,IDR,PT Bank Mega Tbk,,,,,,,2026-12-18,,,
-1877,Cipta Dana Cash,cipta-dana-cash,Pasar Uang,"Ciptadana Asset Management, PT",2015-06-08,RD496,IDR,PT Bank CIMB Niaga Tbk,10000,,,,,,2026-12-18,IDR,,
-1878,Syailendra Dana Kas,syailendra-dana-kas,Pasar Uang,"Syailendra Capital, PT",2015-06-12,RD1694,IDR,PT Bank CIMB Niaga Tbk,100000,,,,,,2026-12-18,IDR,,
-1879,Lancar Victoria Merkurius,lancar-victoria-merkurius,Pasar Uang,"Victoria Manajemen Investasi, PT",2015-06-04,,IDR,PT Bank Mega Tbk,100000,,100000,,,,2026-12-18,IDR,,IDR
-1881,Sucorinvest Proteksi 12,sucorinvest-proteksi-12,Terproteksi,"Sucorinvest Asset Management, PT",2015-05-13,,IDR,PT Bank Mega Tbk,,,,,,,2026-12-18,,,
-1882,Sucorinvest Proteksi 13,sucorinvest-proteksi-13,Terproteksi,"Sucorinvest Asset Management, PT",2015-05-26,RD1660,IDR,PT Bank Mega Tbk,,,,,,,2026-12-18,,,
-1883,BNIAM Proteksi L,bniam-proteksi-l,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-04-28,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-1884,BNIAM Proteksi LIV,bniam-proteksi-liv,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-05-19,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-1885,BNIAM Proteksi LV,bniam-proteksi-lv,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-06-12,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-1886,Bahana Primera Protected Fund 87,bahana-primera-protected-fund-87,Terproteksi,"Bahana TCW Investment Management, PT",2015-04-07,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-1887,Bahana Primera Protected Fund 89,bahana-primera-protected-fund-89,Terproteksi,"Bahana TCW Investment Management, PT",2015-04-28,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-1888,Bahana Primera Protected Fund 85,bahana-primera-protected-fund-85,Terproteksi,"Bahana TCW Investment Management, PT",2015-05-12,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-1889,Bahana Primera Protected Fund 91,bahana-primera-protected-fund-91,Terproteksi,"Bahana TCW Investment Management, PT",2015-05-25,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-1890,Batavia Proteksi Cemerlang 3,batavia-proteksi-cemerlang-3,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-04-30,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-1891,Bahana Primera Protected Fund 88,bahana-primera-protected-fund-88,Terproteksi,"Bahana TCW Investment Management, PT",2015-05-30,RD168,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-1892,Batavia Proteksi Cemerlang 2,batavia-proteksi-cemerlang-2,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-05-12,,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-18,,,
-1893,Batavia Proteksi Cemerlang 7,batavia-proteksi-cemerlang-7,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-06-10,,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-18,,,
-1894,Batavia Proteksi Cemerlang 11,batavia-proteksi-cemerlang-11,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-05-25,RD235,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-18,,,
-1895,Batavia Proteksi Cemerlang 6,batavia-proteksi-cemerlang-6,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-05-25,,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-18,,,
-1896,Mandiri Seri 20,mandiri-seri-20,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-06-08,,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-18,,,
-1897,Batavia Dana Kas Cemerlang USD,batavia-dana-kas-cemerlang-usd,Pasar Uang,"Batavia Prosperindo Aset Manajemen, PT",2015-06-22,,USD,Bank Bukopin Tbk,,,,,,,2026-12-18,,,
-1898,PNM Pasar Uang Syariah,pnm-pasar-uang-syariah,Pasar Uang,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2015-04-29,RD1355,IDR,Bank Bukopin Tbk,100000000,,100000000,,,,2026-12-18,IDR,,IDR
-1899,Batavia Dana Obligasi Sejahtera,batavia-dana-obligasi-sejahtera,Pendapatan Tetap,"Batavia Prosperindo Aset Manajemen, PT",2015-06-25,RD212,IDR,Standard Chartered Bank,100000,,100000,-0.02,-0.02,-0.005,2026-12-18,IDR,,IDR
-1900,Prospera Dana Berkembang,prospera-dana-berkembang,Saham,"Prospera Asset Management, PT",2015-06-17,RD1339,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-18,,,
-1934,Syailendra Dana Investasi Dinamis,syailendra-dana-investasi-dinamis,Campuran,"Syailendra Capital, PT",2015-07-07,RD1693,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-18,,,
-1935,Mega Asset Terproteksi 2,mega-asset-terproteksi-2,Terproteksi,"Mega Asset Management, PT",2015-06-15,,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-18,,,
-1936,Cipta Proteksi III,cipta-proteksi-iii,Terproteksi,"Ciptadana Asset Management, PT",2015-06-08,RD509,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-18,,,
-1937,Mega Asset Terproteksi I,mega-asset-terproteksi-i,Terproteksi,"Mega Asset Management, PT",2015-03-23,,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-18,,,
-1938,MNC Dana Terproteksi II,mnc-dana-terproteksi-ii,Terproteksi,"MNC Asset Management, PT",2014-10-28,,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-18,,,
-1939,Pratama Dana Maksimum Saham,pratama-dana-maksimum-saham,Saham,"Pratama Capital Assets Management, PT",2015-07-13,RD1303,IDR,Deutsche Bank AG,,,,,,,2026-12-18,,,
-1941,RHB OSK Capital Protected Fund 32,rhb-osk-capital-protected-fund-32,Terproteksi,"Allianz Global Investors Asset Management Indonesia, PT",2015-04-30,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-1942,Bahana Primera Protected Fund 95,bahana-primera-protected-fund-95,Terproteksi,"Bahana TCW Investment Management, PT",2015-06-30,RD170,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-1943,BNIAM Proteksi LI,bniam-proteksi-li,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-06-16,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-1944,Mandiri Seri 25,mandiri-seri-25,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-06-19,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-1945,Batavia Proteksi Cemerlang 18,batavia-proteksi-cemerlang-18,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-05-21,RD237,IDR,Standard Chartered Bank,5000000,,,-0.025,,,2026-12-18,IDR,,
-1946,BNI-AM YUWARAJA Information & Communication Technology,bni-am-yuwaraja-information-communication-technology,Penyertaan Terbatas,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-07-03,,,PT Bank Mega Tbk,,,,,,,2026-12-18,,,
-1947,PNM Pembiayaan Mikro BUMN 2015,pnm-pembiayaan-mikro-bumn-2015,Penyertaan Terbatas,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2015-07-08,,,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-18,,,
-1948,Millenium Balance Fund,millenium-balance-fund,Campuran,"Millenium Capital Management, PT",2015-07-23,RD1081,IDR,PT Bank Danamon Indonesia Tbk,,,,-0.025,-0.05,,2026-12-18,,,
-1949,Insight Inspirasi,insight-inspirasi,Campuran,"Insight Investments Management, PT",2015-07-28,RD730,IDR,PT Bank Negara Indonesia (Persero) Tbk,500000,,,-0.01,-0.005,,2026-12-18,IDR,,
-1952,Bahana Prime Income Fund,bahana-prime-income-fund,Pendapatan Tetap,"Bahana TCW Investment Management, PT",2015-08-03,RD159,IDR,Standard Chartered Bank,100000,,,-0.02,-0.01,,2026-12-18,IDR,,
-1954,Batavia Dana Obligasi Gemilang,batavia-dana-obligasi-gemilang,Pendapatan Tetap,"Batavia Prosperindo Aset Manajemen, PT",2015-08-05,RD209,IDR,Citibank N.A,5000000,,1000000,-0.01,-0.01,-0.005,2026-12-18,IDR,,IDR
-1956,Schroder Investa Obligasi,schroder-investa-obligasi,Pendapatan Tetap,"Schroder Investment Management Indonesia, PT",2015-07-27,RD1560,IDR,The Hongkong And Shanghai Banking Corporation,100000000,,100000000,-0.03,-0.03,-0.01,2026-12-18,IDR,,IDR
-1957,Bahana Progressive Income Fund Kelas G,bahana-progressive-income-fund-kelas-g,Pendapatan Tetap,"Bahana TCW Investment Management, PT",2015-07-30,,IDR,Standard Chartered Bank,100000,,,-0.02,-0.01,,2026-12-18,IDR,,
-1958,BRI Melati Pendapatan Utama II,bri-melati-pendapatan-utama-ii,Pendapatan Tetap,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2015-05-12,,IDR,PT Bank OCBC NISP Tbk,100000000,,100000000,-0.03,-0.03,,2026-12-18,IDR,,IDR
-1959,Campuran Victoria Jupiter,campuran-victoria-jupiter,Campuran,"Victoria Manajemen Investasi, PT",2015-07-29,RD440,IDR,PT Bank Mega Tbk,100000,,,-0.01,-0.01,-0.01,2026-12-18,IDR,,
-1960,Trimegah Pundi Kas Syariah,trimegah-pundi-kas-syariah,Pasar Uang,"Trimegah Asset Management, PT",2015-06-29,RD1780,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-18,,,
-1961,Danareksa Seruni Pasar Uang VII,danareksa-seruni-pasar-uang-vii,Pasar Uang,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2015-07-27,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-1962,Batavia Proteksi Cemerlang 9,batavia-proteksi-cemerlang-9,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-06-29,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-1963,BNIAM PROTEKSI LVI,bniam-proteksi-lvi,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-07-06,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-1964,Mandiri Seri 24,mandiri-seri-24,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-07-27,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-1965,Mandiri Seri 28,mandiri-seri-28,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-07-14,RD934,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-1966,Mandiri Syariah Seri 23,mandiri-syariah-seri-23,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-07-13,,IDR,Citibank N.A,,,,,,,2026-12-18,,,
-1967,Bahana Optima Protected Fund H 83,bahana-optima-protected-fund-h-83,Terproteksi,"Bahana TCW Investment Management, PT",2015-05-26,,IDR,Standard Chartered Bank,,,,,,,2026-12-18,,,
-1968,Bahana Optima Protected Fund H 84,bahana-optima-protected-fund-h-84,Terproteksi,"Bahana TCW Investment Management, PT",2015-06-01,,IDR,Standard Chartered Bank,,,,,,,2026-12-18,,,
-1969,Bahana Optima Protected Fund H 86,bahana-optima-protected-fund-h-86,Terproteksi,"Bahana TCW Investment Management, PT",2015-03-30,,IDR,Standard Chartered Bank,,,,,,,2026-12-18,,,
-1970,Bahana Optima Protected Fund H 90,bahana-optima-protected-fund-h-90,Terproteksi,"Bahana TCW Investment Management, PT",2015-07-09,,IDR,Standard Chartered Bank,,,,,,,2026-12-18,,,
-1971,Batavia Proteksi Cemerlang 8,batavia-proteksi-cemerlang-8,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-07-15,,IDR,Standard Chartered Bank,,,,,,,2026-12-18,,,
-1973,PNM Dana Investa 5,pnm-dana-investa-5,Terproteksi,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2015-03-10,,IDR,PT Bank Mega Tbk,,,,,,,2026-12-18,,,
-1974,Sucorinvest Proteksi 14,sucorinvest-proteksi-14,Terproteksi,"Sucorinvest Asset Management, PT",2015-07-30,RD1661,IDR,PT Bank Mega Tbk,,,,,,,2026-12-18,,,
-1975,Syailendra Capital Protected Fund 10,syailendra-capital-protected-fund-10,Terproteksi,"Syailendra Capital, PT",2015-05-06,RD1673,IDR,PT Bank Mega Tbk,,,,,,,2026-12-18,,,
-1976,Syailendra Capital Protected Fund 11,syailendra-capital-protected-fund-11,Terproteksi,"Syailendra Capital, PT",2015-07-28,RD1674,IDR,PT Bank Mega Tbk,,,,,,,2026-12-18,,,
-1977,BNI-AM Proteksi LIII,bni-am-proteksi-liii,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-06-29,,IDR,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-18,,,
-1979,CIMB-Principal CPF CB XXI,cimb-principal-cpf-cb-xxi,Terproteksi,"Principal Asset Management, PT",2015-03-13,,IDR,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-18,,,
-1980,PNM Multisektoral I,pnm-multisektoral-i,Penyertaan Terbatas,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2015-07-08,,,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-18,,,
-1981,PNM Perumnas,pnm-perumnas,Penyertaan Terbatas,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2015-01-20,,,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-18,,,
-1982,Bahana Industrial Fund 1-USD,bahana-industrial-fund-1-usd,Penyertaan Terbatas,"Bahana TCW Investment Management, PT",2015-04-23,,,PT Bank Mega Tbk,,,,,,,2026-12-18,,,
-1983,Danareksa BUMN Fund 2014 Properti 1,danareksa-bumn-fund-2014-properti-1,Penyertaan Terbatas,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2015-01-23,,,PT Bank Mega Tbk,,,,,,,2026-12-18,,,
-1984,Tram Pembiayaan Mikro Penyertaan Terbatas,tram-pembiayaan-mikro-penyertaan-terbatas,Penyertaan Terbatas,"Trimegah Asset Management, PT",2015-01-02,,,PT Bank Mega Tbk,,,,,,,2026-12-18,,,
-1987,Henan Ultima Money Market,henan-ultima-money-market,Pasar Uang,"Henan Putihrai Asset Management, PT",2015-08-12,RD700,IDR,Standard Chartered Bank,50000,,50000,,,,2026-12-18,IDR,,IDR
-1988,Batavia Proteksi Cemerlang 10,batavia-proteksi-cemerlang-10,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-08-12,,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-18,,,
-1990,Insight Fellowship,insight-fellowship,Campuran,"Insight Investments Management, PT",2015-08-14,RD718,IDR,PT Bank Negara Indonesia (Persero) Tbk,500000,,,-0.01,-0.005,,2026-12-18,IDR,,
-1991,Mega Asset Terproteksi 3,mega-asset-terproteksi-3,Terproteksi,"Mega Asset Management, PT",2015-08-20,,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-18,,,
-1992,Mandiri Seri 26,mandiri-seri-26,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-08-18,RD933,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-1993,Premier Campuran Fleksibel II,premier-campuran-fleksibel-ii,Campuran,"Indo Premier Investment Management, PT",2015-08-24,RD1318,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,-0.02,,2026-12-18,,,
-1994,Mandiri Seri 29,mandiri-seri-29,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-08-24,RD935,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-1996,Simas Saham Bertumbuh,simas-saham-bertumbuh,Saham,"Sinarmas Asset Management, PT",2015-08-25,RD1621,IDR,PT Bank CIMB Niaga Tbk,100000,,100000,-0.02,,,2026-12-18,IDR,,IDR
-1997,Batavia Proteksi Cemerlang 12,batavia-proteksi-cemerlang-12,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-08-25,,IDR,PT Bank Danamon Indonesia Tbk,5000000,,1000000,-0.025,-0.025,,2026-12-18,IDR,,IDR
-1998,Batavia Proteksi Gebyar I,batavia-proteksi-gebyar-i,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-08-28,,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-18,,,
-1999,BNI-AM Dana Pendapatan Tetap Asana Sentral,bni-am-dana-pendapatan-tetap-asana-sentral,Pendapatan Tetap,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-09-03,RD328,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-2000,Premier Proteksi VIII,premier-proteksi-viii,Terproteksi,"Indo Premier Investment Management, PT",2015-09-03,,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-18,,,
-2001,EMCO IX,emco-ix,Terproteksi,"Emco Asset Management, PT",2015-09-02,RD639,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-18,,,
-2002,Batavia Proteksi Cemerlang 27,batavia-proteksi-cemerlang-27,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-09-27,,IDR,PT Bank Mega Tbk,,,,,,,2026-12-18,,,
-2003,Insight Plan,insight-plan,Campuran,"Insight Investments Management, PT",2015-09-08,RD735,IDR,PT Bank Negara Indonesia (Persero) Tbk,500000,,,-0.01,-0.005,,2026-12-18,IDR,,
-2004,Mega Dana Likuid,mega-dana-likuid,Pasar Uang,"Mega Capital Investama, PT",2015-09-08,,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-18,,,
-2005,RDT Maybank CPF 3,rdt-maybank-cpf-3,Terproteksi,"Maybank Asset Management, PT",2015-09-10,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-2006,Danakita Stabil Pasar Uang,danakita-stabil-pasar-uang,Pasar Uang,"Danakita Investama, PT",2015-09-10,RD550,IDR,PT Bank Maybank Indonesia Tbk,500000,,500000,,,,2026-12-18,IDR,,IDR
-2007,Tram Pundi Kas 6,tram-pundi-kas-6,Pasar Uang,"Trimegah Asset Management, PT",2015-09-14,,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-18,,,
-2010,RDPT Bowsprit Infrastructure Fund I,rdpt-bowsprit-infrastructure-fund-i,Penyertaan Terbatas,"Bowsprit Asset Management, PT",2015-04-29,,,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-18,,,
-2011,Syailendra Market Leader Fund,syailendra-market-leader-fund,Saham,"Syailendra Capital, PT",2015-09-16,,IDR,PT Bank Mega Tbk,,,,,,,2026-12-18,,,
-2012,Mandiri Seri 31,mandiri-seri-31,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-09-16,RD936,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-2013,BNIAM Proteksi LIX,bniam-proteksi-lix,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-09-16,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-2014,Batavia Proteksi Cemerlang 16,batavia-proteksi-cemerlang-16,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-09-16,RD236,IDR,Standard Chartered Bank,,,,,,,2026-12-18,,,
-2015,RHB Money Market Fund 3,rhb-money-market-fund-3,Pasar Uang,"Allianz Global Investors Asset Management Indonesia, PT",2015-08-20,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-2016,Lautandhana Saham Mahadi,lautandhana-saham-mahadi,Saham,"Lautandhana Investment Management, PT",2015-09-18,RD817,IDR,PT Bank Maybank Indonesia Tbk,100000,,100000,-0.05,-0.01,-0.01,2026-12-18,IDR,,IDR
-2018,Insight Community Development 2,insight-community-development-2,Campuran,"Insight Investments Management, PT",2015-09-23,RD715,IDR,PT Bank Negara Indonesia (Persero) Tbk,500000,,,-0.01,-0.005,,2026-12-18,IDR,,
-2019,Post Indo Money Market Fund,post-indo-money-market-fund,Pasar Uang,"Post Asset Management Indonesia, PT",2015-09-23,RD1293,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-18,,,
-2020,PNM Money Market Fund USD,pnm-money-market-fund-usd,Pasar Uang,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2015-08-20,RD1276,USD,PT Bank DBS Indonesia,100,,100,,,,2026-12-18,USD,,USD
-2021,Bahana Primera Protected Fund 92,bahana-primera-protected-fund-92,Terproteksi,"Bahana TCW Investment Management, PT",2015-09-22,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-2022,BNI-AM Proteksi LVIII,bni-am-proteksi-lviii,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-09-14,RD361,IDR,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-18,,,
-2023,Insight Money,insight-money,Pasar Uang,"Insight Investments Management, PT",2015-08-26,RD732,IDR,PT Bank Mandiri (Persero) Tbk,100000,,100000,,,,2026-12-18,IDR,,IDR
-2024,Insight Money Syariah,insight-money-syariah,Pasar Uang,"Insight Investments Management, PT",2015-09-30,RD733,IDR,PT Bank Mandiri (Persero) Tbk,100000,,100000,,,,2026-12-18,IDR,,IDR
-2029,Batavia Obligasi Platinum,batavia-obligasi-platinum,Pendapatan Tetap,"Batavia Prosperindo Aset Manajemen, PT",2015-09-08,RD222,IDR,The Hongkong And Shanghai Banking Corporation,1000000,,500000,-0.03,-0.03,-0.005,2026-12-18,IDR,,IDR
-2030,Batavia Proteksi Cemerlang 17,batavia-proteksi-cemerlang-17,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-09-18,,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-18,,,
-2032,Principal CPF CB XXIII,principal-cpf-cb-xxiii,Terproteksi,"Principal Asset Management, PT",2015-09-28,RD481,IDR,PT Bank Mega Tbk,,,,,,,2026-12-18,,,
-2034,Mandiri Seri 32,mandiri-seri-32,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-10-08,RD937,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-2035,Mandiri Seri 35,mandiri-seri-35,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-10-08,RD940,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-2036,Batavia Proteksi Cemerlang 15,batavia-proteksi-cemerlang-15,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-08-25,RD1852,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-18,,,
-2037,RD Premier ETF Indonesia State-Owned Companies,rd-premier-etf-indonesia-state-owned-companies,Indeks & ETF,"Indo Premier Investment Management, PT",2015-09-30,RD1323,IDR,Deutsche Bank AG,,,,,,,2026-12-18,,,
-2038,Batavia Proteksi Cemerlang 19,batavia-proteksi-cemerlang-19,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-10-13,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-2039,Bahana Primera Plus Protected Fund 97,bahana-primera-plus-protected-fund-97,Terproteksi,"Bahana TCW Investment Management, PT",2015-10-13,RD167,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-2040,Pinnacle Strategic Equity Fund,pinnacle-strategic-equity-fund,Saham,"Pinnacle Persada Investama, PT",2015-10-15,,IDR,PT Bank Central Asia Tbk,100000,,100000,-0.02,-0.03,-0.01,2026-12-18,IDR,,IDR
-2043,Mandiri Seri 34,mandiri-seri-34,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-10-15,RD939,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-2044,Simas Abdi Proteksi 1,simas-abdi-proteksi-1,Terproteksi,"Sinarmas Asset Management, PT",2015-10-15,,IDR,PT Bank Mega Tbk,,,,,,,2026-12-18,,,
-2045,Bahana Primera Protected Fund 96,bahana-primera-protected-fund-96,Terproteksi,"Bahana TCW Investment Management, PT",2015-09-29,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-2046,Pacific Equity Optimum Fund,pacific-equity-optimum-fund,Saham,"Pacific Capital Investment, PT",2015-10-20,RD1175,IDR,PT Bank Danamon Indonesia Tbk,,,,,,,2026-12-18,,,
-2047,Sucorinvest Saham Dinamis,sucorinvest-saham-dinamis,Saham,"Sucorinvest Asset Management, PT",2015-10-19,RD1667,IDR,Standard Chartered Bank,1000000,,1000000,-0.04,-0.04,-0.01,2026-12-18,IDR,,IDR
-2048,Batavia Proteksi Cemerlang 23,batavia-proteksi-cemerlang-23,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-10-23,,IDR,The Hongkong And Shanghai Banking Corporation,5000000,,1000000,-0.025,-0.025,,2026-12-18,IDR,,IDR
-2049,BNI-AM MAHITALA,bni-am-mahitala,Penyertaan Terbatas,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-10-20,,,PT Bank Mega Tbk,,,,,,,2026-12-18,,,
-2050,Pratama Dana Dinamis Saham,pratama-dana-dinamis-saham,Saham,"Pratama Capital Assets Management, PT",2015-10-12,RD1300,IDR,Deutsche Bank AG,,,,,,,2026-12-18,,,
-2051,BNIAM Proteksi LX,bniam-proteksi-lx,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-10-22,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-2052,Bahana Primera Protected Fund 94,bahana-primera-protected-fund-94,Terproteksi,"Bahana TCW Investment Management, PT",2015-10-22,RD169,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
-2053,Trimegah Terproteksi Futura VII,trimegah-terproteksi-futura-vii,Terproteksi,"Trimegah Asset Management, PT",2015-10-28,,IDR,Standard Chartered Bank,,,,,,,2026-12-18,,,
+1827,Mega Dana Kas Syariah,mega-dana-kas-syariah,Pasar Uang,"Mega Asset Management, PT",2015-02-27,RD1056,IDR,PT Bank Mandiri (Persero) Tbk,100000,,,,,,2026-12-27,IDR,,
+1828,PNM Dana Tunai,pnm-dana-tunai,Pasar Uang,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2015-03-03,RD1270,IDR,PT Bank Mega Tbk,100000,,100000,,,,2026-12-27,IDR,,IDR
+1830,Pratama Dana Optimum Saham,pratama-dana-optimum-saham,Saham,"Pratama Capital Assets Management, PT",2015-03-06,RD1305,IDR,Deutsche Bank AG,,,,,,,2026-12-27,,,
+1831,Bahana Optima Protected Fund H 82,bahana-optima-protected-fund-h-82,Terproteksi,"Bahana TCW Investment Management, PT",2015-03-11,,IDR,Standard Chartered Bank,,,,,,,2026-12-27,,,
+1832,Syailendra Dana Ekuitas Plus,syailendra-dana-ekuitas-plus,Saham,"Syailendra Capital, PT",2015-03-12,RD1691,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-27,,,
+1833,SAM Dana Cerdas,sam-dana-cerdas,Saham,"Samuel Aset Manajemen, PT",2015-03-17,RD1512,IDR,PT Bank CIMB Niaga Tbk,100000,,,-0.02,-0.02,-0.02,2026-12-27,IDR,,
+1834,BNI AM Dana Pasar Uang Kemilau Kelas A,bni-am-dana-pasar-uang-kemilau-kelas-a,Pasar Uang,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-03-18,RD325,IDR,PT Bank DBS Indonesia,100000,,100000,,,,2026-12-27,IDR,,IDR
+1835,Mandiri Seri 17,mandiri-seri-17,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-03-16,,IDR,Citibank N.A,,,,,,,2026-12-27,,,
+1836,EMCO VII,emco-vii,Terproteksi,"Emco Asset Management, PT",2015-03-18,RD646,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-27,,,
+1837,Danakita Proteksi Seri I,danakita-proteksi-seri-i,Terproteksi,"Danakita Investama, PT",2015-03-23,,IDR,Bank Permata Tbk,50000000,,50000000,-0.01,-0.1,,2026-12-27,IDR,,IDR
+1838,Danakita Proteksi Seri II,danakita-proteksi-seri-ii,Terproteksi,"Danakita Investama, PT",2015-03-20,,IDR,Bank Permata Tbk,50000000,,50000000,-0.01,-0.1,,2026-12-27,IDR,,IDR
+1839,BNI-AM Proteksi XLIV,bni-am-proteksi-xliv,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-03-20,,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-27,,,
+1840,BNI-AM Proteksi XLV,bni-am-proteksi-xlv,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-03-11,,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-27,,,
+1841,First State Ind Short Tenor Bond Fund,first-state-ind-short-tenor-bond-fund,Pendapatan Tetap,"FWD Asset Management, PT",2015-03-27,,IDR,Deutsche Bank AG,,,,,,,2026-12-27,,,
+1842,SAM Sukuk Syariah Berkembang,sam-sukuk-syariah-berkembang,Pendapatan Tetap,"Samuel Aset Manajemen, PT",2015-03-09,RD1534,IDR,Citibank N.A,,,,,,,2026-12-27,,,
+1843,Maybank Syariah Money Market Fund,maybank-syariah-money-market-fund,Pasar Uang,"Maybank Asset Management, PT",2015-03-26,,IDR,PT Bank DBS Indonesia,1000000,,1000000,-0,-0,-0,2026-12-27,IDR,,IDR
+1844,Syailendra Capital Protected Fund 7,syailendra-capital-protected-fund-7,Terproteksi,"Syailendra Capital, PT",2015-03-25,RD1686,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-27,,,
+1845,Insight Terproteksi 4,insight-terproteksi-4,Terproteksi,"Insight Investments Management, PT",2015-03-30,,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-27,,,
+1846,Indeks MNC 36,indeks-mnc-36,Indeks & ETF,"MNC Asset Management, PT",2015-04-01,,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,1000000,,1000000,-0.03,,-0.01,2026-12-27,IDR,,IDR
+1847,PNM Dana Investa 2,pnm-dana-investa-2,Terproteksi,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2015-04-08,,IDR,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-27,,,
+1848,MNC Dana Terproteksi IV,mnc-dana-terproteksi-iv,Terproteksi,"MNC Asset Management, PT",2015-04-08,,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+1849,BNI-AM PROTEKSI LII,bni-am-proteksi-lii,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-03-27,RD355,IDR,PT Bank Mega Tbk,,,,,,,2026-12-27,,,
+1850,Batavia Dana Kas Cemerlang,batavia-dana-kas-cemerlang,Pasar Uang,"Batavia Prosperindo Aset Manajemen, PT",2015-04-08,,IDR,Bank Bukopin Tbk,100000,,100000,,,,2026-12-27,IDR,,IDR
+1851,GAP Dana Kombinasi,gap-dana-kombinasi,Campuran,"GAP Capital, PT",2015-04-10,RD672,IDR,PT Bank Maybank Indonesia Tbk,100000,,100000,-0.02,-0.02,-0.02,2026-12-27,IDR,,IDR
+1852,Pratama Investa Mandiri Saham,pratama-investa-mandiri-saham,Saham,"Pratama Capital Assets Management, PT",2015-03-23,RD1309,IDR,Deutsche Bank AG,,,,,,,2026-12-27,,,
+1853,BRI Mawar Ekuitas Plus,bri-mawar-ekuitas-plus,Saham,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2015-04-14,,IDR,PT Bank CIMB Niaga Tbk,100000,,100000,,-0.03,,2026-12-27,IDR,,IDR
+1854,Panin Dana Teladan,panin-dana-teladan,Saham,"Panin Asset Management, PT",2015-04-14,RD1214,IDR,PT Bank Central Asia Tbk,100000,,100000,-0.04,,-0.02,2026-12-27,IDR,,IDR
+1855,EMCO VIII,emco-viii,Terproteksi,"Emco Asset Management, PT",2015-04-10,RD647,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-27,,,
+1856,Schroder IDR Income Plan I,schroder-idr-income-plan-i,Terproteksi,"Schroder Investment Management Indonesia, PT",2015-04-09,RD1554,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-27,,,
+1857,Phillip Prime Equity,phillip-prime-equity,Saham,"Phillip Asset Management, PT",2015-04-20,,IDR,Deutsche Bank AG,100000,,100000,-0.025,-0.025,-0.01,2026-12-27,IDR,,IDR
+1858,Pratama Dana Ultima Saham,pratama-dana-ultima-saham,Saham,"Pratama Capital Assets Management, PT",2015-04-20,RD1307,IDR,Deutsche Bank AG,,,,,,,2026-12-27,,,
+1859,Bahana Sukuk Syariah Kelas G,bahana-sukuk-syariah-kelas-g,Pendapatan Tetap,"Bahana TCW Investment Management, PT",2015-04-16,,IDR,Standard Chartered Bank,100000,,,-0.02,-0.01,,2026-12-27,IDR,,
+1860,Batavia Dana Obligasi Optimal,batavia-dana-obligasi-optimal,Pendapatan Tetap,"Batavia Prosperindo Aset Manajemen, PT",2015-04-28,RD210,IDR,PT Bank DBS Indonesia,100000,,100000,-0.03,-0.03,-0.005,2026-12-27,IDR,,IDR
+1861,BNP Paribas Selaras IV,bnp-paribas-selaras-iv,Terproteksi,"BNP Paribas Asset Management, PT",2015-04-27,RD430,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-27,,,
+1862,Batavia Proteksi Cemerlang 1,batavia-proteksi-cemerlang-1,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-04-27,,IDR,Standard Chartered Bank,,,,,,,2026-12-27,,,
+1863,Mandiri Seri 19,mandiri-seri-19,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-04-27,,IDR,Citibank N.A,,,,,,,2026-12-27,,,
+1864,Lippo Terproteksi II,lippo-terproteksi-ii,Terproteksi,"Lippo Securities Tbk, PT",2015-04-28,,IDR,Bank Bukopin Tbk,,,,,,,2026-12-27,,,
+1865,Cipta Equity Plus,cipta-equity-plus,Saham,"Ciptadana Asset Management, PT",2015-04-30,RD3667,IDR,Bank Bukopin Tbk,50000,,50000,-0.01,,-0.005,2026-12-27,IDR,,IDR
+1866,Sentra Dana Ekuitas,sentra-dana-ekuitas,Saham,"Anugerah Sentra Investama, PT",2015-05-08,RD1570,IDR,PT Bank Danamon Indonesia Tbk,1000000,,1000000,-0.01,-0.01,,2026-12-27,IDR,,IDR
+1868,Emco Barokah Syariah,emco-barokah-syariah,Pasar Uang,"Emco Asset Management, PT",2015-05-15,RD636,IDR,PT Bank Mandiri (Persero) Tbk,100000,,100000,,,,2026-12-27,IDR,,IDR
+1869,Cipta Prima,cipta-prima,Saham,"Ciptadana Asset Management, PT",2015-05-25,RD506,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-27,,,
+1870,PNM Wika Realty,pnm-wika-realty,Penyertaan Terbatas,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2015-05-07,,,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-27,,,
+1871,Eastspring IDR Fixed Income Fund Kelas A,eastspring-idr-fixed-income-fund-kelas-a,Pendapatan Tetap,"Eastspring Investments Indonesia, PT",2015-03-16,RD3447,IDR,Standard Chartered Bank,10000,,10000,-0.01,-0.005,,2026-12-27,IDR,,IDR
+1872,Ashmore Dana USD Equity Nusantara,ashmore-dana-usd-equity-nusantara,Saham,"Ashmore Asset Management Indonesia, PT",2015-05-18,RD46,USD,The Hongkong And Shanghai Banking Corporation,100,,100,-0.02,-0.02,-0.01,2026-12-27,USD,,USD
+1873,Prospera BUMN Growth Fund,prospera-bumn-growth-fund,Saham,"Prospera Asset Management, PT",2015-05-08,RD1338,IDR,PT Bank CIMB Niaga Tbk,100000,,100000,-0.02,-0.02,-0.01,2026-12-27,IDR,,IDR
+1874,Bahana Income Stream,bahana-income-stream,Pendapatan Tetap,"Bahana TCW Investment Management, PT",2015-06-10,RD137,IDR,PT Bank Mega Tbk,100000,,,-0.02,-0.01,,2026-12-27,IDR,,
+1875,GAP Equity Focus Fund,gap-equity-focus-fund,Saham,"GAP Capital, PT",2015-06-17,RD674,IDR,PT Bank Maybank Indonesia Tbk,100000000,,100000,-0.02,-0.02,-0.01,2026-12-27,IDR,,IDR
+1876,Bahana Liquid Cash,bahana-liquid-cash,Pasar Uang,"Bahana TCW Investment Management, PT",2015-05-13,,IDR,PT Bank Mega Tbk,,,,,,,2026-12-27,,,
+1877,Cipta Dana Cash,cipta-dana-cash,Pasar Uang,"Ciptadana Asset Management, PT",2015-06-08,RD496,IDR,PT Bank CIMB Niaga Tbk,10000,,,,,,2026-12-27,IDR,,
+1878,Syailendra Dana Kas,syailendra-dana-kas,Pasar Uang,"Syailendra Capital, PT",2015-06-12,RD1694,IDR,PT Bank CIMB Niaga Tbk,100000,,,,,,2026-12-27,IDR,,
+1879,Lancar Victoria Merkurius,lancar-victoria-merkurius,Pasar Uang,"Victoria Manajemen Investasi, PT",2015-06-04,,IDR,PT Bank Mega Tbk,100000,,100000,,,,2026-12-27,IDR,,IDR
+1881,Sucorinvest Proteksi 12,sucorinvest-proteksi-12,Terproteksi,"Sucorinvest Asset Management, PT",2015-05-13,,IDR,PT Bank Mega Tbk,,,,,,,2026-12-27,,,
+1882,Sucorinvest Proteksi 13,sucorinvest-proteksi-13,Terproteksi,"Sucorinvest Asset Management, PT",2015-05-26,RD1660,IDR,PT Bank Mega Tbk,,,,,,,2026-12-27,,,
+1883,BNIAM Proteksi L,bniam-proteksi-l,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-04-28,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+1884,BNIAM Proteksi LIV,bniam-proteksi-liv,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-05-19,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+1885,BNIAM Proteksi LV,bniam-proteksi-lv,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-06-12,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+1886,Bahana Primera Protected Fund 87,bahana-primera-protected-fund-87,Terproteksi,"Bahana TCW Investment Management, PT",2015-04-07,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+1887,Bahana Primera Protected Fund 89,bahana-primera-protected-fund-89,Terproteksi,"Bahana TCW Investment Management, PT",2015-04-28,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+1888,Bahana Primera Protected Fund 85,bahana-primera-protected-fund-85,Terproteksi,"Bahana TCW Investment Management, PT",2015-05-12,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+1889,Bahana Primera Protected Fund 91,bahana-primera-protected-fund-91,Terproteksi,"Bahana TCW Investment Management, PT",2015-05-25,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+1890,Batavia Proteksi Cemerlang 3,batavia-proteksi-cemerlang-3,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-04-30,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+1891,Bahana Primera Protected Fund 88,bahana-primera-protected-fund-88,Terproteksi,"Bahana TCW Investment Management, PT",2015-05-30,RD168,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+1892,Batavia Proteksi Cemerlang 2,batavia-proteksi-cemerlang-2,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-05-12,,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-27,,,
+1893,Batavia Proteksi Cemerlang 7,batavia-proteksi-cemerlang-7,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-06-10,,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-27,,,
+1894,Batavia Proteksi Cemerlang 11,batavia-proteksi-cemerlang-11,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-05-25,RD235,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-27,,,
+1895,Batavia Proteksi Cemerlang 6,batavia-proteksi-cemerlang-6,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-05-25,,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-27,,,
+1896,Mandiri Seri 20,mandiri-seri-20,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-06-08,,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-27,,,
+1897,Batavia Dana Kas Cemerlang USD,batavia-dana-kas-cemerlang-usd,Pasar Uang,"Batavia Prosperindo Aset Manajemen, PT",2015-06-22,,USD,Bank Bukopin Tbk,,,,,,,2026-12-27,,,
+1898,PNM Pasar Uang Syariah,pnm-pasar-uang-syariah,Pasar Uang,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2015-04-29,RD1355,IDR,Bank Bukopin Tbk,100000000,,100000000,,,,2026-12-27,IDR,,IDR
+1899,Batavia Dana Obligasi Sejahtera,batavia-dana-obligasi-sejahtera,Pendapatan Tetap,"Batavia Prosperindo Aset Manajemen, PT",2015-06-25,RD212,IDR,Standard Chartered Bank,100000,,100000,-0.02,-0.02,-0.005,2026-12-27,IDR,,IDR
+1900,Prospera Dana Berkembang,prospera-dana-berkembang,Saham,"Prospera Asset Management, PT",2015-06-17,RD1339,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-27,,,
+1934,Syailendra Dana Investasi Dinamis,syailendra-dana-investasi-dinamis,Campuran,"Syailendra Capital, PT",2015-07-07,RD1693,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+1935,Mega Asset Terproteksi 2,mega-asset-terproteksi-2,Terproteksi,"Mega Asset Management, PT",2015-06-15,,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-27,,,
+1936,Cipta Proteksi III,cipta-proteksi-iii,Terproteksi,"Ciptadana Asset Management, PT",2015-06-08,RD509,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-27,,,
+1937,Mega Asset Terproteksi I,mega-asset-terproteksi-i,Terproteksi,"Mega Asset Management, PT",2015-03-23,,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+1938,MNC Dana Terproteksi II,mnc-dana-terproteksi-ii,Terproteksi,"MNC Asset Management, PT",2014-10-28,,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+1939,Pratama Dana Maksimum Saham,pratama-dana-maksimum-saham,Saham,"Pratama Capital Assets Management, PT",2015-07-13,RD1303,IDR,Deutsche Bank AG,,,,,,,2026-12-27,,,
+1941,RHB OSK Capital Protected Fund 32,rhb-osk-capital-protected-fund-32,Terproteksi,"Allianz Global Investors Asset Management Indonesia, PT",2015-04-30,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+1942,Bahana Primera Protected Fund 95,bahana-primera-protected-fund-95,Terproteksi,"Bahana TCW Investment Management, PT",2015-06-30,RD170,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+1943,BNIAM Proteksi LI,bniam-proteksi-li,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-06-16,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+1944,Mandiri Seri 25,mandiri-seri-25,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-06-19,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+1945,Batavia Proteksi Cemerlang 18,batavia-proteksi-cemerlang-18,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-05-21,RD237,IDR,Standard Chartered Bank,5000000,,,-0.025,,,2026-12-27,IDR,,
+1946,BNI-AM YUWARAJA Information & Communication Technology,bni-am-yuwaraja-information-communication-technology,Penyertaan Terbatas,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-07-03,,,PT Bank Mega Tbk,,,,,,,2026-12-27,,,
+1947,PNM Pembiayaan Mikro BUMN 2015,pnm-pembiayaan-mikro-bumn-2015,Penyertaan Terbatas,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2015-07-08,,,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-27,,,
+1948,Millenium Balance Fund,millenium-balance-fund,Campuran,"Millenium Capital Management, PT",2015-07-23,RD1081,IDR,PT Bank Danamon Indonesia Tbk,,,,-0.025,-0.05,,2026-12-27,,,
+1949,Insight Inspirasi,insight-inspirasi,Campuran,"Insight Investments Management, PT",2015-07-28,RD730,IDR,PT Bank Negara Indonesia (Persero) Tbk,500000,,,-0.01,-0.005,,2026-12-27,IDR,,
+1952,Bahana Prime Income Fund,bahana-prime-income-fund,Pendapatan Tetap,"Bahana TCW Investment Management, PT",2015-08-03,RD159,IDR,Standard Chartered Bank,100000,,,-0.02,-0.01,,2026-12-27,IDR,,
+1954,Batavia Dana Obligasi Gemilang,batavia-dana-obligasi-gemilang,Pendapatan Tetap,"Batavia Prosperindo Aset Manajemen, PT",2015-08-05,RD209,IDR,Citibank N.A,5000000,,1000000,-0.01,-0.01,-0.005,2026-12-27,IDR,,IDR
+1956,Schroder Investa Obligasi,schroder-investa-obligasi,Pendapatan Tetap,"Schroder Investment Management Indonesia, PT",2015-07-27,RD1560,IDR,The Hongkong And Shanghai Banking Corporation,100000000,,100000000,-0.03,-0.03,-0.01,2026-12-27,IDR,,IDR
+1957,Bahana Progressive Income Fund Kelas G,bahana-progressive-income-fund-kelas-g,Pendapatan Tetap,"Bahana TCW Investment Management, PT",2015-07-30,,IDR,Standard Chartered Bank,100000,,,-0.02,-0.01,,2026-12-27,IDR,,
+1958,BRI Melati Pendapatan Utama II,bri-melati-pendapatan-utama-ii,Pendapatan Tetap,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2015-05-12,,IDR,PT Bank OCBC NISP Tbk,100000000,,100000000,-0.03,-0.03,,2026-12-27,IDR,,IDR
+1959,Campuran Victoria Jupiter,campuran-victoria-jupiter,Campuran,"Victoria Manajemen Investasi, PT",2015-07-29,RD440,IDR,PT Bank Mega Tbk,100000,,,-0.01,-0.01,-0.01,2026-12-27,IDR,,
+1960,Trimegah Pundi Kas Syariah,trimegah-pundi-kas-syariah,Pasar Uang,"Trimegah Asset Management, PT",2015-06-29,RD1780,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-27,,,
+1961,Danareksa Seruni Pasar Uang VII,danareksa-seruni-pasar-uang-vii,Pasar Uang,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2015-07-27,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+1962,Batavia Proteksi Cemerlang 9,batavia-proteksi-cemerlang-9,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-06-29,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+1963,BNIAM PROTEKSI LVI,bniam-proteksi-lvi,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-07-06,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+1964,Mandiri Seri 24,mandiri-seri-24,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-07-27,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+1965,Mandiri Seri 28,mandiri-seri-28,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-07-14,RD934,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+1966,Mandiri Syariah Seri 23,mandiri-syariah-seri-23,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-07-13,,IDR,Citibank N.A,,,,,,,2026-12-27,,,
+1967,Bahana Optima Protected Fund H 83,bahana-optima-protected-fund-h-83,Terproteksi,"Bahana TCW Investment Management, PT",2015-05-26,,IDR,Standard Chartered Bank,,,,,,,2026-12-27,,,
+1968,Bahana Optima Protected Fund H 84,bahana-optima-protected-fund-h-84,Terproteksi,"Bahana TCW Investment Management, PT",2015-06-01,,IDR,Standard Chartered Bank,,,,,,,2026-12-27,,,
+1969,Bahana Optima Protected Fund H 86,bahana-optima-protected-fund-h-86,Terproteksi,"Bahana TCW Investment Management, PT",2015-03-30,,IDR,Standard Chartered Bank,,,,,,,2026-12-27,,,
+1970,Bahana Optima Protected Fund H 90,bahana-optima-protected-fund-h-90,Terproteksi,"Bahana TCW Investment Management, PT",2015-07-09,,IDR,Standard Chartered Bank,,,,,,,2026-12-27,,,
+1971,Batavia Proteksi Cemerlang 8,batavia-proteksi-cemerlang-8,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-07-15,,IDR,Standard Chartered Bank,,,,,,,2026-12-27,,,
+1973,PNM Dana Investa 5,pnm-dana-investa-5,Terproteksi,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2015-03-10,,IDR,PT Bank Mega Tbk,,,,,,,2026-12-27,,,
+1974,Sucorinvest Proteksi 14,sucorinvest-proteksi-14,Terproteksi,"Sucorinvest Asset Management, PT",2015-07-30,RD1661,IDR,PT Bank Mega Tbk,,,,,,,2026-12-27,,,
+1975,Syailendra Capital Protected Fund 10,syailendra-capital-protected-fund-10,Terproteksi,"Syailendra Capital, PT",2015-05-06,RD1673,IDR,PT Bank Mega Tbk,,,,,,,2026-12-27,,,
+1976,Syailendra Capital Protected Fund 11,syailendra-capital-protected-fund-11,Terproteksi,"Syailendra Capital, PT",2015-07-28,RD1674,IDR,PT Bank Mega Tbk,,,,,,,2026-12-27,,,
+1977,BNI-AM Proteksi LIII,bni-am-proteksi-liii,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-06-29,,IDR,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-27,,,
+1979,CIMB-Principal CPF CB XXI,cimb-principal-cpf-cb-xxi,Terproteksi,"Principal Asset Management, PT",2015-03-13,,IDR,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-27,,,
+1980,PNM Multisektoral I,pnm-multisektoral-i,Penyertaan Terbatas,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2015-07-08,,,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-27,,,
+1981,PNM Perumnas,pnm-perumnas,Penyertaan Terbatas,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2015-01-20,,,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-27,,,
+1982,Bahana Industrial Fund 1-USD,bahana-industrial-fund-1-usd,Penyertaan Terbatas,"Bahana TCW Investment Management, PT",2015-04-23,,,PT Bank Mega Tbk,,,,,,,2026-12-27,,,
+1983,Danareksa BUMN Fund 2014 Properti 1,danareksa-bumn-fund-2014-properti-1,Penyertaan Terbatas,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2015-01-23,,,PT Bank Mega Tbk,,,,,,,2026-12-27,,,
+1984,Tram Pembiayaan Mikro Penyertaan Terbatas,tram-pembiayaan-mikro-penyertaan-terbatas,Penyertaan Terbatas,"Trimegah Asset Management, PT",2015-01-02,,,PT Bank Mega Tbk,,,,,,,2026-12-27,,,
+1987,Henan Ultima Money Market,henan-ultima-money-market,Pasar Uang,"Henan Putihrai Asset Management, PT",2015-08-12,RD700,IDR,Standard Chartered Bank,50000,,50000,,,,2026-12-27,IDR,,IDR
+1988,Batavia Proteksi Cemerlang 10,batavia-proteksi-cemerlang-10,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-08-12,,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+1990,Insight Fellowship,insight-fellowship,Campuran,"Insight Investments Management, PT",2015-08-14,RD718,IDR,PT Bank Negara Indonesia (Persero) Tbk,500000,,,-0.01,-0.005,,2026-12-27,IDR,,
+1991,Mega Asset Terproteksi 3,mega-asset-terproteksi-3,Terproteksi,"Mega Asset Management, PT",2015-08-20,,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-27,,,
+1992,Mandiri Seri 26,mandiri-seri-26,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-08-18,RD933,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+1993,Premier Campuran Fleksibel II,premier-campuran-fleksibel-ii,Campuran,"Indo Premier Investment Management, PT",2015-08-24,RD1318,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,-0.02,,2026-12-27,,,
+1994,Mandiri Seri 29,mandiri-seri-29,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-08-24,RD935,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+1996,Simas Saham Bertumbuh,simas-saham-bertumbuh,Saham,"Sinarmas Asset Management, PT",2015-08-25,RD1621,IDR,PT Bank CIMB Niaga Tbk,100000,,100000,-0.02,,,2026-12-27,IDR,,IDR
+1997,Batavia Proteksi Cemerlang 12,batavia-proteksi-cemerlang-12,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-08-25,,IDR,PT Bank Danamon Indonesia Tbk,5000000,,1000000,-0.025,-0.025,,2026-12-27,IDR,,IDR
+1998,Batavia Proteksi Gebyar I,batavia-proteksi-gebyar-i,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-08-28,,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+1999,BNI-AM Dana Pendapatan Tetap Asana Sentral,bni-am-dana-pendapatan-tetap-asana-sentral,Pendapatan Tetap,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-09-03,RD328,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+2000,Premier Proteksi VIII,premier-proteksi-viii,Terproteksi,"Indo Premier Investment Management, PT",2015-09-03,,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+2001,EMCO IX,emco-ix,Terproteksi,"Emco Asset Management, PT",2015-09-02,RD639,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+2002,Batavia Proteksi Cemerlang 27,batavia-proteksi-cemerlang-27,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-09-27,,IDR,PT Bank Mega Tbk,,,,,,,2026-12-27,,,
+2003,Insight Plan,insight-plan,Campuran,"Insight Investments Management, PT",2015-09-08,RD735,IDR,PT Bank Negara Indonesia (Persero) Tbk,500000,,,-0.01,-0.005,,2026-12-27,IDR,,
+2004,Mega Dana Likuid,mega-dana-likuid,Pasar Uang,"Mega Capital Investama, PT",2015-09-08,,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-27,,,
+2005,RDT Maybank CPF 3,rdt-maybank-cpf-3,Terproteksi,"Maybank Asset Management, PT",2015-09-10,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+2006,Danakita Stabil Pasar Uang,danakita-stabil-pasar-uang,Pasar Uang,"Danakita Investama, PT",2015-09-10,RD550,IDR,PT Bank Maybank Indonesia Tbk,500000,,500000,,,,2026-12-27,IDR,,IDR
+2007,Tram Pundi Kas 6,tram-pundi-kas-6,Pasar Uang,"Trimegah Asset Management, PT",2015-09-14,,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+2010,RDPT Bowsprit Infrastructure Fund I,rdpt-bowsprit-infrastructure-fund-i,Penyertaan Terbatas,"Bowsprit Asset Management, PT",2015-04-29,,,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-27,,,
+2011,Syailendra Market Leader Fund,syailendra-market-leader-fund,Saham,"Syailendra Capital, PT",2015-09-16,,IDR,PT Bank Mega Tbk,,,,,,,2026-12-27,,,
+2012,Mandiri Seri 31,mandiri-seri-31,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-09-16,RD936,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+2013,BNIAM Proteksi LIX,bniam-proteksi-lix,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-09-16,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+2014,Batavia Proteksi Cemerlang 16,batavia-proteksi-cemerlang-16,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-09-16,RD236,IDR,Standard Chartered Bank,,,,,,,2026-12-27,,,
+2015,RHB Money Market Fund 3,rhb-money-market-fund-3,Pasar Uang,"Allianz Global Investors Asset Management Indonesia, PT",2015-08-20,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+2016,Lautandhana Saham Mahadi,lautandhana-saham-mahadi,Saham,"Lautandhana Investment Management, PT",2015-09-18,RD817,IDR,PT Bank Maybank Indonesia Tbk,100000,,100000,-0.05,-0.01,-0.01,2026-12-27,IDR,,IDR
+2018,Insight Community Development 2,insight-community-development-2,Campuran,"Insight Investments Management, PT",2015-09-23,RD715,IDR,PT Bank Negara Indonesia (Persero) Tbk,500000,,,-0.01,-0.005,,2026-12-27,IDR,,
+2019,Post Indo Money Market Fund,post-indo-money-market-fund,Pasar Uang,"Post Asset Management Indonesia, PT",2015-09-23,RD1293,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+2020,PNM Money Market Fund USD,pnm-money-market-fund-usd,Pasar Uang,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2015-08-20,RD1276,USD,PT Bank DBS Indonesia,100,,100,,,,2026-12-27,USD,,USD
+2021,Bahana Primera Protected Fund 92,bahana-primera-protected-fund-92,Terproteksi,"Bahana TCW Investment Management, PT",2015-09-22,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+2022,BNI-AM Proteksi LVIII,bni-am-proteksi-lviii,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-09-14,RD361,IDR,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-27,,,
+2023,Insight Money,insight-money,Pasar Uang,"Insight Investments Management, PT",2015-08-26,RD732,IDR,PT Bank Mandiri (Persero) Tbk,100000,,100000,,,,2026-12-27,IDR,,IDR
+2024,Insight Money Syariah,insight-money-syariah,Pasar Uang,"Insight Investments Management, PT",2015-09-30,RD733,IDR,PT Bank Mandiri (Persero) Tbk,100000,,100000,,,,2026-12-27,IDR,,IDR
+2029,Batavia Obligasi Platinum,batavia-obligasi-platinum,Pendapatan Tetap,"Batavia Prosperindo Aset Manajemen, PT",2015-09-08,RD222,IDR,The Hongkong And Shanghai Banking Corporation,1000000,,500000,-0.03,-0.03,-0.005,2026-12-27,IDR,,IDR
+2030,Batavia Proteksi Cemerlang 17,batavia-proteksi-cemerlang-17,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-09-18,,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-27,,,
+2032,Principal CPF CB XXIII,principal-cpf-cb-xxiii,Terproteksi,"Principal Asset Management, PT",2015-09-28,RD481,IDR,PT Bank Mega Tbk,,,,,,,2026-12-27,,,
+2034,Mandiri Seri 32,mandiri-seri-32,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-10-08,RD937,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+2035,Mandiri Seri 35,mandiri-seri-35,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-10-08,RD940,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+2036,Batavia Proteksi Cemerlang 15,batavia-proteksi-cemerlang-15,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-08-25,RD1852,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-27,,,
+2037,RD Premier ETF Indonesia State-Owned Companies,rd-premier-etf-indonesia-state-owned-companies,Indeks & ETF,"Indo Premier Investment Management, PT",2015-09-30,RD1323,IDR,Deutsche Bank AG,,,,,,,2026-12-27,,,
+2038,Batavia Proteksi Cemerlang 19,batavia-proteksi-cemerlang-19,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-10-13,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+2039,Bahana Primera Plus Protected Fund 97,bahana-primera-plus-protected-fund-97,Terproteksi,"Bahana TCW Investment Management, PT",2015-10-13,RD167,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+2040,Pinnacle Strategic Equity Fund,pinnacle-strategic-equity-fund,Saham,"Pinnacle Persada Investama, PT",2015-10-15,,IDR,PT Bank Central Asia Tbk,100000,,100000,-0.02,-0.03,-0.01,2026-12-27,IDR,,IDR
+2043,Mandiri Seri 34,mandiri-seri-34,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-10-15,RD939,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+2044,Simas Abdi Proteksi 1,simas-abdi-proteksi-1,Terproteksi,"Sinarmas Asset Management, PT",2015-10-15,,IDR,PT Bank Mega Tbk,,,,,,,2026-12-27,,,
+2045,Bahana Primera Protected Fund 96,bahana-primera-protected-fund-96,Terproteksi,"Bahana TCW Investment Management, PT",2015-09-29,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+2046,Pacific Equity Optimum Fund,pacific-equity-optimum-fund,Saham,"Pacific Capital Investment, PT",2015-10-20,RD1175,IDR,PT Bank Danamon Indonesia Tbk,,,,,,,2026-12-27,,,
+2047,Sucorinvest Saham Dinamis,sucorinvest-saham-dinamis,Saham,"Sucorinvest Asset Management, PT",2015-10-19,RD1667,IDR,Standard Chartered Bank,1000000,,1000000,-0.04,-0.04,-0.01,2026-12-27,IDR,,IDR
+2048,Batavia Proteksi Cemerlang 23,batavia-proteksi-cemerlang-23,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2015-10-23,,IDR,The Hongkong And Shanghai Banking Corporation,5000000,,1000000,-0.025,-0.025,,2026-12-27,IDR,,IDR
+2049,BNI-AM MAHITALA,bni-am-mahitala,Penyertaan Terbatas,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-10-20,,,PT Bank Mega Tbk,,,,,,,2026-12-27,,,
+2050,Pratama Dana Dinamis Saham,pratama-dana-dinamis-saham,Saham,"Pratama Capital Assets Management, PT",2015-10-12,RD1300,IDR,Deutsche Bank AG,,,,,,,2026-12-27,,,
+2051,BNIAM Proteksi LX,bniam-proteksi-lx,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2015-10-22,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+2052,Bahana Primera Protected Fund 94,bahana-primera-protected-fund-94,Terproteksi,"Bahana TCW Investment Management, PT",2015-10-22,RD169,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+2053,Trimegah Terproteksi Futura VII,trimegah-terproteksi-futura-vii,Terproteksi,"Trimegah Asset Management, PT",2015-10-28,,IDR,Standard Chartered Bank,,,,,,,2026-12-27,,,
 2054,Mandiri Seri 36,mandiri-seri-36,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-10-28,,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
 2055,MNC Dana Terproteksi V,mnc-dana-terproteksi-v,Terproteksi,"MNC Asset Management, PT",2015-10-29,RD1123,IDR,PT Bank Mega Tbk,,,,,,,2026-12-18,,,
 2056,Mandiri Dolar 2,mandiri-dolar-2,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2015-11-03,RD848,USD,PT Bank DBS Indonesia,,,,,,,2026-12-18,,,
@@ -2738,233 +2738,233 @@ bareksa_id,name,slug,type,manager,launch_date,bibit_symbol,currency,custodian,mi
 4216,Batavia Proteksi Maxima 19,batavia-proteksi-maxima-19,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2020-07-30,RD3753,IDR,PT Bank Danamon Indonesia Tbk,,,,,,,2026-12-26,,,
 4217,RDST Batavia Proteksi Syariah Misbah 5,rdst-batavia-proteksi-syariah-misbah-5,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2020-08-06,,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-26,,,
 4218,RDST Misbah Mandiri Syariah Seri 227,rdst-misbah-mandiri-syariah-seri-227,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2020-08-06,,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-26,,,
-4219,RDST Bahana Alhami Syariah 1,rdst-bahana-alhami-syariah-1,Terproteksi,"Bahana TCW Investment Management, PT",2020-08-06,,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-17,,,
-4220,RDST Danareksa Proteksi Syariah Misbah IV,rdst-danareksa-proteksi-syariah-misbah-iv,Terproteksi,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2020-08-06,,IDR,PT Bank CIMB Niaga Tbk,5000000,,1000000,,,,2026-12-17,IDR,,IDR
-4221,RDT Bahana Centrum Protected Fund 185,rdt-bahana-centrum-protected-fund-185,Terproteksi,"Bahana TCW Investment Management, PT",2020-08-07,,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4222,BNI AM Proteksi Albasia,bni-am-proteksi-albasia,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2020-08-10,RD3770,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-17,,,
-4223,RDT STAR VIII,rdt-star-viii,Terproteksi,"Surya Timur Alam Raya Asset Management, PT",2020-08-11,,IDR,PT Bank CIMB Niaga Tbk,,,,,-0.02,,2026-12-17,,,
-4224,Bahana Progressive Protected Fund 200,bahana-progressive-protected-fund-200,Terproteksi,"Bahana TCW Investment Management, PT",2020-08-12,RD3772,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-17,,,
-4225,BNI AM Proteksi Flamboyan,bni-am-proteksi-flamboyan,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2020-08-12,RD3773,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-17,,,
-4226,Sucorinvest USD Balanced Fund,sucorinvest-usd-balanced-fund,Campuran,"Sucorinvest Asset Management, PT",2020-08-19,RD3778,USD,The Hongkong And Shanghai Banking Corporation,1,,1,-0.04,-0.04,-0.02,2026-12-17,USD,,USD
-4227,SAM Global Sharia ESG Equity Dollar,sam-global-sharia-esg-equity-dollar,Saham,"Samuel Aset Manajemen, PT",2020-08-19,,USD,Deutsche Bank AG,10000,,,-0.02,-0.02,,2026-12-17,USD,,
-4228,Trimegah Kas Syariah 3,trimegah-kas-syariah-3,Pasar Uang,"Trimegah Asset Management, PT",2020-08-19,RD3779,IDR,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-17,,,
-4229,Manulife Syariah Proteksi Misbah II,manulife-syariah-proteksi-misbah-ii,Terproteksi,"Manulife Aset Manajemen Indonesia, PT",2020-08-24,RD3781,IDR,PT Bank CIMB Niaga Tbk,1000000000,,,,,,2026-12-17,IDR,,
-4230,RDST BNI AM Amanah,rdst-bni-am-amanah,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2020-08-24,,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-17,,,
-4231,Danareksa Proteksi 75,danareksa-proteksi-75,Terproteksi,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2020-08-25,RD3784,IDR,Standard Chartered Bank,5000000,,,,,,2026-12-17,IDR,,
-4232,Sucorinvest Proteksi 38,sucorinvest-proteksi-38,Terproteksi,"Sucorinvest Asset Management, PT",2020-08-25,RD3785,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4233,Bahana Dynamic Plus Protected Fund 203,bahana-dynamic-plus-protected-fund-203,Terproteksi,"Bahana TCW Investment Management, PT",2020-08-25,RD3783,IDR,PT Bank Danamon Indonesia Tbk,,,,,,,2026-12-17,,,
-4234,Capital Optimal Protected Fund 7,capital-optimal-protected-fund-7,Terproteksi,"Capital Asset Management, PT",2020-08-27,RD3787,IDR,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-17,,,
-4235,Trimegah Terproteksi Futura 19,trimegah-terproteksi-futura-19,Terproteksi,"Trimegah Asset Management, PT",2020-08-27,RD3789,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4236,Syailendra Manta Dana Kas,syailendra-manta-dana-kas,Pasar Uang,"Syailendra Capital, PT",2020-08-27,RD3788,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4237,Reksa Dana Terproteksi Panin 17,reksa-dana-terproteksi-panin-17,Terproteksi,"Panin Asset Management, PT",2020-08-28,,IDR,PT Bank Mandiri (Persero) Tbk,100000000,,,-0.005,,,2026-12-17,IDR,,
-4238,Simas Cemerlang 15,simas-cemerlang-15,Terproteksi,"Sinarmas Asset Management, PT",2020-09-07,RD3795,IDR,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-17,,,
-4239,HPAM Manufacture I,hpam-manufacture-i,Penyertaan Terbatas,"Henan Putihrai Asset Management, PT",2020-09-07,RD4174,,Bank Bukopin Tbk,,,,,,,2026-12-17,,,
-4240,BNP Paribas Selaras VI,bnp-paribas-selaras-vi,Terproteksi,"BNP Paribas Asset Management, PT",2020-09-07,RD3793,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-17,,,
-4241,Trimegah Terproteksi Dana Berkala 7,trimegah-terproteksi-dana-berkala-7,Terproteksi,"Trimegah Asset Management, PT",2020-09-15,RD3799,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4242,Syailendra Capital Protected Fund 43,syailendra-capital-protected-fund-43,Terproteksi,"Syailendra Capital, PT",2020-09-15,RD3798,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4243,Bahana Centrum Protected Fund 198,bahana-centrum-protected-fund-198,Terproteksi,"Bahana TCW Investment Management, PT",2020-09-17,RD3800,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4244,Mandiri Seri 215,mandiri-seri-215,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2020-09-21,RD3801,IDR,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-17,,,
-4245,Allianz Capital Protected Fund 55,allianz-capital-protected-fund-55,Terproteksi,"Allianz Global Investors Asset Management Indonesia, PT",2020-09-23,,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4246,Sucorinvest Kahuripan Money Market Fund,sucorinvest-kahuripan-money-market-fund,Pasar Uang,"Sucorinvest Asset Management, PT",2020-09-23,RD3804,IDR,Bank Pembangunan Daerah Jawa Barat Dan Banten TBK,,,,,,,2026-12-17,,,
-4247,Bahana Progressive Protected Fund 201,bahana-progressive-protected-fund-201,Terproteksi,"Bahana TCW Investment Management, PT",2020-09-24,RD3805,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-17,,,
-4248,Capital Optimal Protected Fund 8,capital-optimal-protected-fund-8,Terproteksi,"Capital Asset Management, PT",2020-09-24,RD3807,IDR,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-17,,,
-4249,BNI AM Likuid Grandis,bni-am-likuid-grandis,Pasar Uang,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2020-09-24,RD3806,IDR,Standard Chartered Bank,,,,,,,2026-12-17,,,
-4250,Allianz Money Market Fund 7,allianz-money-market-fund-7,Pasar Uang,"Allianz Global Investors Asset Management Indonesia, PT",2020-09-28,,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4251,Batavia Proteksi Maxima 28,batavia-proteksi-maxima-28,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2020-09-30,RD3811,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-17,,,
-4252,Mandiri Seri 211,mandiri-seri-211,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2020-09-30,RD3812,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-17,,,
-4253,Trimegah Terproteksi Lestari 18,trimegah-terproteksi-lestari-18,Terproteksi,"Trimegah Asset Management, PT",2020-09-30,RD3813,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4254,Pinnacle FTSE Indonesia Index Fund Kelas R,pinnacle-ftse-indonesia-index-fund-kelas-r,Indeks & ETF,"Pinnacle Persada Investama, PT",2020-10-01,RD3814,IDR,Deutsche Bank AG,,,,,,,2026-12-17,,,
-4255,Maybank Dana Obligasi Negara,maybank-dana-obligasi-negara,Pendapatan Tetap,"Maybank Asset Management, PT",2020-10-05,RD3817,IDR,Standard Chartered Bank,100000,,100000,-0.01,-0.01,-0.01,2026-12-17,IDR,,IDR
-4256,Sucorinvest Liquid Fund 1,sucorinvest-liquid-fund-1,Pasar Uang,"Sucorinvest Asset Management, PT",2020-10-06,RD3819,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-17,,,
-4257,Semesta Dana Obligasi I,semesta-dana-obligasi-i,Pendapatan Tetap,"Semesta Aset Manajemen, PT",2020-10-07,RD3822,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4258,RDT Bahana Centrum Protected Fund 204,rdt-bahana-centrum-protected-fund-204,Terproteksi,"Bahana TCW Investment Management, PT",2020-10-08,,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4259,Reksa Dana UOBAM ESG Pasar Uang Indonesia,reksa-dana-uobam-esg-pasar-uang-indonesia,Pasar Uang,"UOB Asset Management Indonesia, PT",2020-10-14,,IDR,PT Bank Central Asia Tbk,10000,,10000,,,,2026-12-17,IDR,,IDR
-4260,Shinhan Sharia Money Market Fund,shinhan-sharia-money-market-fund,Pasar Uang,"Danapathi Asset Management, PT",2020-10-19,,IDR,PT Bank Syariah Indonesia Tbk,100000,,100000,,,,2026-12-17,IDR,,IDR
-4261,RDT Mandiri Seri 228 Restrukturisasi,rdt-mandiri-seri-228-restrukturisasi,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2020-10-22,,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-17,,,
-4262,RDT Sucorinvest Proteksi 40,rdt-sucorinvest-proteksi-40,Terproteksi,"Sucorinvest Asset Management, PT",2020-10-22,,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4263,BNP Paribas Prima USD Kelas IK2,bnp-paribas-prima-usd-kelas-ik2,Pendapatan Tetap,"BNP Paribas Asset Management, PT",2020-10-26,RD3833,USD,Deutsche Bank AG,7000000,,,-0.02,-0.02,-0.01,2026-12-17,USD,,
-4264,Reksa Dana Bahana Obligasi Ganesha Kelas D,reksa-dana-bahana-obligasi-ganesha-kelas-d,Pendapatan Tetap,"Bahana TCW Investment Management, PT",2020-10-26,,IDR,Standard Chartered Bank,100000,,100000,-0.01,-0.01,-0.02,2026-12-17,IDR,,IDR
-4265,Reksa Dana Terproteksi Mandiri Seri 222,reksa-dana-terproteksi-mandiri-seri-222,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2020-11-05,,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-17,,,
-4266,RDT Sucorinvest Proteksi 35,rdt-sucorinvest-proteksi-35,Terproteksi,"Sucorinvest Asset Management, PT",2020-11-06,,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-17,,,
-4267,Demina Proteksi IV,demina-proteksi-iv,Terproteksi,"Danapathi Asset Management, PT",2020-11-09,,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-17,,,
-4268,Mega Dana Terproteksi XXIII,mega-dana-terproteksi-xxiii,Terproteksi,"Mega Asset Management, PT",2020-11-09,RD3838,IDR,PT Bank Danamon Indonesia Tbk,,,,,,,2026-12-17,,,
-4269,Trimegah Terproteksi Futura 21,trimegah-terproteksi-futura-21,Terproteksi,"Trimegah Asset Management, PT",2020-11-10,RD3841,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4270,Manulife Saham Syariah Golden Asia Dolar AS Kelas A1,manulife-saham-syariah-golden-asia-dolar-as-kelas-a1,Saham,"Manulife Aset Manajemen Indonesia, PT",2020-11-11,RD3842,USD,Citibank N.A,10,,,-0.02,-0.02,-0.01,2026-12-17,USD,,
-4271,BNI AM Prioritas Mulberry,bni-am-prioritas-mulberry,Pasar Uang,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2020-11-13,RD3844,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-17,,,
-4272,BNI AM Proteksi Squamosa,bni-am-proteksi-squamosa,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2020-11-16,RD3846,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-17,,,
-4273,Reksa Dana Manulife OVO Bareksa Likuid,reksa-dana-manulife-ovo-bareksa-likuid,Pasar Uang,"Manulife Aset Manajemen Indonesia, PT",2020-11-18,RD3850,IDR,Standard Chartered Bank,1000,,,,,,2026-12-17,IDR,,
-4274,KISI MSCI Indonesia ETF,kisi-msci-indonesia-etf,Indeks & ETF,"Korea Investment Management Indonesia, PT",2020-11-23,RD3852,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-17,,,
-4275,Reksa Dana Terproteksi Mandiri Seri 224 Restrukturisasi,reksa-dana-terproteksi-mandiri-seri-224-restrukturisasi,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2020-11-25,,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4276,Bahana Protected Fund 205,bahana-protected-fund-205,Terproteksi,"Bahana TCW Investment Management, PT",2020-11-26,RD3856,IDR,Standard Chartered Bank,,,,,,,2026-12-17,,,
-4277,Danareksa Toll Road  01,danareksa-toll-road-01,Penyertaan Terbatas,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2020-11-26,,,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4278,Allianz Money Market Fund 8,allianz-money-market-fund-8,Pasar Uang,"Allianz Global Investors Asset Management Indonesia, PT",2020-11-26,,IDR,Bank Pembangunan Daerah Jawa Barat Dan Banten TBK,,,,,,,2026-12-17,,,
-4279,Mandiri Seri 236 Restrukturisasi,mandiri-seri-236-restrukturisasi,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2020-12-01,,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-17,,,
-4280,Bahana Protected Fund 209,bahana-protected-fund-209,Terproteksi,"Bahana TCW Investment Management, PT",2020-12-03,RD3861,IDR,Standard Chartered Bank,,,,,,,2026-12-17,,,
-4281,BNI AM Proteksi Adenium,bni-am-proteksi-adenium,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2020-12-03,RD3862,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-17,,,
-4282,PNM Dana Maxima,pnm-dana-maxima,Pasar Uang,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2020-12-04,RD3863,IDR,PT KEB Hana Bank Indonesia,100000,,100000,,,,2026-12-17,IDR,,IDR
-4283,BNP Paribas Prima II Kelas IK1,bnp-paribas-prima-ii-kelas-ik1,Pendapatan Tetap,"BNP Paribas Asset Management, PT",2020-12-08,RD3867,IDR,Deutsche Bank AG,3000000000,,,-0.02,,-0.01,2026-12-17,IDR,,
-4284,Batavia Proteksi Maxima 15,batavia-proteksi-maxima-15,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2020-12-08,RD3865,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-17,,,
-4285,Batavia Proteksi Maxima 27,batavia-proteksi-maxima-27,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2020-12-08,RD3866,IDR,The Hongkong And Shanghai Banking Corporation,5000000,,1000000,-0.025,-0.025,,2026-12-17,IDR,,IDR
-4286,Nusadana Proteksi 9,nusadana-proteksi-9,Terproteksi,"Nusadana Investama Indonesia, PT",2020-12-08,RD3868,IDR,PT Bank Danamon Indonesia Tbk,1000000,,1000000,-0.02,-0.02,,2026-12-17,IDR,,IDR
-4287,Insight Pendapatan Tetap 1,insight-pendapatan-tetap-1,Pendapatan Tetap,"Insight Investments Management, PT",2020-12-08,RD3869,IDR,PT Bank Mega Tbk,,,,,,,2026-12-17,,,
-4288,Reksa Dana Terproteksi Panin 20,reksa-dana-terproteksi-panin-20,Terproteksi,"Panin Asset Management, PT",2020-12-10,,IDR,PT Bank Central Asia Tbk,10000000,,10000000,-0.005,,,2026-12-17,IDR,,IDR
-4289,Mega Asset Terproteksi 16,mega-asset-terproteksi-16,Terproteksi,"Mega Asset Management, PT",2020-12-10,RD3871,IDR,PT Bank Danamon Indonesia Tbk,10000000,,10000000,-0.01,-0.05,,2026-12-17,IDR,,IDR
-4290,HPAM Strategic Protected IV,hpam-strategic-protected-iv,Terproteksi,"Henan Putihrai Asset Management, PT",2020-12-14,RD3872,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4291,Insight Terproteksi 60,insight-terproteksi-60,Terproteksi,"Insight Investments Management, PT",2020-12-14,RD3873,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4292,Reksa Dana Terproteksi UOBAM 003,reksa-dana-terproteksi-uobam-003,Terproteksi,"UOB Asset Management Indonesia, PT",2020-12-14,,IDR,PT Bank Central Asia Tbk,25000000,,25000000,,,,2026-12-17,IDR,,IDR
-4293,Insight Pasar Uang Dana Likuid,insight-pasar-uang-dana-likuid,Pasar Uang,"Insight Investments Management, PT",2020-12-15,RD3875,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4294,HPAM Smart Protected XVIII,hpam-smart-protected-xviii,Terproteksi,"Henan Putihrai Asset Management, PT",2020-12-16,RD3876,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4295,Bahana Centrum Protected Fund 207 (Restrukturisasi),bahana-centrum-protected-fund-207-restrukturisasi,Terproteksi,"Bahana TCW Investment Management, PT",2020-12-22,,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4296,Danareksa ETF MSCI Indonesia ESG Screened,danareksa-etf-msci-indonesia-esg-screened,Indeks & ETF,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2020-12-22,RD3878,IDR,Deutsche Bank AG,,,,,,,2026-12-17,,,
-4297,BRI Proteksi 69,bri-proteksi-69,Terproteksi,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2020-12-28,,IDR,Standard Chartered Bank,5000000,,,,,,2026-12-17,IDR,,
-4298,Manulife Dana Kas Utama II,manulife-dana-kas-utama-ii,Pasar Uang,"Manulife Aset Manajemen Indonesia, PT",2020-12-28,RD3880,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,1000000000,,,,,,2026-12-17,IDR,,
-4299,Manulife USD Fixed Income Kelas I1,manulife-usd-fixed-income-kelas-i1,Pendapatan Tetap,"Manulife Aset Manajemen Indonesia, PT",2020-12-28,RD3881,USD,The Hongkong And Shanghai Banking Corporation,100000,,,,,,2026-12-17,USD,,
-4300,Bahana Protected Fund 208,bahana-protected-fund-208,Terproteksi,"Bahana TCW Investment Management, PT",2020-12-29,RD3882,IDR,Standard Chartered Bank,,,,,,,2026-12-17,,,
-4301,Batavia Proteksi Maxima 30,batavia-proteksi-maxima-30,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2020-12-29,RD3883,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-17,,,
-4302,STAR Protected Dollar II,star-protected-dollar-ii,Terproteksi,"Surya Timur Alam Raya Asset Management, PT",2021-01-12,RD3884,USD,PT Bank Rakyat Indonesia (Persero) Tbk,5,,5,-0.02,-0.02,,2026-12-17,USD,,USD
-4303,PNM Surat Berharga Syariah Negara,pnm-surat-berharga-syariah-negara,Pendapatan Tetap,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2021-01-15,RD3885,IDR,PT Bank Maybank Indonesia Tbk,,,,-0.03,-0.015,-0.005,2026-12-17,,,
-4304,Henan Tactical Equity Kelas A,henan-tactical-equity-kelas-a,Saham,"Henan Putihrai Asset Management, PT",2021-01-19,,IDR,Standard Chartered Bank,50000,,50000,-0.05,-0.05,-0.05,2026-12-17,IDR,,IDR
-4305,PNM Pembiayaan Mikro BUMN Seri VI,pnm-pembiayaan-mikro-bumn-seri-vi,Penyertaan Terbatas,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2021-01-19,RD3980,,PT Bank Maybank Indonesia Tbk,1000000000,,,-0.02,,,2026-12-17,IDR,,
-4306,Bahana Pratama Pendapatan Tetap,bahana-pratama-pendapatan-tetap,Pendapatan Tetap,"Bahana TCW Investment Management, PT",2021-01-20,RD3888,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4307,Principal Cash Fund Syariah 2,principal-cash-fund-syariah-2,Pasar Uang,"Principal Asset Management, PT",2021-01-21,RD3889,IDR,PT Bank Syariah Indonesia Tbk,10000,,10000,,,,2026-12-17,IDR,,IDR
-4308,STAR Protected IX,star-protected-ix,Terproteksi,"Surya Timur Alam Raya Asset Management, PT",2021-01-27,,IDR,PT KEB Hana Bank Indonesia,10000000,,10000000,-0.02,-0.02,,2026-12-17,IDR,,IDR
-4309,Trimegah Terproteksi Futura 22,trimegah-terproteksi-futura-22,Terproteksi,"Trimegah Asset Management, PT",2021-02-02,RD3892,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4310,STAR Money Market II Kelas Utama,star-money-market-ii-kelas-utama,Pasar Uang,"Surya Timur Alam Raya Asset Management, PT",2021-02-04,RD3893,IDR,PT KEB Hana Bank Indonesia,10000,,10000,,,,2026-12-17,IDR,,IDR
-4311,Batavia Global ESG Sharia Equity USD,batavia-global-esg-sharia-equity-usd,Saham,"Batavia Prosperindo Aset Manajemen, PT",2021-01-27,RD3891,USD,The Hongkong And Shanghai Banking Corporation,10,,100,-0.025,-0.01,-0.01,2026-12-17,USD,,USD
-4312,Nusadana Proteksi 10,nusadana-proteksi-10,Terproteksi,"Nusadana Investama Indonesia, PT",2021-02-08,RD3895,IDR,PT Bank Danamon Indonesia Tbk,1000000,,1000000,-0.02,-0.02,,2026-12-17,IDR,,IDR
-4313,Ashmore Dana USD Fixed Income Kelas A,ashmore-dana-usd-fixed-income-kelas-a,Pendapatan Tetap,"Ashmore Asset Management Indonesia, PT",2021-02-08,RD3894,USD,PT Bank Rakyat Indonesia (Persero) Tbk,100,,100,-0.015,-0.01,-0.005,2026-12-17,USD,,USD
-4314,Reksa Dana Terproteksi UOBAM 001,reksa-dana-terproteksi-uobam-001,Terproteksi,"UOB Asset Management Indonesia, PT",2021-02-10,,IDR,PT Bank Central Asia Tbk,25000000,,25000000,,,,2026-12-17,IDR,,IDR
-4315,Reksa Dana Terproteksi Maybank CPF XVIII,reksa-dana-terproteksi-maybank-cpf-xviii,Terproteksi,"Maybank Asset Management, PT",2021-02-10,,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-17,,,
-4316,Phillip Money Market Fund Syariah Bermanfaat,phillip-money-market-fund-syariah-bermanfaat,Pasar Uang,"Phillip Asset Management, PT",2021-02-16,RD3898,IDR,Bank Permata Tbk,100000,,100000,,,-0.0012,2026-12-17,IDR,,IDR
-4317,Reksa Dana Campuran Wanteg Diversity Fund,reksa-dana-campuran-wanteg-diversity-fund,Campuran,"Paramartha Pradana Aset Manajemen, PT",2021-02-17,,IDR,PT Bank Mandiri (Persero) Tbk,100000,,100000,-0.01,-0.01,-0.01,2026-12-17,IDR,,IDR
-4318,Star Protected X,star-protected-x,Terproteksi,"Surya Timur Alam Raya Asset Management, PT",2021-02-18,RD3900,IDR,PT KEB Hana Bank Indonesia,10000000,,10000000,-0.02,-0.02,,2026-12-17,IDR,,IDR
-4319,Trimegah FTSE Indonesia Low Volatility Factor Index Kelas A,trimegah-ftse-indonesia-low-volatility-factor-index-kelas-a,Indeks & ETF,"Trimegah Asset Management, PT",2021-02-19,RD3901,IDR,PT Bank Central Asia Tbk,100000,,100000,-0.02,-0.02,-0.02,2026-12-17,IDR,,IDR
-4320,Trimegah Terproteksi Prima 26,trimegah-terproteksi-prima-26,Terproteksi,"Trimegah Asset Management, PT",2021-02-22,RD3902,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4321,Reksa Dana Syariah Terproteksi BNI AM Amanah II,reksa-dana-syariah-terproteksi-bni-am-amanah-ii,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2021-03-02,,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-17,,,
-4322,Trimegah Terproteksi Prima 25,trimegah-terproteksi-prima-25,Terproteksi,"Trimegah Asset Management, PT",2021-03-02,RD3906,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4323,Bahana Protected Fund 211,bahana-protected-fund-211,Terproteksi,"Bahana TCW Investment Management, PT",2021-03-08,RD3907,IDR,Standard Chartered Bank,,,,,,,2026-12-17,,,
-4324,PNM Pembiayaan Mikro BUMN Seri VII,pnm-pembiayaan-mikro-bumn-seri-vii,Penyertaan Terbatas,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2021-03-10,RD3909,,PT Bank Maybank Indonesia Tbk,1000000000,,,-0.02,,,2026-12-17,IDR,,
-4325,Bahana Protected Fund 214,bahana-protected-fund-214,Terproteksi,"Bahana TCW Investment Management, PT",2021-03-15,RD3910,IDR,Standard Chartered Bank,,,,,,,2026-12-17,,,
-4326,BNI AM Proteksi Alstonia Restrukturisasi,bni-am-proteksi-alstonia-restrukturisasi,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2021-03-16,,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4327,Principal Income Fund Syariah,principal-income-fund-syariah,Pendapatan Tetap,"Principal Asset Management, PT",2021-03-18,RD3912,IDR,PT Bank Syariah Indonesia Tbk,100000,,100000,-0.01,-0.01,-0.01,2026-12-17,IDR,,IDR
-4328,Premier ETF FTSE Indonesia ESG,premier-etf-ftse-indonesia-esg,Indeks & ETF,"Indo Premier Investment Management, PT",2021-03-24,RD3913,IDR,Deutsche Bank AG,,,,,,,2026-12-17,,,
-4329,Danakita Obligasi Negara,danakita-obligasi-negara,Pendapatan Tetap,"Danakita Investama, PT",2021-03-25,RD3916,IDR,PT KEB Hana Bank Indonesia,100000,,100000,-0.01,-0.01,-0.01,2026-12-17,IDR,,IDR
-4330,Bahana Andalan Pendapatan Tetap,bahana-andalan-pendapatan-tetap,Pendapatan Tetap,"Bahana TCW Investment Management, PT",2021-03-25,RD3914,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4331,Bahana Protected Fund 206,bahana-protected-fund-206,Terproteksi,"Bahana TCW Investment Management, PT",2021-03-25,RD3915,IDR,Standard Chartered Bank,,,,,,,2026-12-17,,,
-4332,Insight Terproteksi 69,insight-terproteksi-69,Terproteksi,"Insight Investments Management, PT",2021-03-25,RD3917,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4333,Trimegah Terproteksi Dana Berkala 8,trimegah-terproteksi-dana-berkala-8,Terproteksi,"Trimegah Asset Management, PT",2021-03-25,RD3918,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4334,UOBAM Dana Rupiah,uobam-dana-rupiah,Pasar Uang,"UOB Asset Management Indonesia, PT",2021-03-29,RD3919,IDR,PT KEB Hana Bank Indonesia,10000,,10000,,,,2026-12-17,IDR,,IDR
-4335,UOBAM Dana Membangun Negeri G,uobam-dana-membangun-negeri-g,Pendapatan Tetap,"UOB Asset Management Indonesia, PT",2021-03-30,,IDR,The Hongkong And Shanghai Banking Corporation,10000,,10000,-0.02,-0.02,-0.02,2026-12-17,IDR,,IDR
-4336,Batavia Proteksi Maxima 32,batavia-proteksi-maxima-32,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2021-03-31,RD3925,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-17,,,
-4337,Trimegah Terproteksi 19,trimegah-terproteksi-19,Terproteksi,"Trimegah Asset Management, PT",2021-04-07,RD3928,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-17,,,
-4338,Reksa Dana Pendapatan Tetap Net Dana Stabil,reksa-dana-pendapatan-tetap-net-dana-stabil,Pendapatan Tetap,"Net Assets Management, PT",2021-04-08,,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4339,Bahana Investasi Kas,bahana-investasi-kas,Pasar Uang,"Bahana TCW Investment Management, PT",2021-04-15,RD3936,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4340,Eastspring Syariah Fixed Income USD Kelas A,eastspring-syariah-fixed-income-usd-kelas-a,Pendapatan Tetap,"Eastspring Investments Indonesia, PT",2021-04-15,RD3937,USD,Standard Chartered Bank,100,,100,-0.02,-0.02,,2026-12-17,USD,,USD
-4341,STAR Sharia Money Market,star-sharia-money-market,Pasar Uang,"Surya Timur Alam Raya Asset Management, PT",2021-04-16,RD3938,IDR,PT Bank Syariah Indonesia Tbk,10000,,10000,,,,2026-12-17,IDR,,IDR
-4342,Bahana Protected Fund 216,bahana-protected-fund-216,Terproteksi,"Bahana TCW Investment Management, PT",2021-04-22,RD3939,IDR,Standard Chartered Bank,,,,,,,2026-12-17,,,
-4343,Trimegah Terproteksi Futura 23,trimegah-terproteksi-futura-23,Terproteksi,"Trimegah Asset Management, PT",2021-04-22,RD3940,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4344,Bahana Protected Fund 210,bahana-protected-fund-210,Terproteksi,"Bahana TCW Investment Management, PT",2021-04-29,RD3943,IDR,Standard Chartered Bank,,,,,,,2026-12-17,,,
-4345,BMI INDO Saham Andalan,bmi-indo-saham-andalan,Saham,"Berdikari Manajemen Investasi, PT",2021-05-03,RD3948,IDR,PT Bank Mega Tbk,100000,,100000,-0.01,-0.01,-0.005,2026-12-17,IDR,,IDR
-4346,BMI INDO Obligasi Mantap,bmi-indo-obligasi-mantap,Pendapatan Tetap,"Berdikari Manajemen Investasi, PT",2021-05-03,RD3946,IDR,PT KEB Hana Bank Indonesia,100000,,100000,-0.01,-0.01,-0.005,2026-12-17,IDR,,IDR
-4347,BMI INDO Pasar Uang,bmi-indo-pasar-uang,Pasar Uang,"Berdikari Manajemen Investasi, PT",2021-05-03,RD3947,IDR,PT Bank Mega Tbk,100000,,100000,,,,2026-12-17,IDR,,IDR
-4348,Panin 19,panin-19,Terproteksi,"Panin Asset Management, PT",2021-04-30,RD3944,IDR,PT Bank Central Asia Tbk,10000000,,10000000,-0.03,,,2026-12-17,IDR,,IDR
-4349,SAM Dana Kas Syariah,sam-dana-kas-syariah,Pasar Uang,"Samuel Aset Manajemen, PT",2021-05-04,,IDR,PT Bank Syariah Indonesia Tbk,10000,,10000,,,,2026-12-17,IDR,,IDR
-4350,Trimegah Terproteksi Prima 29,trimegah-terproteksi-prima-29,Terproteksi,"Trimegah Asset Management, PT",2021-05-05,RD3949,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4351,Batavia Proteksi Maxima 31,batavia-proteksi-maxima-31,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2021-05-07,RD3950,IDR,PT Bank DBS Indonesia,5000000,,1000000,,,,2026-12-17,IDR,,IDR
-4352,Trimegah Obligasi Nusantara 2,trimegah-obligasi-nusantara-2,Pendapatan Tetap,"Trimegah Asset Management, PT",2021-05-17,RD3951,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4353,Trimegah Pundi Kas 11,trimegah-pundi-kas-11,Pasar Uang,"Trimegah Asset Management, PT",2021-05-21,RD3952,IDR,Bank Pembangunan Daerah Jawa Barat Dan Banten TBK,,,,,,,2026-12-17,,,
-4354,STAR Global Sharia Equity USD,star-global-sharia-equity-usd,Saham,"Surya Timur Alam Raya Asset Management, PT",2021-05-25,RD3953,USD,Standard Chartered Bank,10,,1000,-0.02,-0.02,-0.02,2026-12-17,USD,,USD
-4355,BNP Paribas IDX Growth30,bnp-paribas-idx-growth30,Indeks & ETF,"BNP Paribas Asset Management, PT",2021-05-27,RD3954,IDR,PT Bank Mandiri (Persero) Tbk,,,,-0.015,-0.015,-0.01,2026-12-17,,,
-4356,Manulife Dana Kas II Kelas I1,manulife-dana-kas-ii-kelas-i1,Pasar Uang,"Manulife Aset Manajemen Indonesia, PT",2021-05-28,RD3955,IDR,Standard Chartered Bank,1000000000,,,,,,2026-12-17,IDR,,
-4357,Premier Permata Proteksi,premier-permata-proteksi,Terproteksi,"Indo Premier Investment Management, PT",2021-05-28,RD3956,IDR,Bank Permata Tbk,,,,,,,2026-12-17,,,
-4358,Bahana Salama Syariah (Restrukturisasi),bahana-salama-syariah-restrukturisasi,Terproteksi,"Bahana TCW Investment Management, PT",2021-06-02,,IDR,Standard Chartered Bank,,,,,,,2026-12-17,,,
-4359,Schroder IDR Income Plan VI,schroder-idr-income-plan-vi,Terproteksi,"Schroder Investment Management Indonesia, PT",2021-06-02,RD3958,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,1000000000,,,-0.01,,,2026-12-17,IDR,,
-4360,Mega Asset Terproteksi 17,mega-asset-terproteksi-17,Terproteksi,"Mega Asset Management, PT",2021-06-04,RD3960,IDR,PT Bank CIMB Niaga Tbk,10000000,,10000000,-0.01,-0.05,,2026-12-17,IDR,,IDR
-4361,Allianz Capital Protected Fund 56,allianz-capital-protected-fund-56,Terproteksi,"Allianz Global Investors Asset Management Indonesia, PT",2021-06-07,,IDR,Bank Permata Tbk,,,,,,,2026-12-17,,,
-4362,HPAM SMART Protected XVII,hpam-smart-protected-xvii,Terproteksi,"Henan Putihrai Asset Management, PT",2021-06-07,RD3962,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-17,,,
-4363,Allianz Capital Protected Fund 58,allianz-capital-protected-fund-58,Terproteksi,"Allianz Global Investors Asset Management Indonesia, PT",2021-06-09,,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4364,BNP Paribas Obligasi Kejora,bnp-paribas-obligasi-kejora,Pendapatan Tetap,"BNP Paribas Asset Management, PT",2021-06-09,RD3965,IDR,Citibank N.A,,,,-0.02,-0.02,,2026-12-17,,,
-4365,BNI AM Proteksi Papirus,bni-am-proteksi-papirus,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2021-06-10,RD3967,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-17,,,
-4366,Reksa Dana Syariah Syailendra Tunai Likuid Syariah,reksa-dana-syariah-syailendra-tunai-likuid-syariah,Pasar Uang,"Syailendra Capital, PT",2021-06-14,,IDR,Standard Chartered Bank,1000,,1000,,,,2026-12-17,IDR,,IDR
-4367,Mandiri Obligasi Utama 3,mandiri-obligasi-utama-3,Pendapatan Tetap,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2021-06-14,RD3968,IDR,Bank Pembangunan Daerah Jawa Barat Dan Banten TBK,,,,,,,2026-12-17,,,
-4368,Bahana Progressive Protected Fund 212,bahana-progressive-protected-fund-212,Terproteksi,"Bahana TCW Investment Management, PT",2021-06-17,RD3970,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-17,,,
-4369,Trimegah Terproteksi Prima 30,trimegah-terproteksi-prima-30,Terproteksi,"Trimegah Asset Management, PT",2021-06-22,RD3971,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4370,Manulife Proteksi Dana Utama II,manulife-proteksi-dana-utama-ii,Terproteksi,"Manulife Aset Manajemen Indonesia, PT",2021-06-23,RD3972,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4371,Reksa Dana Terproteksi UOBAM 005,reksa-dana-terproteksi-uobam-005,Terproteksi,"UOB Asset Management Indonesia, PT",2021-06-23,,IDR,PT Bank Central Asia Tbk,25000000,,25000000,,,,2026-12-17,IDR,,IDR
-4372,STAR Protected XIV,star-protected-xiv,Terproteksi,"Surya Timur Alam Raya Asset Management, PT",2021-06-23,RD3973,IDR,PT KEB Hana Bank Indonesia,1000000,,1000000,-0.02,-0.02,,2026-12-17,IDR,,IDR
-4373,Allianz Capital Protected Fund 57,allianz-capital-protected-fund-57,Terproteksi,"Allianz Global Investors Asset Management Indonesia, PT",2021-06-24,,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4374,UOBAM Inovasi Obligasi Nasional,uobam-inovasi-obligasi-nasional,Pendapatan Tetap,"UOB Asset Management Indonesia, PT",2021-06-24,RD3976,IDR,Deutsche Bank AG,10000,,10000,-0.02,-0.02,-0.02,2026-12-17,IDR,,IDR
-4375,Batavia Proteksi Maxima 29,batavia-proteksi-maxima-29,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2021-06-29,RD3977,IDR,The Hongkong And Shanghai Banking Corporation,5000000,,1000000,-0.025,-0.025,,2026-12-17,IDR,,IDR
-4376,PNM Pembiayaan Mikro BUMN Seri VIII,pnm-pembiayaan-mikro-bumn-seri-viii,Penyertaan Terbatas,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2021-06-29,RD3978,,PT Bank Maybank Indonesia Tbk,,,,-0.02,,,2026-12-17,,,
-4377,Panin 18,panin-18,Terproteksi,"Panin Asset Management, PT",2021-06-30,RD3979,IDR,PT Bank Central Asia Tbk,10000000,,,-0.03,,,2026-12-17,IDR,,
-4378,Batavia Providentia Equity Fund,batavia-providentia-equity-fund,Saham,"Batavia Prosperindo Aset Manajemen, PT",2021-07-08,RD3981,IDR,The Hongkong And Shanghai Banking Corporation,10000000,,1000000,-0.05,-0.05,-0.005,2026-12-17,IDR,,IDR
-4379,Sucorinvest Proteksi 39,sucorinvest-proteksi-39,Terproteksi,"Sucorinvest Asset Management, PT",2021-07-08,RD3982,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-17,,,
-4380,Bahana Progressive Protected Fund 220,bahana-progressive-protected-fund-220,Terproteksi,"Bahana TCW Investment Management, PT",2021-07-13,RD3983,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-17,,,
-4381,BNI AM Proteksi Cinnamon,bni-am-proteksi-cinnamon,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2021-07-13,RD3984,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-17,,,
-4382,BNI AM Proteksi Rosella,bni-am-proteksi-rosella,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2021-07-14,RD3985,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4383,Syailendra Capital Protected Fund 44,syailendra-capital-protected-fund-44,Terproteksi,"Syailendra Capital, PT",2021-07-15,RD3986,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4384,Manulife Brilian USD Fixed Income Fund,manulife-brilian-usd-fixed-income-fund,Pendapatan Tetap,"Manulife Aset Manajemen Indonesia, PT",2021-07-19,RD3988,USD,PT Bank Rakyat Indonesia (Persero) Tbk,1,,,,,,2026-12-17,USD,,
-4385,BNP Paribas Obligasi Brilian USD,bnp-paribas-obligasi-brilian-usd,Pendapatan Tetap,"BNP Paribas Asset Management, PT",2021-07-22,RD3989,USD,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4386,Manulife Dana Kas II Kelas I3,manulife-dana-kas-ii-kelas-i3,Pasar Uang,"Manulife Aset Manajemen Indonesia, PT",2021-07-23,RD3991,IDR,Standard Chartered Bank,1000000000,,,,,,2026-12-17,IDR,,
-4387,Danakita Proteksi Seri X,danakita-proteksi-seri-x,Terproteksi,"Danakita Investama, PT",2021-07-26,RD3992,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4388,Bahana Salama Syariah 2,bahana-salama-syariah-2,Terproteksi,"Bahana TCW Investment Management, PT",2021-07-29,RD3993,IDR,Standard Chartered Bank,,,,,,,2026-12-17,,,
-4389,Trimegah Terproteksi Prima 28,trimegah-terproteksi-prima-28,Terproteksi,"Trimegah Asset Management, PT",2021-07-29,RD3995,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4390,Schroder USD Bond Fund II,schroder-usd-bond-fund-ii,Pendapatan Tetap,"Schroder Investment Management Indonesia, PT",2021-07-29,RD3994,USD,PT Bank Rakyat Indonesia (Persero) Tbk,100,,100,-0.02,-0.02,-0.01,2026-12-17,USD,,USD
-4391,UOBAM Sustainable Equity Indonesia A,uobam-sustainable-equity-indonesia-a,Saham,"UOB Asset Management Indonesia, PT",2021-08-03,RD3996,IDR,Standard Chartered Bank,10000,,10000,-0.02,-0.02,-0.02,2026-12-17,IDR,,IDR
-4392,Sucorinvest Sharia Liquid Maslahat,sucorinvest-sharia-liquid-maslahat,Pasar Uang,"Sucorinvest Asset Management, PT",2021-08-05,,IDR,PT Bank Syariah Indonesia Tbk,,,,,,,2026-12-17,,,
-4393,Bahana US Opportunity Sharia Equity USD,bahana-us-opportunity-sharia-equity-usd,Saham,"Bahana TCW Investment Management, PT",2021-07-15,RD3987,USD,PT Bank DBS Indonesia,10000,,,-0.025,-0.01,-0.01,2026-12-17,USD,,
-4394,Manulife Saham Syariah Global Dividen Dolar AS Kelas A5,manulife-saham-syariah-global-dividen-dolar-as-kelas-a5,Saham,"Manulife Aset Manajemen Indonesia, PT",2021-08-13,RD3999,USD,The Hongkong And Shanghai Banking Corporation,10,,,-0.02,-0.02,-0.01,2026-12-17,USD,,
-4395,Manulife Saham Syariah Golden Asia Dolar AS Kelas A2,manulife-saham-syariah-golden-asia-dolar-as-kelas-a2,Saham,"Manulife Aset Manajemen Indonesia, PT",2021-08-20,RD4004,USD,Citibank N.A,10,,,-0.02,-0.02,-0.01,2026-12-17,USD,,
-4396,BRI Proteksi 79,bri-proteksi-79,Terproteksi,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2021-08-18,,IDR,Standard Chartered Bank,,,,,,,2026-12-17,,,
-4397,KISI Premier Money Market Fund,kisi-premier-money-market-fund,Pasar Uang,"Korea Investment Management Indonesia, PT",2021-08-19,RD4001,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-17,,,
-4398,STAR Protected XII,star-protected-xii,Terproteksi,"Surya Timur Alam Raya Asset Management, PT",2021-08-19,RD4002,IDR,PT KEB Hana Bank Indonesia,10000000,,10000000,-0.02,-0.02,,2026-12-17,IDR,,IDR
-4399,Bahana Apex Fixed Income Fund,bahana-apex-fixed-income-fund,Pendapatan Tetap,"Bahana TCW Investment Management, PT",2021-08-20,RD4003,IDR,PT KEB Hana Bank Indonesia,100000,,,-0.02,-0.02,-0.01,2026-12-17,IDR,,
-4400,Trimegah Terproteksi 21,trimegah-terproteksi-21,Terproteksi,"Trimegah Asset Management, PT",2021-08-25,RD4005,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-17,,,
-4401,Bahana Protected Fund 217,bahana-protected-fund-217,Terproteksi,"Bahana TCW Investment Management, PT",2021-08-26,RD4006,IDR,Standard Chartered Bank,,,,,,,2026-12-17,,,
+4219,RDST Bahana Alhami Syariah 1,rdst-bahana-alhami-syariah-1,Terproteksi,"Bahana TCW Investment Management, PT",2020-08-06,,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-27,,,
+4220,RDST Danareksa Proteksi Syariah Misbah IV,rdst-danareksa-proteksi-syariah-misbah-iv,Terproteksi,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2020-08-06,,IDR,PT Bank CIMB Niaga Tbk,5000000,,1000000,,,,2026-12-27,IDR,,IDR
+4221,RDT Bahana Centrum Protected Fund 185,rdt-bahana-centrum-protected-fund-185,Terproteksi,"Bahana TCW Investment Management, PT",2020-08-07,,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4222,BNI AM Proteksi Albasia,bni-am-proteksi-albasia,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2020-08-10,RD3770,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+4223,RDT STAR VIII,rdt-star-viii,Terproteksi,"Surya Timur Alam Raya Asset Management, PT",2020-08-11,,IDR,PT Bank CIMB Niaga Tbk,,,,,-0.02,,2026-12-27,,,
+4224,Bahana Progressive Protected Fund 200,bahana-progressive-protected-fund-200,Terproteksi,"Bahana TCW Investment Management, PT",2020-08-12,RD3772,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+4225,BNI AM Proteksi Flamboyan,bni-am-proteksi-flamboyan,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2020-08-12,RD3773,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-27,,,
+4226,Sucorinvest USD Balanced Fund,sucorinvest-usd-balanced-fund,Campuran,"Sucorinvest Asset Management, PT",2020-08-19,RD3778,USD,The Hongkong And Shanghai Banking Corporation,1,,1,-0.04,-0.04,-0.02,2026-12-27,USD,,USD
+4227,SAM Global Sharia ESG Equity Dollar,sam-global-sharia-esg-equity-dollar,Saham,"Samuel Aset Manajemen, PT",2020-08-19,,USD,Deutsche Bank AG,10000,,,-0.02,-0.02,,2026-12-27,USD,,
+4228,Trimegah Kas Syariah 3,trimegah-kas-syariah-3,Pasar Uang,"Trimegah Asset Management, PT",2020-08-19,RD3779,IDR,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-27,,,
+4229,Manulife Syariah Proteksi Misbah II,manulife-syariah-proteksi-misbah-ii,Terproteksi,"Manulife Aset Manajemen Indonesia, PT",2020-08-24,RD3781,IDR,PT Bank CIMB Niaga Tbk,1000000000,,,,,,2026-12-27,IDR,,
+4230,RDST BNI AM Amanah,rdst-bni-am-amanah,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2020-08-24,,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-27,,,
+4231,Danareksa Proteksi 75,danareksa-proteksi-75,Terproteksi,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2020-08-25,RD3784,IDR,Standard Chartered Bank,5000000,,,,,,2026-12-27,IDR,,
+4232,Sucorinvest Proteksi 38,sucorinvest-proteksi-38,Terproteksi,"Sucorinvest Asset Management, PT",2020-08-25,RD3785,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4233,Bahana Dynamic Plus Protected Fund 203,bahana-dynamic-plus-protected-fund-203,Terproteksi,"Bahana TCW Investment Management, PT",2020-08-25,RD3783,IDR,PT Bank Danamon Indonesia Tbk,,,,,,,2026-12-27,,,
+4234,Capital Optimal Protected Fund 7,capital-optimal-protected-fund-7,Terproteksi,"Capital Asset Management, PT",2020-08-27,RD3787,IDR,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-27,,,
+4235,Trimegah Terproteksi Futura 19,trimegah-terproteksi-futura-19,Terproteksi,"Trimegah Asset Management, PT",2020-08-27,RD3789,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4236,Syailendra Manta Dana Kas,syailendra-manta-dana-kas,Pasar Uang,"Syailendra Capital, PT",2020-08-27,RD3788,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4237,Reksa Dana Terproteksi Panin 17,reksa-dana-terproteksi-panin-17,Terproteksi,"Panin Asset Management, PT",2020-08-28,,IDR,PT Bank Mandiri (Persero) Tbk,100000000,,,-0.005,,,2026-12-27,IDR,,
+4238,Simas Cemerlang 15,simas-cemerlang-15,Terproteksi,"Sinarmas Asset Management, PT",2020-09-07,RD3795,IDR,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-27,,,
+4239,HPAM Manufacture I,hpam-manufacture-i,Penyertaan Terbatas,"Henan Putihrai Asset Management, PT",2020-09-07,RD4174,,Bank Bukopin Tbk,,,,,,,2026-12-27,,,
+4240,BNP Paribas Selaras VI,bnp-paribas-selaras-vi,Terproteksi,"BNP Paribas Asset Management, PT",2020-09-07,RD3793,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-27,,,
+4241,Trimegah Terproteksi Dana Berkala 7,trimegah-terproteksi-dana-berkala-7,Terproteksi,"Trimegah Asset Management, PT",2020-09-15,RD3799,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4242,Syailendra Capital Protected Fund 43,syailendra-capital-protected-fund-43,Terproteksi,"Syailendra Capital, PT",2020-09-15,RD3798,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4243,Bahana Centrum Protected Fund 198,bahana-centrum-protected-fund-198,Terproteksi,"Bahana TCW Investment Management, PT",2020-09-17,RD3800,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4244,Mandiri Seri 215,mandiri-seri-215,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2020-09-21,RD3801,IDR,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-27,,,
+4245,Allianz Capital Protected Fund 55,allianz-capital-protected-fund-55,Terproteksi,"Allianz Global Investors Asset Management Indonesia, PT",2020-09-23,,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4246,Sucorinvest Kahuripan Money Market Fund,sucorinvest-kahuripan-money-market-fund,Pasar Uang,"Sucorinvest Asset Management, PT",2020-09-23,RD3804,IDR,Bank Pembangunan Daerah Jawa Barat Dan Banten TBK,,,,,,,2026-12-27,,,
+4247,Bahana Progressive Protected Fund 201,bahana-progressive-protected-fund-201,Terproteksi,"Bahana TCW Investment Management, PT",2020-09-24,RD3805,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+4248,Capital Optimal Protected Fund 8,capital-optimal-protected-fund-8,Terproteksi,"Capital Asset Management, PT",2020-09-24,RD3807,IDR,PT Bank Maybank Indonesia Tbk,,,,,,,2026-12-27,,,
+4249,BNI AM Likuid Grandis,bni-am-likuid-grandis,Pasar Uang,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2020-09-24,RD3806,IDR,Standard Chartered Bank,,,,,,,2026-12-27,,,
+4250,Allianz Money Market Fund 7,allianz-money-market-fund-7,Pasar Uang,"Allianz Global Investors Asset Management Indonesia, PT",2020-09-28,,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4251,Batavia Proteksi Maxima 28,batavia-proteksi-maxima-28,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2020-09-30,RD3811,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-27,,,
+4252,Mandiri Seri 211,mandiri-seri-211,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2020-09-30,RD3812,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-27,,,
+4253,Trimegah Terproteksi Lestari 18,trimegah-terproteksi-lestari-18,Terproteksi,"Trimegah Asset Management, PT",2020-09-30,RD3813,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4254,Pinnacle FTSE Indonesia Index Fund Kelas R,pinnacle-ftse-indonesia-index-fund-kelas-r,Indeks & ETF,"Pinnacle Persada Investama, PT",2020-10-01,RD3814,IDR,Deutsche Bank AG,,,,,,,2026-12-27,,,
+4255,Maybank Dana Obligasi Negara,maybank-dana-obligasi-negara,Pendapatan Tetap,"Maybank Asset Management, PT",2020-10-05,RD3817,IDR,Standard Chartered Bank,100000,,100000,-0.01,-0.01,-0.01,2026-12-27,IDR,,IDR
+4256,Sucorinvest Liquid Fund 1,sucorinvest-liquid-fund-1,Pasar Uang,"Sucorinvest Asset Management, PT",2020-10-06,RD3819,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-27,,,
+4257,Semesta Dana Obligasi I,semesta-dana-obligasi-i,Pendapatan Tetap,"Semesta Aset Manajemen, PT",2020-10-07,RD3822,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4258,RDT Bahana Centrum Protected Fund 204,rdt-bahana-centrum-protected-fund-204,Terproteksi,"Bahana TCW Investment Management, PT",2020-10-08,,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4259,Reksa Dana UOBAM ESG Pasar Uang Indonesia,reksa-dana-uobam-esg-pasar-uang-indonesia,Pasar Uang,"UOB Asset Management Indonesia, PT",2020-10-14,,IDR,PT Bank Central Asia Tbk,10000,,10000,,,,2026-12-27,IDR,,IDR
+4260,Shinhan Sharia Money Market Fund,shinhan-sharia-money-market-fund,Pasar Uang,"Danapathi Asset Management, PT",2020-10-19,,IDR,PT Bank Syariah Indonesia Tbk,100000,,100000,,,,2026-12-27,IDR,,IDR
+4261,RDT Mandiri Seri 228 Restrukturisasi,rdt-mandiri-seri-228-restrukturisasi,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2020-10-22,,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-27,,,
+4262,RDT Sucorinvest Proteksi 40,rdt-sucorinvest-proteksi-40,Terproteksi,"Sucorinvest Asset Management, PT",2020-10-22,,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4263,BNP Paribas Prima USD Kelas IK2,bnp-paribas-prima-usd-kelas-ik2,Pendapatan Tetap,"BNP Paribas Asset Management, PT",2020-10-26,RD3833,USD,Deutsche Bank AG,7000000,,,-0.02,-0.02,-0.01,2026-12-27,USD,,
+4264,Reksa Dana Bahana Obligasi Ganesha Kelas D,reksa-dana-bahana-obligasi-ganesha-kelas-d,Pendapatan Tetap,"Bahana TCW Investment Management, PT",2020-10-26,,IDR,Standard Chartered Bank,100000,,100000,-0.01,-0.01,-0.02,2026-12-27,IDR,,IDR
+4265,Reksa Dana Terproteksi Mandiri Seri 222,reksa-dana-terproteksi-mandiri-seri-222,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2020-11-05,,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-27,,,
+4266,RDT Sucorinvest Proteksi 35,rdt-sucorinvest-proteksi-35,Terproteksi,"Sucorinvest Asset Management, PT",2020-11-06,,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-27,,,
+4267,Demina Proteksi IV,demina-proteksi-iv,Terproteksi,"Danapathi Asset Management, PT",2020-11-09,,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-27,,,
+4268,Mega Dana Terproteksi XXIII,mega-dana-terproteksi-xxiii,Terproteksi,"Mega Asset Management, PT",2020-11-09,RD3838,IDR,PT Bank Danamon Indonesia Tbk,,,,,,,2026-12-27,,,
+4269,Trimegah Terproteksi Futura 21,trimegah-terproteksi-futura-21,Terproteksi,"Trimegah Asset Management, PT",2020-11-10,RD3841,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4270,Manulife Saham Syariah Golden Asia Dolar AS Kelas A1,manulife-saham-syariah-golden-asia-dolar-as-kelas-a1,Saham,"Manulife Aset Manajemen Indonesia, PT",2020-11-11,RD3842,USD,Citibank N.A,10,,,-0.02,-0.02,-0.01,2026-12-27,USD,,
+4271,BNI AM Prioritas Mulberry,bni-am-prioritas-mulberry,Pasar Uang,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2020-11-13,RD3844,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-27,,,
+4272,BNI AM Proteksi Squamosa,bni-am-proteksi-squamosa,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2020-11-16,RD3846,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-27,,,
+4273,Reksa Dana Manulife OVO Bareksa Likuid,reksa-dana-manulife-ovo-bareksa-likuid,Pasar Uang,"Manulife Aset Manajemen Indonesia, PT",2020-11-18,RD3850,IDR,Standard Chartered Bank,1000,,,,,,2026-12-27,IDR,,
+4274,KISI MSCI Indonesia ETF,kisi-msci-indonesia-etf,Indeks & ETF,"Korea Investment Management Indonesia, PT",2020-11-23,RD3852,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-27,,,
+4275,Reksa Dana Terproteksi Mandiri Seri 224 Restrukturisasi,reksa-dana-terproteksi-mandiri-seri-224-restrukturisasi,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2020-11-25,,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4276,Bahana Protected Fund 205,bahana-protected-fund-205,Terproteksi,"Bahana TCW Investment Management, PT",2020-11-26,RD3856,IDR,Standard Chartered Bank,,,,,,,2026-12-27,,,
+4277,Danareksa Toll Road  01,danareksa-toll-road-01,Penyertaan Terbatas,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2020-11-26,,,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4278,Allianz Money Market Fund 8,allianz-money-market-fund-8,Pasar Uang,"Allianz Global Investors Asset Management Indonesia, PT",2020-11-26,,IDR,Bank Pembangunan Daerah Jawa Barat Dan Banten TBK,,,,,,,2026-12-27,,,
+4279,Mandiri Seri 236 Restrukturisasi,mandiri-seri-236-restrukturisasi,Terproteksi,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2020-12-01,,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-27,,,
+4280,Bahana Protected Fund 209,bahana-protected-fund-209,Terproteksi,"Bahana TCW Investment Management, PT",2020-12-03,RD3861,IDR,Standard Chartered Bank,,,,,,,2026-12-27,,,
+4281,BNI AM Proteksi Adenium,bni-am-proteksi-adenium,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2020-12-03,RD3862,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-27,,,
+4282,PNM Dana Maxima,pnm-dana-maxima,Pasar Uang,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2020-12-04,RD3863,IDR,PT KEB Hana Bank Indonesia,100000,,100000,,,,2026-12-27,IDR,,IDR
+4283,BNP Paribas Prima II Kelas IK1,bnp-paribas-prima-ii-kelas-ik1,Pendapatan Tetap,"BNP Paribas Asset Management, PT",2020-12-08,RD3867,IDR,Deutsche Bank AG,3000000000,,,-0.02,,-0.01,2026-12-27,IDR,,
+4284,Batavia Proteksi Maxima 15,batavia-proteksi-maxima-15,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2020-12-08,RD3865,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-27,,,
+4285,Batavia Proteksi Maxima 27,batavia-proteksi-maxima-27,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2020-12-08,RD3866,IDR,The Hongkong And Shanghai Banking Corporation,5000000,,1000000,-0.025,-0.025,,2026-12-27,IDR,,IDR
+4286,Nusadana Proteksi 9,nusadana-proteksi-9,Terproteksi,"Nusadana Investama Indonesia, PT",2020-12-08,RD3868,IDR,PT Bank Danamon Indonesia Tbk,1000000,,1000000,-0.02,-0.02,,2026-12-27,IDR,,IDR
+4287,Insight Pendapatan Tetap 1,insight-pendapatan-tetap-1,Pendapatan Tetap,"Insight Investments Management, PT",2020-12-08,RD3869,IDR,PT Bank Mega Tbk,,,,,,,2026-12-27,,,
+4288,Reksa Dana Terproteksi Panin 20,reksa-dana-terproteksi-panin-20,Terproteksi,"Panin Asset Management, PT",2020-12-10,,IDR,PT Bank Central Asia Tbk,10000000,,10000000,-0.005,,,2026-12-27,IDR,,IDR
+4289,Mega Asset Terproteksi 16,mega-asset-terproteksi-16,Terproteksi,"Mega Asset Management, PT",2020-12-10,RD3871,IDR,PT Bank Danamon Indonesia Tbk,10000000,,10000000,-0.01,-0.05,,2026-12-27,IDR,,IDR
+4290,HPAM Strategic Protected IV,hpam-strategic-protected-iv,Terproteksi,"Henan Putihrai Asset Management, PT",2020-12-14,RD3872,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4291,Insight Terproteksi 60,insight-terproteksi-60,Terproteksi,"Insight Investments Management, PT",2020-12-14,RD3873,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4292,Reksa Dana Terproteksi UOBAM 003,reksa-dana-terproteksi-uobam-003,Terproteksi,"UOB Asset Management Indonesia, PT",2020-12-14,,IDR,PT Bank Central Asia Tbk,25000000,,25000000,,,,2026-12-27,IDR,,IDR
+4293,Insight Pasar Uang Dana Likuid,insight-pasar-uang-dana-likuid,Pasar Uang,"Insight Investments Management, PT",2020-12-15,RD3875,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4294,HPAM Smart Protected XVIII,hpam-smart-protected-xviii,Terproteksi,"Henan Putihrai Asset Management, PT",2020-12-16,RD3876,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4295,Bahana Centrum Protected Fund 207 (Restrukturisasi),bahana-centrum-protected-fund-207-restrukturisasi,Terproteksi,"Bahana TCW Investment Management, PT",2020-12-22,,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4296,Danareksa ETF MSCI Indonesia ESG Screened,danareksa-etf-msci-indonesia-esg-screened,Indeks & ETF,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2020-12-22,RD3878,IDR,Deutsche Bank AG,,,,,,,2026-12-27,,,
+4297,BRI Proteksi 69,bri-proteksi-69,Terproteksi,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2020-12-28,,IDR,Standard Chartered Bank,5000000,,,,,,2026-12-27,IDR,,
+4298,Manulife Dana Kas Utama II,manulife-dana-kas-utama-ii,Pasar Uang,"Manulife Aset Manajemen Indonesia, PT",2020-12-28,RD3880,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,1000000000,,,,,,2026-12-27,IDR,,
+4299,Manulife USD Fixed Income Kelas I1,manulife-usd-fixed-income-kelas-i1,Pendapatan Tetap,"Manulife Aset Manajemen Indonesia, PT",2020-12-28,RD3881,USD,The Hongkong And Shanghai Banking Corporation,100000,,,,,,2026-12-27,USD,,
+4300,Bahana Protected Fund 208,bahana-protected-fund-208,Terproteksi,"Bahana TCW Investment Management, PT",2020-12-29,RD3882,IDR,Standard Chartered Bank,,,,,,,2026-12-27,,,
+4301,Batavia Proteksi Maxima 30,batavia-proteksi-maxima-30,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2020-12-29,RD3883,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-27,,,
+4302,STAR Protected Dollar II,star-protected-dollar-ii,Terproteksi,"Surya Timur Alam Raya Asset Management, PT",2021-01-12,RD3884,USD,PT Bank Rakyat Indonesia (Persero) Tbk,5,,5,-0.02,-0.02,,2026-12-27,USD,,USD
+4303,PNM Surat Berharga Syariah Negara,pnm-surat-berharga-syariah-negara,Pendapatan Tetap,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2021-01-15,RD3885,IDR,PT Bank Maybank Indonesia Tbk,,,,-0.03,-0.015,-0.005,2026-12-27,,,
+4304,Henan Tactical Equity Kelas A,henan-tactical-equity-kelas-a,Saham,"Henan Putihrai Asset Management, PT",2021-01-19,,IDR,Standard Chartered Bank,50000,,50000,-0.05,-0.05,-0.05,2026-12-27,IDR,,IDR
+4305,PNM Pembiayaan Mikro BUMN Seri VI,pnm-pembiayaan-mikro-bumn-seri-vi,Penyertaan Terbatas,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2021-01-19,RD3980,,PT Bank Maybank Indonesia Tbk,1000000000,,,-0.02,,,2026-12-27,IDR,,
+4306,Bahana Pratama Pendapatan Tetap,bahana-pratama-pendapatan-tetap,Pendapatan Tetap,"Bahana TCW Investment Management, PT",2021-01-20,RD3888,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4307,Principal Cash Fund Syariah 2,principal-cash-fund-syariah-2,Pasar Uang,"Principal Asset Management, PT",2021-01-21,RD3889,IDR,PT Bank Syariah Indonesia Tbk,10000,,10000,,,,2026-12-27,IDR,,IDR
+4308,STAR Protected IX,star-protected-ix,Terproteksi,"Surya Timur Alam Raya Asset Management, PT",2021-01-27,,IDR,PT KEB Hana Bank Indonesia,10000000,,10000000,-0.02,-0.02,,2026-12-27,IDR,,IDR
+4309,Trimegah Terproteksi Futura 22,trimegah-terproteksi-futura-22,Terproteksi,"Trimegah Asset Management, PT",2021-02-02,RD3892,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4310,STAR Money Market II Kelas Utama,star-money-market-ii-kelas-utama,Pasar Uang,"Surya Timur Alam Raya Asset Management, PT",2021-02-04,RD3893,IDR,PT KEB Hana Bank Indonesia,10000,,10000,,,,2026-12-27,IDR,,IDR
+4311,Batavia Global ESG Sharia Equity USD,batavia-global-esg-sharia-equity-usd,Saham,"Batavia Prosperindo Aset Manajemen, PT",2021-01-27,RD3891,USD,The Hongkong And Shanghai Banking Corporation,10,,100,-0.025,-0.01,-0.01,2026-12-27,USD,,USD
+4312,Nusadana Proteksi 10,nusadana-proteksi-10,Terproteksi,"Nusadana Investama Indonesia, PT",2021-02-08,RD3895,IDR,PT Bank Danamon Indonesia Tbk,1000000,,1000000,-0.02,-0.02,,2026-12-27,IDR,,IDR
+4313,Ashmore Dana USD Fixed Income Kelas A,ashmore-dana-usd-fixed-income-kelas-a,Pendapatan Tetap,"Ashmore Asset Management Indonesia, PT",2021-02-08,RD3894,USD,PT Bank Rakyat Indonesia (Persero) Tbk,100,,100,-0.015,-0.01,-0.005,2026-12-27,USD,,USD
+4314,Reksa Dana Terproteksi UOBAM 001,reksa-dana-terproteksi-uobam-001,Terproteksi,"UOB Asset Management Indonesia, PT",2021-02-10,,IDR,PT Bank Central Asia Tbk,25000000,,25000000,,,,2026-12-27,IDR,,IDR
+4315,Reksa Dana Terproteksi Maybank CPF XVIII,reksa-dana-terproteksi-maybank-cpf-xviii,Terproteksi,"Maybank Asset Management, PT",2021-02-10,,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-27,,,
+4316,Phillip Money Market Fund Syariah Bermanfaat,phillip-money-market-fund-syariah-bermanfaat,Pasar Uang,"Phillip Asset Management, PT",2021-02-16,RD3898,IDR,Bank Permata Tbk,100000,,100000,,,-0.0012,2026-12-27,IDR,,IDR
+4317,Reksa Dana Campuran Wanteg Diversity Fund,reksa-dana-campuran-wanteg-diversity-fund,Campuran,"Paramartha Pradana Aset Manajemen, PT",2021-02-17,,IDR,PT Bank Mandiri (Persero) Tbk,100000,,100000,-0.01,-0.01,-0.01,2026-12-27,IDR,,IDR
+4318,Star Protected X,star-protected-x,Terproteksi,"Surya Timur Alam Raya Asset Management, PT",2021-02-18,RD3900,IDR,PT KEB Hana Bank Indonesia,10000000,,10000000,-0.02,-0.02,,2026-12-27,IDR,,IDR
+4319,Trimegah FTSE Indonesia Low Volatility Factor Index Kelas A,trimegah-ftse-indonesia-low-volatility-factor-index-kelas-a,Indeks & ETF,"Trimegah Asset Management, PT",2021-02-19,RD3901,IDR,PT Bank Central Asia Tbk,100000,,100000,-0.02,-0.02,-0.02,2026-12-27,IDR,,IDR
+4320,Trimegah Terproteksi Prima 26,trimegah-terproteksi-prima-26,Terproteksi,"Trimegah Asset Management, PT",2021-02-22,RD3902,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4321,Reksa Dana Syariah Terproteksi BNI AM Amanah II,reksa-dana-syariah-terproteksi-bni-am-amanah-ii,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2021-03-02,,IDR,PT Bank CIMB Niaga Tbk,,,,,,,2026-12-27,,,
+4322,Trimegah Terproteksi Prima 25,trimegah-terproteksi-prima-25,Terproteksi,"Trimegah Asset Management, PT",2021-03-02,RD3906,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4323,Bahana Protected Fund 211,bahana-protected-fund-211,Terproteksi,"Bahana TCW Investment Management, PT",2021-03-08,RD3907,IDR,Standard Chartered Bank,,,,,,,2026-12-27,,,
+4324,PNM Pembiayaan Mikro BUMN Seri VII,pnm-pembiayaan-mikro-bumn-seri-vii,Penyertaan Terbatas,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2021-03-10,RD3909,,PT Bank Maybank Indonesia Tbk,1000000000,,,-0.02,,,2026-12-27,IDR,,
+4325,Bahana Protected Fund 214,bahana-protected-fund-214,Terproteksi,"Bahana TCW Investment Management, PT",2021-03-15,RD3910,IDR,Standard Chartered Bank,,,,,,,2026-12-27,,,
+4326,BNI AM Proteksi Alstonia Restrukturisasi,bni-am-proteksi-alstonia-restrukturisasi,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2021-03-16,,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4327,Principal Income Fund Syariah,principal-income-fund-syariah,Pendapatan Tetap,"Principal Asset Management, PT",2021-03-18,RD3912,IDR,PT Bank Syariah Indonesia Tbk,100000,,100000,-0.01,-0.01,-0.01,2026-12-27,IDR,,IDR
+4328,Premier ETF FTSE Indonesia ESG,premier-etf-ftse-indonesia-esg,Indeks & ETF,"Indo Premier Investment Management, PT",2021-03-24,RD3913,IDR,Deutsche Bank AG,,,,,,,2026-12-27,,,
+4329,Danakita Obligasi Negara,danakita-obligasi-negara,Pendapatan Tetap,"Danakita Investama, PT",2021-03-25,RD3916,IDR,PT KEB Hana Bank Indonesia,100000,,100000,-0.01,-0.01,-0.01,2026-12-27,IDR,,IDR
+4330,Bahana Andalan Pendapatan Tetap,bahana-andalan-pendapatan-tetap,Pendapatan Tetap,"Bahana TCW Investment Management, PT",2021-03-25,RD3914,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4331,Bahana Protected Fund 206,bahana-protected-fund-206,Terproteksi,"Bahana TCW Investment Management, PT",2021-03-25,RD3915,IDR,Standard Chartered Bank,,,,,,,2026-12-27,,,
+4332,Insight Terproteksi 69,insight-terproteksi-69,Terproteksi,"Insight Investments Management, PT",2021-03-25,RD3917,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4333,Trimegah Terproteksi Dana Berkala 8,trimegah-terproteksi-dana-berkala-8,Terproteksi,"Trimegah Asset Management, PT",2021-03-25,RD3918,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4334,UOBAM Dana Rupiah,uobam-dana-rupiah,Pasar Uang,"UOB Asset Management Indonesia, PT",2021-03-29,RD3919,IDR,PT KEB Hana Bank Indonesia,10000,,10000,,,,2026-12-27,IDR,,IDR
+4335,UOBAM Dana Membangun Negeri G,uobam-dana-membangun-negeri-g,Pendapatan Tetap,"UOB Asset Management Indonesia, PT",2021-03-30,,IDR,The Hongkong And Shanghai Banking Corporation,10000,,10000,-0.02,-0.02,-0.02,2026-12-27,IDR,,IDR
+4336,Batavia Proteksi Maxima 32,batavia-proteksi-maxima-32,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2021-03-31,RD3925,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-27,,,
+4337,Trimegah Terproteksi 19,trimegah-terproteksi-19,Terproteksi,"Trimegah Asset Management, PT",2021-04-07,RD3928,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-27,,,
+4338,Reksa Dana Pendapatan Tetap Net Dana Stabil,reksa-dana-pendapatan-tetap-net-dana-stabil,Pendapatan Tetap,"Net Assets Management, PT",2021-04-08,,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4339,Bahana Investasi Kas,bahana-investasi-kas,Pasar Uang,"Bahana TCW Investment Management, PT",2021-04-15,RD3936,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4340,Eastspring Syariah Fixed Income USD Kelas A,eastspring-syariah-fixed-income-usd-kelas-a,Pendapatan Tetap,"Eastspring Investments Indonesia, PT",2021-04-15,RD3937,USD,Standard Chartered Bank,100,,100,-0.02,-0.02,,2026-12-27,USD,,USD
+4341,STAR Sharia Money Market,star-sharia-money-market,Pasar Uang,"Surya Timur Alam Raya Asset Management, PT",2021-04-16,RD3938,IDR,PT Bank Syariah Indonesia Tbk,10000,,10000,,,,2026-12-27,IDR,,IDR
+4342,Bahana Protected Fund 216,bahana-protected-fund-216,Terproteksi,"Bahana TCW Investment Management, PT",2021-04-22,RD3939,IDR,Standard Chartered Bank,,,,,,,2026-12-27,,,
+4343,Trimegah Terproteksi Futura 23,trimegah-terproteksi-futura-23,Terproteksi,"Trimegah Asset Management, PT",2021-04-22,RD3940,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4344,Bahana Protected Fund 210,bahana-protected-fund-210,Terproteksi,"Bahana TCW Investment Management, PT",2021-04-29,RD3943,IDR,Standard Chartered Bank,,,,,,,2026-12-27,,,
+4345,BMI INDO Saham Andalan,bmi-indo-saham-andalan,Saham,"Berdikari Manajemen Investasi, PT",2021-05-03,RD3948,IDR,PT Bank Mega Tbk,100000,,100000,-0.01,-0.01,-0.005,2026-12-27,IDR,,IDR
+4346,BMI INDO Obligasi Mantap,bmi-indo-obligasi-mantap,Pendapatan Tetap,"Berdikari Manajemen Investasi, PT",2021-05-03,RD3946,IDR,PT KEB Hana Bank Indonesia,100000,,100000,-0.01,-0.01,-0.005,2026-12-27,IDR,,IDR
+4347,BMI INDO Pasar Uang,bmi-indo-pasar-uang,Pasar Uang,"Berdikari Manajemen Investasi, PT",2021-05-03,RD3947,IDR,PT Bank Mega Tbk,100000,,100000,,,,2026-12-27,IDR,,IDR
+4348,Panin 19,panin-19,Terproteksi,"Panin Asset Management, PT",2021-04-30,RD3944,IDR,PT Bank Central Asia Tbk,10000000,,10000000,-0.03,,,2026-12-27,IDR,,IDR
+4349,SAM Dana Kas Syariah,sam-dana-kas-syariah,Pasar Uang,"Samuel Aset Manajemen, PT",2021-05-04,,IDR,PT Bank Syariah Indonesia Tbk,10000,,10000,,,,2026-12-27,IDR,,IDR
+4350,Trimegah Terproteksi Prima 29,trimegah-terproteksi-prima-29,Terproteksi,"Trimegah Asset Management, PT",2021-05-05,RD3949,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4351,Batavia Proteksi Maxima 31,batavia-proteksi-maxima-31,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2021-05-07,RD3950,IDR,PT Bank DBS Indonesia,5000000,,1000000,,,,2026-12-27,IDR,,IDR
+4352,Trimegah Obligasi Nusantara 2,trimegah-obligasi-nusantara-2,Pendapatan Tetap,"Trimegah Asset Management, PT",2021-05-17,RD3951,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4353,Trimegah Pundi Kas 11,trimegah-pundi-kas-11,Pasar Uang,"Trimegah Asset Management, PT",2021-05-21,RD3952,IDR,Bank Pembangunan Daerah Jawa Barat Dan Banten TBK,,,,,,,2026-12-27,,,
+4354,STAR Global Sharia Equity USD,star-global-sharia-equity-usd,Saham,"Surya Timur Alam Raya Asset Management, PT",2021-05-25,RD3953,USD,Standard Chartered Bank,10,,1000,-0.02,-0.02,-0.02,2026-12-27,USD,,USD
+4355,BNP Paribas IDX Growth30,bnp-paribas-idx-growth30,Indeks & ETF,"BNP Paribas Asset Management, PT",2021-05-27,RD3954,IDR,PT Bank Mandiri (Persero) Tbk,,,,-0.015,-0.015,-0.01,2026-12-27,,,
+4356,Manulife Dana Kas II Kelas I1,manulife-dana-kas-ii-kelas-i1,Pasar Uang,"Manulife Aset Manajemen Indonesia, PT",2021-05-28,RD3955,IDR,Standard Chartered Bank,1000000000,,,,,,2026-12-27,IDR,,
+4357,Premier Permata Proteksi,premier-permata-proteksi,Terproteksi,"Indo Premier Investment Management, PT",2021-05-28,RD3956,IDR,Bank Permata Tbk,,,,,,,2026-12-27,,,
+4358,Bahana Salama Syariah (Restrukturisasi),bahana-salama-syariah-restrukturisasi,Terproteksi,"Bahana TCW Investment Management, PT",2021-06-02,,IDR,Standard Chartered Bank,,,,,,,2026-12-27,,,
+4359,Schroder IDR Income Plan VI,schroder-idr-income-plan-vi,Terproteksi,"Schroder Investment Management Indonesia, PT",2021-06-02,RD3958,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,1000000000,,,-0.01,,,2026-12-27,IDR,,
+4360,Mega Asset Terproteksi 17,mega-asset-terproteksi-17,Terproteksi,"Mega Asset Management, PT",2021-06-04,RD3960,IDR,PT Bank CIMB Niaga Tbk,10000000,,10000000,-0.01,-0.05,,2026-12-27,IDR,,IDR
+4361,Allianz Capital Protected Fund 56,allianz-capital-protected-fund-56,Terproteksi,"Allianz Global Investors Asset Management Indonesia, PT",2021-06-07,,IDR,Bank Permata Tbk,,,,,,,2026-12-27,,,
+4362,HPAM SMART Protected XVII,hpam-smart-protected-xvii,Terproteksi,"Henan Putihrai Asset Management, PT",2021-06-07,RD3962,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-27,,,
+4363,Allianz Capital Protected Fund 58,allianz-capital-protected-fund-58,Terproteksi,"Allianz Global Investors Asset Management Indonesia, PT",2021-06-09,,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4364,BNP Paribas Obligasi Kejora,bnp-paribas-obligasi-kejora,Pendapatan Tetap,"BNP Paribas Asset Management, PT",2021-06-09,RD3965,IDR,Citibank N.A,,,,-0.02,-0.02,,2026-12-27,,,
+4365,BNI AM Proteksi Papirus,bni-am-proteksi-papirus,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2021-06-10,RD3967,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-27,,,
+4366,Reksa Dana Syariah Syailendra Tunai Likuid Syariah,reksa-dana-syariah-syailendra-tunai-likuid-syariah,Pasar Uang,"Syailendra Capital, PT",2021-06-14,,IDR,Standard Chartered Bank,1000,,1000,,,,2026-12-27,IDR,,IDR
+4367,Mandiri Obligasi Utama 3,mandiri-obligasi-utama-3,Pendapatan Tetap,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2021-06-14,RD3968,IDR,Bank Pembangunan Daerah Jawa Barat Dan Banten TBK,,,,,,,2026-12-27,,,
+4368,Bahana Progressive Protected Fund 212,bahana-progressive-protected-fund-212,Terproteksi,"Bahana TCW Investment Management, PT",2021-06-17,RD3970,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+4369,Trimegah Terproteksi Prima 30,trimegah-terproteksi-prima-30,Terproteksi,"Trimegah Asset Management, PT",2021-06-22,RD3971,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4370,Manulife Proteksi Dana Utama II,manulife-proteksi-dana-utama-ii,Terproteksi,"Manulife Aset Manajemen Indonesia, PT",2021-06-23,RD3972,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4371,Reksa Dana Terproteksi UOBAM 005,reksa-dana-terproteksi-uobam-005,Terproteksi,"UOB Asset Management Indonesia, PT",2021-06-23,,IDR,PT Bank Central Asia Tbk,25000000,,25000000,,,,2026-12-27,IDR,,IDR
+4372,STAR Protected XIV,star-protected-xiv,Terproteksi,"Surya Timur Alam Raya Asset Management, PT",2021-06-23,RD3973,IDR,PT KEB Hana Bank Indonesia,1000000,,1000000,-0.02,-0.02,,2026-12-27,IDR,,IDR
+4373,Allianz Capital Protected Fund 57,allianz-capital-protected-fund-57,Terproteksi,"Allianz Global Investors Asset Management Indonesia, PT",2021-06-24,,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4374,UOBAM Inovasi Obligasi Nasional,uobam-inovasi-obligasi-nasional,Pendapatan Tetap,"UOB Asset Management Indonesia, PT",2021-06-24,RD3976,IDR,Deutsche Bank AG,10000,,10000,-0.02,-0.02,-0.02,2026-12-27,IDR,,IDR
+4375,Batavia Proteksi Maxima 29,batavia-proteksi-maxima-29,Terproteksi,"Batavia Prosperindo Aset Manajemen, PT",2021-06-29,RD3977,IDR,The Hongkong And Shanghai Banking Corporation,5000000,,1000000,-0.025,-0.025,,2026-12-27,IDR,,IDR
+4376,PNM Pembiayaan Mikro BUMN Seri VIII,pnm-pembiayaan-mikro-bumn-seri-viii,Penyertaan Terbatas,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2021-06-29,RD3978,,PT Bank Maybank Indonesia Tbk,,,,-0.02,,,2026-12-27,,,
+4377,Panin 18,panin-18,Terproteksi,"Panin Asset Management, PT",2021-06-30,RD3979,IDR,PT Bank Central Asia Tbk,10000000,,,-0.03,,,2026-12-27,IDR,,
+4378,Batavia Providentia Equity Fund,batavia-providentia-equity-fund,Saham,"Batavia Prosperindo Aset Manajemen, PT",2021-07-08,RD3981,IDR,The Hongkong And Shanghai Banking Corporation,10000000,,1000000,-0.05,-0.05,-0.005,2026-12-27,IDR,,IDR
+4379,Sucorinvest Proteksi 39,sucorinvest-proteksi-39,Terproteksi,"Sucorinvest Asset Management, PT",2021-07-08,RD3982,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-27,,,
+4380,Bahana Progressive Protected Fund 220,bahana-progressive-protected-fund-220,Terproteksi,"Bahana TCW Investment Management, PT",2021-07-13,RD3983,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+4381,BNI AM Proteksi Cinnamon,bni-am-proteksi-cinnamon,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2021-07-13,RD3984,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-27,,,
+4382,BNI AM Proteksi Rosella,bni-am-proteksi-rosella,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2021-07-14,RD3985,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4383,Syailendra Capital Protected Fund 44,syailendra-capital-protected-fund-44,Terproteksi,"Syailendra Capital, PT",2021-07-15,RD3986,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4384,Manulife Brilian USD Fixed Income Fund,manulife-brilian-usd-fixed-income-fund,Pendapatan Tetap,"Manulife Aset Manajemen Indonesia, PT",2021-07-19,RD3988,USD,PT Bank Rakyat Indonesia (Persero) Tbk,1,,,,,,2026-12-27,USD,,
+4385,BNP Paribas Obligasi Brilian USD,bnp-paribas-obligasi-brilian-usd,Pendapatan Tetap,"BNP Paribas Asset Management, PT",2021-07-22,RD3989,USD,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4386,Manulife Dana Kas II Kelas I3,manulife-dana-kas-ii-kelas-i3,Pasar Uang,"Manulife Aset Manajemen Indonesia, PT",2021-07-23,RD3991,IDR,Standard Chartered Bank,1000000000,,,,,,2026-12-27,IDR,,
+4387,Danakita Proteksi Seri X,danakita-proteksi-seri-x,Terproteksi,"Danakita Investama, PT",2021-07-26,RD3992,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4388,Bahana Salama Syariah 2,bahana-salama-syariah-2,Terproteksi,"Bahana TCW Investment Management, PT",2021-07-29,RD3993,IDR,Standard Chartered Bank,,,,,,,2026-12-27,,,
+4389,Trimegah Terproteksi Prima 28,trimegah-terproteksi-prima-28,Terproteksi,"Trimegah Asset Management, PT",2021-07-29,RD3995,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4390,Schroder USD Bond Fund II,schroder-usd-bond-fund-ii,Pendapatan Tetap,"Schroder Investment Management Indonesia, PT",2021-07-29,RD3994,USD,PT Bank Rakyat Indonesia (Persero) Tbk,100,,100,-0.02,-0.02,-0.01,2026-12-27,USD,,USD
+4391,UOBAM Sustainable Equity Indonesia A,uobam-sustainable-equity-indonesia-a,Saham,"UOB Asset Management Indonesia, PT",2021-08-03,RD3996,IDR,Standard Chartered Bank,10000,,10000,-0.02,-0.02,-0.02,2026-12-27,IDR,,IDR
+4392,Sucorinvest Sharia Liquid Maslahat,sucorinvest-sharia-liquid-maslahat,Pasar Uang,"Sucorinvest Asset Management, PT",2021-08-05,,IDR,PT Bank Syariah Indonesia Tbk,,,,,,,2026-12-27,,,
+4393,Bahana US Opportunity Sharia Equity USD,bahana-us-opportunity-sharia-equity-usd,Saham,"Bahana TCW Investment Management, PT",2021-07-15,RD3987,USD,PT Bank DBS Indonesia,10000,,,-0.025,-0.01,-0.01,2026-12-27,USD,,
+4394,Manulife Saham Syariah Global Dividen Dolar AS Kelas A5,manulife-saham-syariah-global-dividen-dolar-as-kelas-a5,Saham,"Manulife Aset Manajemen Indonesia, PT",2021-08-13,RD3999,USD,The Hongkong And Shanghai Banking Corporation,10,,,-0.02,-0.02,-0.01,2026-12-27,USD,,
+4395,Manulife Saham Syariah Golden Asia Dolar AS Kelas A2,manulife-saham-syariah-golden-asia-dolar-as-kelas-a2,Saham,"Manulife Aset Manajemen Indonesia, PT",2021-08-20,RD4004,USD,Citibank N.A,10,,,-0.02,-0.02,-0.01,2026-12-27,USD,,
+4396,BRI Proteksi 79,bri-proteksi-79,Terproteksi,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2021-08-18,,IDR,Standard Chartered Bank,,,,,,,2026-12-27,,,
+4397,KISI Premier Money Market Fund,kisi-premier-money-market-fund,Pasar Uang,"Korea Investment Management Indonesia, PT",2021-08-19,RD4001,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-27,,,
+4398,STAR Protected XII,star-protected-xii,Terproteksi,"Surya Timur Alam Raya Asset Management, PT",2021-08-19,RD4002,IDR,PT KEB Hana Bank Indonesia,10000000,,10000000,-0.02,-0.02,,2026-12-27,IDR,,IDR
+4399,Bahana Apex Fixed Income Fund,bahana-apex-fixed-income-fund,Pendapatan Tetap,"Bahana TCW Investment Management, PT",2021-08-20,RD4003,IDR,PT KEB Hana Bank Indonesia,100000,,,-0.02,-0.02,-0.01,2026-12-27,IDR,,
+4400,Trimegah Terproteksi 21,trimegah-terproteksi-21,Terproteksi,"Trimegah Asset Management, PT",2021-08-25,RD4005,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-27,,,
+4401,Bahana Protected Fund 217,bahana-protected-fund-217,Terproteksi,"Bahana TCW Investment Management, PT",2021-08-26,RD4006,IDR,Standard Chartered Bank,,,,,,,2026-12-27,,,
 4402,Syailendra Sharia Money Market Fund 2,syailendra-sharia-money-market-fund-2,Pasar Uang,"Syailendra Capital, PT",2021-08-27,RD4007,IDR,PT Bank Syariah Indonesia Tbk,,,,,,,2026-12-18,,,
-4403,Syailendra Money Market Fund 7,syailendra-money-market-fund-7,Pasar Uang,"Syailendra Capital, PT",2021-08-31,RD4008,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-17,,,
-4404,STAR Protected XI,star-protected-xi,Terproteksi,"Surya Timur Alam Raya Asset Management, PT",2021-09-03,RD4009,IDR,PT KEB Hana Bank Indonesia,10000000,,10000000,-0.02,-0.02,,2026-12-17,IDR,,IDR
-4405,Reksa Dana Syariah Bahana MES Syariah Fund Kelas O,reksa-dana-syariah-bahana-mes-syariah-fund-kelas-o,Pendapatan Tetap,"Bahana TCW Investment Management, PT",2021-09-08,,IDR,Standard Chartered Bank,10000,,10000,-0.02,-0.01,-0.02,2026-12-17,IDR,,IDR
-4406,RDT Kisi Premier Protected Fund I,rdt-kisi-premier-protected-fund-i,Terproteksi,"Korea Investment Management Indonesia, PT",2021-09-07,,IDR,PT KEB Hana Bank Indonesia,5000000,,,,,,2026-12-17,IDR,,
-4407,RDT Kisi Premier Protected Fund,rdt-kisi-premier-protected-fund,Terproteksi,"Korea Investment Management Indonesia, PT",2021-09-07,,IDR,PT KEB Hana Bank Indonesia,1000000000,,,,,,2026-12-17,IDR,,
-4408,Syailendra Money Market Fund 8,syailendra-money-market-fund-8,Pasar Uang,"Syailendra Capital, PT",2021-09-07,RD4012,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4409,Trimegah Terproteksi Prima 27,trimegah-terproteksi-prima-27,Terproteksi,"Trimegah Asset Management, PT",2021-09-08,RD4014,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4410,BRI Proteksi 78,bri-proteksi-78,Terproteksi,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2021-09-09,,IDR,Standard Chartered Bank,,,,,,,2026-12-17,,,
-4411,Syailendra Capital Protected Fund 45,syailendra-capital-protected-fund-45,Terproteksi,"Syailendra Capital, PT",2021-09-15,RD4016,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4412,Manulife Saham Syariah Golden Asia Dolar AS,manulife-saham-syariah-golden-asia-dolar-as,Saham,"Manulife Aset Manajemen Indonesia, PT",2021-09-16,,USD,Citibank N.A,,,,,,,2026-12-17,,,
-4413,Ashmore Dana Obligasi Providentia Nusantara,ashmore-dana-obligasi-providentia-nusantara,Pendapatan Tetap,"Ashmore Asset Management Indonesia, PT",2021-09-20,RD4017,IDR,The Hongkong And Shanghai Banking Corporation,100000,,100000,-0.02,-0.02,-0.01,2026-12-17,IDR,,IDR
-4414,BNP Paribas IDX Growth30 ETF,bnp-paribas-idx-growth30-etf,Indeks & ETF,"BNP Paribas Asset Management, PT",2021-09-20,RD4018,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4415,Avrist Proteksi Spirit 14,avrist-proteksi-spirit-14,Terproteksi,"Avrist Asset Management, PT",2021-09-23,RD4020,IDR,PT Bank DBS Indonesia,5000000,,5000000,-0.005,,,2026-12-17,IDR,,IDR
-4416,BNP Paribas DJIM Global Technology Titans 50 Syariah USD,bnp-paribas-djim-global-technology-titans-50-syariah-usd,Saham,"BNP Paribas Asset Management, PT",2021-09-20,RD4019,USD,Citibank N.A,10,,,0.01-0.03,-0.03,-0.015,2026-12-17,USD,,
-4417,STAR Protected XIII,star-protected-xiii,Terproteksi,"Surya Timur Alam Raya Asset Management, PT",2021-09-24,RD4022,IDR,PT KEB Hana Bank Indonesia,1000000,,1000000,-0.02,-0.02,,2026-12-17,IDR,,IDR
-4418,PNM Dana Maxima 2,pnm-dana-maxima-2,Pasar Uang,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2021-09-28,RD4024,IDR,PT KEB Hana Bank Indonesia,100000,,100000,,,,2026-12-17,IDR,,IDR
-4419,Avrist Ada Kas Syariah Emerald,avrist-ada-kas-syariah-emerald,Pasar Uang,"Avrist Asset Management, PT",2021-09-28,RD4023,IDR,PT Bank Syariah Indonesia Tbk,100000,,,,,,2026-12-17,IDR,,
-4420,Mandiri Obligasi Andalan,mandiri-obligasi-andalan,Pendapatan Tetap,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2021-09-29,RD4026,IDR,PT Bank OCBC NISP Tbk,,,,,,,2026-12-17,,,
-4421,Bahana Centrum Protected Fund 221,bahana-centrum-protected-fund-221,Terproteksi,"Bahana TCW Investment Management, PT",2021-09-29,RD4025,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-17,,,
-4422,Reksa Dana Terproteksi Panin 21,reksa-dana-terproteksi-panin-21,Terproteksi,"Panin Asset Management, PT",2021-09-30,,IDR,PT Bank Central Asia Tbk,10000000,,10000000,,-0.01,,2026-12-17,IDR,,IDR
-4423,Reliance Riil Perdana,reliance-riil-perdana,Penyertaan Terbatas,"Reliance Manajer Investasi, PT",2019-09-30,,,PT Bank DBS Indonesia,,,,,,,2026-12-17,,,
-4424,STAR Protected XV,star-protected-xv,Terproteksi,"Surya Timur Alam Raya Asset Management, PT",2021-10-05,RD4028,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-17,,,
-4425,BNI AM Prioritas Bougenville,bni-am-prioritas-bougenville,Pendapatan Tetap,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2021-10-07,RD4030,IDR,Bank Pembangunan Daerah Jawa Barat Dan Banten TBK,,,,,,,2026-12-17,,,
-4426,BNI AM Proteksi Rosemary,bni-am-proteksi-rosemary,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2021-10-07,RD4029,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-17,,,
-4428,STAR Protected Dollar III,star-protected-dollar-iii,Terproteksi,"Surya Timur Alam Raya Asset Management, PT",2021-10-12,RD4031,USD,PT KEB Hana Bank Indonesia,,,,,,,2026-12-17,,,
-4429,Bahana Progressive Protected Fund 213,bahana-progressive-protected-fund-213,Terproteksi,"Bahana TCW Investment Management, PT",2021-10-15,RD4032,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-17,,,
-4430,Eastspring Investments Yield Discovery Kelas C,eastspring-investments-yield-discovery-kelas-c,Pendapatan Tetap,"Eastspring Investments Indonesia, PT",2021-10-21,RD4035,IDR,Standard Chartered Bank,,,,-0.03,,,2026-12-17,,,
-4431,Capital Optimal Cash,capital-optimal-cash,Pasar Uang,"Capital Asset Management, PT",2021-10-25,RD4036,IDR,PT KEB Hana Bank Indonesia,10000,,10000,,,,2026-12-17,IDR,,IDR
-4432,Lautandhana Pasar Uang Likuid,lautandhana-pasar-uang-likuid,Pasar Uang,"Lautandhana Investment Management, PT",2021-10-25,RD4037,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-17,,,
-4433,Star Protected Dollar IV,star-protected-dollar-iv,Terproteksi,"Surya Timur Alam Raya Asset Management, PT",2021-10-25,RD4038,USD,PT KEB Hana Bank Indonesia,,,,,,,2026-12-17,,,
-4434,Trimegah Terproteksi Lestari 19,trimegah-terproteksi-lestari-19,Terproteksi,"Trimegah Asset Management, PT",2021-10-26,RD4039,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4435,Kontrak Investasi Kolektif Pemupukan Dana Tapera Batavia Pasar Uang,kontrak-investasi-kolektif-pemupukan-dana-tapera-batavia-pasar-uang,Pasar Uang,"Batavia Prosperindo Aset Manajemen, PT",2021-10-26,RD4073,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4436,Kontrak Investasi Kolektif Pemupukan Dana Tapera Mandiri Pasar Uang,kontrak-investasi-kolektif-pemupukan-dana-tapera-mandiri-pasar-uang,Pasar Uang,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2021-10-26,RD4080,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4437,Kontrak Investasi Kolektif Pemupukan Dana Tapera Bahana Pasar Uang,kontrak-investasi-kolektif-pemupukan-dana-tapera-bahana-pasar-uang,Pasar Uang,"Bahana TCW Investment Management, PT",2021-10-26,RD4074,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4438,Ashmore Digital Equity Sustainable Fund,ashmore-digital-equity-sustainable-fund,Saham,"Ashmore Asset Management Indonesia, PT",2021-10-27,RD4040,IDR,The Hongkong And Shanghai Banking Corporation,100,,100,-0.02,-0.02,-0.02,2026-12-17,IDR,,IDR
-4439,Sucorinvest Sustainability Equity Fund,sucorinvest-sustainability-equity-fund,Saham,"Sucorinvest Asset Management, PT",2021-10-27,RD4042,IDR,The Hongkong And Shanghai Banking Corporation,100000,,,-0.02,,,2026-12-17,IDR,,
-4440,Kontrak Investasi Kolektif Pemupukan Dana Tapera Manulife Pasar Uang,kontrak-investasi-kolektif-pemupukan-dana-tapera-manulife-pasar-uang,Pasar Uang,"Manulife Aset Manajemen Indonesia, PT",2021-10-26,RD4082,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4441,Kontrak Investasi Kolektif Pemupukan Dana Tapera BNI AM Pasar Uang,kontrak-investasi-kolektif-pemupukan-dana-tapera-bni-am-pasar-uang,Pasar Uang,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2021-10-26,RD4076,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4442,BNI AM Proteksi Sunflower,bni-am-proteksi-sunflower,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2021-10-27,RD4041,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-17,,,
-4443,Kontrak Investasi Kolektif Pemupukan Dana Tapera BRI MI Pasar Uang,kontrak-investasi-kolektif-pemupukan-dana-tapera-bri-mi-pasar-uang,Pasar Uang,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2021-10-26,,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4444,Kontrak Investasi Kolektif Pemupukan Dana Tapera Schroder Pasar Uang,kontrak-investasi-kolektif-pemupukan-dana-tapera-schroder-pasar-uang,Pasar Uang,"Schroder Investment Management Indonesia, PT",2021-10-26,RD4084,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-17,,,
-4445,Sucorinvest Monthly Income Fund Kelas A,sucorinvest-monthly-income-fund-kelas-a,Pendapatan Tetap,"Sucorinvest Asset Management, PT",2021-10-28,RD4044,IDR,Standard Chartered Bank,10000000,,,,,,2026-12-17,IDR,,
-4446,Sucorinvest Proteksi 42,sucorinvest-proteksi-42,Terproteksi,"Sucorinvest Asset Management, PT",2021-10-28,RD4043,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-17,,,
+4403,Syailendra Money Market Fund 7,syailendra-money-market-fund-7,Pasar Uang,"Syailendra Capital, PT",2021-08-31,RD4008,IDR,PT Bank Mandiri (Persero) Tbk,,,,,,,2026-12-27,,,
+4404,STAR Protected XI,star-protected-xi,Terproteksi,"Surya Timur Alam Raya Asset Management, PT",2021-09-03,RD4009,IDR,PT KEB Hana Bank Indonesia,10000000,,10000000,-0.02,-0.02,,2026-12-27,IDR,,IDR
+4405,Reksa Dana Syariah Bahana MES Syariah Fund Kelas O,reksa-dana-syariah-bahana-mes-syariah-fund-kelas-o,Pendapatan Tetap,"Bahana TCW Investment Management, PT",2021-09-08,,IDR,Standard Chartered Bank,10000,,10000,-0.02,-0.01,-0.02,2026-12-27,IDR,,IDR
+4406,RDT Kisi Premier Protected Fund I,rdt-kisi-premier-protected-fund-i,Terproteksi,"Korea Investment Management Indonesia, PT",2021-09-07,,IDR,PT KEB Hana Bank Indonesia,5000000,,,,,,2026-12-27,IDR,,
+4407,RDT Kisi Premier Protected Fund,rdt-kisi-premier-protected-fund,Terproteksi,"Korea Investment Management Indonesia, PT",2021-09-07,,IDR,PT KEB Hana Bank Indonesia,1000000000,,,,,,2026-12-27,IDR,,
+4408,Syailendra Money Market Fund 8,syailendra-money-market-fund-8,Pasar Uang,"Syailendra Capital, PT",2021-09-07,RD4012,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4409,Trimegah Terproteksi Prima 27,trimegah-terproteksi-prima-27,Terproteksi,"Trimegah Asset Management, PT",2021-09-08,RD4014,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4410,BRI Proteksi 78,bri-proteksi-78,Terproteksi,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2021-09-09,,IDR,Standard Chartered Bank,,,,,,,2026-12-27,,,
+4411,Syailendra Capital Protected Fund 45,syailendra-capital-protected-fund-45,Terproteksi,"Syailendra Capital, PT",2021-09-15,RD4016,IDR,PT Bank Negara Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4412,Manulife Saham Syariah Golden Asia Dolar AS,manulife-saham-syariah-golden-asia-dolar-as,Saham,"Manulife Aset Manajemen Indonesia, PT",2021-09-16,,USD,Citibank N.A,,,,,,,2026-12-27,,,
+4413,Ashmore Dana Obligasi Providentia Nusantara,ashmore-dana-obligasi-providentia-nusantara,Pendapatan Tetap,"Ashmore Asset Management Indonesia, PT",2021-09-20,RD4017,IDR,The Hongkong And Shanghai Banking Corporation,100000,,100000,-0.02,-0.02,-0.01,2026-12-27,IDR,,IDR
+4414,BNP Paribas IDX Growth30 ETF,bnp-paribas-idx-growth30-etf,Indeks & ETF,"BNP Paribas Asset Management, PT",2021-09-20,RD4018,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4415,Avrist Proteksi Spirit 14,avrist-proteksi-spirit-14,Terproteksi,"Avrist Asset Management, PT",2021-09-23,RD4020,IDR,PT Bank DBS Indonesia,5000000,,5000000,-0.005,,,2026-12-27,IDR,,IDR
+4416,BNP Paribas DJIM Global Technology Titans 50 Syariah USD,bnp-paribas-djim-global-technology-titans-50-syariah-usd,Saham,"BNP Paribas Asset Management, PT",2021-09-20,RD4019,USD,Citibank N.A,10,,,0.01-0.03,-0.03,-0.015,2026-12-27,USD,,
+4417,STAR Protected XIII,star-protected-xiii,Terproteksi,"Surya Timur Alam Raya Asset Management, PT",2021-09-24,RD4022,IDR,PT KEB Hana Bank Indonesia,1000000,,1000000,-0.02,-0.02,,2026-12-27,IDR,,IDR
+4418,PNM Dana Maxima 2,pnm-dana-maxima-2,Pasar Uang,"Danareksa Investment Management Indonesia d/h PNM IM, PT",2021-09-28,RD4024,IDR,PT KEB Hana Bank Indonesia,100000,,100000,,,,2026-12-27,IDR,,IDR
+4419,Avrist Ada Kas Syariah Emerald,avrist-ada-kas-syariah-emerald,Pasar Uang,"Avrist Asset Management, PT",2021-09-28,RD4023,IDR,PT Bank Syariah Indonesia Tbk,100000,,,,,,2026-12-27,IDR,,
+4420,Mandiri Obligasi Andalan,mandiri-obligasi-andalan,Pendapatan Tetap,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2021-09-29,RD4026,IDR,PT Bank OCBC NISP Tbk,,,,,,,2026-12-27,,,
+4421,Bahana Centrum Protected Fund 221,bahana-centrum-protected-fund-221,Terproteksi,"Bahana TCW Investment Management, PT",2021-09-29,RD4025,IDR,PT Bank Central Asia Tbk,,,,,,,2026-12-27,,,
+4422,Reksa Dana Terproteksi Panin 21,reksa-dana-terproteksi-panin-21,Terproteksi,"Panin Asset Management, PT",2021-09-30,,IDR,PT Bank Central Asia Tbk,10000000,,10000000,,-0.01,,2026-12-27,IDR,,IDR
+4423,Reliance Riil Perdana,reliance-riil-perdana,Penyertaan Terbatas,"Reliance Manajer Investasi, PT",2019-09-30,,,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+4424,STAR Protected XV,star-protected-xv,Terproteksi,"Surya Timur Alam Raya Asset Management, PT",2021-10-05,RD4028,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-27,,,
+4425,BNI AM Prioritas Bougenville,bni-am-prioritas-bougenville,Pendapatan Tetap,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2021-10-07,RD4030,IDR,Bank Pembangunan Daerah Jawa Barat Dan Banten TBK,,,,,,,2026-12-27,,,
+4426,BNI AM Proteksi Rosemary,bni-am-proteksi-rosemary,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2021-10-07,RD4029,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-27,,,
+4428,STAR Protected Dollar III,star-protected-dollar-iii,Terproteksi,"Surya Timur Alam Raya Asset Management, PT",2021-10-12,RD4031,USD,PT KEB Hana Bank Indonesia,,,,,,,2026-12-27,,,
+4429,Bahana Progressive Protected Fund 213,bahana-progressive-protected-fund-213,Terproteksi,"Bahana TCW Investment Management, PT",2021-10-15,RD4032,IDR,PT Bank DBS Indonesia,,,,,,,2026-12-27,,,
+4430,Eastspring Investments Yield Discovery Kelas C,eastspring-investments-yield-discovery-kelas-c,Pendapatan Tetap,"Eastspring Investments Indonesia, PT",2021-10-21,RD4035,IDR,Standard Chartered Bank,,,,-0.03,,,2026-12-27,,,
+4431,Capital Optimal Cash,capital-optimal-cash,Pasar Uang,"Capital Asset Management, PT",2021-10-25,RD4036,IDR,PT KEB Hana Bank Indonesia,10000,,10000,,,,2026-12-27,IDR,,IDR
+4432,Lautandhana Pasar Uang Likuid,lautandhana-pasar-uang-likuid,Pasar Uang,"Lautandhana Investment Management, PT",2021-10-25,RD4037,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-27,,,
+4433,Star Protected Dollar IV,star-protected-dollar-iv,Terproteksi,"Surya Timur Alam Raya Asset Management, PT",2021-10-25,RD4038,USD,PT KEB Hana Bank Indonesia,,,,,,,2026-12-27,,,
+4434,Trimegah Terproteksi Lestari 19,trimegah-terproteksi-lestari-19,Terproteksi,"Trimegah Asset Management, PT",2021-10-26,RD4039,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4435,Kontrak Investasi Kolektif Pemupukan Dana Tapera Batavia Pasar Uang,kontrak-investasi-kolektif-pemupukan-dana-tapera-batavia-pasar-uang,Pasar Uang,"Batavia Prosperindo Aset Manajemen, PT",2021-10-26,RD4073,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4436,Kontrak Investasi Kolektif Pemupukan Dana Tapera Mandiri Pasar Uang,kontrak-investasi-kolektif-pemupukan-dana-tapera-mandiri-pasar-uang,Pasar Uang,"Danareksa Investment Management Indonesia d/h Mandiri MI, PT",2021-10-26,RD4080,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4437,Kontrak Investasi Kolektif Pemupukan Dana Tapera Bahana Pasar Uang,kontrak-investasi-kolektif-pemupukan-dana-tapera-bahana-pasar-uang,Pasar Uang,"Bahana TCW Investment Management, PT",2021-10-26,RD4074,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4438,Ashmore Digital Equity Sustainable Fund,ashmore-digital-equity-sustainable-fund,Saham,"Ashmore Asset Management Indonesia, PT",2021-10-27,RD4040,IDR,The Hongkong And Shanghai Banking Corporation,100,,100,-0.02,-0.02,-0.02,2026-12-27,IDR,,IDR
+4439,Sucorinvest Sustainability Equity Fund,sucorinvest-sustainability-equity-fund,Saham,"Sucorinvest Asset Management, PT",2021-10-27,RD4042,IDR,The Hongkong And Shanghai Banking Corporation,100000,,,-0.02,,,2026-12-27,IDR,,
+4440,Kontrak Investasi Kolektif Pemupukan Dana Tapera Manulife Pasar Uang,kontrak-investasi-kolektif-pemupukan-dana-tapera-manulife-pasar-uang,Pasar Uang,"Manulife Aset Manajemen Indonesia, PT",2021-10-26,RD4082,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4441,Kontrak Investasi Kolektif Pemupukan Dana Tapera BNI AM Pasar Uang,kontrak-investasi-kolektif-pemupukan-dana-tapera-bni-am-pasar-uang,Pasar Uang,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2021-10-26,RD4076,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4442,BNI AM Proteksi Sunflower,bni-am-proteksi-sunflower,Terproteksi,"Danareksa Investment Management Indonesia d/h BNI AM, PT",2021-10-27,RD4041,IDR,PT KEB Hana Bank Indonesia,,,,,,,2026-12-27,,,
+4443,Kontrak Investasi Kolektif Pemupukan Dana Tapera BRI MI Pasar Uang,kontrak-investasi-kolektif-pemupukan-dana-tapera-bri-mi-pasar-uang,Pasar Uang,"Danareksa Investment Management Indonesia d/h BRI MI, PT",2021-10-26,,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4444,Kontrak Investasi Kolektif Pemupukan Dana Tapera Schroder Pasar Uang,kontrak-investasi-kolektif-pemupukan-dana-tapera-schroder-pasar-uang,Pasar Uang,"Schroder Investment Management Indonesia, PT",2021-10-26,RD4084,IDR,PT Bank Rakyat Indonesia (Persero) Tbk,,,,,,,2026-12-27,,,
+4445,Sucorinvest Monthly Income Fund Kelas A,sucorinvest-monthly-income-fund-kelas-a,Pendapatan Tetap,"Sucorinvest Asset Management, PT",2021-10-28,RD4044,IDR,Standard Chartered Bank,10000000,,,,,,2026-12-27,IDR,,
+4446,Sucorinvest Proteksi 42,sucorinvest-proteksi-42,Terproteksi,"Sucorinvest Asset Management, PT",2021-10-28,RD4043,IDR,The Hongkong And Shanghai Banking Corporation,,,,,,,2026-12-27,,,
 4447,Sucorinvest Sharia Sukuk Fund Kelas A,sucorinvest-sharia-sukuk-fund-kelas-a,Pendapatan Tetap,"Sucorinvest Asset Management, PT",2021-10-29,RD4046,IDR,The Hongkong And Shanghai Banking Corporation,10000,,,-0.02,,-0.01,2026-12-18,IDR,,
 4448,Reksa Dana Terproteksi Panin 22,reksa-dana-terproteksi-panin-22,Terproteksi,"Panin Asset Management, PT",2021-10-29,RD4045,IDR,PT Bank Central Asia Tbk,10000000,,10000000,-0.04,,,2026-12-18,IDR,,IDR
 4449,Reksa Dana Indeks Principal Index IDX30 Kelas E,reksa-dana-indeks-principal-index-idx30-kelas-e,Indeks & ETF,"Principal Asset Management, PT",2021-10-07,,IDR,Deutsche Bank AG,1000000000,,100000,-0.01,-0.01,-0.01,2026-12-18,IDR,,IDR
