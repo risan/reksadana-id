@@ -215,9 +215,14 @@ test('errors of the live Worker are reported, also those with an answer for the 
     }
   }
 
-  assert.equal(waiting.length, 3);
+  assert.equal(waiting.length, 6);
   await Promise.all(waiting);
-  assert.deepEqual(requests.map(({ body }) => body.items[0].message), ['/api/funds/RD1983.json answered 503', '/fund-ids.json answered 503', 'no assets']);
-  assert.match(requests[0].url, /^https:\/\/errors\.risanb\.com\/api\/ingest\?key=/);
-  assert.equal(requests[2].body.environment, 'production');
+
+  // PagePatrol gets the same reports as Ooops!.
+  for (const host of ['errors.risanb.com', 'patrol.risanb.com']) {
+    const own = requests.filter(({ url }) => url.startsWith(`https://${host}/api/ingest?key=`));
+
+    assert.deepEqual(own.map(({ body }) => body.items[0].message), ['/api/funds/RD1983.json answered 503', '/fund-ids.json answered 503', 'no assets']);
+    assert.equal(own[2].body.environment, 'production');
+  }
 });

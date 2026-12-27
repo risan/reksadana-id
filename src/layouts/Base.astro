@@ -78,14 +78,17 @@ const themeLabel = (mode) => m.theme_label({ mode });
       // Not `defer`: the scripts of the page would then wait for it.
       // The 404 pages report the address as a missing page instead of counting a view.
       import.meta.env.PROD && (
-        <script
-          is:inline
-          async
-          src="https://stats.risanb.com/script.js"
-          data-site="reksadana.risanb.com"
-          data-auto={missing ? 'false' : undefined}
-          data-missing={missing ? '' : undefined}
-        />
+        // PagePatrol will replace PagePulse. Until then both count, so that their numbers can be compared.
+        ['stats', 'patrol'].map((name) => (
+          <script
+            is:inline
+            async
+            src={`https://${name}.risanb.com/script.js`}
+            data-site="reksadana.risanb.com"
+            data-auto={missing ? 'false' : undefined}
+            data-missing={missing ? '' : undefined}
+          />
+        ))
       )
     }
   </head>
