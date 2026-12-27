@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import test, { afterEach } from 'node:test';
 import { PATROL_ENDPOINT, PATROL_PUBLIC_KEY, SNAG_ENDPOINT, SNAG_PROD_HOST, SNAG_PUBLIC_KEY, initSnag, patrol } from './snag.js';
+
+afterEach(() => patrol?.close());
 
 test('initSnag stays off outside the production host', () => {
   assert.equal(initSnag({ hostname: 'localhost' }), null);
@@ -64,10 +66,47 @@ test('an error of an Astro component goes to Ooops! and to PagePatrol', async (t
     await Promise.all([client.flush(), patrol.flush()]);
   } finally {
     client.close();
-    patrol.close();
   }
 
   assert.deepEqual(urls, [`${SNAG_ENDPOINT}?key=${SNAG_PUBLIC_KEY} no start`, `${PATROL_ENDPOINT}?key=${PATROL_PUBLIC_KEY} no start`]);
+});
+
+test('when the page closes, the reports of Ooops! leave first', (t) => {
+  const beacons = [];
+  const target = new EventTarget();
+  const names = ['window', 'document', 'navigator', 'location'];
+  const before = names.map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]);
+  const page = {
+    location: { href: `https://${SNAG_PROD_HOST}/` },
+    document: Object.assign(new EventTarget(), { visibilityState: 'visible' }),
+    navigator: { userAgent: 'test', sendBeacon: (url) => beacons.push(new URL(url).hostname) },
+  };
+
+  page.window = Object.assign(target, page);
+
+  for (const name of names) {
+    Object.defineProperty(globalThis, name, { value: page[name], configurable: true, writable: true });
+  }
+
+  t.after(() => {
+    for (const [name, descriptor] of before) {
+      delete globalThis[name];
+
+      if (descriptor) {
+        Object.defineProperty(globalThis, name, descriptor);
+      }
+    }
+  });
+
+  const client = initSnag({ hostname: SNAG_PROD_HOST });
+
+  client.captureMessage('one');
+  patrol.captureMessage('one');
+  target.dispatchEvent(new Event('pagehide'));
+  client.close();
+  patrol.close();
+
+  assert.deepEqual(beacons, ['errors.risanb.com', 'patrol.risanb.com']);
 });
 
 test('initSnag groups Astro errors across builds while preserving distinct sources and samples', async (t) => {

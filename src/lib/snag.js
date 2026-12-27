@@ -22,8 +22,11 @@ export function initSnag({ hostname = globalThis.location?.hostname, release } =
 
   const options = { release, environment: 'production' };
 
+  // Ooops! starts first: when the page closes, the browser sends only 64 KB for both, first come, first served.
+  const client = init({ ...options, endpoint: SNAG_ENDPOINT, key: SNAG_PUBLIC_KEY });
+
   patrol?.close();
   patrol = new Client({ ...options, endpoint: PATROL_ENDPOINT, key: PATROL_PUBLIC_KEY });
 
-  return init({ ...options, endpoint: SNAG_ENDPOINT, key: SNAG_PUBLIC_KEY });
+  return client;
 }
