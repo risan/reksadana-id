@@ -1,7 +1,7 @@
 import { workerErrors } from './lib/worker-errors.js';
 
 // Does three jobs, and everything else is served as a static asset without running this Worker (see
-// `run_worker_first` in wrangler.toml).
+// `runWorkerFirst` in scripts/package-worker.js).
 // 1. Sends a first-time visitor of "/" to the English page when Cloudflare says they are outside Indonesia.
 // 2. Sends a retired fund page to the fund that holds its record. Four static redirect lines per retired ID
 //    would pass Cloudflare's 2,000-line limit for `_redirects`, so the lookup happens here instead.

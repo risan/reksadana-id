@@ -51,7 +51,10 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm test
-      # Also checks the pages, the redirects and the fund list. The result is not kept: Cloudflare builds the site itself.
-      - run: npm run build
+      # Also checks the pages, the redirects and the fund list, and prepares the package for Cloudflare. The result is
+      # not kept: Cloudflare builds the site itself.
+      - run: npm run cf:package
+      # Reads the package as a real deploy does, without an upload or a login.
+      - run: npm run cf:deploy -- --dry-run
       # In Chrome without a window, on the site that was just built. The runner has Chrome already.
       - run: npm run test:e2e

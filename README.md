@@ -58,13 +58,13 @@ All endpoints live under `https://reksadana.risanb.com`:
 
 ## Run Locally
 
-Requires **Node.js 22.12+** (`.node-version` pins Node 24 for CI and deployment). Scrapers have zero npm dependencies except `pdfjs-dist` for reading prospectus PDFs.
+Requires **Node.js 22.23.4+** (`.node-version` pins Node 24 for CI and deployment). Scrapers have zero npm dependencies except `pdfjs-dist` for reading prospectus PDFs.
 
 ```bash
 npm ci
 npm run dev      # Local dev server at http://localhost:4321
 npm run build    # Build static site to dist/ and run output checks
-npm run preview  # Preview dist/ locally with Cloudflare Wrangler
+npm run preview  # Preview dist/ locally, without the Worker
 npm test         # Compile i18n messages and run all unit tests
 npm run test:e2e # Browser tests of dist/ (Playwright), after a build; once before: npx playwright install chromium
 ```
@@ -102,9 +102,10 @@ npm run link                       # Rebuild data/funds.csv and data/fund-ids.cs
 
 The site deploys automatically on **Cloudflare Workers Builds** from `main`:
 
-- **Build command:** `npm run build`
-- **Deploy command:** `npx wrangler deploy`
-- **Config:** [`wrangler.toml`](wrangler.toml) (serves static assets from `dist/`, with a small Worker in `src/worker.js` for locale routing, retired fund redirects, and on-demand per-fund CSVs)
+- **Build command:** `npm run cf:package` (builds `dist/`, then prepares it and the Worker in `.cloudflare/output/v1/`)
+- **Deploy command:** `npm run cf:deploy` (uploads that folder with the [`cf` CLI](https://developers.cloudflare.com/cf/))
+- **Rollback:** a revert to a commit with `wrangler.toml` also needs the old commands in Workers Builds: `npm run build` and `npx wrangler deploy`
+- **Config:** [`scripts/package-worker.js`](scripts/package-worker.js) (serves static assets from `dist/`, with a small Worker in `src/worker.js` for locale routing, retired fund redirects, and on-demand per-fund CSVs)
 - **Build secret:** `OOOPS_UPLOAD_TOKEN`, for production builds only (see [Error Reports](#error-reports))
 
 ## Error Reports
