@@ -1276,6 +1276,16 @@ dialog::backdrop {
   line-height: 1.5;
 }
 
+@supports not selector(:popover-open) {
+  .info-pop {
+    z-index: 100;
+  }
+
+  .info-pop:not(.is-open) {
+    display: none;
+  }
+}
+
 /* Key/value lists */
 
 .kv {

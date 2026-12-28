@@ -76,6 +76,18 @@ if (sourceMaps.length > 0) {
   process.exit(1);
 }
 
+// See `older-phones` in astro.config.mjs.
+// Pages have scripts and styles inside too.
+const NEWER_CODE = /(?<![\w.-])static\s*\{|@media[^{]*[<>]/;
+const untranslated = files.filter(
+  (file) => /\.(js|css|html)$/.test(file) && NEWER_CODE.test(readFileSync(file, 'utf8')),
+);
+
+if (untranslated.length > 0) {
+  console.error(`Older phones cannot read these files:\n${untranslated.join('\n')}`);
+  process.exit(1);
+}
+
 if (oversized.length > 0) {
   console.error(`Files over 24 MiB (Cloudflare's limit is 25 MiB per file):\n${oversized.join('\n')}`);
   process.exit(1);

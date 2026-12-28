@@ -16,7 +16,38 @@ function place(popover, button) {
   popover.style.bottom = opensAbove ? `${window.innerHeight - rect.top + GAP}px` : 'auto';
 }
 
+// iPhones have popovers since iOS 17. On older ones, a class opens the text (see global.css).
+let closeOlder = null;
+
+function toggleOlder(popover, button) {
+  if (closeOlder) {
+    closeOlder();
+
+    return;
+  }
+
+  function closeOutside({ target }) {
+    if (!popover.contains(target) && !button.contains(target)) {
+      closeOlder();
+    }
+  }
+
+  closeOlder = () => {
+    popover.classList.remove('is-open');
+    document.removeEventListener('pointerdown', closeOutside);
+    window.removeEventListener('scroll', closeOlder);
+    closeOlder = null;
+  };
+
+  place(popover, button);
+  popover.classList.add('is-open');
+  document.addEventListener('pointerdown', closeOutside);
+  window.addEventListener('scroll', closeOlder, { passive: true });
+}
+
 export function mountInfoPopovers() {
+  const hasPopovers = 'popover' in HTMLElement.prototype;
+
   for (const popover of document.querySelectorAll('.info-pop')) {
     // More than one button can open the same popover, so it opens beside the one that was pressed last.
     const buttons = [...document.querySelectorAll(`[popovertarget="${popover.id}"]`)];
@@ -25,6 +56,10 @@ export function mountInfoPopovers() {
     for (const button of buttons) {
       button.addEventListener('click', () => {
         opener = button;
+
+        if (!hasPopovers) {
+          toggleOlder(popover, button);
+        }
       });
     }
 
