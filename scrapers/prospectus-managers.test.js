@@ -12,7 +12,6 @@ import * as hpam from './prospectus-managers/hpam.js';
 import * as manulife from './prospectus-managers/manulife.js';
 import * as panin from './prospectus-managers/panin.js';
 import * as samuel from './prospectus-managers/samuel.js';
-import * as sinarmas from './prospectus-managers/sinarmas.js';
 import * as star from './prospectus-managers/star.js';
 import * as syailendra from './prospectus-managers/syailendra.js';
 import * as trimegah from './prospectus-managers/trimegah.js';
@@ -144,6 +143,15 @@ test('Manulife: a fund with a prospectus in the site\'s list has the file of its
   assert.deepEqual(manulife.parseDocuments(response), [{ name: 'Manulife Dana Kas II Kelas D1', url: 'https://www.manulifeim.co.id/content/dam/wam/id/id/funds/prospectus/MDK_II-prospectus.pdf' }]);
 });
 
+test('Manulife: an answer that splits retail and institutional funds gives both', () => {
+  const list = (fundName, fundUmbrellaCode) => JSON.stringify([{ fundName, fundUmbrellaCode, documents: { latest: [{ aemKey: 'prospectus' }] } }]);
+
+  assert.deepEqual(manulife.parseDocuments({ retail: list('Manulife Retail', 'MR'), insto: list('Manulife Dana Campuran II', 'MDC') }).map(({ name, url }) => [name, url.split('/').at(-1)]), [
+    ['Manulife Retail', 'MR-prospectus.pdf'],
+    ['Manulife Dana Campuran II', 'MDC_II-prospectus.pdf'],
+  ]);
+});
+
 test('STAR: the prospectus is the file titled so on the product page, and spaces in its address are encoded', () => {
   const page = '<div class="item-title">Fund Fact Sheet Agustus</div><div class="item-file"><a href="https://star-am.com/a.pdf"></a></div><div class="item-title">Pembaharuan Prospektus STAR</div><div class="item-file"><a href="https://star-am.com/b c.pdf"></a></div>';
 
@@ -194,13 +202,6 @@ test('UOB: a page with one Indonesian prospectus gives it, and a page of several
 
   assert.deepEqual(uob.parseFundPage(one, 'https://www.uobam.co.id/products-and-services/x.html'), { name: 'UOBAM Dana Rupiah', url: 'https://www.uobam.co.id/web-resources/a/prospektus-uobam-dana-rupiah.pdf' });
   assert.equal(uob.parseFundPage(several, 'https://www.uobam.co.id/products-and-services/x.html').url, '');
-});
-
-test('Sinarmas: the data of a server action is in the line numbered 1, and any other answer is an error', () => {
-  const text = '0:{"a":"$@1"}\n1:{"success":true,"rawdata":{"data":[{"id":"002","name":"Simas Satu"}]}}\n';
-
-  assert.deepEqual(sinarmas.parseActionResponse(text), [{ id: '002', name: 'Simas Satu' }]);
-  assert.throws(() => sinarmas.parseActionResponse('<html>Not found</html>'), /did not answer/);
 });
 
 test('HPAM: the prospectus is a file on Google Drive, taken from its share link', () => {

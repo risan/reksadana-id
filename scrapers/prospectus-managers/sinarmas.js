@@ -1,50 +1,31 @@
-import { HttpError } from '../lib.js';
-import { USER_AGENT, fetchWithPause } from '../prospectus.js';
-
 export const manager = 'Sinarmas Asset Management, PT';
 
-const SITE = 'https://www.sinarmas-am.co.id';
-// The site is a Next.js app and asks its server through "server actions", named by ids that are made when the site is
-// built. The ids below are the ones of today; after a new build the answer is no longer the data, the adapter throws,
-// and the manager is skipped with a warning and keeps its rows until the ids are read again from the site's scripts.
-const LIST_ACTION = '00cc4578ca9e2f7dc5fb59d51cbdba02c99040653a';
-const DETAIL_ACTION = '40a41461e3c661b64589c59a017bc4d35f2b27ba1a';
+const FILES_URL = 'https://sam-prod.oss-ap-southeast-5.aliyuncs.com/document/prospectus';
 
-// A server action answers in lines of "<number>:<JSON>"; the data is in the line numbered 1.
-export const parseActionResponse = (text) => {
-  const line = text.split('\n').find((candidate) => candidate.startsWith('1:'));
+// The site gives its fund list only to its own pages, by request ids that change with each new build of the site. Since
+// December 2026 that list also fails for visitors. The files have a fixed address with the manager's number of the fund,
+// so the numbers are kept here. To add a fund, take the number from the address of the prospectus on its page.
+const FUNDS = [
+  ['002', 'Simas Satu'],
+  ['005', 'Danamas Pasti'],
+  ['007', 'Danamas Dollar'],
+  ['008', 'Danamas Stabil'],
+  ['009', 'Danamas Fleksi'],
+  ['014', 'Danamas Rupiah Plus'],
+  ['020', 'Simas Danamas Saham'],
+  ['021', 'Simas Danamas Instrumen Negara'],
+  ['049', 'Simas Satu Prima'],
+  ['050', 'Simas Saham Unggulan'],
+  ['106', 'Simas Syariah Berkembang'],
+  ['107', 'Simas Syariah Unggulan'],
+  ['108', 'Simas Saham Bertumbuh'],
+  ['132', 'Simas Saham Maksima'],
+  ['150', 'Simas Syariah Pendapatan Tetap'],
+  ['174', 'Simas Balance Syariah'],
+  ['178', 'Simas Sri Kehati'],
+  ['183', 'Simas ETF IDX30'],
+  ['200', 'Simas ETF JII'],
+  ['241', 'Simas Pendapatan Optima'],
+];
 
-  if (line === undefined) {
-    throw new Error('the server action did not answer with data');
-  }
-
-  return JSON.parse(line.slice(2)).rawdata.data;
-};
-
-const callAction = async (path, action, body) => {
-  const response = await fetchWithPause(`${SITE}${path}`, {
-    method: 'POST',
-    headers: { 'User-Agent': USER_AGENT, 'Next-Action': action, 'Content-Type': 'text/plain;charset=UTF-8', Accept: 'text/x-component' },
-    body: JSON.stringify(body),
-  });
-
-  if (!response.ok) {
-    throw new HttpError(`${SITE}${path}`, response.status, response.statusText);
-  }
-
-  return parseActionResponse(await response.text());
-};
-
-export const listDocuments = async () => {
-  const documents = [];
-
-  for (const { id, name } of await callAction('/mutual-funds/equity', LIST_ACTION, [])) {
-    const { url_pdf_prospectus: url } = await callAction('/simas-satu', DETAIL_ACTION, [id]);
-
-    if (url) {
-      documents.push({ name, url });
-    }
-  }
-
-  return documents;
-};
+export const listDocuments = async () => FUNDS.map(([number, name]) => ({ name, url: `${FILES_URL}/fund_${number}.pdf` }));
