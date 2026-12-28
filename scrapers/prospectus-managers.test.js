@@ -12,6 +12,7 @@ import * as hpam from './prospectus-managers/hpam.js';
 import * as manulife from './prospectus-managers/manulife.js';
 import * as panin from './prospectus-managers/panin.js';
 import * as samuel from './prospectus-managers/samuel.js';
+import * as sinarmas from './prospectus-managers/sinarmas.js';
 import * as star from './prospectus-managers/star.js';
 import * as syailendra from './prospectus-managers/syailendra.js';
 import * as trimegah from './prospectus-managers/trimegah.js';
@@ -143,12 +144,17 @@ test('Manulife: a fund with a prospectus in the site\'s list has the file of its
   assert.deepEqual(manulife.parseDocuments(response), [{ name: 'Manulife Dana Kas II Kelas D1', url: 'https://www.manulifeim.co.id/content/dam/wam/id/id/funds/prospectus/MDK_II-prospectus.pdf' }]);
 });
 
-test('Manulife: an answer that splits retail and institutional funds gives both', () => {
-  const list = (fundName, fundUmbrellaCode) => JSON.stringify([{ fundName, fundUmbrellaCode, documents: { latest: [{ aemKey: 'prospectus' }] } }]);
+test('Manulife: an answer with one list and an answer split in retail and institutional give the same files', () => {
+  const fundOf = (fundName, fundUmbrellaCode, aemKey = 'prospectus') => ({ fundName, fundUmbrellaCode, documents: { latest: [{ aemKey }] } });
+  const retail = [fundOf('Manulife Retail', 'MR'), fundOf('Manulife Dana Campuran II', 'MDC')];
+  const insto = [fundOf('Manulife Without', 'MWO', 'factsheet'), fundOf('Manulife Insto', 'MI')];
+  const split = manulife.parseDocuments({ retail: JSON.stringify(retail), insto: JSON.stringify(insto) });
 
-  assert.deepEqual(manulife.parseDocuments({ retail: list('Manulife Retail', 'MR'), insto: list('Manulife Dana Campuran II', 'MDC') }).map(({ name, url }) => [name, url.split('/').at(-1)]), [
+  assert.deepEqual(split, manulife.parseDocuments({ all: JSON.stringify([...retail, ...insto]) }));
+  assert.deepEqual(split.map(({ name, url }) => [name, url.split('/').at(-1)]), [
     ['Manulife Retail', 'MR-prospectus.pdf'],
     ['Manulife Dana Campuran II', 'MDC_II-prospectus.pdf'],
+    ['Manulife Insto', 'MI-prospectus.pdf'],
   ]);
 });
 
@@ -202,6 +208,15 @@ test('UOB: a page with one Indonesian prospectus gives it, and a page of several
 
   assert.deepEqual(uob.parseFundPage(one, 'https://www.uobam.co.id/products-and-services/x.html'), { name: 'UOBAM Dana Rupiah', url: 'https://www.uobam.co.id/web-resources/a/prospektus-uobam-dana-rupiah.pdf' });
   assert.equal(uob.parseFundPage(several, 'https://www.uobam.co.id/products-and-services/x.html').url, '');
+});
+
+test('Sinarmas: every fund has its own file, with the number of the fund in three digits', async () => {
+  const documents = await sinarmas.listDocuments();
+
+  assert.ok(documents.every(({ url }) => /\/prospectus\/fund_\d{3}\.pdf$/.test(url)));
+  assert.equal(new Set(documents.map(({ url }) => url)).size, documents.length);
+  assert.equal(new Set(documents.map(({ name }) => name)).size, documents.length);
+  assert.ok(documents.find(({ name }) => name === 'Simas Satu').url.endsWith('/fund_002.pdf'));
 });
 
 test('HPAM: the prospectus is a file on Google Drive, taken from its share link', () => {
