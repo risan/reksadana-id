@@ -57,7 +57,20 @@
       "currency": "IDR"
     }
   },
-  "asset": [],
+  "asset": [
+    {
+      "name": "Inst. Pasar Uang & Kas",
+      "percentage": 1.26
+    },
+    {
+      "name": "Efek Obligasi",
+      "percentage": 98.74
+    },
+    {
+      "name": "Efek Ekuitas",
+      "percentage": 0
+    }
+  ],
   "investment_manager": {
     "name": "Panin Asset Management, PT"
   },
