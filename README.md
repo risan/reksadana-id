@@ -106,7 +106,7 @@ The site deploys automatically on **Cloudflare Workers Builds** from `main`:
 - **Deploy command:** `npm run cf:deploy` (uploads that folder with the [`cf` CLI](https://developers.cloudflare.com/cf/))
 - **Rollback:** a revert to a commit with `wrangler.toml` also needs the old commands in Workers Builds: `npm run build` and `npx wrangler deploy`
 - **Config:** [`scripts/package-worker.js`](scripts/package-worker.js) (serves static assets from `dist/`, with a small Worker in `src/worker.js` for locale routing, retired fund redirects, and on-demand per-fund CSVs)
-- **Build secret:** `PAGEPATROL_UPLOAD_TOKEN`, for production builds only (see [Error Reports](#error-reports))
+- **Build secret:** `OOOPS_UPLOAD_TOKEN`, for production builds only (see [Error Reports](#error-reports))
 
 ## Error Reports
 
@@ -118,7 +118,7 @@ Errors of the Worker go there too, from [`src/lib/worker-errors.js`](src/lib/wor
 
 **Source maps** turn the minified stack of a report back into file names and lines. `npm run build` makes them for the browser code, and [`scripts/upload-source-maps.js`](scripts/upload-source-maps.js) then:
 
-1. Uploads them to PagePatrol, only in a Workers Builds run on `main` that has the secret `PAGEPATROL_UPLOAD_TOKEN`. Create the token under **Sites** in PagePatrol. Set it for the production build only: preview builds run code from any branch, so they must not have it. If the upload fails, the build prints a warning and goes on.
+1. Uploads them to PagePatrol, only in a Workers Builds run on `main` that has the secret `OOOPS_UPLOAD_TOKEN`. The secret keeps the name of the app that PagePatrol replaced. Create a new token under **Sites** in PagePatrol. Set it for the production build only: preview builds run code from any branch, so they must not have it. If the upload fails, the build prints a warning and goes on.
 2. Deletes every `.map` file from `dist/`, in every build. The build fails if one is left, because maps are not public.
 
 **Updating the PagePatrol files.** Do not edit `src/lib/vendor/pagepatrol`. Write the files again from a clean checkout of PagePatrol, in its folder `client`, then run `npm test` here:

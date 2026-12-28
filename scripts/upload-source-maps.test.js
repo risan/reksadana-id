@@ -13,7 +13,7 @@ const MAIN_BUILD = {
   WORKERS_CI: '1',
   WORKERS_CI_BRANCH: 'main',
   WORKERS_CI_COMMIT_SHA: '0123456789abcdef0123456789abcdef01234567',
-  PAGEPATROL_UPLOAD_TOKEN: TOKEN,
+  OOOPS_UPLOAD_TOKEN: TOKEN,
 };
 // Prints each request instead of sending it.
 const STUB = `globalThis.fetch = async (url, { headers, body }) => {
@@ -64,7 +64,7 @@ test('a main build uploads every map to PagePatrol under its commit, then delete
 });
 
 test('a refused upload or a missing token gives a warning, and the maps are still deleted', (t) => {
-  for (const env of [{ ...MAIN_BUILD, ANSWER: '401' }, { ...MAIN_BUILD, PAGEPATROL_UPLOAD_TOKEN: '' }]) {
+  for (const env of [{ ...MAIN_BUILD, ANSWER: '401' }, { ...MAIN_BUILD, OOOPS_UPLOAD_TOKEN: '' }]) {
     const { status, output, files } = runStep(t, env);
 
     assert.equal(status, 0, output);
@@ -75,7 +75,7 @@ test('a refused upload or a missing token gives a warning, and the maps are stil
 });
 
 test('a build of another branch or on a laptop never uploads, even with the token, and deletes the maps', (t) => {
-  for (const env of [{ ...MAIN_BUILD, WORKERS_CI_BRANCH: 'feat/chart' }, { PAGEPATROL_UPLOAD_TOKEN: TOKEN }]) {
+  for (const env of [{ ...MAIN_BUILD, WORKERS_CI_BRANCH: 'feat/chart' }, { OOOPS_UPLOAD_TOKEN: TOKEN }]) {
     const { requests, files } = runStep(t, env);
 
     assert.deepEqual(requests, []);

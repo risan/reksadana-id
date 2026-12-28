@@ -1,7 +1,7 @@
 import { captureException, init } from './vendor/pagepatrol/index.js';
 
 export const ERROR_ENDPOINT = 'https://patrol.risanb.com/api/ingest';
-export const ERROR_PUBLIC_KEY = '8228f060a1469f775f0f1918dacd13cc';
+export const ERROR_PUBLIC_KEY = '5167d72504769f02cbe1023652ae39b3';
 export const PROD_HOST = 'reksadana.risanb.com';
 
 export function initErrorClient({ hostname = globalThis.location?.hostname, release } = {}) {
