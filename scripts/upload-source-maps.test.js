@@ -16,10 +16,11 @@ const MAIN_BUILD = {
   OOOPS_UPLOAD_TOKEN: TOKEN,
 };
 // Prints each request instead of sending it.
-const STUB = `globalThis.fetch = async (url, { headers, body }) => {
-  console.log('REQUEST ' + JSON.stringify({ url, authorization: headers.Authorization, body: JSON.parse(body) }));
+const STUB = `globalThis.fetch = async (url, { method, redirect, headers, body }) => {
+  console.log('REQUEST ' + JSON.stringify({ url, method, redirect, authorization: headers.Authorization, body: JSON.parse(body) }));
 
-  return new Response('{"ok":true}', { status: Number(process.env.ANSWER ?? 200) });
+  // A server could repeat the token in its answer.
+  return new Response(JSON.stringify({ ok: true, token: headers.Authorization }), { status: Number(process.env.ANSWER ?? 200) });
 };`;
 
 // Runs the build step in a temporary directory with two scripts and three maps.
@@ -58,18 +59,22 @@ test('a main build uploads every map to PagePatrol under its commit, then delete
     ['https://patrol.risanb.com/api/source-maps', `Bearer ${TOKEN}`, '0123456', '/_astro/app.js'],
     ['https://patrol.risanb.com/api/source-maps', `Bearer ${TOKEN}`, '0123456', '/_astro/chart.js'],
   ]);
+  assert.ok(requests.every(({ method, redirect }) => method === 'PUT' && redirect === 'manual'));
   assert.ok(!JSON.stringify(requests).includes('secret source'));
   assert.ok(!output.includes(TOKEN));
   assert.deepEqual(files, ['app.js', 'chart.js']);
 });
 
-test('a refused upload or a missing token gives a warning, and the maps are still deleted', (t) => {
-  for (const env of [{ ...MAIN_BUILD, ANSWER: '401' }, { ...MAIN_BUILD, OOOPS_UPLOAD_TOKEN: '' }]) {
-    const { status, output, files } = runStep(t, env);
+test('a refused upload, or a missing or malformed token, gives a warning, and the maps are still deleted', (t) => {
+  const { OOOPS_UPLOAD_TOKEN: _, ...withoutToken } = MAIN_BUILD;
+
+  for (const [env, requestCount] of [[{ ...MAIN_BUILD, ANSWER: '401' }, 1], [withoutToken, 0], [{ ...MAIN_BUILD, OOOPS_UPLOAD_TOKEN: 'not-a-token' }, 0]]) {
+    const { status, requests, output, files } = runStep(t, env);
 
     assert.equal(status, 0, output);
+    assert.equal(requests.length, requestCount);
     assert.match(output, /Warning: source maps are missing for this release\./);
-    assert.ok(!output.includes(TOKEN));
+    assert.ok(!output.includes(TOKEN) && !output.includes('not-a-token'));
     assert.deepEqual(files, ['app.js', 'chart.js']);
   }
 });

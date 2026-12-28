@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { ERROR_ENDPOINT, ERROR_PUBLIC_KEY, PROD_HOST, initErrorClient } from './error-client.js';
+import { PROD_HOST, initErrorClient } from './error-client.js';
 
 test('initErrorClient stays off outside the production host', () => {
   assert.equal(initErrorClient({ hostname: 'localhost' }), null);
@@ -29,8 +29,7 @@ test('initErrorClient sends events to PagePatrol on the production host', async 
   }
 
   assert.equal(requests.length, 1);
-  assert.equal(ERROR_ENDPOINT, 'https://patrol.risanb.com/api/ingest');
-  assert.equal(requests[0].url, `${ERROR_ENDPOINT}?key=${ERROR_PUBLIC_KEY}`);
+  assert.equal(requests[0].url, 'https://patrol.risanb.com/api/ingest?key=5167d72504769f02cbe1023652ae39b3');
   assert.equal(requests[0].init.method, 'POST');
   assert.equal(requests[0].init.headers['Content-Type'], 'text/plain');
 
@@ -66,7 +65,7 @@ test('an error of an Astro component goes to PagePatrol', async (t) => {
     client.close();
   }
 
-  assert.deepEqual(urls, [`${ERROR_ENDPOINT}?key=${ERROR_PUBLIC_KEY} no start`]);
+  assert.deepEqual(urls, ['https://patrol.risanb.com/api/ingest?key=5167d72504769f02cbe1023652ae39b3 no start']);
 });
 
 test('initErrorClient groups Astro errors across builds while preserving distinct sources and samples', async (t) => {

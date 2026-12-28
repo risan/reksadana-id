@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { ERROR_ENDPOINT, ERROR_PUBLIC_KEY } from '../src/lib/error-client.js';
 import { reportRun } from './report-run.js';
 
 const LIVE = { GITHUB_REPOSITORY: 'risan/reksadana-id', GITHUB_EVENT_NAME: 'schedule' };
@@ -26,7 +25,7 @@ test('reports a scheduled run', async (t) => {
   await reportRun(LIVE);
 
   assert.equal(requests.length, 1);
-  assert.equal(requests[0].url, `${ERROR_ENDPOINT}?key=${ERROR_PUBLIC_KEY}`);
+  assert.equal(requests[0].url, 'https://patrol.risanb.com/api/ingest?key=5167d72504769f02cbe1023652ae39b3');
   assert.equal(requests[0].body.environment, 'production');
   assert.deepEqual(requests[0].body.job, { name: 'daily scrape', every: 2160 });
 });
