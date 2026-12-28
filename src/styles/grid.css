@@ -241,13 +241,16 @@
   background: var(--panel);
 }
 
-/* Before iOS 16 there is no clip, and a frame that scrolls would keep the head of the table in it. */
 .grid-explorer .table-scroll {
-  overflow: visible;
+  overflow: clip;
 }
-@supports (overflow: clip) {
-  .grid-explorer .table-scroll {
-    overflow: clip;
+/* Before iOS 16 there is no clip, and a frame that scrolls would keep the head of the table in it. The cards of a phone
+   have no head, and there the frame must hold long names. */
+@supports not (overflow: clip) {
+  @media (min-width: 720px) {
+    .grid-explorer .table-scroll:not([data-wide='true']) {
+      overflow: visible;
+    }
   }
 }
 /* A table that is wider than the page scrolls in its own frame, and its head sticks to the frame. */
