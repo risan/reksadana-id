@@ -7,7 +7,7 @@ import { latestNavDate } from '../lib/data.js';
 import { formatDate } from '../lib/format.js';
 import { LOCALES, localizeHref, unlocalizedPath } from '../lib/i18n.js';
 import { icon } from '../lib/icons.js';
-import { commitRelease } from '../lib/release.js';
+import { buildRelease } from '../lib/vendor/pagepatrol/upload-maps.mjs';
 import * as m from '../paraglide/messages.js';
 
 const { title, description = m.site_description(), section, indexable = true, alternatePath, missing = false } = Astro.props;
@@ -39,12 +39,13 @@ const logoMark = `<svg class="logo-mark" xmlns="http://www.w3.org/2000/svg" widt
 const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#2e3a8c"/><g transform="translate(4 4)" fill="none" stroke="#dc9a66" stroke-width="1.7">${KAWUNG_SHAPES}<circle cx="12" cy="12" r="1.4" fill="#dc9a66" stroke="none"/></g></svg>`;
 
 const dataDate = latestNavDate();
-const snagRelease = commitRelease() || dataDate;
+// The build uploads the source maps under the same release.
+const release = buildRelease() || dataDate;
 const themeLabel = (mode) => m.theme_label({ mode });
 ---
 
 <!doctype html>
-<html lang={locale} data-release={snagRelease}>
+<html lang={locale} data-release={release}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -63,9 +64,9 @@ const themeLabel = (mode) => m.theme_label({ mode });
       } catch {}
     </script>
     <script>
-      import { initSnag } from '../lib/snag.js';
+      import { initErrorClient } from '../lib/error-client.js';
 
-      initSnag({ release: document.documentElement.dataset.release });
+      initErrorClient({ release: document.documentElement.dataset.release });
     </script>
     {indexable && <link rel="canonical" href={absoluteUrl(locale)} />}
     {indexable && LOCALES.map((alternate) => <link rel="alternate" hreflang={alternate} href={absoluteUrl(alternate)} />)}
@@ -78,17 +79,14 @@ const themeLabel = (mode) => m.theme_label({ mode });
       // Not `defer`: the scripts of the page would then wait for it.
       // The 404 pages report the address as a missing page instead of counting a view.
       import.meta.env.PROD && (
-        // PagePatrol will replace PagePulse. Until then both count, so that their numbers can be compared.
-        ['stats', 'patrol'].map((name) => (
-          <script
-            is:inline
-            async
-            src={`https://${name}.risanb.com/script.js`}
-            data-site="reksadana.risanb.com"
-            data-auto={missing ? 'false' : undefined}
-            data-missing={missing ? '' : undefined}
-          />
-        ))
+        <script
+          is:inline
+          async
+          src="https://patrol.risanb.com/script.js"
+          data-site="reksadana.risanb.com"
+          data-auto={missing ? 'false' : undefined}
+          data-missing={missing ? '' : undefined}
+        />
       )
     }
   </head>

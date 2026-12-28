@@ -73,7 +73,7 @@ npm run test:e2e # Browser tests of dist/ (Playwright), after a build; once befo
 
 GitHub Actions ([`.github/workflows/scrape.yml`](.github/workflows/scrape.yml)) runs automatically every day at **22:17 UTC (05:17 WIB)**. `scripts/decide-sources.sh` picks which scrapers run on a given day, rebuilds `data/funds.csv` with `npm run link`, and commits any changes to `data/`.
 
-A scheduled run in which every step succeeds reports to [Ooops!](https://github.com/risan/ooops), the site owner's own error tracker ([`scripts/report-run.js`](scripts/report-run.js)). When no report comes for 37 hours, Ooops! sends one email. So one missed or failed day gives an email, and a run that GitHub starts some hours late does not. A run started by hand does not count, but a scheduled run that you start again does.
+A scheduled run in which every step succeeds reports to PagePatrol, the site owner's own app for errors and analytics ([`scripts/report-run.js`](scripts/report-run.js)). When no report comes for 37 hours, PagePatrol sends one email. So one missed or failed day gives an email, and a run that GitHub starts some hours late does not. A run started by hand does not count, but a scheduled run that you start again does.
 
 Every pull request to `main`, and every merge, runs the lint, the format check, the tests, a full build and the browser tests ([`.github/workflows/check.yml`](.github/workflows/check.yml)).
 
@@ -110,9 +110,7 @@ The site deploys automatically on **Cloudflare Workers Builds** from `main`:
 
 ## Error Reports
 
-Errors in the browser are sent to Ooops!, the site owner's own error tracker at `errors.risanb.com`. This happens only on `reksadana.risanb.com`; the client stays off on localhost and preview sites. [`src/lib/snag.js`](src/lib/snag.js) starts it.
-
-For a test, PagePatrol at `patrol.risanb.com` gets the same reports. It is the owner's new app, which will replace both Ooops! and the analytics of PagePulse, so [`src/layouts/Base.astro`](src/layouts/Base.astro) also loads its analytics script. PagePatrol gets no source maps yet.
+Errors in the browser are sent to PagePatrol, the site owner's own app at `patrol.risanb.com`. This happens only on `reksadana.risanb.com`; the client stays off on localhost and preview sites. [`src/lib/error-client.js`](src/lib/error-client.js) starts it. PagePatrol also counts the visits, with the script in [`src/layouts/Base.astro`](src/layouts/Base.astro).
 
 A report holds the error and its stack, the errors or simple values that caused it, the page address without the query or hash, the browser name, the screen and window size, and up to 15 recent steps on the page: paths visited, the kind of control clicked (such as `button`), failed requests, and that a console warning or error happened. The steps never hold typed text, page text, or the search and filters in the address.
 
@@ -120,13 +118,13 @@ Errors of the Worker go there too, from [`src/lib/worker-errors.js`](src/lib/wor
 
 **Source maps** turn the minified stack of a report back into file names and lines. `npm run build` makes them for the browser code, and [`scripts/upload-source-maps.js`](scripts/upload-source-maps.js) then:
 
-1. Uploads them to Ooops!, only in a Workers Builds run on `main` that has the secret `OOOPS_UPLOAD_TOKEN`. Create the token in the Ooops! dashboard. Set it for the production build only: preview builds run code from any branch, so they must not have it. If the upload fails, the build prints a warning and goes on.
+1. Uploads them to PagePatrol, only in a Workers Builds run on `main` that has the secret `OOOPS_UPLOAD_TOKEN`. The secret keeps the name of the app that PagePatrol replaced. Create a new token under **Sites** in PagePatrol. Set it for the production build only: preview builds run code from any branch, so they must not have it. If the upload fails, the build prints a warning and goes on.
 2. Deletes every `.map` file from `dist/`, in every build. The build fails if one is left, because maps are not public.
 
-**Updating the Ooops! files.** Do not edit `src/lib/vendor/ooops`: a test compares each file with `manifest.json`. Export them again from a clean checkout of Ooops!, then run `npm test` here:
+**Updating the PagePatrol files.** Do not edit `src/lib/vendor/pagepatrol`. Write the files again from a clean checkout of PagePatrol, in its folder `client`, then run `npm test` here:
 
 ```bash
-npm run export:app -- /path/to/reksadana-id/src/lib/vendor/ooops
+npm run export -- https://patrol.risanb.com /path/to/reksadana-id/src/lib/vendor/pagepatrol
 ```
 
 ## Sources & Credits
