@@ -8,40 +8,59 @@ function place(popover, button) {
   const rect = button.getBoundingClientRect();
   const width = Math.min(POPOVER_WIDTH, window.innerWidth - 2 * EDGE);
   const left = Math.min(Math.max(rect.left + rect.width / 2 - width / 2, EDGE), window.innerWidth - width - EDGE);
-  const opensAbove = window.innerHeight - rect.bottom < FLIP_BELOW;
+  const above = rect.top - GAP;
+  const below = window.innerHeight - rect.bottom - GAP;
+  const opensAbove = below < FLIP_BELOW && above > below;
 
   popover.style.width = `${width}px`;
+  // A long text scrolls in its own box.
+  popover.style.maxHeight = `${(opensAbove ? above : below) - GAP}px`;
   popover.style.left = `${left}px`;
   popover.style.top = opensAbove ? 'auto' : `${rect.bottom + GAP}px`;
   popover.style.bottom = opensAbove ? `${window.innerHeight - rect.top + GAP}px` : 'auto';
 }
 
 // iPhones have popovers since iOS 17. On older ones, a class opens the text (see global.css).
-let closeOlder = null;
+let older = null;
+
+function closeOlder() {
+  older.popover.classList.remove('is-open');
+  older.button.setAttribute('aria-expanded', 'false');
+  older = null;
+  document.removeEventListener('pointerdown', closeOutside);
+  document.removeEventListener('keydown', closeOnEscape);
+  window.removeEventListener('scroll', closeOlder);
+}
+
+function closeOutside({ target }) {
+  if (!older.popover.contains(target) && !older.button.contains(target)) {
+    closeOlder();
+  }
+}
+
+function closeOnEscape({ key }) {
+  if (key === 'Escape') {
+    closeOlder();
+  }
+}
 
 function toggleOlder(popover, button) {
-  if (closeOlder) {
-    closeOlder();
+  const wasOpen = older?.button === button;
 
+  if (older) {
+    closeOlder();
+  }
+
+  if (wasOpen) {
     return;
   }
 
-  function closeOutside({ target }) {
-    if (!popover.contains(target) && !button.contains(target)) {
-      closeOlder();
-    }
-  }
-
-  closeOlder = () => {
-    popover.classList.remove('is-open');
-    document.removeEventListener('pointerdown', closeOutside);
-    window.removeEventListener('scroll', closeOlder);
-    closeOlder = null;
-  };
-
+  older = { popover, button };
   place(popover, button);
   popover.classList.add('is-open');
+  button.setAttribute('aria-expanded', 'true');
   document.addEventListener('pointerdown', closeOutside);
+  document.addEventListener('keydown', closeOnEscape);
   window.addEventListener('scroll', closeOlder, { passive: true });
 }
 
