@@ -8,9 +8,8 @@ import { fileURLToPath } from 'node:url';
 
 const SCRIPT = fileURLToPath(new URL('check-dist.js', import.meta.url));
 
-const ONE = '<script async src="https://stats.risanb.com/script.js" data-site="reksadana.risanb.com"></script>';
-const VIEW = ONE + ONE.replace('stats', 'patrol');
-const MISSING = VIEW.replaceAll('></script>', ' data-auto="false" data-missing></script>');
+const VIEW = '<script async src="https://patrol.risanb.com/script.js" data-site="reksadana.risanb.com"></script>';
+const MISSING = VIEW.replace('></script>', ' data-auto="false" data-missing></script>');
 
 function validDist(t) {
   const root = mkdtempSync(path.join(tmpdir(), 'check-dist-'));
@@ -50,11 +49,11 @@ test('a source map left in dist fails the build', (t) => {
 test('only the 404 pages may report a missing page', (t) => {
   const wrongPages = [
     ['en/404.html', VIEW],
-    ['404.html', MISSING.replaceAll(' data-auto="false"', '')],
-    ['404.html', MISSING.replaceAll('data-missing', 'data-missing-page')],
+    ['404.html', MISSING.replace(' data-auto="false"', '')],
+    ['404.html', MISSING.replace('data-missing', 'data-missing-page')],
     ['404.html', MISSING + VIEW],
     ['index.html', MISSING],
-    ['index.html', ONE],
+    ['index.html', VIEW.replace('patrol', 'stats')],
     ['index.html', ''],
   ];
 

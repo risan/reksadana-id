@@ -137,7 +137,7 @@ const SOURCES = [
 
       <ul class="direct-grid">
         <li>
-          <a class="direct-card" href="/csv/funds.csv" download data-pagepulse-click="Download data">
+          <a class="direct-card" href="/csv/funds.csv" download data-pagepatrol-click="Download data">
             <span class="direct-kind">CSV</span>
             <span class="direct-copy">
               <span class="direct-filename mono">funds.csv</span>
@@ -165,7 +165,7 @@ const SOURCES = [
       <ul class="archive-grid">
         {archives.map((archive) => (
           <li class="archive-card">
-            <a class="archive-download" href={`/download/${archive.name}.zip`} download data-pagepulse-click="Download data">
+            <a class="archive-download" href={`/download/${archive.name}.zip`} download data-pagepatrol-click="Download data">
               <span class="archive-filename mono">{archive.name}.zip</span>
               <span class="download-mark" aria-hidden="true"><Fragment set:html={downloadIcon} /></span>
             </a>

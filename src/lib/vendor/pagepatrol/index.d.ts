@@ -55,7 +55,7 @@ export declare class Client {
     captureException(error: unknown, opts?: CaptureOptions): void;
     captureMessage(message: string, level?: Level, opts?: CaptureOptions): void;
     /**
-     * Reports that a scheduled job ended well. When the next report is late, Ooops! sends an email.
+     * Reports that a scheduled job ended well. When the next report is late, PagePatrol sends an email.
      * `every` is the number of minutes between two runs. Never rejects.
      */
     checkIn(name: string, every: number): Promise<void>;

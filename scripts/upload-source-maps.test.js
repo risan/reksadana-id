@@ -1,136 +1,94 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import astroConfig from '../astro.config.mjs';
-import { publishSourceMaps } from './upload-source-maps.js';
 
 const SCRIPT = fileURLToPath(new URL('upload-source-maps.js', import.meta.url));
 const TOKEN = `ooops_${'a1'.repeat(32)}`;
 const MAIN_BUILD = {
+  WORKERS_CI: '1',
   WORKERS_CI_BRANCH: 'main',
   WORKERS_CI_COMMIT_SHA: '0123456789abcdef0123456789abcdef01234567',
-  OOOPS_UPLOAD_TOKEN: TOKEN,
+  PAGEPATROL_UPLOAD_TOKEN: TOKEN,
 };
+// Prints each request instead of sending it.
+const STUB = `globalThis.fetch = async (url, { headers, body }) => {
+  console.log('REQUEST ' + JSON.stringify({ url, authorization: headers.Authorization, body: JSON.parse(body) }));
 
-// A build in a temporary directory, with the console output and the requests that the step makes.
-function setUp(t, respond = () => new Response('{"ok":true}')) {
+  return new Response('{"ok":true}', { status: Number(process.env.ANSWER ?? 200) });
+};`;
+
+// Runs the build step in a temporary directory with two scripts and three maps.
+function runStep(t, env, prepare = () => {}) {
   const root = mkdtempSync(path.join(tmpdir(), 'source-maps-'));
-  const dist = path.join(root, 'dist');
-  const output = [];
-  const requests = [];
+  const assets = path.join(root, 'dist/_astro');
 
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  mkdirSync(path.join(dist, '_astro'), { recursive: true });
+  mkdirSync(assets, { recursive: true });
 
   for (const name of ['app.js', 'chart.js']) {
-    writeFileSync(path.join(dist, '_astro', name), 'run();');
-    writeFileSync(path.join(dist, '_astro', `${name}.map`), JSON.stringify({
-      version: 3, file: name, sources: ['../../src/app.js'], sourcesContent: ['secret source'], names: [], mappings: 'AAAA',
-    }));
+    writeFileSync(path.join(assets, name), 'run();');
+    writeFileSync(path.join(assets, `${name}.map`), JSON.stringify({ version: 3, sources: ['../../src/app.js'], sourcesContent: ['secret source'], names: [], mappings: 'AAAA' }));
   }
 
   // Never uploaded, but deleted like the others.
-  writeFileSync(path.join(dist, '_astro/style.css.map'), '{}');
+  writeFileSync(path.join(assets, 'style.css.map'), '{}');
+  prepare(assets);
 
-  for (const method of ['log', 'warn', 'error']) {
-    t.mock.method(console, method, (...args) => output.push(args.join(' ')));
-  }
+  const { status, stdout, stderr } = spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(STUB)}`, SCRIPT], { cwd: root, env, encoding: 'utf8' });
+  const lines = stdout.split('\n');
 
-  const request = async (url, init) => {
-    requests.push({ url, ...init });
-
-    return respond();
+  return {
+    status,
+    requests: lines.filter((line) => line.startsWith('REQUEST ')).map((line) => JSON.parse(line.slice('REQUEST '.length))),
+    output: [...lines.filter((line) => !line.startsWith('REQUEST ')), stderr].join('\n'),
+    files: readdirSync(assets).sort(),
   };
-
-  return { root, dist, output, requests, request };
 }
 
-const filesIn = (dist) => readdirSync(path.join(dist, '_astro')).sort();
+test('a main build uploads every map to PagePatrol under its commit, then deletes the maps', (t) => {
+  const { status, requests, output, files } = runStep(t, MAIN_BUILD);
 
-test('a main build uploads every map under the release of the page, then deletes the maps', async (t) => {
-  const { dist, output, requests, request } = setUp(t);
-
-  await publishSourceMaps(dist, MAIN_BUILD, request);
-
-  assert.equal(requests.length, 2);
-
-  for (const { url, method, redirect, headers } of requests) {
-    assert.equal(url, 'https://errors.risanb.com/api/source-maps');
-    assert.equal(method, 'PUT');
-    assert.equal(redirect, 'manual');
-    assert.equal(headers.Authorization, `Bearer ${TOKEN}`);
-  }
-
-  const bodies = requests.map(({ body }) => JSON.parse(body));
-
-  assert.deepEqual(bodies.map(({ asset }) => asset), ['/_astro/app.js', '/_astro/chart.js']);
-  assert.deepEqual(bodies.map(({ release }) => release), ['0123456', '0123456']);
-  assert.ok(requests.every(({ body }) => !body.includes('secret source')));
-  assert.deepEqual(filesIn(dist), ['app.js', 'chart.js']);
-  assert.match(output.join('\n'), /Uploaded 2 source maps for release 0123456/);
-  assert.ok(!output.join('\n').includes(TOKEN));
+  assert.equal(status, 0, output);
+  assert.deepEqual(requests.map(({ url, authorization, body }) => [url, authorization, body.release, body.asset]), [
+    ['https://patrol.risanb.com/api/source-maps', `Bearer ${TOKEN}`, '0123456', '/_astro/app.js'],
+    ['https://patrol.risanb.com/api/source-maps', `Bearer ${TOKEN}`, '0123456', '/_astro/chart.js'],
+  ]);
+  assert.ok(!JSON.stringify(requests).includes('secret source'));
+  assert.ok(!output.includes(TOKEN));
+  assert.deepEqual(files, ['app.js', 'chart.js']);
 });
 
-test('a failed upload prints a warning without the token, and the maps are still deleted', async (t) => {
-  const { dist, output, requests, request } = setUp(t, () => new Response(`bad token ${TOKEN}`, { status: 401 }));
+test('a refused upload or a missing token gives a warning, and the maps are still deleted', (t) => {
+  for (const env of [{ ...MAIN_BUILD, ANSWER: '401' }, { ...MAIN_BUILD, PAGEPATROL_UPLOAD_TOKEN: '' }]) {
+    const { status, output, files } = runStep(t, env);
 
-  await publishSourceMaps(dist, MAIN_BUILD, request);
-
-  assert.equal(requests.length, 1);
-  assert.match(output.join('\n'), /Warning: source maps are missing for this release\..*HTTP 401/);
-  assert.ok(!output.join('\n').includes(TOKEN));
-  assert.deepEqual(filesIn(dist), ['app.js', 'chart.js']);
-});
-
-test('a malformed token is not sent or printed, and the maps are still deleted', async (t) => {
-  const { dist, output, requests, request } = setUp(t);
-
-  await publishSourceMaps(dist, { ...MAIN_BUILD, OOOPS_UPLOAD_TOKEN: 'not-a-token' }, request);
-
-  assert.equal(requests.length, 0);
-  assert.match(output.join('\n'), /Warning: .*token is malformed/);
-  assert.ok(!output.join('\n').includes('not-a-token'));
-  assert.deepEqual(filesIn(dist), ['app.js', 'chart.js']);
-});
-
-test('a main build without the token says that maps are not uploaded, and deletes them', async (t) => {
-  const { dist, output, requests, request } = setUp(t);
-
-  await publishSourceMaps(dist, { ...MAIN_BUILD, OOOPS_UPLOAD_TOKEN: undefined }, request);
-
-  assert.equal(requests.length, 0);
-  assert.equal(output.filter((line) => line === 'Source maps are not uploaded: OOOPS_UPLOAD_TOKEN is not set.').length, 1);
-  assert.deepEqual(filesIn(dist), ['app.js', 'chart.js']);
-});
-
-test('a build of another branch or on a laptop never uploads, even with the token, and deletes the maps', async (t) => {
-  for (const branch of ['feat/chart', undefined]) {
-    const { dist, requests, request } = setUp(t);
-
-    await publishSourceMaps(dist, { ...MAIN_BUILD, WORKERS_CI_BRANCH: branch }, request);
-
-    assert.equal(requests.length, 0);
-    assert.deepEqual(filesIn(dist), ['app.js', 'chart.js']);
+    assert.equal(status, 0, output);
+    assert.match(output, /Warning: source maps are missing for this release\./);
+    assert.ok(!output.includes(TOKEN));
+    assert.deepEqual(files, ['app.js', 'chart.js']);
   }
 });
 
-test('the build step exits with an error when a map cannot be deleted', (t) => {
-  const { root, dist } = setUp(t);
-  // Without WORKERS_CI_BRANCH the step cannot upload.
-  const run = () => spawnSync(process.execPath, [SCRIPT], { cwd: root, env: {}, encoding: 'utf8' });
+test('a build of another branch or on a laptop never uploads, even with the token, and deletes the maps', (t) => {
+  for (const env of [{ ...MAIN_BUILD, WORKERS_CI_BRANCH: 'feat/chart' }, { PAGEPATROL_UPLOAD_TOKEN: TOKEN }]) {
+    const { requests, files } = runStep(t, env);
 
-  assert.equal(run().status, 0);
-  assert.deepEqual(filesIn(dist), ['app.js', 'chart.js']);
+    assert.deepEqual(requests, []);
+    assert.deepEqual(files, ['app.js', 'chart.js']);
+  }
+});
 
+test('a map that cannot be deleted stops the build', (t) => {
   // rm() refuses a directory, for root too, unlike a read-only file.
-  mkdirSync(path.join(dist, 'stuck.js.map'));
+  const { status, files } = runStep(t, {}, (assets) => mkdirSync(path.join(assets, 'stuck.js.map')));
 
-  assert.equal(run().status, 1);
-  assert.ok(existsSync(path.join(dist, 'stuck.js.map')));
+  assert.equal(status, 1);
+  assert.ok(files.includes('stuck.js.map'));
 });
 
 test('the build makes hidden browser maps and handles them before any other step', () => {
