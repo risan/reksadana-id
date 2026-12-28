@@ -104,6 +104,7 @@ The site deploys automatically on **Cloudflare Workers Builds** from `main`:
 
 - **Build command:** `npm run cf:package` (builds `dist/`, then prepares it and the Worker in `.cloudflare/output/v1/`)
 - **Deploy command:** `npm run cf:deploy` (uploads that folder with the [`cf` CLI](https://developers.cloudflare.com/cf/))
+- **Rollback:** a revert to a commit with `wrangler.toml` also needs the old commands in Workers Builds: `npm run build` and `npx wrangler deploy`
 - **Config:** [`scripts/package-worker.js`](scripts/package-worker.js) (serves static assets from `dist/`, with a small Worker in `src/worker.js` for locale routing, retired fund redirects, and on-demand per-fund CSVs)
 - **Build secret:** `OOOPS_UPLOAD_TOKEN`, for production builds only (see [Error Reports](#error-reports))
 
