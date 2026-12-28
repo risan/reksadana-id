@@ -241,8 +241,14 @@
   background: var(--panel);
 }
 
+/* Before iOS 16 there is no clip, and a frame that scrolls would keep the head of the table in it. */
 .grid-explorer .table-scroll {
-  overflow: clip;
+  overflow: visible;
+}
+@supports (overflow: clip) {
+  .grid-explorer .table-scroll {
+    overflow: clip;
+  }
 }
 /* A table that is wider than the page scrolls in its own frame, and its head sticks to the frame. */
 .grid-explorer .table-scroll[data-wide='true'] {
