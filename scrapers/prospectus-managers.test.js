@@ -144,6 +144,20 @@ test('Manulife: a fund with a prospectus in the site\'s list has the file of its
   assert.deepEqual(manulife.parseDocuments(response), [{ name: 'Manulife Dana Kas II Kelas D1', url: 'https://www.manulifeim.co.id/content/dam/wam/id/id/funds/prospectus/MDK_II-prospectus.pdf' }]);
 });
 
+test('Manulife: an answer with one list and an answer split in retail and institutional give the same files', () => {
+  const fundOf = (fundName, fundUmbrellaCode, aemKey = 'prospectus') => ({ fundName, fundUmbrellaCode, documents: { latest: [{ aemKey }] } });
+  const retail = [fundOf('Manulife Retail', 'MR'), fundOf('Manulife Dana Campuran II', 'MDC')];
+  const insto = [fundOf('Manulife Without', 'MWO', 'factsheet'), fundOf('Manulife Insto', 'MI')];
+  const split = manulife.parseDocuments({ retail: JSON.stringify(retail), insto: JSON.stringify(insto) });
+
+  assert.deepEqual(split, manulife.parseDocuments({ all: JSON.stringify([...retail, ...insto]) }));
+  assert.deepEqual(split.map(({ name, url }) => [name, url.split('/').at(-1)]), [
+    ['Manulife Retail', 'MR-prospectus.pdf'],
+    ['Manulife Dana Campuran II', 'MDC_II-prospectus.pdf'],
+    ['Manulife Insto', 'MI-prospectus.pdf'],
+  ]);
+});
+
 test('STAR: the prospectus is the file titled so on the product page, and spaces in its address are encoded', () => {
   const page = '<div class="item-title">Fund Fact Sheet Agustus</div><div class="item-file"><a href="https://star-am.com/a.pdf"></a></div><div class="item-title">Pembaharuan Prospektus STAR</div><div class="item-file"><a href="https://star-am.com/b c.pdf"></a></div>';
 
@@ -196,11 +210,13 @@ test('UOB: a page with one Indonesian prospectus gives it, and a page of several
   assert.equal(uob.parseFundPage(several, 'https://www.uobam.co.id/products-and-services/x.html').url, '');
 });
 
-test('Sinarmas: the data of a server action is in the line numbered 1, and any other answer is an error', () => {
-  const text = '0:{"a":"$@1"}\n1:{"success":true,"rawdata":{"data":[{"id":"002","name":"Simas Satu"}]}}\n';
+test('Sinarmas: every fund has its own file, with the number of the fund in three digits', async () => {
+  const documents = await sinarmas.listDocuments();
 
-  assert.deepEqual(sinarmas.parseActionResponse(text), [{ id: '002', name: 'Simas Satu' }]);
-  assert.throws(() => sinarmas.parseActionResponse('<html>Not found</html>'), /did not answer/);
+  assert.ok(documents.every(({ url }) => /\/prospectus\/fund_\d{3}\.pdf$/.test(url)));
+  assert.equal(new Set(documents.map(({ url }) => url)).size, documents.length);
+  assert.equal(new Set(documents.map(({ name }) => name)).size, documents.length);
+  assert.ok(documents.find(({ name }) => name === 'Simas Satu').url.endsWith('/fund_002.pdf'));
 });
 
 test('HPAM: the prospectus is a file on Google Drive, taken from its share link', () => {
