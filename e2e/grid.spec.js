@@ -107,3 +107,37 @@ test('the slash key goes to the search, and a click on a row opens it', async ({
   await row.locator('td').last().click();
   await expect(page).toHaveURL(href);
 });
+
+test('without `overflow: clip`, as on iOS 15, the head stays and a long name does not widen a phone', async ({
+  page,
+  open,
+}) => {
+  // A path without a host is only the site of the test.
+  await page.route('/_astro/*.css', async (route) => {
+    const response = await route.fetch({ maxRedirects: 0 });
+    const text = await response.text();
+
+    await route.fulfill({ response, body: text.replaceAll('overflow:clip', 'overflow:unknown') });
+  });
+
+  const frame = page.locator('.table-scroll');
+
+  await open('/', { width: 720, height: 800 });
+  await expect(frame).toHaveCSS('overflow-x', 'visible');
+  await scrollDown(page);
+
+  const { toolbar, head } = await edges(page);
+
+  expect(Math.abs(head.top - toolbar.bottom)).toBeLessThanOrEqual(2);
+
+  await open('/', { ...PHONE, width: 719 });
+  await expect(frame).toHaveCSS('overflow-x', 'auto');
+  await frame
+    .locator('tbody td')
+    .first()
+    .evaluate((cell) => {
+      cell.append(Object.assign(document.createElement('div'), { style: 'width: 2000px', textContent: 'long' }));
+    });
+  expect(await frame.evaluate((element) => element.scrollWidth)).toBeGreaterThan(719);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(719);
+});
