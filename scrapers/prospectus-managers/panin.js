@@ -53,16 +53,21 @@ const FUNDS = [
 ];
 
 // A fund's documents page links each file with a heading under it ("Fund Fact Sheet", "Prospektus", "Laporan Keuangan").
-export const parseProspectusLink = (html) => html.match(/<a href='([^']+)'[^>]*>(?:(?!<\/a>)[\s\S])*?<h5>Prospektus<\/h5>/)?.[1] ?? '';
+// A fund without a prospectus has "#" for a link.
+export const parseProspectusLink = (html) => {
+  const link = html.match(/<a href='([^']+)'[^>]*>(?:(?!<\/a>)[\s\S])*?<h5>Prospektus<\/h5>/)?.[1] ?? '#';
+
+  return link === '#' ? '' : new URL(link, SITE).href;
+};
 
 export const listDocuments = async () => {
   const documents = [];
 
   for (const [slug, name] of FUNDS) {
-    const link = parseProspectusLink(await fetchText(`${SITE}/produk/${slug}/dokumen`));
+    const url = parseProspectusLink(await fetchText(`${SITE}/produk/${slug}/dokumen`));
 
-    if (link !== '') {
-      documents.push({ name, url: link.replaceAll(' ', '%20') });
+    if (url !== '') {
+      documents.push({ name, url });
     }
   }
 

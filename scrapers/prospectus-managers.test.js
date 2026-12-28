@@ -166,7 +166,14 @@ test('Trimegah: a fund page names the fund in its title and has the prospectus a
 test('Panin: the prospectus is the link of the file headed so, not the fact sheet before it', () => {
   const page = "<a href='https://rss/FFS.pdf' target=\"_blank\"><div class=\"col\"><figure><img src=\"a.png\"></figure><h5>Fund Fact Sheet</h5></div></a><a href='https://rss/Forms/A B.pdf' target=\"_blank\"><div class=\"col\"><figure><img src=\"a.png\"></figure><h5>Prospektus</h5></div></a>";
 
-  assert.equal(panin.parseProspectusLink(page), 'https://rss/Forms/A B.pdf');
+  assert.equal(panin.parseProspectusLink(page), 'https://rss/Forms/A%20B.pdf');
+});
+
+test('Panin: a link without a host is on the manager\'s site, and "#" is no prospectus', () => {
+  const pageWith = (link) => `<a href='${link}' target="_blank" rel="noopener"><div class="col"><h5>Prospektus</h5></div></a>`;
+
+  assert.equal(panin.parseProspectusLink(pageWith('/produk-dokumen/maksima/prospektus')), 'https://www.panin-am.co.id/produk-dokumen/maksima/prospektus');
+  assert.equal(panin.parseProspectusLink(pageWith('#')), '');
 });
 
 test('Allianz: the files are listed with the date of the prospectus in their folder, and the name is the link text', () => {
