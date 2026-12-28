@@ -3,7 +3,7 @@ import { workerClient } from './vendor/ooops/worker.js';
 
 const LIVE_ORIGIN = `https://${SNAG_PROD_HOST}`;
 
-// Errors of the Worker go to Ooops! and PagePatrol too, and only from the live site. `wrangler dev` answers on http://localhost.
+// Errors of the Worker go to Ooops! and PagePatrol too, and only from the live site. A local server answers on http://localhost.
 export function workerErrors(request) {
   const isLive = new URL(request.url).origin === LIVE_ORIGIN;
   const clients = [

@@ -3,6 +3,7 @@ node_modules
 dist/
 .astro/
 .wrangler/
+.cloudflare/
 home-fetcher/target/
 home-fetcher/data/
 test-results/
