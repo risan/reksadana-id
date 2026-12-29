@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test, { mock } from 'node:test';
-import { withServingHost, withWorkingUrl } from './bibit.js';
+import fs from 'node:fs/promises';
+import { scrapeFund, updateChart, withServingHost, withWorkingUrl } from './bibit.js';
 
 const linkTo = (file) => withWorkingUrl({ name: 'x.pdf', file }).file;
 
@@ -59,4 +60,38 @@ test('a link without an encoded slash is not asked about', async (context) => {
   assert.equal((await withServingHost({ file: 'https://assets.bibit.id/factsheets/A_2021.pdf' })).file, 'https://assets.bibit.id/factsheets/A_2021.pdf');
   assert.equal((await withServingHost({ file: null })).file, null);
   assert.equal(fetchMock.mock.callCount(), 0);
+});
+
+// Every file the scraper reads and writes lives in `files`, and every API answer comes from `answers`.
+const fakeScrape = (t, files, answers) => {
+  const missing = () => Object.assign(new Error('no such file'), { code: 'ENOENT' });
+  const keyOf = (file) => file.split('/data/bibit/').at(-1);
+
+  t.mock.method(fs, 'readFile', async (file) => files.get(keyOf(file)) ?? Promise.reject(missing()));
+  t.mock.method(fs, 'access', async (file) => (files.has(keyOf(file)) ? undefined : Promise.reject(missing())));
+  t.mock.method(fs, 'writeFile', async (file, text) => files.set(keyOf(file), text));
+  t.mock.method(fs, 'rename', async (from, to) => files.set(keyOf(to), files.get(keyOf(from))));
+  t.mock.method(globalThis, 'fetch', async (url) => Response.json({ data: answers(url.pathname) }));
+
+  return files;
+};
+
+const chartOf = (...points) => ({ chart: points.map(([date, value]) => ({ formated_date: date, value, value_adjusted: value })) });
+
+test('a chart that stops before the fund list date still gets the list NAV', async (t) => {
+  const files = fakeScrape(t, new Map(), (pathname) => (pathname.endsWith('/chart') ? chartOf(['2026-05-18', 1000], ['2026-05-19', 1001]) : []));
+
+  await scrapeFund({ symbol: 'TEST1', nav: { date: '2026-12-28', value: 1100 } });
+
+  assert.equal(files.get('nav/TEST1.csv'), 'date,nav,nav_adjusted\n2026-05-18,1000,1000\n2026-05-19,1001,1001\n2026-12-28,1100,\n');
+});
+
+test('a full chart replaces the stored rows of its date range and keeps the others', async (t) => {
+  const stored = 'date,nav,nav_adjusted\n2020-01-02,900,900\n2026-05-18,1,1\n2026-05-19,2,\n2026-12-28,1100,\n';
+  const files = fakeScrape(t, new Map([['nav/TEST1.csv', stored]]), () => chartOf(['2026-05-18', 1000], ['2026-05-20', 1002]));
+
+  const end = await updateChart({ file: '/data/bibit/nav/TEST1.csv', pathname: '/products/TEST1/chart', header: ['date', 'nav', 'nav_adjusted'], toRow: (point) => [point.formated_date, point.value, point.value_adjusted], forceFull: true });
+
+  assert.equal(end, '2026-05-20');
+  assert.equal(files.get('nav/TEST1.csv'), 'date,nav,nav_adjusted\n2020-01-02,900,900\n2026-05-18,1000,1000\n2026-05-20,1002,1002\n2026-12-28,1100,\n');
 });

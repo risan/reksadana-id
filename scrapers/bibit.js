@@ -146,18 +146,21 @@ const fetchChart = async (pathname, period) => {
   }
 };
 
-// Each chart is stored as a CSV keyed by date. Rows from the API replace
-// stored rows on the same date; older stored rows are kept.
-const updateChart = async ({ file, pathname, header, toRow, forceFull }) => {
+// Each chart is stored as a CSV keyed by date. Rows from the API replace stored rows on the same date, and the
+// others are kept. A full chart also replaces every stored row inside its own date range.
+// Returns the chart's newest date, or null when it has no rows.
+export const updateChart = async ({ file, pathname, header, toRow, forceFull }) => {
   const storedRows = await readCsvRows(file);
   const period = forceFull ? 'ALL' : chartPeriodSince(storedRows.at(-1)?.[0]);
   const chart = await fetchChart(pathname, period);
 
   if (chart.length === 0) {
-    return false;
+    return null;
   }
 
-  const rowsByDate = new Map(period === 'ALL' ? [] : storedRows.map((row) => [row[0], row]));
+  const dates = chart.map((point) => point.formated_date).sort();
+  const isReplaced = (date) => period === 'ALL' && date >= dates[0] && date <= dates.at(-1);
+  const rowsByDate = new Map(storedRows.filter((row) => !isReplaced(row[0])).map((row) => [row[0], row]));
 
   for (const point of chart) {
     rowsByDate.set(point.formated_date, toRow(point));
@@ -167,7 +170,7 @@ const updateChart = async ({ file, pathname, header, toRow, forceFull }) => {
 
   await writeFileAtomic(file, toCsv(header, rows));
 
-  return true;
+  return dates.at(-1);
 };
 
 const fileExists = (file) => fs.access(file).then(() => true, () => false);
@@ -236,7 +239,7 @@ const saveNavFromList = async (file, nav) => {
 
 // The fund file from the previous run tells us which charts have new data.
 // It is written last, so a fund that failed halfway is retried in full next run.
-const scrapeFund = async (fund) => {
+export const scrapeFund = async (fund) => {
   const { symbol } = fund;
   const { sort_value, ...fundData } = fund;
   const fundFile = path.join(DATA_DIR, 'funds', `${symbol}.json`);
@@ -255,12 +258,12 @@ const scrapeFund = async (fund) => {
 
   const navChanged = Boolean(fund.nav?.date) && (fund.nav.date !== previous?.nav?.date || !(await fileExists(navFile)));
   const hasListRows = (await readCsvRows(navFile)).some((row) => row[2] === '');
-  let navUpdated = false;
+  let chartEnd = null;
 
   // A new dividend rescales every past adjusted NAV, and rows saved from the fund list
   // should give way to the full chart once Bibit has one, so both need the full history.
   if (dividendsChanged || navChanged) {
-    navUpdated = await updateChart({
+    chartEnd = await updateChart({
       file: navFile,
       pathname: `/products/${symbol}/chart`,
       header: NAV_HEADER,
@@ -269,7 +272,8 @@ const scrapeFund = async (fund) => {
     });
   }
 
-  if (navChanged && !navUpdated && fund.nav.value !== null) {
+  // Some charts stop before the fund list's date.
+  if (navChanged && (chartEnd === null || chartEnd < fund.nav.date) && fund.nav.value !== null) {
     await saveNavFromList(navFile, fund.nav);
   }
 
@@ -306,7 +310,7 @@ const scrapeFund = async (fund) => {
   }
 
   // Save new dividends only once the full NAV refresh has landed, or the next run would skip it.
-  if (dividendsChanged && navUpdated) {
+  if (dividendsChanged && chartEnd) {
     await writeJson(dividendsFile, dividends);
   }
 
