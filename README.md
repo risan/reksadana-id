@@ -32,11 +32,11 @@ Everything is free to use with no API key or login:
 | `data/bibit/` | Fund metadata, daily NAV, AUM, dividends, factsheets, prospectuses, and switchable funds | Daily |
 | `data/bareksa/` | Fund profiles, fees, minimums, daily NAV, monthly AUM, units, asset allocation, and prospectus operating expenses | Daily / Weekly / Monthly |
 | `data/managers/` | Audited operating expenses parsed from prospectuses published on investment managers' websites | Weekly |
-| `data/kontan/` | Fund list and rolling 12-month daily NAV | Manual (home network) |
+| `data/kontan/` | Fund list and rolling 12-month daily NAV | Monthly (home network) |
 | `data/makmur/` | Latest price, returns, asset allocation, top holdings, and document links | Weekly |
-| `data/ojk/` | Official monthly AUM and units for registered funds from OJK | Monthly (8th–15th UTC) |
+| `data/ojk/` | Official monthly AUM and units for registered funds from OJK | Monthly (8th–15th UTC, and the 20th from home) |
 | `data/benchmarks/` | Daily levels for IDX stock indices (`ihsg`, `lq45`, `idx30`, `jii`, `issi`, `sri-kehati`), Bareksa category indices, COMEX gold (`gold-usd`), Bitcoin (`btc-usd`), and Ethereum (`eth-usd`), with metadata in `benchmarks.json` | Daily |
-| `data/macro/` | Bank Indonesia JISDOR (`usd-idr.csv`), Kurs Transaksi BI (`sgd-idr.csv`, `gbp-idr.csv`, `eur-idr.csv`, `chf-idr.csv`, `myr-idr.csv`), BI-Rate (`bi-rate.csv`), and monthly YoY inflation (`inflation.csv`) | Daily |
+| `data/macro/` | Bank Indonesia JISDOR (`usd-idr.csv`), Kurs Transaksi BI (`sgd-idr.csv`, `gbp-idr.csv`, `eur-idr.csv`, `chf-idr.csv`, `myr-idr.csv`), BI-Rate (`bi-rate.csv`), and monthly YoY inflation (`inflation.csv`) | Working days (home network) |
 
 ## API Reference
 
@@ -95,8 +95,7 @@ npm run link                       # Rebuild data/funds.csv and data/fund-ids.cs
 ```
 
 **Manual tasks:**
-- **Kontan & OJK** sometimes block GitHub runners; refresh them from a home connection with `scripts/home-fetch.sh` (uses `home-fetcher/`) or `npm run scrape:kontan` / `npm run scrape:ojk`.
-- **Bank Indonesia** refuses GitHub runners since 2026-12-29. The daily run warns, and fails when the stored rates are more than 14 days old. `scripts/home-refresh.sh` refreshes them, or run `npm run scrape:macro` from a home connection.
+- **Kontan, OJK & Bank Indonesia** block GitHub runners. A small container at home runs `scripts/home-fetch.sh` (uses [`home-fetcher/`](home-fetcher/README.md)) and pushes their data: Bank Indonesia on every working day, all three once a month. The daily run on GitHub fails when the stored exchange rates are more than 14 days old, so it shows when the container stops.
 - **Manulife's prospectuses** are blocked for GitHub runners too. `scripts/home-refresh.sh` refreshes them with Kontan and OJK, or run `npm run scrape:prospectus:managers -- --manager=manulife` from a home connection.
 - **Full Bareksa NAV history** (beyond 1 year) requires a logged-in browser tab via `npm run sync:bareksa-nav`.
 

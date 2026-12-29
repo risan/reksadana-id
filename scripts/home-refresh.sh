@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
 # Refreshes the sources GitHub's runners cannot reach (Kontan, Bank Indonesia and Manulife blocked, OJK
-# often times out), then rebuilds the
-# fund list and pushes one data commit. Meant for a home machine on a schedule; once a week, because the
-# exchange rates may be at most 14 days old:
-#   17 3 * * 1 cd /path/to/reksadana-id && scripts/home-refresh.sh >> "$HOME/reksadana-home.log" 2>&1
+# often times out), then rebuilds the fund list and pushes one data commit. Run it by hand on a computer with Node:
+# scripts/home-fetch.sh does the same on a schedule, except for the fund list and Manulife's prospectuses.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."

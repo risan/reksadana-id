@@ -16,8 +16,8 @@ const REQUEST_TIMEOUT_MS = 60 * 1000;
 const MAX_PAGES = 100;
 // BI lists 0.00 % for 2002-12, before a year-on-year change exists; the real series starts a month later.
 const INFLATION_FIRST_MONTH = '2003-01';
-// How long the stored rates may go without a new day before a refused run counts as a failure. Lebaran closes BI for a week.
-const MAX_REFUSED_DAYS = 14;
+// How long the stored rates may go without a new day before a run counts as a failure. Lebaran closes BI for a week.
+const MAX_AGE_DAYS = 14;
 const DAY_IN_MS = 24 * 60 * 60 * 1000;
 const INDONESIAN_MONTHS = ['januari', 'februari', 'maret', 'april', 'mei', 'juni', 'juli', 'agustus', 'september', 'oktober', 'november', 'desember'];
 
@@ -261,21 +261,28 @@ const runTask = async (name, task) => {
   }
 };
 
-export const isRecent = (date, today) => Date.parse(today) - Date.parse(date) <= MAX_REFUSED_DAYS * DAY_IN_MS;
+export const findStaleFiles = (newestByFile, today) => Object.entries(newestByFile)
+  .filter(([, newest]) => !(Date.parse(today) - Date.parse(newest) <= MAX_AGE_DAYS * DAY_IN_MS))
+  .map(([file, newest]) => `${file} (${newest})`);
 
-// A refusal is only a warning while the stored rates are recent, so that a run from home can bring the next ones.
-const reportRefusal = async (error) => {
-  const newest = (await readCsvRows(path.join(DATA_DIR, USD_IDR.file))).at(-1)?.[0] ?? '1970-01-01';
-  const message = `${error.message}, so not every rate is updated and the newest USD/IDR is from ${newest}. Run \`npm run scrape:macro\` from a home connection.`;
+// The container at home brings the rates that GitHub's runners cannot get, so old rates mean that it stopped, or that
+// Bank Indonesia changed something. A refusal alone is only a warning.
+const checkAge = async () => {
+  const files = [USD_IDR.file, ...FX_CURRENCIES.map((currency) => fxSeriesConfig(currency).file)];
+  const newestByFile = {};
 
-  if (isRecent(newest, toIsoDay(new Date()))) {
-    console.log(`::warning::${message}`);
-
-    return;
+  for (const file of files) {
+    newestByFile[file] = (await readCsvRows(path.join(DATA_DIR, file))).at(-1)?.[0];
   }
 
-  console.error(message);
-  process.exitCode = 1;
+  const staleFiles = findStaleFiles(newestByFile, toIsoDay(new Date()));
+
+  if (staleFiles.length > 0) {
+    console.error(`No new rates for ${MAX_AGE_DAYS} days: ${staleFiles.join(', ')}. Check \`scripts/home-fetch.sh --bi\` in the container at home.`);
+    process.exitCode = 1;
+  } else if (refusal) {
+    console.log(`::warning::${refusal.message}. The container at home brings the rates.`);
+  }
 };
 
 // The last days again, because BI can correct them, or everything since the newest stored day after a longer pause.
@@ -319,9 +326,7 @@ const main = async () => {
     process.exitCode = 1;
   }
 
-  if (refusal) {
-    await reportRefusal(refusal);
-  }
+  await checkAge();
 };
 
 if (process.argv[1] === import.meta.filename) {

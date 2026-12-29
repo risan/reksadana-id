@@ -1,40 +1,58 @@
 #!/bin/sh
-# Fetch the sources GitHub cannot reach (Kontan, OJK) with the small Rust binary and push the raw data.
+# Fetch the sources GitHub cannot reach (Kontan, OJK, Bank Indonesia) with the small Rust binary and push the raw data.
 # The GitHub runner does the link; this box never runs the 694 MB Node linker.
+# Usage: home-fetch.sh [--kontan] [--ojk] [--bi]   (without one of them: all)
 set -u
 
 cd "$(dirname "$0")/.." || exit 1
+PATH="$PATH:/usr/local/bin"
 
-if ! git pull --rebase --quiet; then
-  echo "home-fetch: git pull failed" >&2
+exec 9> .git/home-fetch.lock
+
+if ! flock -n 9; then
+  echo "home-fetch: another run is still busy" >&2
   exit 1
 fi
 
-/usr/local/bin/reksadana-fetch
-status=$?
+save() {
+  git add data/kontan data/ojk data/macro || return 1
+  git diff --cached --quiet || git commit --quiet -m "Update data $(date -u +%F) from home"
+}
 
-git add data/kontan data/ojk
+# In a rebase, "theirs" are the commits of this box, so its newer data wins.
+pull() {
+  git pull --rebase --quiet -X theirs && return 0
+  git rebase --abort 2> /dev/null
+  return 1
+}
 
-if ! git diff --cached --quiet; then
-  if ! git commit -m "Update Kontan and OJK data $(date -u +%F) from home"; then
-    echo "home-fetch: git commit failed" >&2
-    status=1
-  else
-    pushed=false
-    for attempt in 1 2 3; do
-      if git pull --rebase --quiet && git push; then
-        pushed=true
-        break
-      fi
-
-      sleep $((attempt * 5))
-    done
-
-    if [ "$pushed" != true ]; then
-      echo "home-fetch: git push failed" >&2
-      status=1
-    fi
-  fi
+# Files and commits that an interrupted run left behind would stop the pull. They are good data, so they go along.
+if ! save || ! pull; then
+  echo "home-fetch: git could not get the newest data" >&2
+  exit 1
 fi
 
-exit "$status"
+reksadana-fetch "$@"
+status=$?
+
+if ! save; then
+  echo "home-fetch: git commit failed" >&2
+  exit 1
+fi
+
+if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
+  exit "$status"
+fi
+
+for attempt in 1 2 3; do
+  if git push --quiet; then
+    echo "home-fetch: pushed"
+    exit "$status"
+  fi
+
+  sleep $((attempt * 5))
+  pull
+done
+
+echo "home-fetch: git push failed; the next run tries again" >&2
+exit 1
