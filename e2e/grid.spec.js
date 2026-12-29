@@ -167,8 +167,14 @@ test('the menu of the page size works with the keyboard and with a click that ha
   await expect(active).toHaveCount(1);
   await expect(last).not.toHaveCSS('background-color', CLEAR);
   await expect(list.getByRole('option').first()).toHaveCSS('background-color', CLEAR);
-  // The shortcut of the search must not take the focus out of an open list.
+  // The shortcut of the search must not take the focus out of an open list, nor start the search of the browser.
+  await page.evaluate(() => {
+    window.addEventListener('keydown', (event) => {
+      document.body.dataset.stopped = `${event.key} ${event.defaultPrevented}`;
+    });
+  });
   await page.keyboard.press('/');
+  await expect(page.locator('body')).toHaveAttribute('data-stopped', '/ true');
   await expect(last).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(list).toHaveCount(0);
