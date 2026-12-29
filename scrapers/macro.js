@@ -16,6 +16,8 @@ const REQUEST_TIMEOUT_MS = 60 * 1000;
 const MAX_PAGES = 100;
 // BI lists 0.00 % for 2002-12, before a year-on-year change exists; the real series starts a month later.
 const INFLATION_FIRST_MONTH = '2003-01';
+// How long the stored rates may go without a new day before a refused run counts as a failure. Lebaran closes BI for a week.
+const MAX_REFUSED_DAYS = 14;
 const DAY_IN_MS = 24 * 60 * 60 * 1000;
 const INDONESIAN_MONTHS = ['januari', 'februari', 'maret', 'april', 'mei', 'juni', 'juli', 'agustus', 'september', 'oktober', 'november', 'desember'];
 
@@ -51,18 +53,24 @@ const fetchText = (url, options = {}) => withRetries(async () => {
       throw new HttpError(url, response.status, response.statusText);
     }
 
-    return await response.text();
+    const text = await response.text();
+
+    if (isRefusal(text)) {
+      throw new RefusedError('Bank Indonesia refuses requests from this network');
+    }
+
+    return text;
   } finally {
     await sleep(REQUEST_DELAY_MS);
   }
 });
 
-// BI can answer 200 with a page that says why there is no data, so the error quotes it.
-const noRowsError = (what, text) => {
-  const words = decodeHtml(text.replace(/<(script|style)\b.*?<\/\1>/gs, ' ').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+// Since 2026-12-29, BI's firewall answers GitHub's runners with HTTP 200 and a page that says "Akses Ditolak".
+export const isRefusal = (text) => text.includes('Akses Ditolak');
 
-  return new Error(`${what} answered without rows (${text.length} characters: "${words.slice(0, 160)}")`);
-};
+class RefusedError extends Error {
+  retryable = false;
+}
 
 const toIsoDay = (date) => date.toISOString().slice(0, 10);
 
@@ -83,7 +91,7 @@ const fetchJisdorRows = async (startDate, endDate) => {
   const rows = parseJisdorRows(xml);
 
   if (rows.length === 0) {
-    throw noRowsError('JISDOR', xml);
+    throw new Error('JISDOR answered without rows');
   }
 
   return rows;
@@ -118,7 +126,7 @@ const fetchKursLokalRows = async (currency, startDate, endDate) => {
   const rows = parseKursLokalRows(xml);
 
   if (rows.length === 0) {
-    throw noRowsError(`Kurs Transaksi BI (${currency})`, xml);
+    throw new Error(`Kurs Transaksi BI (${currency}) answered without rows`);
   }
 
   return rows;
@@ -198,7 +206,7 @@ const fetchPagedRows = async (url, parseRows, allPages) => {
     const pageRows = parseRows(html);
 
     if (pageRows.length === 0) {
-      throw noRowsError(`${url} page ${page}`, html);
+      throw new Error(`${url} page ${page} has no rows`);
     }
 
     rows.push(...pageRows);
@@ -235,8 +243,29 @@ const runTask = async (name, task) => {
 
     return null;
   } catch (error) {
+    if (error instanceof RefusedError) {
+      throw error;
+    }
+
     return `${name}: ${error.message}`;
   }
+};
+
+export const isRecent = (date, today) => Date.parse(today) - Date.parse(date) <= MAX_REFUSED_DAYS * DAY_IN_MS;
+
+// A refusal is only a warning while the stored rates are recent, so that a run from home can bring the next ones.
+const reportRefusal = async (error) => {
+  const newest = (await readCsvRows(path.join(DATA_DIR, USD_IDR.file))).at(-1)?.[0] ?? '1970-01-01';
+  const message = `${error.message}, so nothing changed and the newest USD/IDR is from ${newest}. Run \`npm run scrape:macro\` from a home connection.`;
+
+  if (isRecent(newest, toIsoDay(new Date()))) {
+    console.log(`::warning::${message}`);
+
+    return;
+  }
+
+  console.error(message);
+  process.exitCode = 1;
 };
 
 const main = async () => {
@@ -273,5 +302,13 @@ const main = async () => {
 };
 
 if (process.argv[1] === import.meta.filename) {
-  await main();
+  try {
+    await main();
+  } catch (error) {
+    if (!(error instanceof RefusedError)) {
+      throw error;
+    }
+
+    await reportRefusal(error);
+  }
 }

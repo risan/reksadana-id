@@ -96,6 +96,7 @@ npm run link                       # Rebuild data/funds.csv and data/fund-ids.cs
 
 **Manual tasks:**
 - **Kontan & OJK** sometimes block GitHub runners; refresh them from a home connection with `scripts/home-fetch.sh` (uses `home-fetcher/`) or `npm run scrape:kontan` / `npm run scrape:ojk`.
+- **Bank Indonesia** refuses GitHub runners since 2026-12-29. The daily run warns, and fails when the stored rates are more than 14 days old. `scripts/home-refresh.sh` refreshes them, or run `npm run scrape:macro` from a home connection.
 - **Manulife's prospectuses** are blocked for GitHub runners too. `scripts/home-refresh.sh` refreshes them with Kontan and OJK, or run `npm run scrape:prospectus:managers -- --manager=manulife` from a home connection.
 - **Full Bareksa NAV history** (beyond 1 year) requires a logged-in browser tab via `npm run sync:bareksa-nav`.
 

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { findNextPageTarget, parseBiRateRows, parseInflationRows, parseJisdorRows, parseKursLokalRows } from './macro.js';
+import { findNextPageTarget, isRecent, isRefusal, parseBiRateRows, parseInflationRows, parseJisdorRows, parseKursLokalRows } from './macro.js';
 import { readFormFields } from './lib.js';
 
 const readFixture = (name) => fs.readFileSync(path.join(import.meta.dirname, 'fixtures', name), 'utf8');
@@ -67,4 +67,11 @@ test('the form fields are the inputs a browser sends, without buttons', () => {
   assert.equal(fields.get('__EVENTTARGET'), '');
   assert.equal(fields.has('ctl00$TextBoxDateStart'), true);
   assert.equal(fields.has('ctl00$ButtonSearch'), false);
+});
+
+test('a refusal page is not an empty answer, and it only counts as a failure when the stored rates are old', () => {
+  assert.equal(isRefusal('<h1>Akses Ditolak</h1> URL yang Anda minta ditolak.'), true);
+  assert.equal(isRefusal(readFixture('jisdor.xml')), false);
+  assert.equal(isRecent('2026-12-15', '2026-12-29'), true);
+  assert.equal(isRecent('2026-12-14', '2026-12-29'), false);
 });
