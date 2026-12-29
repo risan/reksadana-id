@@ -156,8 +156,13 @@ fn to_http_error(url: &str, error: ureq::Error) -> HttpError {
     }
 }
 
-/// The first columns of the rows, without the header. A missing file is no rows, like the JS helper.
-pub fn read_csv_rows(path: &str, columns: usize) -> Result<Vec<Vec<String>>, String> {
+/// Rows without the header. A missing file is no rows, like the JS helper.
+pub fn read_csv_rows(path: &str) -> Result<Vec<Vec<String>>, String> {
+    read_csv_columns(path, usize::MAX)
+}
+
+/// Only the first columns, for a large file of which the others would only take memory.
+pub fn read_csv_columns(path: &str, columns: usize) -> Result<Vec<Vec<String>>, String> {
     if !Path::new(path).exists() {
         return Ok(Vec::new());
     }

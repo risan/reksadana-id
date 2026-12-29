@@ -7,6 +7,18 @@ set -u
 cd "$(dirname "$0")/.." || exit 1
 PATH="$PATH:/usr/local/bin"
 
+[ "$#" -gt 0 ] || set -- --kontan --ojk --bi
+
+for source in "$@"; do
+  case "$source" in
+    --kontan | --ojk | --bi) ;;
+    *)
+      echo "home-fetch: unknown source $source" >&2
+      exit 2
+      ;;
+  esac
+done
+
 exec 9> .git/home-fetch.lock
 
 if ! flock -n 9; then
@@ -33,7 +45,6 @@ if ! save || ! pull; then
 fi
 
 # One process per source, so that their memory does not add up.
-[ "$#" -gt 0 ] || set -- --kontan --ojk --bi
 status=0
 
 for source in "$@"; do

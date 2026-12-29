@@ -7,7 +7,7 @@ use std::time::Instant;
 use regex::Regex;
 
 use crate::util::{
-    decode_html, match_bibit_symbols, merge_rows_by_date, read_aliases, read_csv_rows,
+    decode_html, match_bibit_symbols, merge_rows_by_date, read_aliases, read_csv_columns, read_csv_rows,
     report_failures, run_pool, write_csv_atomic, FundInfo, Http, HttpError,
 };
 
@@ -149,7 +149,7 @@ fn fund_page_url(id: u64) -> String {
 fn read_stored_funds() -> Result<BTreeMap<u64, FundInfo>, String> {
     let mut funds = BTreeMap::new();
 
-    for row in read_csv_rows(&format!("{DATA_DIR}/funds.csv"), FUND_HEADER.len())? {
+    for row in read_csv_rows(&format!("{DATA_DIR}/funds.csv"))? {
         if row.len() < 6 {
             continue;
         }
@@ -175,7 +175,7 @@ fn read_stored_funds() -> Result<BTreeMap<u64, FundInfo>, String> {
 
 fn merge_nav_file(id: u64, fresh: &[(String, String)]) -> Result<(String, String), String> {
     let path = format!("{DATA_DIR}/nav/{id}.csv");
-    let rows = merge_rows_by_date(read_csv_rows(&path, NAV_HEADER.len())?, fresh);
+    let rows = merge_rows_by_date(read_csv_rows(&path)?, fresh);
     let last = rows
         .last()
         .ok_or_else(|| format!("Kontan {id}: no NAV rows after merging"))?;
@@ -188,26 +188,27 @@ fn merge_nav_file(id: u64, fresh: &[(String, String)]) -> Result<(String, String
 }
 
 fn write_fund_index(
-    funds: &BTreeMap<u64, FundInfo>,
-    bibit_rows: &[Vec<String>],
+    funds: BTreeMap<u64, FundInfo>,
+    bibit_rows: Vec<Vec<String>>,
     aliases: &serde_json::Map<String, serde_json::Value>,
 ) -> Result<std::collections::HashMap<u64, String>, String> {
-    let list: Vec<(u64, FundInfo)> = funds
-        .iter()
-        .map(|(id, fund)| (*id, fund.clone()))
-        .collect();
-    let symbols = match_bibit_symbols("kontan", &list, bibit_rows, aliases);
+    let list: Vec<(u64, FundInfo)> = funds.into_iter().collect();
+    let symbols = match_bibit_symbols("kontan", &list, &bibit_rows, aliases);
+
+    // The peak of the memory is here, so each list goes before the next one comes.
+    drop(bibit_rows);
+
     let rows: Vec<Vec<String>> = list
-        .iter()
+        .into_iter()
         .map(|(id, fund)| {
             vec![
                 id.to_string(),
-                fund.name.clone(),
-                fund.manager.clone(),
-                fund.category.clone(),
-                fund.nav_date.clone(),
-                fund.nav.clone(),
-                symbols.get(id).cloned().unwrap_or_default(),
+                fund.name,
+                fund.manager,
+                fund.category,
+                fund.nav_date,
+                fund.nav,
+                symbols.get(&id).cloned().unwrap_or_default(),
             ]
         })
         .collect();
@@ -396,16 +397,13 @@ pub fn run(full: bool) -> Result<bool, String> {
         from_id = from_id.saturating_add(SCAN_CHUNK_SIZE);
     }
 
-    // Symbol, name, type and manager. The other columns would take memory that the container does not have.
-    let bibit_rows = read_csv_rows(BIBIT_FUNDS_FILE, 4)?;
+    // Symbol, name, type and manager.
+    let bibit_rows = read_csv_columns(BIBIT_FUNDS_FILE, 4)?;
     let aliases = read_aliases(ALIASES_FILE)?;
-    let symbols = {
-        let funds = state.funds.lock().unwrap();
+    let funds = std::mem::take(&mut *state.funds.lock().unwrap());
+    let fund_count = funds.len();
+    let symbols = write_fund_index(funds, bibit_rows, &aliases)?;
 
-        write_fund_index(&funds, &bibit_rows, &aliases)?
-    };
-
-    let fund_count = state.funds.lock().unwrap().len();
     println!(
         "Kontan funds: {fund_count}, matched to Bibit: {}, unmatched: {}",
         symbols.len(),
