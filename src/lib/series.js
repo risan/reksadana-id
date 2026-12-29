@@ -303,8 +303,8 @@ const since = (points, date) => points.filter((point) => point.date >= date);
 export function pickNavHistory(fund) {
   const launchDate = classLaunchDate(fund);
   const bibitRows = since(fund.nav ?? [], launchDate);
-  // Only Bibit's daily history fills nav_adjusted, so it tells a daily history from one row per scrape.
-  const bibitIsDaily = bibitRows.some((row) => row.nav_adjusted !== null);
+  // Only Bibit's chart fills nav_adjusted, so it tells a daily history from one row per scrape.
+  const chartEnd = bibitRows.findLast((row) => row.nav_adjusted !== null)?.date;
   const sources = {
     bibit: cleanPoints(bibitRows, 'nav', 'bibit'),
     bareksa: since(cleanPoints(fund.bareksa?.nav ?? [], 'nav', 'bareksa'), launchDate),
@@ -319,7 +319,7 @@ export function pickNavHistory(fund) {
   const monthly = fund.bareksa ? since(monthlyNavFromBareksa(fund), launchDate.slice(0, 7)) : [];
   let primary = null;
 
-  if (bibitIsDaily && sources.bibit.length > 1) {
+  if (chartEnd !== undefined && sources.bibit.length > 1) {
     primary = 'bibit';
   } else if (sources.bareksa.length > 1) {
     primary = 'bareksa';
@@ -337,9 +337,12 @@ export function pickNavHistory(fund) {
     return { points: [], primary: null, primaryFrom: null, used: [], droppedSpikes: 0, frozenSince: null };
   }
 
-  const base = sources[primary];
+  // The rows Bibit's chart does not reach (NAVs saved from its fund list) are single days, so the other sources
+  // fill the days between the end of the chart and them.
+  const isAfterChart = (point) => primary === 'bibit' && chartEnd !== undefined && point.date > chartEnd;
+  const base = sources[primary].filter((point) => !isAfterChart(point));
   const baseEnd = base.at(-1);
-  const newerByDate = new Map();
+  const newerByDate = new Map(sources[primary].filter(isAfterChart).map((point) => [point.date, point]));
 
   // Every source may fill days after the primary history ends; on a date two sources share, the first wins, so the
   // sources with four decimals come before Kontan's two.
