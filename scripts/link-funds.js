@@ -251,7 +251,10 @@ const compareNav = (a, b) => alignNav(a, b).comparison;
 
 const agreeOnDates = ({ shared, close }) => shared > 0 && (close / shared >= MIN_AGREEMENT || (shared >= MIN_SHARED_EQUAL_DATES && shared - close <= MAX_STRAY_DATES));
 
-const shareClassOf = (record) => record.name.match(/\bkelas\s+([a-z0-9]+)\b/i)?.[1].toLowerCase() ?? '';
+// A class may be written apart from its number: "Kelas Dr 1" is "Kelas DR1", and "Income 1" is not "Income 2".
+const SHARE_CLASS = /\bkelas\s+([a-z0-9]+(?:\s+\d+\b)?)/gi;
+
+const shareClassOf = (record) => [...record.name.matchAll(SHARE_CLASS)][0]?.[1].replace(/\s+/g, '').toLowerCase() ?? '';
 
 // Classes of one fund often hold the same NAV from the day they start, so NAV cannot tell them apart.
 const hasConflictingClass = (a, b) => shareClassOf(a) !== '' && shareClassOf(b) !== '' && shareClassOf(a) !== shareClassOf(b);
@@ -266,7 +269,7 @@ const isRomanNumeral = (word) => ROMAN_NUMERAL.test(word) && (word.length > 1 ||
 // different histories. Only the last word counts, so index names such as "LQ45" or "SRI-KEHATI" carry no
 // number, and four-digit years are not one. Roman and Arabic numerals are the same number.
 const identityNumberOf = (record) => {
-  const words = normalizeName(record.name).replace(/\bkelas [a-z0-9]+\b/g, ' ').trim().split(/\s+/);
+  const words = normalizeName(record.name).replace(SHARE_CLASS, ' ').trim().split(/\s+/);
   const last = words.at(-1);
 
   if (words.length < 2) {

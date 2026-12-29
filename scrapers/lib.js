@@ -283,11 +283,13 @@ const MANAGER_ALIASES = {
   'bni asset management': 'danareksa investment management indonesia',
   'pnm investment management': 'danareksa investment management indonesia',
   'rhb asset management indonesia': 'allianz global investors asset management indonesia',
+  'alpha aset manajemen': 'alpha aset management',
   'anargya aset manajemen': 'anargya asset management',
   'narada aset manajemen': 'narada kapital indonesia',
   'jarvis aset manajemen': 'jarvis asset management',
   'valbury capital management': 'kb valbury asset management',
   'aberdeen standard investments indonesia': 'aberdeen asset management',
+  'paramartha pradana aset manajemen': 'wanteg asset management',
 };
 
 // Names differ in case, punctuation, and the "reksa dana" prefix. Nothing fuzzier is safe.

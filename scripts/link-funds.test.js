@@ -129,6 +129,19 @@ test('share classes with the same NAV stay separate funds', () => {
   assert.deepEqual(findFund(result, 'bareksa:5259').sources.bibit, ['RD10885']);
 });
 
+test('a class written apart from its number is the same class, and another number is another class', () => {
+  const nav = fourDecimalNav(5);
+  const result = link([
+    record('bibit', 'RD1', { name: 'Sukuk Negara Kelas Dr 1', nav }),
+    record('bareksa', '2', { name: 'Sukuk Negara Kelas DR1', nav }),
+    record('bareksa', '3', { name: 'Sukuk Negara Kelas Income 2', nav }),
+    record('kontan', '4', { name: 'Sukuk Negara Kelas Income 1', nav }),
+  ]);
+
+  assert.deepEqual(findFund(result, 'bibit:RD1').sources.bareksa, ['2']);
+  assert.notEqual(findFund(result, 'bareksa:3'), findFund(result, 'kontan:4'));
+});
+
 test('equal NAVs from different managers are not linked', () => {
   const nav = fourDecimalNav(5);
   const result = link([
