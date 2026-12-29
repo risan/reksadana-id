@@ -574,3 +574,56 @@ test('a total-return history can start later and be shorter than the NAV history
   // The 1y range exists on neither, but "all" starts at the first point of the history that is drawn.
   assert.equal(periodStartIndex(total, 'all'), 0);
 });
+
+test('pickAumHistory gives a share class its own OJK figure when Bibit reports the total of all classes', () => {
+  const months = [
+    { month: '2026-09', aum: 1e9, fund_aum: 1.0856e12 },
+    { month: '2026-10', aum: 7e8, fund_aum: 1.0017e12 },
+  ];
+  // The first figure is the total rounded to three digits, and November is not in OJK yet.
+  const fund = { ojk: { months }, aum: [{ date: '2026-09-01', aum: 1.09e12 }, { date: '2026-10-01', aum: 1.0017e12 }, { date: '2026-11-01', aum: 9.6e11 }] };
+  const history = pickAumHistory(fund);
+
+  assert.deepEqual(history.points.map(({ date, value, source }) => [date, value, source]), [['2026-09-01', 1e9, 'ojk'], ['2026-10-01', 7e8, 'ojk']]);
+});
+
+test('pickAumHistory takes Bareksa before OJK starts for a class Bibit reports as the total', () => {
+  const fund = {
+    ojk: { months: [{ month: '2023-10', aum: 4e11, fund_aum: 1e12 }] },
+    aum: [{ date: '2023-09-01', aum: 1.1e12 }, { date: '2023-10-01', aum: 1e12 }],
+    bareksa: { aum: [{ date: '2023-09-01', aum_idr: 4.1e11 }, { date: '2023-10-01', aum_idr: 4e11 }], units: [], nav: [] },
+  };
+
+  assert.deepEqual(pickAumHistory(fund).points.map((point) => point.value), [4.1e11, 4e11]);
+});
+
+test('pickAumHistory keeps the Bibit figure of a class that reports its own AUM', () => {
+  const fund = { ojk: { months: [{ month: '2026-10', aum: 4e11, fund_aum: 1e12 }] }, aum: [{ date: '2026-10-01', aum: 4e11 }, { date: '2026-11-01', aum: 4.1e11 }] };
+
+  assert.deepEqual(pickAumHistory(fund).points.map((point) => point.value), [4e11, 4.1e11]);
+});
+
+test('pickAumHistory accepts a more than tenfold rise that the next Bareksa month confirms, but not a fall', () => {
+  const tail = (first, second) => pickAumHistory({
+    aum: [{ date: '2026-07-01', aum: 4.8e7 }, { date: '2026-08-01', aum: 4.9e7 }],
+    bareksa: { aum: [{ date: '2026-09-01', aum_idr: first }, { date: '2026-10-01', aum_idr: second }], units: [], nav: [] },
+  }).points.map((point) => point.value);
+
+  assert.deepEqual(tail(7e8, 6.5e8), [4.8e7, 4.9e7, 7e8, 6.5e8]);
+  assert.deepEqual(tail(2e6, 2.1e6), [4.8e7, 4.9e7]);
+
+  // A closed fund's tiny leftovers also rise by more than tenfold.
+  const leftovers = pickAumHistory({
+    aum: [{ date: '2021-05-01', aum: 40 }, { date: '2021-06-01', aum: 36 }],
+    bareksa: { aum: [{ date: '2021-07-01', aum_idr: 2936 }, { date: '2021-08-01', aum_idr: 2936 }], units: [], nav: [] },
+  });
+
+  assert.deepEqual(leftovers.points.map((point) => point.value), [40, 36]);
+});
+
+test('pickNavHistory drops the NAV a share class shows from before its launch, which is another class', () => {
+  const fund = { fund: { name: 'Fund Kelas D', launch_date: '2026-01-03' }, nav: dailyRows('2026-01-01', [90, 95, 100, 101]) };
+
+  assert.deepEqual(pickNavHistory(fund).points.map((point) => point.date), ['2026-01-03', '2026-01-04']);
+  assert.equal(pickNavHistory({ ...fund, fund: { name: 'Fund', launch_date: '2026-01-03' } }).points.length, 4);
+});

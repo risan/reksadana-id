@@ -331,8 +331,12 @@ function loadMakmur(ids) {
 let ojkMonthsByName = null;
 let newestOjkMonth = '';
 
+// OJK lists each share class as a fund of its own, named after the fund with "Kelas ..." at the end.
+const fundOfClass = (row) => `${row.manager}|${row.fund.replace(/\s+kelas\s.*$/i, '').toUpperCase()}`;
+
 // Every fund OJK lists, by the name OJK writes, with one row per month (oldest first): the manager, custodian,
-// type, currency, AUM in rupiah (also for a USD fund), and units in the fund's own currency.
+// type, currency, AUM in rupiah (also for a USD fund), units in the fund's own currency, and, for a share class,
+// the AUM of all classes of its fund.
 function loadOjkMonthsByName() {
   if (ojkMonthsByName === null) {
     const files = existsSync(OJK_DIR) ? readdirSync(OJK_DIR).filter((file) => file.endsWith('.csv')).sort() : [];
@@ -344,13 +348,31 @@ function loadOjkMonthsByName() {
 
       newestOjkMonth = month;
 
-      for (const row of readCsvObjects(OJK_DIR, file)) {
-        const rows = ojkMonthsByName.get(row.fund) ?? [];
+      const monthRows = new Map();
 
-        if (rows.at(-1)?.month !== month) {
-          rows.push({ month, manager: row.manager, custodian: row.custodian, type: row.type, currency: row.currency, aum: Number(row.aum), units: Number(row.units) });
-          ojkMonthsByName.set(row.fund, rows);
+      for (const row of readCsvObjects(OJK_DIR, file)) {
+        if (!monthRows.has(row.fund)) {
+          monthRows.set(row.fund, row);
         }
+      }
+
+      const classesByFund = Map.groupBy(monthRows.values(), fundOfClass);
+
+      for (const row of monthRows.values()) {
+        const rows = ojkMonthsByName.get(row.fund) ?? [];
+        const classes = classesByFund.get(fundOfClass(row));
+
+        rows.push({
+          month,
+          manager: row.manager,
+          custodian: row.custodian,
+          type: row.type,
+          currency: row.currency,
+          aum: Number(row.aum),
+          units: Number(row.units),
+          ...(classes.length > 1 && { fund_aum: classes.reduce((total, other) => total + Number(other.aum), 0) }),
+        });
+        ojkMonthsByName.set(row.fund, rows);
       }
     }
   }
@@ -384,7 +406,7 @@ function loadOjk(name) {
     type: latest.type,
     currency: latest.currency,
     status,
-    months: months.map(({ month, aum, units }) => ({ month, aum, units })),
+    months: months.map(({ month, aum, units, fund_aum }) => ({ month, aum, units, ...(fund_aum !== undefined && { fund_aum }) })),
   };
 }
 
