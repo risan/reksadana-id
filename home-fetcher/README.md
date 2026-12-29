@@ -21,19 +21,19 @@ Pinned to the latest versions: `ureq 3.6`, `rustls 0.23` (ring), `csv 1.4`, `ser
 Run it from the repository root, because paths are relative:
 
 ```sh
-/usr/local/bin/reksadana-fetch            # Kontan + OJK + Bank Indonesia
 /usr/local/bin/reksadana-fetch --kontan   # just Kontan
 /usr/local/bin/reksadana-fetch --ojk      # just OJK
 /usr/local/bin/reksadana-fetch --bi       # just Bank Indonesia
 /usr/local/bin/reksadana-fetch --kontan --full   # rescan Kontan IDs from 1
 ```
 
-`scripts/home-fetch.sh` wraps it with `git pull`, commit, and push; the GitHub run links the pushed data.
+`scripts/home-fetch.sh` pulls, runs it once for every source, commits and pushes; the GitHub run links the pushed data.
+In one process, the memory of the sources would add up.
 Kontan uses 3 workers with 100 ms pacing (4/50 hit Kontan's 403 rate limit on the 1-core box); OJK keeps its 3 s pause.
 
 ## The container at home
 
-It has 128 MB for everything, so each program must stay under 10 MB. Bank Indonesia needs 4 MB. Git needs more than that
+It has 128 MB for everything, so each program must stay under 10 MB. Bank Indonesia needs 4 MB, and Kontan and OJK need up to 8 MB. Git needs more than that
 when its index lists every file of the repository (15 MB), so the clone knows only the folders that the fetcher uses:
 
 ```sh

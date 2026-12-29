@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -31,15 +31,17 @@ function makeBox(t) {
   git(other, 'push', '--quiet', 'origin', 'main');
   git(root, 'clone', '--quiet', origin, box);
 
-  const run = (rate, exitCode = 0) => {
-    writeFileSync(path.join(bin, 'reksadana-fetch'), `#!/bin/sh\n[ "$1" = --bi ] || exit 9\necho "${rate}" > data/macro/a.csv\nexit ${exitCode}\n`);
+  const run = (rate, exitCode = 0, sources = ['--bi']) => {
+    writeFileSync(path.join(bin, 'reksadana-fetch'), `#!/bin/sh\necho "$*" >> "${root}/calls"\n[ "$1" = --bi ] || exit ${exitCode}\necho "${rate}" > data/macro/a.csv\nexit ${exitCode}\n`);
     chmodSync(path.join(bin, 'reksadana-fetch'), 0o755);
 
-    return spawnSync('sh', ['scripts/home-fetch.sh', '--bi'], { cwd: box, env }).status;
+    return spawnSync('sh', ['scripts/home-fetch.sh', ...sources], { cwd: box, env }).status;
   };
   const published = (file) => git(origin, 'show', `main:${file}`).trim();
 
-  return { box, other, git, run, published };
+  const calls = () => readFileSync(path.join(root, 'calls'), 'utf8').trim().split('\n');
+
+  return { box, other, git, run, published, calls };
 }
 
 test('new rates are pushed, and a source that failed ends the run as failed', (t) => {
@@ -68,4 +70,14 @@ test('files and commits of an interrupted run do not stop the next one, also aft
 
   assert.equal(run('3'), 0);
   assert.deepEqual(['kontan', 'macro', 'ojk'].map((name) => published(`data/${name}/a.csv`)), ['committed', '3', 'from GitHub']);
+});
+
+test('every source runs in its own process, also after one that failed, and an unknown source runs nothing', (t) => {
+  const { run, published, calls } = makeBox(t);
+
+  assert.equal(run('1', 1, []), 1);
+  assert.deepEqual(calls(), ['--kontan', '--ojk', '--bi']);
+  assert.equal(published('data/macro/a.csv'), '1');
+  assert.equal(run('2', 0, ['--bi', '--typo']), 2);
+  assert.equal(calls().length, 3);
 });
