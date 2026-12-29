@@ -8,18 +8,20 @@ const EDGE_PIXELS = 20;
 // The points are at midnight UTC. In the time zone of the reader, they could show as the day before.
 export const utcDate = (seconds) => uPlot.tzDate(new Date(seconds * 1000), 'UTC');
 
-// Month names inside a year, the year alone over several years, and the day within a month.
+// The year alone over several years, else the month, or the day when the labels are closer than a month.
 export function dateTicks(locale) {
   const monthName = new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' });
 
   return (chart, ticks) => {
     const spanDays = (ticks.at(-1) - ticks[0]) / DAY_SECONDS;
+    const stepDays = (ticks[1] - ticks[0]) / DAY_SECONDS;
     const plotWidth = chart.bbox.width / uPlot.pxRatio;
 
     return ticks.map((tick) => {
       const position = chart.valToPos(tick, 'x');
 
-      if (position < EDGE_PIXELS || plotWidth - position < EDGE_PIXELS) {
+      // Between two days there is no point to name.
+      if (tick % DAY_SECONDS !== 0 || position < EDGE_PIXELS || plotWidth - position < EDGE_PIXELS) {
         return null;
       }
 
@@ -32,7 +34,7 @@ export function dateTicks(locale) {
 
       const month = monthName.format(date);
 
-      if (spanDays > 75) {
+      if (stepDays >= 28) {
         return isJanuary ? `${month} ${date.getUTCFullYear()}` : month;
       }
 
