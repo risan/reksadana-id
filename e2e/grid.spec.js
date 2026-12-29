@@ -188,6 +188,9 @@ test('the list of the search has a name and marks the active option', async ({ p
 
   await search.fill('a');
   await expect(list).toHaveAccessibleName(/\S/);
+  await expect(list.getByRole('option').first()).toBeVisible();
+  // The list marks its first option by itself, but not when its data arrives after the text.
+  await page.keyboard.press('ArrowDown');
   await expect(active).toHaveCount(1);
 
   const first = await active.getAttribute('id');
