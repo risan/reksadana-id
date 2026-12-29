@@ -57,6 +57,13 @@ const fetchText = (url, options = {}) => withRetries(async () => {
   }
 });
 
+// BI can answer 200 with a page that says why there is no data, so the error quotes it.
+const noRowsError = (what, text) => {
+  const words = decodeHtml(text.replace(/<(script|style)\b.*?<\/\1>/gs, ' ').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+
+  return new Error(`${what} answered without rows (${text.length} characters: "${words.slice(0, 160)}")`);
+};
+
 const toIsoDay = (date) => date.toISOString().slice(0, 10);
 
 // JISDOR is the Jakarta Interbank Spot Dollar Rate. BI lists the buy and sell rate, and they are equal.
@@ -76,7 +83,7 @@ const fetchJisdorRows = async (startDate, endDate) => {
   const rows = parseJisdorRows(xml);
 
   if (rows.length === 0) {
-    throw new Error('JISDOR answered without rows');
+    throw noRowsError('JISDOR', xml);
   }
 
   return rows;
@@ -111,7 +118,7 @@ const fetchKursLokalRows = async (currency, startDate, endDate) => {
   const rows = parseKursLokalRows(xml);
 
   if (rows.length === 0) {
-    throw new Error(`Kurs Transaksi BI (${currency}) answered without rows`);
+    throw noRowsError(`Kurs Transaksi BI (${currency})`, xml);
   }
 
   return rows;
@@ -191,7 +198,7 @@ const fetchPagedRows = async (url, parseRows, allPages) => {
     const pageRows = parseRows(html);
 
     if (pageRows.length === 0) {
-      throw new Error(`${url} page ${page} has no rows`);
+      throw noRowsError(`${url} page ${page}`, html);
     }
 
     rows.push(...pageRows);
