@@ -6,7 +6,6 @@
     "node": ">=22"
   },
   "scripts": {
-    "scrape": "node scripts/scrape-all.js",
     "scrape:bibit": "node scrapers/bibit.js",
     "scrape:kontan": "node scrapers/kontan.js",
     "scrape:kontan:full": "node scrapers/kontan.js --full",
