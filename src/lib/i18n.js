@@ -7,10 +7,6 @@ const INTL_LOCALES = { id: 'id-ID', en: 'en-US' };
 
 export const intlLocale = (locale) => INTL_LOCALES[locale] ?? INTL_LOCALES[DEFAULT_LOCALE];
 
-export const isLocale = (value) => LOCALES.includes(value);
-
-export const otherLocale = (locale) => (locale === DEFAULT_LOCALE ? 'en' : DEFAULT_LOCALE);
-
 // The pages of this site. JSON, CSV, and zip files are the same in every language, so their paths stay as they are.
 const PAGE_HREF = /^\/(?:[?#].*)?$|^\/(?:funds|api|download|compare)\/[^.?#]*(?:[?#].*)?$/;
 
@@ -23,8 +19,9 @@ export function localizeHref(href, locale) {
 }
 
 // The static paths of a page in every language, for the `[...lang]` route: no prefix for the default language.
+// The languages of one page come one after the other, so the build can reuse the data it has just read.
 export function localePaths(paramsList = [{}]) {
-  return LOCALES.flatMap((locale) => paramsList.map((params) => ({ params: { lang: locale === DEFAULT_LOCALE ? undefined : locale, ...params } })));
+  return paramsList.flatMap((params) => LOCALES.map((locale) => ({ params: { lang: locale === DEFAULT_LOCALE ? undefined : locale, ...params } })));
 }
 
 export const anchor = (href, text) => `<a href="${href}">${text}</a>`;

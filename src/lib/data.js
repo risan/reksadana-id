@@ -1,5 +1,6 @@
 import { closeSync, existsSync, fstatSync, openSync, readFileSync, readSync, readdirSync } from 'node:fs';
 import path from 'node:path';
+import { parseCsv } from '../../scrapers/lib.js';
 import { benchmarkAt, suggestBenchmarkIds } from './benchmarks.js';
 import { buildCosts, pickOperatingExpense } from './costs.js';
 import { makmurFundUrl } from './referrals.js';
@@ -34,52 +35,6 @@ function readJson(fallback, ...segments) {
   }
 
   return JSON.parse(text);
-}
-
-// Handles quoted fields with commas, escaped quotes, and line breaks.
-function parseCsv(text) {
-  const rows = [];
-  let row = [];
-  let field = '';
-  let inQuotes = false;
-
-  for (let i = 0; i < text.length; i++) {
-    const char = text[i];
-
-    if (inQuotes) {
-      if (char === '"' && text[i + 1] === '"') {
-        field += '"';
-        i++;
-      } else if (char === '"') {
-        inQuotes = false;
-      } else {
-        field += char;
-      }
-
-      continue;
-    }
-
-    if (char === '"') {
-      inQuotes = true;
-    } else if (char === ',') {
-      row.push(field);
-      field = '';
-    } else if (char === '\n') {
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = '';
-    } else if (char !== '\r') {
-      field += char;
-    }
-  }
-
-  if (field !== '' || row.length > 0) {
-    row.push(field);
-    rows.push(row);
-  }
-
-  return rows;
 }
 
 function readCsvObjects(directory, ...segments) {
@@ -412,7 +367,7 @@ function loadOjk(name) {
 
 // Everything about one fund, as served by /api/funds/<id>.json. The Bibit fields (profile, holdings, fees,
 // documents) come from its Bibit records and are missing for a fund Bibit does not list.
-export function loadFundRecord(id) {
+function readFundRecord(id) {
   const fund = loadFundsById().get(id);
   const { bibit, bareksa, kontan, makmur } = fund.sources;
   const bibitRecord = mergeFirstValues(bibit.map((symbol) => readJson(null, 'funds', `${symbol}.json`)));
@@ -438,6 +393,17 @@ export function loadFundRecord(id) {
     makmur: makmurFund,
     ojk: loadOjk(fund.ojk),
   };
+}
+
+let lastRecord = null;
+
+// Each fund's page is built once per language, one right after the other (see localePaths), so the last record is kept.
+export function loadFundRecord(id) {
+  if (lastRecord?.id !== id) {
+    lastRecord = { id, record: readFundRecord(id) };
+  }
+
+  return lastRecord.record;
 }
 
 export function loadTypes() {

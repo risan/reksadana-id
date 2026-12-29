@@ -74,7 +74,7 @@ const toCsvCell = (value) => {
 export const toCsv = (header, rows) => [header, ...rows].map((row) => row.map(toCsvCell).join(',')).join('\n') + '\n';
 
 // Handles quoted fields with commas, escaped quotes, and line breaks.
-const parseCsv = (text) => {
+export const parseCsv = (text) => {
   const rows = [];
   let row = [];
   let field = '';
