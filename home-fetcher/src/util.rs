@@ -263,11 +263,13 @@ static MANAGER_ALIASES: LazyLock<HashMap<&'static str, &'static str>> = LazyLock
         ("bni asset management", "danareksa investment management indonesia"),
         ("pnm investment management", "danareksa investment management indonesia"),
         ("rhb asset management indonesia", "allianz global investors asset management indonesia"),
+        ("alpha aset manajemen", "alpha aset management"),
         ("anargya aset manajemen", "anargya asset management"),
         ("narada aset manajemen", "narada kapital indonesia"),
         ("jarvis aset manajemen", "jarvis asset management"),
         ("valbury capital management", "kb valbury asset management"),
         ("aberdeen standard investments indonesia", "aberdeen asset management"),
+        ("paramartha pradana aset manajemen", "wanteg asset management"),
     ])
 });
 

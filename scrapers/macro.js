@@ -115,6 +115,12 @@ export const parseKursLokalRows = (xml) => [...xml.matchAll(/<Table [^>]*>(.*?)<
 
   const buy = round4(rawBuy / unit);
   const sell = round4(rawSell / unit);
+
+  // Bank Indonesia has typing errors: a buy rate above the sell rate, which would be a false jump of up to 15%.
+  if (buy > sell) {
+    return [];
+  }
+
   const mid = round4((buy + sell) / 2);
 
   return [[date, String(mid), String(buy), String(sell)]];

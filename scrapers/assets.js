@@ -57,7 +57,8 @@ const fetchJson = (urlOrUrls) => {
 
 // Yahoo Finance daily chart timestamps are the exchange's market open (04:00 or 05:00 UTC for COMEX),
 // so the UTC date matches the trading day. Rounded to cents to drop float32 storage noise in Yahoo's feed.
-export const parseYahooChartRows = (json) => {
+// Today's "close" is the price so far, so only days before `todayUtc` are kept.
+export const parseYahooChartRows = (json, todayUtc) => {
   if (json?.chart?.error) {
     throw new Error(`Yahoo Finance error: ${json.chart.error.description ?? json.chart.error.code}`);
   }
@@ -82,7 +83,7 @@ export const parseYahooChartRows = (json) => {
 
     const date = toIsoDay(new Date(timestamp * 1000));
 
-    if (/^\d{4}-\d{2}-\d{2}$/.test(date) && !isWeekend(date)) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date) && date < todayUtc && !isWeekend(date)) {
       byDate.set(date, String(round2(close)));
     }
   }
@@ -90,14 +91,14 @@ export const parseYahooChartRows = (json) => {
   return [...byDate.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 };
 
-const fetchYahooRows = async (symbol, startDate, endMs) => {
+const fetchYahooRows = async (symbol, startDate, endMs, todayUtc) => {
   const period1 = Math.floor(Date.parse(`${startDate}T00:00:00Z`) / 1000);
   const period2 = Math.floor(endMs / 1000);
   const query = new URLSearchParams({ interval: '1d', period1: String(period1), period2: String(period2) });
   const encodedSymbol = encodeURIComponent(symbol);
   const urls = YAHOO_HOSTS.map((host) => `${host}/v8/finance/chart/${encodedSymbol}?${query}`);
 
-  return parseYahooChartRows(await fetchJson(urls));
+  return parseYahooChartRows(await fetchJson(urls), todayUtc);
 };
 
 // Coinbase candles are [timestampSec, low, high, open, close, volume] aligned to 00:00 UTC.
@@ -162,7 +163,7 @@ const updateSeries = async (series, today) => {
   const startDate = storedRows.length === 0 ? series.firstDate : recentStart;
 
   const newRows = series.provider === 'yahoo'
-    ? await fetchYahooRows(series.symbol, startDate, today.getTime())
+    ? await fetchYahooRows(series.symbol, startDate, today.getTime(), todayUtc)
     : await fetchCoinbaseRows(series.product, startDate, todayUtc);
 
   if (newRows.length === 0) {

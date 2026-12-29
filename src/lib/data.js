@@ -1,5 +1,6 @@
 import { closeSync, existsSync, fstatSync, openSync, readFileSync, readSync, readdirSync } from 'node:fs';
 import path from 'node:path';
+import { parseCsv } from '../../scrapers/lib.js';
 import { benchmarkAt, suggestBenchmarkIds } from './benchmarks.js';
 import { buildCosts, pickOperatingExpense } from './costs.js';
 import { makmurFundUrl } from './referrals.js';
@@ -34,52 +35,6 @@ function readJson(fallback, ...segments) {
   }
 
   return JSON.parse(text);
-}
-
-// Handles quoted fields with commas, escaped quotes, and line breaks.
-function parseCsv(text) {
-  const rows = [];
-  let row = [];
-  let field = '';
-  let inQuotes = false;
-
-  for (let i = 0; i < text.length; i++) {
-    const char = text[i];
-
-    if (inQuotes) {
-      if (char === '"' && text[i + 1] === '"') {
-        field += '"';
-        i++;
-      } else if (char === '"') {
-        inQuotes = false;
-      } else {
-        field += char;
-      }
-
-      continue;
-    }
-
-    if (char === '"') {
-      inQuotes = true;
-    } else if (char === ',') {
-      row.push(field);
-      field = '';
-    } else if (char === '\n') {
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = '';
-    } else if (char !== '\r') {
-      field += char;
-    }
-  }
-
-  if (field !== '' || row.length > 0) {
-    row.push(field);
-    rows.push(row);
-  }
-
-  return rows;
 }
 
 function readCsvObjects(directory, ...segments) {
@@ -331,8 +286,12 @@ function loadMakmur(ids) {
 let ojkMonthsByName = null;
 let newestOjkMonth = '';
 
+// OJK lists each share class as a fund of its own, named after the fund with "Kelas ..." at the end.
+const fundOfClass = (row) => `${row.manager}|${row.fund.replace(/\s+kelas\s.*$/i, '').toUpperCase()}`;
+
 // Every fund OJK lists, by the name OJK writes, with one row per month (oldest first): the manager, custodian,
-// type, currency, AUM in rupiah (also for a USD fund), and units in the fund's own currency.
+// type, currency, AUM in rupiah (also for a USD fund), units in the fund's own currency, and, for a share class,
+// the AUM of all classes of its fund.
 function loadOjkMonthsByName() {
   if (ojkMonthsByName === null) {
     const files = existsSync(OJK_DIR) ? readdirSync(OJK_DIR).filter((file) => file.endsWith('.csv')).sort() : [];
@@ -344,13 +303,31 @@ function loadOjkMonthsByName() {
 
       newestOjkMonth = month;
 
-      for (const row of readCsvObjects(OJK_DIR, file)) {
-        const rows = ojkMonthsByName.get(row.fund) ?? [];
+      const monthRows = new Map();
 
-        if (rows.at(-1)?.month !== month) {
-          rows.push({ month, manager: row.manager, custodian: row.custodian, type: row.type, currency: row.currency, aum: Number(row.aum), units: Number(row.units) });
-          ojkMonthsByName.set(row.fund, rows);
+      for (const row of readCsvObjects(OJK_DIR, file)) {
+        if (!monthRows.has(row.fund)) {
+          monthRows.set(row.fund, row);
         }
+      }
+
+      const classesByFund = Map.groupBy(monthRows.values(), fundOfClass);
+
+      for (const row of monthRows.values()) {
+        const rows = ojkMonthsByName.get(row.fund) ?? [];
+        const classes = classesByFund.get(fundOfClass(row));
+
+        rows.push({
+          month,
+          manager: row.manager,
+          custodian: row.custodian,
+          type: row.type,
+          currency: row.currency,
+          aum: Number(row.aum),
+          units: Number(row.units),
+          ...(classes.length > 1 && { fund_aum: classes.reduce((total, other) => total + Number(other.aum), 0) }),
+        });
+        ojkMonthsByName.set(row.fund, rows);
       }
     }
   }
@@ -384,13 +361,13 @@ function loadOjk(name) {
     type: latest.type,
     currency: latest.currency,
     status,
-    months: months.map(({ month, aum, units }) => ({ month, aum, units })),
+    months: months.map(({ month, aum, units, fund_aum }) => ({ month, aum, units, ...(fund_aum !== undefined && { fund_aum }) })),
   };
 }
 
 // Everything about one fund, as served by /api/funds/<id>.json. The Bibit fields (profile, holdings, fees,
 // documents) come from its Bibit records and are missing for a fund Bibit does not list.
-export function loadFundRecord(id) {
+function readFundRecord(id) {
   const fund = loadFundsById().get(id);
   const { bibit, bareksa, kontan, makmur } = fund.sources;
   const bibitRecord = mergeFirstValues(bibit.map((symbol) => readJson(null, 'funds', `${symbol}.json`)));
@@ -416,6 +393,17 @@ export function loadFundRecord(id) {
     makmur: makmurFund,
     ojk: loadOjk(fund.ojk),
   };
+}
+
+let lastRecord = null;
+
+// Each fund's page is built once per language, one right after the other (see localePaths), so the last record is kept.
+export function loadFundRecord(id) {
+  if (lastRecord?.id !== id) {
+    lastRecord = { id, record: readFundRecord(id) };
+  }
+
+  return lastRecord.record;
 }
 
 export function loadTypes() {
