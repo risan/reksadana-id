@@ -21,6 +21,14 @@ test('Kurs Transaksi BI rows compute the midpoint per unit, keep buy and sell, a
   ]);
 });
 
+test('a Kurs Transaksi BI row with a buy rate above its sell rate is a typing error and is skipped', () => {
+  const row = (date, buy, sell) => `<Table diffgr:id="x"><nil_subkurslokal>1</nil_subkurslokal><beli_subkurslokal>${buy}</beli_subkurslokal><jual_subkurslokal>${sell}</jual_subkurslokal><tgl_subkurslokal>${date}T00:00:00+07:00</tgl_subkurslokal></Table>`;
+
+  assert.deepEqual(parseKursLokalRows(row('2009-04-15', 3998.06, 3030.49) + row('2009-04-16', 3000, 3030)), [
+    ['2009-04-16', '3015', '3000', '3030'],
+  ]);
+});
+
 test('BI-Rate rows carry the decision date as an ISO date and the rate as a number', () => {
   assert.deepEqual(parseBiRateRows(readFixture('bi-rate.html')), [
     ['2026-09-23', '5.75'],
