@@ -266,7 +266,7 @@ export const isRecent = (date, today) => Date.parse(today) - Date.parse(date) <=
 // A refusal is only a warning while the stored rates are recent, so that a run from home can bring the next ones.
 const reportRefusal = async (error) => {
   const newest = (await readCsvRows(path.join(DATA_DIR, USD_IDR.file))).at(-1)?.[0] ?? '1970-01-01';
-  const message = `${error.message}, so not every rate is updated and the newest USD/IDR is from ${newest}. Run \`npm run scrape:macro\` from a home connection.`;
+  const message = `${error.message}, so not every rate is updated and the newest USD/IDR is from ${newest}. \`scripts/home-fetch.sh --bi\` at home brings the next ones.`;
 
   if (isRecent(newest, toIsoDay(new Date()))) {
     console.log(`::warning::${message}`);
