@@ -201,7 +201,7 @@ test('a cookie with any other language is ignored', async () => {
 });
 
 test('crawlers always get the Indonesian home page', async () => {
-  for (const userAgent of ['Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)', 'Bingbot', 'facebookexternalhit/1.1']) {
+  for (const userAgent of ['Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)', 'Bingbot', 'facebookexternalhit/1.1', 'WhatsApp/2.23.20.0 A']) {
     const response = await call('/', { files: HOME_ASSETS, country: 'US', headers: { 'User-Agent': userAgent } });
 
     assert.equal(response.status, 200, userAgent);

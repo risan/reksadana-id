@@ -48,7 +48,7 @@ const CREDITS = [
   ['Makmur', 'https://www.makmur.id/'],
 ];
 
-// Four leaves of the kawung motif; one stands out, like one fund in a portfolio. public/favicon.svg, favicon.ico, apple-touch-icon.png and og.png have the same shape.
+// Four leaves of the kawung motif; one stands out, like one fund in a portfolio. public/favicon.svg, favicon.ico, apple-touch-icon.png, og.png and og-id.png have the same shape.
 const logoMark = '<svg class="logo-mark" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--accent)" d="M2 2h4a5 5 0 0 1 5 5v4H7a5 5 0 0 1-5-5zM2 22h4a5 5 0 0 0 5-5v-4H7a5 5 0 0 0-5 5zM22 22h-4a5 5 0 0 1-5-5v-4h4a5 5 0 0 1 5 5z"/><path fill="var(--soga)" d="M22 2h-4a5 5 0 0 0-5 5v4h4a5 5 0 0 0 5-5z"/></svg>';
 
 const dataDate = latestNavDate();
@@ -98,7 +98,7 @@ const themeLabel = (mode) => m.theme_label({ mode });
         <meta property="og:description" content={description} />
         <meta property="og:url" content={absoluteUrl(locale)} />
         <meta property="og:locale" content={locale === 'id' ? 'id_ID' : 'en_US'} />
-        <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+        <meta property="og:image" content={new URL(locale === 'id' ? '/og-id.png' : '/og.png', Astro.site).href} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import {
   SelectContent,
   SelectGroup,
@@ -32,6 +32,7 @@ const props = withDefaults(
 );
 
 const value = defineModel<string>({ required: true });
+const open = ref(false);
 const labelId = computed(() => `${props.id}-label`);
 </script>
 
@@ -41,12 +42,14 @@ const labelId = computed(() => `${props.id}-label`);
       {{ props.label }}
     </label>
 
-    <SelectRoot v-model="value">
+    <SelectRoot v-model="value" v-model:open="open">
+      <!-- A screen reader can send a click alone, and Reka opens the list only for a pointer or a key. -->
       <SelectTrigger
         :id="props.id"
         class="btn grid-select__trigger"
         :aria-label="props.compact ? props.label : undefined"
         :aria-labelledby="props.compact ? undefined : labelId"
+        @click="open = open || $event.detail === 0"
       >
         <SelectValue class="grid-select__value" />
 
@@ -62,7 +65,15 @@ const labelId = computed(() => `${props.id}-label`);
       </SelectTrigger>
 
       <SelectPortal>
-        <SelectContent class="grid-select__content" position="popper" :side-offset="4" :collision-padding="8">
+        <!-- Enter closes the list, and must not also click the button, which has the focus by then. -->
+        <SelectContent
+          class="grid-select__content"
+          :aria-label="props.label"
+          position="popper"
+          :side-offset="4"
+          :collision-padding="8"
+          @keydown.enter.prevent
+        >
           <SelectViewport class="grid-select__viewport">
             <SelectGroup>
               <SelectLabel class="grid-select__group-label">
@@ -165,7 +176,7 @@ const labelId = computed(() => `${props.id}-label`);
   max-height: min(var(--reka-select-content-available-height, calc(100vh - 16px)), calc(100vh - 16px));
   overflow: hidden;
   border: 1px solid var(--rule-strong);
-  border-radius: 12px;
+  border-radius: var(--r-2);
   background: var(--surface);
   color: var(--ink);
   box-shadow: var(--shadow-pop);
@@ -179,14 +190,14 @@ const labelId = computed(() => `${props.id}-label`);
 .grid-select__viewport {
   width: 100%;
   max-height: inherit;
-  padding: 6px;
+  padding: 5px;
   overscroll-behavior: contain;
 }
 
 .grid-select__group-label {
   display: block;
   overflow: hidden;
-  padding: 6px 9px 5px;
+  padding: 4px 9px;
   color: var(--muted);
   font-size: var(--fs-xs);
   font-weight: var(--fw-label);
@@ -198,10 +209,10 @@ const labelId = computed(() => `${props.id}-label`);
 .grid-select__item {
   position: relative;
   display: flex;
-  min-height: 36px;
+  min-height: var(--option-h);
   align-items: center;
-  padding: 7px 34px 7px 9px;
-  border-radius: 7px;
+  padding: 3px 34px 3px 9px;
+  border-radius: var(--r-1);
   color: var(--ink);
   cursor: pointer;
   font-size: var(--fs-sm);
@@ -211,7 +222,10 @@ const labelId = computed(() => `${props.id}-label`);
 }
 
 .grid-select__item[data-highlighted] {
-  background: var(--panel);
+  /* Seen only in the high contrast mode of Windows, which drops the background. */
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  background: var(--option-active);
   color: var(--ink);
 }
 

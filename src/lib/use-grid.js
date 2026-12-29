@@ -61,8 +61,14 @@ export function useGrid(root, getOrder) {
   let stopFollowing;
 
   function focusSearch(event) {
-    if (event.key === '/' && !event.target.closest(FIELDS)) {
-      event.preventDefault();
+    if (event.key !== '/' || event.target.closest(FIELDS)) {
+      return;
+    }
+
+    // Also in an open list, which keeps the focus: Firefox would open its quick find.
+    event.preventDefault();
+
+    if (!event.target.closest('[role="listbox"]')) {
       root.value.querySelector('#q').focus();
     }
   }

@@ -94,13 +94,19 @@ function onKey(event) {
       <kbd aria-hidden="true">/</kbd>
     </ComboboxAnchor>
     <ComboboxPortal>
-      <ComboboxContent class="combo-menu fund-menu" position="popper" :side-offset="5" :collision-padding="8">
+      <ComboboxContent
+        class="combo-menu fund-menu"
+        :aria-label="m.search_label()"
+        position="popper"
+        :side-offset="5"
+        :collision-padding="8"
+      >
         <div v-if="!funds.length" class="combo-empty" role="status">{{ emptyText }}</div>
         <ComboboxVirtualizer
           v-else
           v-slot="{ option }"
           :options="funds"
-          :estimate-size="42"
+          :estimate-size="30"
           :text-content="(fund) => fund.name"
         >
           <ComboboxItem class="combo-option fund-option" :value="option" :text-value="option.name">
@@ -126,7 +132,8 @@ function onKey(event) {
 }
 .fund-option {
   width: 100%;
-  height: 42px;
+  /* The estimate-size above is the same height. */
+  height: var(--option-h);
 }
 .fund-option-name,
 .fund-option-type {

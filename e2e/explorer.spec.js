@@ -147,3 +147,21 @@ test('the English page has its own texts', async ({ page, open }) => {
   await expect(page.locator('#count')).toHaveText(/ funds$/);
   await expect(page.locator('#columns-btn')).toHaveText('Columns');
 });
+
+test('each language has its own picture for shared links', async ({ page, request }) => {
+  for (const [path, picture] of [
+    ['/', '/og-id.png'],
+    ['/en/', '/og.png'],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', new RegExp(`${picture}$`));
+    expect((await request.get(picture)).ok()).toBe(true);
+  }
+});
+
+test('the list for a comparison has a name', async ({ page }) => {
+  await page.goto('/compare/?f=ihsg,gold-usd');
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  await page.locator('#picker-input').fill('a');
+  await expect(page.getByRole('listbox', { name: 'Tambah reksa dana atau aset' })).toBeVisible();
+});
