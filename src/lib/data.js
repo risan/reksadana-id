@@ -1,7 +1,7 @@
 import { closeSync, existsSync, fstatSync, openSync, readFileSync, readSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { parseCsv } from '../../scrapers/lib.js';
-import { benchmarkAt, suggestBenchmarkIds } from './benchmarks.js';
+import { benchmarkAt, GOLD_ID, suggestBenchmarkIds } from './benchmarks.js';
 import { buildCosts, pickOperatingExpense } from './costs.js';
 import { makmurFundUrl } from './referrals.js';
 import { computeReturns, dividendEvents, fundCurrency, largeMoves, periodStartDate, periodStartIndex, pickAumHistory, pickNavHistory, sparkline, withDividendsReinvested } from './series.js';
@@ -629,7 +629,11 @@ export function loadBenchmarks() {
     });
 
     benchmarkSeries = [
-      ...indexMetadata.map((metadata) => ({ ...metadata, points: toPoints(readCsvObjects(BENCHMARKS_DIR, `${metadata.id}.csv`), 'value') })),
+      ...indexMetadata.map((metadata) => ({
+        ...metadata,
+        ...(metadata.id === GOLD_ID ? { attribution: readText(BENCHMARKS_DIR, `${GOLD_ID}.txt`) } : {}),
+        points: toPoints(readCsvObjects(BENCHMARKS_DIR, `${metadata.id}.csv`), 'value'),
+      })),
       { ...BI_RATE_SERIES, start_date: biRatePoints[0].date, points: biRatePoints },
       ...fxSeries,
     ];

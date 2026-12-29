@@ -163,30 +163,65 @@ const fetchCoinbaseRows = async (product, startDate, todayUtc) => {
 // The terms of nbp.pl allow reuse with the source, the date of the data, and a note that it was changed.
 const nbp = createTextFetcher({ headers: { Accept: 'application/json' }, timeoutMs: REQUEST_TIMEOUT_MS, delayMs: REQUEST_DELAY_MS });
 
-const lastWhere = (rows, matches) => rows.filter(matches).at(-1);
+// A rate of Bank Indonesia that is older says nothing about the day. The longest holiday so far took 12 days.
+const MAX_RATE_AGE_DAYS = 14;
 
-// Rupiah per gram of pure gold. nbp.pl publishes the London price of the working day before, converted to zloty with its
+const daysBetween = (start, end) => (Date.parse(end) - Date.parse(start)) / DAY_IN_MS;
+
+// Rupiah per gram of pure gold. nbp.pl publishes the London price of its working day before, converted to zloty with its
 // own dollar rate of that day. So that rate gives back the dollar price, and the result belongs to the day before.
 // `prices` are [date, zloty per gram], `dollarRates` [date, zloty per dollar], `rupiahRates` [date, rupiah per dollar].
+// The first price only tells which day comes before the second one.
 export const goldRupiahRows = ({ prices, dollarRates, rupiahRates }) => {
-  for (const [date, value] of [...prices, ...dollarRates]) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !(value > 0)) {
-      throw new Error(`nbp.pl has a value that is not as expected: ${date} ${value}`);
+  for (const series of [prices, dollarRates]) {
+    for (const [index, [date, value]] of series.entries()) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !(value > 0) || (index > 0 && date <= series[index - 1][0])) {
+        throw new Error(`nbp.pl has a value that is not as expected: ${date} ${value}`);
+      }
     }
   }
 
-  return prices.flatMap(([published, zloty]) => {
-    const dollar = lastWhere(dollarRates, ([date]) => date < published);
-    const rupiah = dollar && lastWhere(rupiahRates, ([date]) => date <= dollar[0]);
+  const rows = [];
 
-    // Bank Indonesia has no rate on a holiday, and the last one counts. But a rate that is only late must come first.
-    if (!rupiah || dollar[0] > rupiahRates.at(-1)[0]) {
-      return [];
+  for (const [index, [published, zloty]] of prices.entries()) {
+    if (index === 0) {
+      continue;
     }
 
-    return [[dollar[0], String(Math.round((zloty / dollar[1]) * Number(rupiah[1])))]];
-  });
+    const before = prices[index - 1][0];
+    const [day, dollar] = dollarRates.filter(([date]) => date < published).at(-1) ?? [''];
+
+    // Every day with a gold price has a dollar rate too. Without it, this price would end up on an earlier day.
+    // The other way around is fine: on 12 November 2018, a holiday, there was only a dollar rate.
+    if (day < before) {
+      throw new Error(`nbp.pl misses the dollar rate of ${before}`);
+    }
+
+    // On a holiday in Indonesia, the last rate counts. But a rate that is only late must come first.
+    if (day > (rupiahRates.at(-1)?.[0] ?? '')) {
+      break;
+    }
+
+    const rupiah = rupiahRates.filter(([date]) => date <= day).at(-1);
+
+    if (!rupiah || daysBetween(rupiah[0], day) > MAX_RATE_AGE_DAYS) {
+      console.warn(`gold-idr: no rate of Bank Indonesia close enough to ${day}`);
+      continue;
+    }
+
+    rows.push([day, String(Math.round((zloty / dollar) * Number(rupiah[1])))]);
+  }
+
+  return rows;
 };
+
+// What the terms of nbp.pl ask for, next to the file and in the downloads.
+export const goldNotice = (date) =>
+  `The prices in gold-idr.csv are estimates in rupiah per gram.
+Source: nbp.pl (gold price and dollar rate) and Bank Indonesia (JISDOR).
+We modified the data of nbp.pl: we converted its gold price from zloty to rupiah.
+Data updated as at ${date.split('-').reverse().join('.')}.
+`;
 
 // nbp.pl answers 404 when a period has no working day.
 const fetchNbp = async (address, start, end) => {
@@ -209,8 +244,10 @@ const fetchGoldRupiahRows = async (startDate, todayUtc) => {
   for (let startMs = Date.parse(`${startDate}T00:00:00Z`); startMs <= endMs; startMs += (NBP_WINDOW_DAYS + 1) * DAY_IN_MS) {
     const start = toIsoDay(new Date(startMs));
     const end = toIsoDay(new Date(Math.min(startMs + NBP_WINDOW_DAYS * DAY_IN_MS, endMs)));
-    const gold = await fetchNbp('cenyzlota', start, end);
-    const dollar = await fetchNbp('exchangerates/rates/a/usd', start, end);
+    const [gold, dollar] = await Promise.all([
+      fetchNbp('cenyzlota', start, end),
+      fetchNbp('exchangerates/rates/a/usd', start, end),
+    ]);
 
     prices.push(...(gold ?? []).map(({ data, cena }) => [data, cena]));
     dollarRates.push(...(dollar?.rates ?? []).map(({ effectiveDate, mid }) => [effectiveDate, mid]));
@@ -232,11 +269,18 @@ const fetchRows = (series, startDate, today) => {
   }
 };
 
+// The recent days again, for corrections, and everything since the last stored day when the runs stopped for longer.
+export const startDateOf = (storedRows, firstDate, recentStart) => {
+  const last = storedRows.at(-1)?.[0] ?? firstDate;
+
+  return last < recentStart ? last : recentStart;
+};
+
 const updateSeries = async (series, today) => {
   const file = path.join(DATA_DIR, `${series.id}.csv`);
   const storedRows = await readCsvRows(file);
   const recentStart = toIsoDay(new Date(today.getTime() - RECENT_DAYS * DAY_IN_MS));
-  const startDate = storedRows.length === 0 ? series.firstDate : recentStart;
+  const startDate = startDateOf(storedRows, series.firstDate, recentStart);
 
   const newRows = await fetchRows(series, startDate, today);
 
@@ -247,6 +291,10 @@ const updateSeries = async (series, today) => {
   const rows = mergeRowsByDate(storedRows, newRows);
 
   await writeFileAtomic(file, toCsv(HEADER, rows));
+
+  if (series.provider === 'nbp') {
+    await writeFileAtomic(path.join(DATA_DIR, `${series.id}.txt`), goldNotice(rows.at(-1)[0]));
+  }
 
   console.log(`${series.id}: ${rows.length - storedRows.length} new rows, ${rows.length} in total, newest ${rows.at(-1)[0]}`);
 };

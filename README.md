@@ -141,7 +141,7 @@ This project is independent, not affiliated with any data provider, and **not fi
 | [Bank Indonesia](https://www.bi.go.id/) | JISDOR (USD/IDR), Kurs Transaksi BI (SGD, GBP, EUR, CHF, MYR), BI-Rate, CPI inflation |
 | [OJK](https://reksadana.ojk.go.id/) | Official monthly AUM and units (*Statistik NAB Reksa Dana*) |
 | [Yahoo Finance](https://finance.yahoo.com/) | Daily COMEX gold futures (`GC=F`) |
-| [nbp.pl](https://api.nbp.pl/en.html) | Daily gold price in zloty and its dollar rate. We calculate `gold-idr` from them and JISDOR: the price is a changed form of the data, and the last date in the file is the date of the data. Its terms of use ask for all three, and do not allow the bank's full name or logo |
+| [nbp.pl](https://api.nbp.pl/en.html) | Daily gold price in zloty and its dollar rate. We calculate `gold-idr` from them and JISDOR: `gold-idr.txt` next to it has the source, the change and the date of the data. Its terms of use ask for all three, and do not allow the bank's full name or logo |
 | [Coinbase](https://www.coinbase.com/) | Daily UTC closing prices for Bitcoin (`BTC-USD`) and Ethereum (`ETH-USD`) |
 
 ### Shared design
