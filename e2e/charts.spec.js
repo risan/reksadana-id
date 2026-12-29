@@ -96,3 +96,31 @@ test('the reset button goes away when too few items are left for a chart', async
   await page.locator('.selected-chip .remove').first().click();
   await expect(page.locator('#zoom-reset')).toBeHidden();
 });
+
+test('gold in rupiah is an early choice, and says where it comes from', async ({ page, request }) => {
+  const { end_date: date, latest_value: price } = (await (await request.get('/api/benchmarks.json')).json()).find(
+    ({ id }) => id === 'gold-idr',
+  );
+
+  for (const [path, locale, text] of [
+    ['/compare/', 'id-ID', 'Harga emas dalam rupiah adalah perkiraan'],
+    ['/en/compare/', 'en-GB', 'The gold price in rupiah is an estimate'],
+  ]) {
+    await page.goto(`${path}?f=ihsg,btc-usd`);
+    await expect(page.locator('#compare-table')).toBeVisible();
+    await expect(page.locator('#gold-note')).toBeHidden();
+    await page.goto(`${path}?f=ihsg,gold-idr`);
+
+    const note = page.locator('#gold-note');
+
+    await expect(note).toContainText(text);
+    await expect(note.getByRole('link', { name: 'nbp.pl' })).toBeVisible();
+    await expect(note).toContainText(date.slice(0, 4));
+    await expect(page.locator('#compare-table')).toContainText(new Intl.NumberFormat(locale).format(price));
+    await expect(page.locator('#compare-chart .u-over')).toBeVisible();
+  }
+
+  await page.goto('/compare/');
+  await page.locator('#picker-input').click();
+  await expect(page.getByRole('option', { name: /Emas \(perkiraan, rupiah\/gram\)/ })).toBeVisible();
+});

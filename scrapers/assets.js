@@ -1,13 +1,16 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { HttpError, mergeRowsByDate, readCsvRows, runPool, sleep, toCsv, withRetries, writeFileAtomic } from './lib.js';
+import { createTextFetcher, HttpError, mergeRowsByDate, readCsvRows, runPool, sleep, toCsv, withRetries, writeFileAtomic } from './lib.js';
 
 const DATA_DIR = path.join(import.meta.dirname, '..', 'data', 'benchmarks');
+const RUPIAH_RATES_FILE = path.join(import.meta.dirname, '..', 'data', 'macro', 'usd-idr.csv');
 const HEADER = ['date', 'value'];
 const YAHOO_HOSTS = ['https://query2.finance.yahoo.com', 'https://query1.finance.yahoo.com'];
 const COINBASE_ENDPOINT = 'https://api.exchange.coinbase.com/products';
+const NBP_ENDPOINT = 'https://api.nbp.pl/api';
 const RECENT_DAYS = 30;
 const COINBASE_WINDOW_DAYS = 290;
+const NBP_WINDOW_DAYS = 90;
 const DAY_IN_MS = 24 * 60 * 60 * 1000;
 const REQUEST_DELAY_MS = 500;
 const REQUEST_TIMEOUT_MS = 60 * 1000;
@@ -15,6 +18,8 @@ const CONCURRENCY = 2;
 
 export const SERIES = [
   { id: 'gold-usd', provider: 'yahoo', symbol: 'GC=F', firstDate: '2000-08-30' },
+  // The first day with a rate of Bank Indonesia.
+  { id: 'gold-idr', provider: 'nbp', firstDate: '2013-05-20' },
   { id: 'btc-usd', provider: 'coinbase', product: 'BTC-USD', firstDate: '2015-07-20' },
   { id: 'eth-usd', provider: 'coinbase', product: 'ETH-USD', firstDate: '2016-05-18' },
 ];
@@ -155,16 +160,85 @@ const fetchCoinbaseRows = async (product, startDate, todayUtc) => {
   return [...byDate.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 };
 
+// The terms of nbp.pl allow reuse with the source, the date of the data, and a note that it was changed.
+const nbp = createTextFetcher({ headers: { Accept: 'application/json' }, timeoutMs: REQUEST_TIMEOUT_MS, delayMs: REQUEST_DELAY_MS });
+
+const lastWhere = (rows, matches) => rows.filter(matches).at(-1);
+
+// Rupiah per gram of pure gold. nbp.pl publishes the London price of the working day before, converted to zloty with its
+// own dollar rate of that day. So that rate gives back the dollar price, and the result belongs to the day before.
+// `prices` are [date, zloty per gram], `dollarRates` [date, zloty per dollar], `rupiahRates` [date, rupiah per dollar].
+export const goldRupiahRows = ({ prices, dollarRates, rupiahRates }) => {
+  for (const [date, value] of [...prices, ...dollarRates]) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !(value > 0)) {
+      throw new Error(`nbp.pl has a value that is not as expected: ${date} ${value}`);
+    }
+  }
+
+  return prices.flatMap(([published, zloty]) => {
+    const dollar = lastWhere(dollarRates, ([date]) => date < published);
+    const rupiah = dollar && lastWhere(rupiahRates, ([date]) => date <= dollar[0]);
+
+    // Bank Indonesia has no rate on a holiday, and the last one counts. But a rate that is only late must come first.
+    if (!rupiah || dollar[0] > rupiahRates.at(-1)[0]) {
+      return [];
+    }
+
+    return [[dollar[0], String(Math.round((zloty / dollar[1]) * Number(rupiah[1])))]];
+  });
+};
+
+// nbp.pl answers 404 when a period has no working day.
+const fetchNbp = async (address, start, end) => {
+  try {
+    return JSON.parse(await nbp.fetchText(`${NBP_ENDPOINT}/${address}/${start}/${end}/?format=json`));
+  } catch (error) {
+    if (error.status === 404) {
+      return null;
+    }
+
+    throw error;
+  }
+};
+
+const fetchGoldRupiahRows = async (startDate, todayUtc) => {
+  const prices = [];
+  const dollarRates = [];
+  const endMs = Date.parse(`${todayUtc}T00:00:00Z`);
+
+  for (let startMs = Date.parse(`${startDate}T00:00:00Z`); startMs <= endMs; startMs += (NBP_WINDOW_DAYS + 1) * DAY_IN_MS) {
+    const start = toIsoDay(new Date(startMs));
+    const end = toIsoDay(new Date(Math.min(startMs + NBP_WINDOW_DAYS * DAY_IN_MS, endMs)));
+    const gold = await fetchNbp('cenyzlota', start, end);
+    const dollar = await fetchNbp('exchangerates/rates/a/usd', start, end);
+
+    prices.push(...(gold ?? []).map(({ data, cena }) => [data, cena]));
+    dollarRates.push(...(dollar?.rates ?? []).map(({ effectiveDate, mid }) => [effectiveDate, mid]));
+  }
+
+  return goldRupiahRows({ prices, dollarRates, rupiahRates: await readCsvRows(RUPIAH_RATES_FILE) });
+};
+
+const fetchRows = (series, startDate, today) => {
+  const todayUtc = toIsoDay(today);
+
+  switch (series.provider) {
+    case 'yahoo':
+      return fetchYahooRows(series.symbol, startDate, today.getTime(), todayUtc);
+    case 'nbp':
+      return fetchGoldRupiahRows(startDate, todayUtc);
+    default:
+      return fetchCoinbaseRows(series.product, startDate, todayUtc);
+  }
+};
+
 const updateSeries = async (series, today) => {
   const file = path.join(DATA_DIR, `${series.id}.csv`);
   const storedRows = await readCsvRows(file);
-  const todayUtc = toIsoDay(today);
   const recentStart = toIsoDay(new Date(today.getTime() - RECENT_DAYS * DAY_IN_MS));
   const startDate = storedRows.length === 0 ? series.firstDate : recentStart;
 
-  const newRows = series.provider === 'yahoo'
-    ? await fetchYahooRows(series.symbol, startDate, today.getTime(), todayUtc)
-    : await fetchCoinbaseRows(series.product, startDate, todayUtc);
+  const newRows = await fetchRows(series, startDate, today);
 
   if (newRows.length === 0) {
     throw new Error('The answer has no rows');
@@ -190,7 +264,7 @@ const main = async () => {
     describeItem: (series) => `Asset ${series.id}`,
   });
 
-  console.log(`${requestCount} requests`);
+  console.log(`${requestCount + nbp.getRequestCount()} requests`);
 
   if (failures.length > 0) {
     console.error(`${failures.length} assets failed:\n${failures.join('\n')}`);
