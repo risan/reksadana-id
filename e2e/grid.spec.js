@@ -141,3 +141,45 @@ test('without `overflow: clip`, as on iOS 15, the head stays and a long name doe
   expect(await frame.evaluate((element) => element.scrollWidth)).toBeGreaterThan(719);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(719);
 });
+
+test('the menu of the page size works with the keyboard and with a click that has no pointer', async ({
+  page,
+  open,
+}) => {
+  await open();
+
+  const button = page.locator('#size');
+  const list = page.getByRole('listbox');
+  const active = list.locator('[data-highlighted]');
+  const moveToLast = async () => {
+    // The list moves the focus a moment after each key.
+    await expect(active).toBeFocused();
+    await page.keyboard.press('End');
+    await expect(list.getByRole('option').last()).toBeFocused();
+  };
+
+  await button.evaluate((element) => element.click());
+  await expect(list).toHaveAccessibleName(/\S/);
+  await moveToLast();
+  await expect(active).toHaveCSS('box-shadow', /inset/);
+  await page.keyboard.press('Escape');
+  await expect(list).toHaveCount(0);
+  await expect(button).toBeFocused();
+
+  await page.keyboard.press('Enter');
+  await moveToLast();
+  await page.keyboard.press('Enter');
+  await expect(list).toHaveCount(0);
+  await expect(button).toHaveText('100');
+});
+
+test('the list of the search has a name and marks the active option', async ({ page, open }) => {
+  await open();
+  await page.locator('#q').fill('a');
+  await page.keyboard.press('ArrowDown');
+
+  const list = page.getByRole('listbox');
+
+  await expect(list).toHaveAccessibleName(/\S/);
+  await expect(list.locator('[data-highlighted]')).toHaveCSS('box-shadow', /inset/);
+});

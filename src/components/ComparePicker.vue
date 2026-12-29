@@ -113,7 +113,13 @@ function choose(option) {
       </ComboboxTrigger>
     </ComboboxAnchor>
     <ComboboxPortal>
-      <ComboboxContent class="combo-menu compare-menu" position="popper" :side-offset="5" :collision-padding="8">
+      <ComboboxContent
+        class="combo-menu compare-menu"
+        :aria-label="m.compare_picker_label()"
+        position="popper"
+        :side-offset="5"
+        :collision-padding="8"
+      >
         <div v-if="!groups.length" class="combo-empty" role="status">{{ m.compare_no_match() }}</div>
         <ComboboxGroup v-for="group in groups" :key="group.label">
           <ComboboxLabel class="compare-group">{{ group.label }}</ComboboxLabel>

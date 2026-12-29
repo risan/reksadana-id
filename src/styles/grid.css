@@ -40,7 +40,11 @@
   cursor: pointer;
 }
 .combo-option[data-highlighted] {
-  background: var(--panel);
+  /* Seen only in the high contrast mode of Windows, which drops the background and the shadow. */
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  box-shadow: inset 3px 0 var(--accent);
+  background: var(--accent-wash);
 }
 .combo-empty {
   padding: 12px;

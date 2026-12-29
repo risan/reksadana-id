@@ -94,7 +94,13 @@ function onKey(event) {
       <kbd aria-hidden="true">/</kbd>
     </ComboboxAnchor>
     <ComboboxPortal>
-      <ComboboxContent class="combo-menu fund-menu" position="popper" :side-offset="5" :collision-padding="8">
+      <ComboboxContent
+        class="combo-menu fund-menu"
+        :aria-label="m.search_label()"
+        position="popper"
+        :side-offset="5"
+        :collision-padding="8"
+      >
         <div v-if="!funds.length" class="combo-empty" role="status">{{ emptyText }}</div>
         <ComboboxVirtualizer
           v-else
