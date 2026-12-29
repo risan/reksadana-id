@@ -68,6 +68,7 @@ export async function mountComparePage() {
   const chartSection = document.getElementById('compare-chart-section');
   const chartContainer = document.getElementById('compare-chart');
   const chartMessage = document.getElementById('chart-message');
+  const zoomReset = document.getElementById('zoom-reset');
   const chartCaption = document.getElementById('chart-caption');
   const chartStart = document.getElementById('chart-start');
   const chips = document.getElementById('selected-chips');
@@ -235,9 +236,9 @@ export async function mountComparePage() {
         scales: {
           x: { time: true },
           y: {
-            range: (plot, low, high) => {
+            range: (_, low, high) => {
               // A zoomed chart gives its height to the lines instead of to the level where they started.
-              if (plot.scales.x.min > toSeconds(range.startDate)) {
+              if (!zoomReset.hidden) {
                 return uPlot.rangeNum(low, high, 0.08, true);
               }
 
@@ -253,7 +254,7 @@ export async function mountComparePage() {
           {},
           ...analysis.eligible.map((entry) => ({ label: entry.id, stroke: () => cssColor(`--series-${ids.indexOf(entry.id) + 1}`), width: 1.6, spanGaps: true, points: { show: false } })),
         ],
-        axes: axes((value) => formatNumber(value, locale, 0), locale),
+        axes: axes((value, decimals) => formatNumber(value, locale, decimals, decimals), locale),
         tzDate: utcDate,
         hooks: {
           // The hairline at 100 shows which items are above or below where they all started.
@@ -300,7 +301,7 @@ export async function mountComparePage() {
     });
 
     chart.hooks.setCursor.push(updateTooltip);
-    attachZoomReset(chart, document.getElementById('zoom-reset'), render);
+    attachZoomReset(chart, zoomReset, render);
     chartStart.textContent = m.compare_chart_start({ start: formatDate(range.startDate, locale), end: formatDate(analysis.commonEnd, locale) });
 
     for (const button of rangeButtons) {
@@ -325,6 +326,7 @@ export async function mountComparePage() {
 
     chart?.destroy();
     chart = null;
+    zoomReset.hidden = true;
     chartStart.textContent = '';
 
     if (analysis.eligible.length < MIN_FUNDS || period === null) {
@@ -524,6 +526,7 @@ export async function mountComparePage() {
       noticeLines.push(...analysis.excluded.map(exclusionNotice));
       renderChart(analysis, fxReady);
     } else {
+      zoomReset.hidden = true;
       chartMessage.textContent = m.compare_loading();
       chartMessage.hidden = false;
       chartContainer.hidden = true;

@@ -138,6 +138,12 @@ export function chartHeight(base) {
 export function attachTooltip(chart, container, renderTooltip) {
   const tip = document.createElement('div');
   let hovering = false;
+  let touchTimer = null;
+
+  const hide = () => {
+    hovering = false;
+    tip.hidden = true;
+  };
 
   tip.className = 'chart-tip';
   tip.hidden = true;
@@ -149,10 +155,25 @@ export function attachTooltip(chart, container, renderTooltip) {
     hovering = true;
   });
 
-  chart.over.addEventListener('mouseleave', () => {
-    hovering = false;
-    tip.hidden = true;
-  });
+  chart.over.addEventListener('mouseleave', hide);
+
+  // A finger has no hover: the tooltip follows it, and goes away by itself. A vertical move still scrolls the page.
+  chart.over.style.touchAction = 'pan-y';
+
+  for (const type of ['pointerdown', 'pointermove']) {
+    chart.over.addEventListener(type, (event) => {
+      if (event.pointerType !== 'touch') {
+        return;
+      }
+
+      const bounds = chart.over.getBoundingClientRect();
+
+      hovering = true;
+      chart.setCursor({ left: event.clientX - bounds.left, top: event.clientY - bounds.top });
+      clearTimeout(touchTimer);
+      touchTimer = setTimeout(hide, 4000);
+    });
+  }
 
   return () => {
     const index = chart.cursor.idx;
@@ -257,6 +278,8 @@ export async function mountFundCharts(symbol, includeToggle) {
   let range = DEFAULT_RANGE;
   let startIndex = 0;
   let endIndex = points.length - 1;
+  // The dates that the reader chose by dragging, in seconds.
+  let chosenDates = null;
   const zoomReset = document.getElementById('zoom-reset');
   let navChart = null;
   let aumChart = null;
@@ -372,7 +395,8 @@ export async function mountFundCharts(symbol, includeToggle) {
         height: AUM_HEIGHT,
         padding: [6, 0, 0, 0],
         legend: { show: false },
-        cursor: { sync, points: { show: false }, drag: ZOOM_DRAG },
+        // Without a price chart there is no return to follow the dates, so the bars alone do not zoom.
+        cursor: { sync, points: { show: false }, drag: navChart ? ZOOM_DRAG : { x: false, y: false } },
         scales: { x: { time: true }, y: { range: (_, __, max) => [0, max * 1.05] } },
         series: [
           {},
@@ -433,6 +457,7 @@ export async function mountFundCharts(symbol, includeToggle) {
     range = chosenRange;
     startIndex = periodStartIndex(history, RANGE_PERIODS[range]);
     endIndex = points.length - 1;
+    chosenDates = null;
     zoomReset.hidden = true;
 
     const min = data[0][startIndex];
@@ -462,10 +487,18 @@ export async function mountFundCharts(symbol, includeToggle) {
     if (isLine) {
       startIndex = first;
       endIndex = last;
+      chosenDates = { min, max };
       showWindow(data[0][first], data[0][last]);
     }
 
     return isLine;
+  }
+
+  // Draws the same dates again after a change of the lines.
+  function refresh() {
+    if (chosenDates === null || !zoomToDates(navChart, chosenDates.min, chosenDates.max)) {
+      applyRange(periodStartIndex(history, RANGE_PERIODS[range]) < 0 ? 'All' : range);
+    }
   }
 
   // A range is offered only when the history being drawn reaches back that far.
@@ -519,7 +552,7 @@ export async function mountFundCharts(symbol, includeToggle) {
           }
         }
 
-        applyRange(range);
+        refresh();
       });
     }
 
@@ -531,7 +564,7 @@ export async function mountFundCharts(symbol, includeToggle) {
       data[0] = points.map((point) => toSeconds(point.date));
       data[1] = points.map((point) => point.value);
       disableUnavailableRanges();
-      applyRange(periodStartIndex(history, RANGE_PERIODS[range]) < 0 ? 'All' : range);
+      refresh();
     });
   }
 

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { findNextPageTarget, isRecent, isRefusal, parseBiRateRows, parseInflationRows, parseJisdorRows, parseKursLokalRows } from './macro.js';
+import { findNextPageTarget, firstDateToFetch, isRecent, isRefusal, parseBiRateRows, parseInflationRows, parseJisdorRows, parseKursLokalRows } from './macro.js';
 import { readFormFields } from './lib.js';
 
 const readFixture = (name) => fs.readFileSync(path.join(import.meta.dirname, 'fixtures', name), 'utf8');
@@ -12,6 +12,10 @@ test('JISDOR rows are the sell rate per day, and a day without a rate is skipped
     ['2026-10-09', '17884'],
     ['2026-10-08', '17890.5'],
   ]);
+
+  const typingError = '<Table diffgr:id="x"><beli_subkursasing>18500</beli_subkursasing><jual_subkursasing>18400</jual_subkursasing><tgl_subkursasing>2026-10-07T00:00:00+07:00</tgl_subkursasing></Table>';
+
+  assert.deepEqual(parseJisdorRows(typingError), []);
 });
 
 test('Kurs Transaksi BI rows compute the midpoint per unit, keep buy and sell, and skip zero rows', () => {
@@ -82,4 +86,10 @@ test('a refusal page is not an empty answer, and it only counts as a failure whe
   assert.equal(isRefusal(readFixture('jisdor.xml')), false);
   assert.equal(isRecent('2026-12-15', '2026-12-29'), true);
   assert.equal(isRecent('2026-12-14', '2026-12-29'), false);
+});
+
+test('a pause of more than a month is filled from the newest stored day', () => {
+  assert.equal(firstDateToFetch(undefined, '2013-01-01', '2026-11-29'), '2013-01-01');
+  assert.equal(firstDateToFetch('2026-12-28', '2013-01-01', '2026-11-29'), '2026-11-29');
+  assert.equal(firstDateToFetch('2026-09-01', '2013-01-01', '2026-11-29'), '2026-09-01');
 });

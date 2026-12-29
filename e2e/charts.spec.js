@@ -51,6 +51,13 @@ test('a drag on the chart of a fund also sets the return and the dates above it'
 
   await drag(page, '#nav-chart', 0.5, 0.8);
   await expect(readout).not.toHaveText(year);
+
+  const dates = await readout.locator('.muted').textContent();
+
+  await page.locator('[data-benchmark]:not([data-benchmark=""])').first().click();
+  await expect(readout.locator('.benchmark-readout')).toBeVisible();
+  await expect(readout.locator('.muted')).toHaveText(dates);
+  await page.locator('[data-benchmark=""]').click();
   await page.locator('#zoom-reset').click();
   await expect(readout).toHaveText(year);
   await expectZoomAndReset(page, '#nav-chart');
@@ -59,4 +66,33 @@ test('a drag on the chart of a fund also sets the return and the dates above it'
 test('a drag zooms the comparison, and the button resets it', async ({ page }) => {
   await page.goto('/compare/?f=ihsg,gold-usd');
   await expectZoomAndReset(page, '#compare-chart');
+});
+
+test('the tooltip follows a finger, which does not zoom', async ({ page }) => {
+  await page.goto('/compare/?f=ihsg,gold-usd');
+
+  const plot = page.locator('#compare-chart .u-over');
+
+  await expect(plot).toBeVisible();
+
+  const box = await plot.boundingBox();
+  const touch = (type, share) =>
+    plot.dispatchEvent(type, { pointerType: 'touch', clientX: box.x + box.width * share, clientY: box.y + 40 });
+
+  await touch('pointerdown', 0.3);
+
+  const before = await page.locator('.tip-date:visible').textContent();
+
+  await touch('pointermove', 0.7);
+  await expect(page.locator('.tip-date:visible')).not.toHaveText(before);
+  await expect(page.locator('#zoom-reset')).toBeHidden();
+});
+
+test('the reset button goes away when too few items are left for a chart', async ({ page }) => {
+  await page.goto('/compare/?f=ihsg,gold-usd');
+  await expect(page.locator('#compare-chart .u-over')).toBeVisible();
+  await drag(page, '#compare-chart', 0.5, 0.8);
+  await expect(page.locator('#zoom-reset')).toBeVisible();
+  await page.locator('.selected-chip .remove').first().click();
+  await expect(page.locator('#zoom-reset')).toBeHidden();
 });
