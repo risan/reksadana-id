@@ -1358,6 +1358,16 @@ dialog::backdrop {
   pointer-events: none;
 }
 
+/* The time ranges of a chart, and the button that leaves a zoom. */
+.chart-range {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.zoom-reset[hidden],
 .chart-tip[hidden] {
   display: none;
 }

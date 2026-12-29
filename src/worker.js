@@ -63,6 +63,9 @@ async function serveHome(request, env) {
   return home;
 }
 
+// The registry is a plain object, so "constructor" and "__proto__" must not read as retired IDs.
+const currentIdOf = (retiredIds, id) => (retiredIds && Object.hasOwn(retiredIds, id) ? retiredIds[id] : undefined);
+
 const textResponse = (message, status, method) => new Response(method === 'HEAD' ? null : `${message}\n`, { status, headers: TEXT_HEADERS });
 
 const fetchAsset = (env, request, pathname) => env.ASSETS.fetch(new URL(pathname, request.url));
@@ -91,7 +94,7 @@ async function readFundRecord(env, request, id) {
   }
 
   const retiredIds = await readJsonAsset(env, request, '/fund-ids.json');
-  const currentId = retiredIds?.[id];
+  const currentId = currentIdOf(retiredIds, id);
 
   return currentId ? readJsonAsset(env, request, `/api/funds/${currentId}.json`) : null;
 }
@@ -116,7 +119,7 @@ async function serveFundPage(request, env, context) {
     return response;
   }
 
-  const currentId = retiredIds?.[id];
+  const currentId = currentIdOf(retiredIds, id);
 
   return currentId && currentId !== id
     ? new Response(null, { status: 301, headers: { Location: `/${language}funds/${currentId}/` } })

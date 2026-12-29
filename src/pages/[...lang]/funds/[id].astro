@@ -358,7 +358,7 @@ const sources = [
 ].filter(Boolean);
 ---
 
-<Base title={`${info.name} (${id})`} description={manager ? m.fund_description({ name: info.name, manager }) : m.fund_description_no_manager({ name: info.name })} section="funds">
+<Base crumb={info.name} title={`${info.name} (${id})`} description={manager ? m.fund_description({ name: info.name, manager }) : m.fund_description_no_manager({ name: info.name })} section="funds">
   <header class="fund-head">
     <nav class="crumbs" aria-label={m.crumbs_label()}>
       <a href={href('/')}>{m.nav_funds()}</a>
@@ -539,10 +539,13 @@ const sources = [
               <>
                 <h3 class="visually-hidden">{m.chart_nav_title()}</h3>
                 <div class="chart-controls">
-                  <div class="seg" role="group" aria-label={m.chart_range_label()} id="range-buttons">
-                    {[['1M', '1m'], ['3M', '3m'], ['6M', '6m'], ['YTD', 'ytd'], ['1Y', '1y'], ['3Y', '3y'], ['5Y', '5y'], ['All', 'all']].map(([range, period]) => (
-                      <button type="button" data-range={range} aria-pressed={range === '1Y' ? 'true' : 'false'}>{PERIOD_LABELS[period]}</button>
-                    ))}
+                  <div class="chart-range">
+                    <div class="seg" role="group" aria-label={m.chart_range_label()} id="range-buttons">
+                      {[['1M', '1m'], ['3M', '3m'], ['6M', '6m'], ['YTD', 'ytd'], ['1Y', '1y'], ['3Y', '3y'], ['5Y', '5y'], ['All', 'all']].map(([range, period]) => (
+                        <button type="button" data-range={range} aria-pressed={range === '1Y' ? 'true' : 'false'}>{PERIOD_LABELS[period]}</button>
+                      ))}
+                    </div>
+                    <button type="button" class="btn zoom-reset" id="zoom-reset" hidden>{m.chart_zoom_reset()}</button>
                   </div>
                   {
                     indexBenchmarks.length > 0 && (
@@ -1950,6 +1953,7 @@ const sources = [
       margin: -6px;
     }
 
+    .chart-range,
     .chart-controls .seg,
     .chart-benchmark {
       width: 100%;

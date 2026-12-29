@@ -96,6 +96,7 @@ npm run link                       # Rebuild data/funds.csv and data/fund-ids.cs
 
 **Manual tasks:**
 - **Kontan & OJK** sometimes block GitHub runners; refresh them from a home connection with `scripts/home-fetch.sh` (uses `home-fetcher/`) or `npm run scrape:kontan` / `npm run scrape:ojk`.
+- **Bank Indonesia** refuses GitHub runners since 2026-12-29. The daily run warns, and fails when the stored rates are more than 14 days old. `scripts/home-refresh.sh` refreshes them, or run `npm run scrape:macro` from a home connection.
 - **Manulife's prospectuses** are blocked for GitHub runners too. `scripts/home-refresh.sh` refreshes them with Kontan and OJK, or run `npm run scrape:prospectus:managers -- --manager=manulife` from a home connection.
 - **Full Bareksa NAV history** (beyond 1 year) requires a logged-in browser tab via `npm run sync:bareksa-nav`.
 
@@ -149,7 +150,7 @@ This site, [saham-id](https://github.com/risan/saham-id) and [fx](https://github
 
 - `src/styles/global.css`: colors, type, spacing and controls.
 - `src/styles/grid.css`: the explorer, from its sticky toolbar and table head to the cards on a phone.
-- `src/lib/use-grid.js` and `src/lib/sparkline-geometry.js`.
+- `src/lib/use-grid.js`, `src/lib/sparkline-geometry.js` and `src/lib/chart-tools.js`, and `scripts/sitemap.js`.
 - `playwright.config.js`, `e2e/fixtures.js` and `e2e/grid.spec.js`: the browser tests that the three have in common.
 - `GridIntro.vue`, `StatStrip.vue`, `SegFilter.vue`, `SortPicker.vue`, `GridSelect.vue`, `GridPager.vue`, `SortButton.vue` and `Sparkline.vue` in `src/components`.
 

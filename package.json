@@ -6,7 +6,6 @@
     "node": ">=22"
   },
   "scripts": {
-    "scrape": "node scripts/scrape-all.js",
     "scrape:bibit": "node scrapers/bibit.js",
     "scrape:kontan": "node scrapers/kontan.js",
     "scrape:kontan:full": "node scrapers/kontan.js --full",
@@ -29,7 +28,7 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/upload-source-maps.js && node scripts/write-redirects.js && node scripts/check-dist.js && node scripts/check-funds.js",
     "lint": "oxlint src scrapers scripts e2e astro.config.mjs playwright.config.js",
-    "format": "oxfmt src/components src/lib/explorer-search*.js src/lib/sparkline*.js src/lib/use-grid.js src/styles/grid.css e2e astro.config.mjs playwright.config.js",
+    "format": "oxfmt src/components src/lib/explorer-search*.js src/lib/sparkline*.js src/lib/use-grid.js src/lib/chart-tools.js src/styles/grid.css e2e astro.config.mjs playwright.config.js",
     "format:check": "npm run format -- --check",
     "cf:package": "npm run build && node scripts/package-worker.js",
     "cf:deploy": "cf deploy --prebuilt --provision=false",

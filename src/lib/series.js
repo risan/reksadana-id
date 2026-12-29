@@ -288,35 +288,47 @@ function olderPoints(base, primary, sources) {
   return [...olderByDate.values()].sort((a, b) => a.date.localeCompare(b.date));
 }
 
+const SHARE_CLASS = /\bkelas\b/i;
+
+// Sources fill a share class launched later with another class's figures from before the launch.
+function classLaunchDate(fund) {
+  return SHARE_CLASS.test(fund.fund?.name ?? '') ? fund.fund.launch_date ?? '' : '';
+}
+
+const since = (points, date) => points.filter((point) => point.date >= date);
+
 // Bibit only gives a daily history (with nav_adjusted) for funds you can buy in its app. For the others it
 // has one row per scrape, so a longer daily source wins, and the other sources extend it on both ends:
 // newer rows always, older rows when they agree with the primary history where they overlap.
 export function pickNavHistory(fund) {
-  const bibitRows = fund.nav ?? [];
-  // Only Bibit's daily history fills nav_adjusted, so it tells a daily history from one row per scrape.
-  const bibitIsDaily = bibitRows.some((row) => row.nav_adjusted !== null);
+  const launchDate = classLaunchDate(fund);
+  const bibitRows = since(fund.nav ?? [], launchDate);
+  // Only Bibit's chart fills nav_adjusted, so it tells a daily history from one row per scrape.
+  const chartEnd = bibitRows.findLast((row) => row.nav_adjusted !== null)?.date;
   const sources = {
     bibit: cleanPoints(bibitRows, 'nav', 'bibit'),
-    bareksa: cleanPoints(fund.bareksa?.nav ?? [], 'nav', 'bareksa'),
+    bareksa: since(cleanPoints(fund.bareksa?.nav ?? [], 'nav', 'bareksa'), launchDate),
   };
 
   const rawKontan = cleanPoints(fund.kontan?.nav ?? [], 'nav', 'kontan');
   const precisions = Object.fromEntries(Object.entries({ ...sources, kontan: rawKontan }).map(([name, points]) => [name, precisionOf(points.map((point) => point.value))]));
 
-  sources.kontan = alignKontan(rawKontan, [...sources.bibit, ...sources.bareksa], precisions);
+  sources.kontan = since(alignKontan(rawKontan, [...sources.bibit, ...sources.bareksa], precisions), launchDate);
 
+  // A monthly row is dated at the start of its month, so it counts from the launch month.
+  const monthly = fund.bareksa ? since(monthlyNavFromBareksa(fund), launchDate.slice(0, 7)) : [];
   let primary = null;
 
-  if (bibitIsDaily && sources.bibit.length > 1) {
+  if (chartEnd !== undefined && sources.bibit.length > 1) {
     primary = 'bibit';
   } else if (sources.bareksa.length > 1) {
     primary = 'bareksa';
   } else if (sources.kontan.length > 1) {
     primary = 'kontan';
-  } else if (fund.bareksa && monthlyNavFromBareksa(fund).length > 1) {
+  } else if (monthly.length > 1) {
     primary = 'bareksa-monthly';
-    sources['bareksa-monthly'] = monthlyNavFromBareksa(fund);
-    precisions['bareksa-monthly'] = precisionOf(sources['bareksa-monthly'].map((point) => point.value));
+    sources['bareksa-monthly'] = monthly;
+    precisions['bareksa-monthly'] = precisionOf(monthly.map((point) => point.value));
   } else if (sources.bibit.length > 0) {
     primary = 'bibit';
   }
@@ -325,9 +337,12 @@ export function pickNavHistory(fund) {
     return { points: [], primary: null, primaryFrom: null, used: [], droppedSpikes: 0, frozenSince: null };
   }
 
-  const base = sources[primary];
+  // The rows Bibit's chart does not reach (NAVs saved from its fund list) are single days, so the other sources
+  // fill the days between the end of the chart and them.
+  const isAfterChart = (point) => primary === 'bibit' && chartEnd !== undefined && point.date > chartEnd;
+  const base = sources[primary].filter((point) => !isAfterChart(point));
   const baseEnd = base.at(-1);
-  const newerByDate = new Map();
+  const newerByDate = new Map(sources[primary].filter(isAfterChart).map((point) => [point.date, point]));
 
   // Every source may fill days after the primary history ends; on a date two sources share, the first wins, so the
   // sources with four decimals come before Kontan's two.
@@ -408,9 +423,30 @@ function hasUnitError(bibitPoint, bareksaByMonth) {
   return sameMonth !== undefined && isFarOff(bibitPoint.value, sameMonth);
 }
 
+// How far Bibit's figure may be from OJK's and still be the class's own: Bibit rounds some to three digits.
+const OWN_CLASS_TOLERANCE = 0.005;
+
+// A share class's size is OJK's own figure for it in every month OJK covers, one figure a month. Bibit often
+// gives a class the AUM of the whole fund, so outside those months Bareksa gives the figure, and Bibit's counts
+// only where it matched OJK's in the nearest month that both have.
+function classAumPoints(ojk, bibit, bareksa) {
+  const byMonth = (points) => new Map(points.map((point) => [point.date.slice(0, 7), point]));
+  const ojkByMonth = byMonth(ojk);
+  const bibitByMonth = byMonth(bibit);
+  const shared = [...bibitByMonth.values()].filter((point) => ojkByMonth.has(point.date.slice(0, 7)));
+  const isOwn = (point) => point === undefined || Math.abs(point.value - ojkByMonth.get(point.date.slice(0, 7)).value) <= point.value * OWN_CLASS_TOLERANCE;
+  const isOwnBefore = isOwn(shared[0]);
+  const isOwnAfter = isOwn(shared.at(-1));
+  const trusted = [...bibitByMonth].filter(([month]) => (month < ojk[0]?.date.slice(0, 7) ? isOwnBefore : isOwnAfter));
+  const merged = new Map([...trusted, ...byMonth(bareksa), ...ojkByMonth]);
+
+  return [...merged.values()].sort((a, b) => a.date.localeCompare(b.date));
+}
+
 // Bibit sometimes stops updating a fund's AUM before Bareksa does. The Bibit history stays the better series, so
 // the Bareksa months after its last one are appended; a first month more than tenfold off that last figure is a
-// unit error and is not trusted for the gap.
+// unit error and is not trusted for the gap, unless it is a rise that the month after confirms. A fall is never
+// accepted: a tiny figure after a closed fund's last one is a leftover.
 function extendAumWithBareksa(bibit, bareksa) {
   if (bibit.length === 0 || bareksa.length === 0) {
     return bibit;
@@ -419,16 +455,45 @@ function extendAumWithBareksa(bibit, bareksa) {
   const last = bibit.at(-1);
   const newer = bareksa.filter((point) => point.date > last.date);
 
-  return newer.length > 0 && !isFarOff(newer[0].value, last.value) ? [...bibit, ...newer] : bibit;
+  if (newer.length === 0) {
+    return bibit;
+  }
+
+  const [first, second] = newer;
+  const isConfirmedRise = first.value > Math.max(last.value, ABSURD_AUM) && second !== undefined && !isOffBy(second.value, first.value, AUM_NEIGHBOURS_AGREE_RATIO);
+
+  return !isFarOff(first.value, last.value) || isConfirmedRise ? [...bibit, ...newer] : bibit;
+}
+
+// Bareksa can take a dollar fund for a rupiah fund. Then its rupiah column holds the dollars that Bibit has, as the
+// newest month of both shows.
+function hasDollarsAsRupiah(fund) {
+  const bibitByMonth = new Map((fund.aum ?? []).map((row) => [row.date.slice(0, 7), row.aum]));
+  const newest = fund.bareksa?.aum?.findLast((row) => row.aum_idr > 0 && bibitByMonth.get(row.date.slice(0, 7)) > 0);
+
+  return newest !== undefined && Math.abs(bibitByMonth.get(newest.date.slice(0, 7)) / newest.aum_idr - 1) < 0.01;
 }
 
 // Every point knows its currency: Bareksa's column names it, and Bibit's figure is in the currency of the fund
 // (null when no source states it, which the pages then show without a currency).
 export function pickAumHistory(fund) {
-  const key = fundCurrency(fund) === 'USD' ? 'aum_usd' : 'aum_idr';
-  const bareksa = dropAumErrors(cleanPoints(fund.bareksa?.aum ?? [], key, 'bareksa', key === 'aum_usd' ? 'USD' : 'IDR'));
+  const isUsd = fundCurrency(fund) === 'USD';
+  const currency = isUsd ? 'USD' : 'IDR';
+  const launchMonth = classLaunchDate(fund).slice(0, 7);
+  const bareksa = since(dropAumErrors(cleanPoints(fund.bareksa?.aum ?? [], isUsd && !hasDollarsAsRupiah(fund) ? 'aum_usd' : 'aum_idr', 'bareksa', currency)), launchMonth);
+  const bibitAll = since(dropAumErrors(cleanPoints(fund.aum ?? [], 'aum', 'bibit', fundCurrency(fund))), launchMonth);
+
+  if (fund.ojk && SHARE_CLASS.test(`${fund.fund?.name} ${fund.ojk.name}`)) {
+    // A month without an exchange rate has no dollar figure. A zero is a real one.
+    const ojk = since(fund.ojk.months
+      .map((month) => ({ date: `${month.month}-01`, value: isUsd ? month.aum_usd : month.aum, source: 'ojk', currency }))
+      .filter((point) => point.value !== undefined), launchMonth);
+    const points = classAumPoints(ojk, bibitAll, bareksa);
+
+    return { points, source: points.at(-1)?.source ?? null };
+  }
+
   const bareksaByMonth = new Map(bareksa.map((point) => [point.date.slice(0, 7), point.value]));
-  const bibitAll = dropAumErrors(cleanPoints(fund.aum ?? [], 'aum', 'bibit', fundCurrency(fund)));
   const bibit = bibitAll.filter((point) => !hasUnitError(point, bareksaByMonth));
   const latestIsWrong = bibitAll.length > 0 && hasUnitError(bibitAll.at(-1), bareksaByMonth);
 
@@ -587,7 +652,7 @@ function adjustmentSteps(rows) {
 // held before it is worth after it, once the payout is reinvested. Bibit lists only the latest five payouts,
 // so older ones come from the nav_adjusted steps, and a listed payout fills in what the steps miss.
 export function dividendEvents(fund, history) {
-  const events = adjustmentSteps(fund.nav ?? []);
+  const events = adjustmentSteps(since(fund.nav ?? [], classLaunchDate(fund)));
 
   for (const payout of fund.dividends ?? []) {
     const date = jakartaDate(payout.date);

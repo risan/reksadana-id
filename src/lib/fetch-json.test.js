@@ -20,6 +20,8 @@ test('a fund record cached from before a deploy is fetched again, bypassing the 
 
   assert.deepEqual(await fetchFundRecord('RD1'), CURRENT_RECORD);
   assert.equal(fetchMock.mock.callCount(), 2);
+  // The version keeps a record cached under the address of an earlier deploy from being used.
+  assert.equal(fetchMock.mock.calls[0].arguments[0], '/api/funds/RD1.json?v=2');
   assert.deepEqual(fetchMock.mock.calls[1].arguments[1], { cache: 'reload' });
 });
 

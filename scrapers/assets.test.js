@@ -23,10 +23,17 @@ test('Yahoo chart rows read daily closes, round float noise, and drop null, zero
     },
   };
 
-  assert.deepEqual(parseYahooChartRows(json), [
+  assert.deepEqual(parseYahooChartRows(json, '2026-12-17'), [
     ['2026-12-11', '3743.7'],
     ['2026-12-14', '3689.6'],
   ]);
+});
+
+test('Yahoo chart rows drop the unfinished day, whose close is only the price so far', () => {
+  const timestamp = [Date.parse('2026-12-14T05:00:00Z') / 1000, Date.parse('2026-12-15T05:00:00Z') / 1000];
+  const json = { chart: { result: [{ timestamp, indicators: { quote: [{ close: [3689.6, 3690.8] }] } }] } };
+
+  assert.deepEqual(parseYahooChartRows(json, '2026-12-15'), [['2026-12-14', '3689.6']]);
 });
 
 test('Yahoo chart errors and missing series throw', () => {

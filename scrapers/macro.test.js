@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { findNextPageTarget, parseBiRateRows, parseInflationRows, parseJisdorRows, parseKursLokalRows } from './macro.js';
+import { findNextPageTarget, firstDateToFetch, isRecent, isRefusal, parseBiRateRows, parseInflationRows, parseJisdorRows, parseKursLokalRows } from './macro.js';
 import { readFormFields } from './lib.js';
 
 const readFixture = (name) => fs.readFileSync(path.join(import.meta.dirname, 'fixtures', name), 'utf8');
@@ -12,12 +12,24 @@ test('JISDOR rows are the sell rate per day, and a day without a rate is skipped
     ['2026-10-09', '17884'],
     ['2026-10-08', '17890.5'],
   ]);
+
+  const typingError = '<Table diffgr:id="x"><beli_subkursasing>18500</beli_subkursasing><jual_subkursasing>18400</jual_subkursasing><tgl_subkursasing>2026-10-07T00:00:00+07:00</tgl_subkursasing></Table>';
+
+  assert.deepEqual(parseJisdorRows(typingError), []);
 });
 
 test('Kurs Transaksi BI rows compute the midpoint per unit, keep buy and sell, and skip zero rows', () => {
   assert.deepEqual(parseKursLokalRows(readFixture('kurs-lokal.xml')), [
     ['2026-12-16', '14182.535', '14111.08', '14253.99'],
     ['2026-12-15', '119', '118', '120'],
+  ]);
+});
+
+test('a Kurs Transaksi BI row with a buy rate above its sell rate is a typing error and is skipped', () => {
+  const row = (date, buy, sell) => `<Table diffgr:id="x"><nil_subkurslokal>1</nil_subkurslokal><beli_subkurslokal>${buy}</beli_subkurslokal><jual_subkurslokal>${sell}</jual_subkurslokal><tgl_subkurslokal>${date}T00:00:00+07:00</tgl_subkurslokal></Table>`;
+
+  assert.deepEqual(parseKursLokalRows(row('2009-04-15', 3998.06, 3030.49) + row('2009-04-16', 3000, 3030)), [
+    ['2009-04-16', '3015', '3000', '3030'],
   ]);
 });
 
@@ -67,4 +79,17 @@ test('the form fields are the inputs a browser sends, without buttons', () => {
   assert.equal(fields.get('__EVENTTARGET'), '');
   assert.equal(fields.has('ctl00$TextBoxDateStart'), true);
   assert.equal(fields.has('ctl00$ButtonSearch'), false);
+});
+
+test('a refusal page is not an empty answer, and it only counts as a failure when the stored rates are old', () => {
+  assert.equal(isRefusal('<h1>Akses Ditolak</h1> URL yang Anda minta ditolak.'), true);
+  assert.equal(isRefusal(readFixture('jisdor.xml')), false);
+  assert.equal(isRecent('2026-12-15', '2026-12-29'), true);
+  assert.equal(isRecent('2026-12-14', '2026-12-29'), false);
+});
+
+test('a pause of more than a month is filled from the newest stored day', () => {
+  assert.equal(firstDateToFetch(undefined, '2013-01-01', '2026-11-29'), '2013-01-01');
+  assert.equal(firstDateToFetch('2026-12-28', '2013-01-01', '2026-11-29'), '2026-11-29');
+  assert.equal(firstDateToFetch('2026-09-01', '2013-01-01', '2026-11-29'), '2026-09-01');
 });

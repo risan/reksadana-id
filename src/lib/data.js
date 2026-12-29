@@ -1,5 +1,6 @@
 import { closeSync, existsSync, fstatSync, openSync, readFileSync, readSync, readdirSync } from 'node:fs';
 import path from 'node:path';
+import { parseCsv } from '../../scrapers/lib.js';
 import { benchmarkAt, suggestBenchmarkIds } from './benchmarks.js';
 import { buildCosts, pickOperatingExpense } from './costs.js';
 import { makmurFundUrl } from './referrals.js';
@@ -34,52 +35,6 @@ function readJson(fallback, ...segments) {
   }
 
   return JSON.parse(text);
-}
-
-// Handles quoted fields with commas, escaped quotes, and line breaks.
-function parseCsv(text) {
-  const rows = [];
-  let row = [];
-  let field = '';
-  let inQuotes = false;
-
-  for (let i = 0; i < text.length; i++) {
-    const char = text[i];
-
-    if (inQuotes) {
-      if (char === '"' && text[i + 1] === '"') {
-        field += '"';
-        i++;
-      } else if (char === '"') {
-        inQuotes = false;
-      } else {
-        field += char;
-      }
-
-      continue;
-    }
-
-    if (char === '"') {
-      inQuotes = true;
-    } else if (char === ',') {
-      row.push(field);
-      field = '';
-    } else if (char === '\n') {
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = '';
-    } else if (char !== '\r') {
-      field += char;
-    }
-  }
-
-  if (field !== '' || row.length > 0) {
-    row.push(field);
-    rows.push(row);
-  }
-
-  return rows;
 }
 
 function readCsvObjects(directory, ...segments) {
@@ -358,10 +313,20 @@ function loadOjkMonthsByName() {
   return ojkMonthsByName;
 }
 
+let usdRates = null;
+
+// The last JISDOR of each month, which a later row of the same month overwrites.
+function monthEndUsdRate(month) {
+  usdRates ??= new Map(readCsvObjects(MACRO_DIR, 'usd-idr.csv').map((row) => [row.date.slice(0, 7), Number(row.idr_per_usd)]));
+
+  return usdRates.get(month);
+}
+
 // What OJK's monthly statistics say about a fund, or null when the fund is not linked to an OJK fund.
 // `status` is "zero_aum" when OJK's latest AUM is 0 (the fund is dissolved or not launched, per OJK),
 // "not_listed" when OJK no longer lists the fund in its newest month, and "registered" otherwise.
-function loadOjk(name) {
+// A USD fund's months also have the AUM in dollars, at the rate OJK uses: the JISDOR of the month's end.
+function loadOjk(name, currency) {
   const months = name === null ? undefined : loadOjkMonthsByName().get(name);
 
   if (months === undefined) {
@@ -384,13 +349,17 @@ function loadOjk(name) {
     type: latest.type,
     currency: latest.currency,
     status,
-    months: months.map(({ month, aum, units }) => ({ month, aum, units })),
+    months: months.map(({ month, aum, units }) => {
+      const rate = currency === 'USD' ? monthEndUsdRate(month) : undefined;
+
+      return { month, aum, units, ...(rate !== undefined && { aum_usd: aum / rate }) };
+    }),
   };
 }
 
 // Everything about one fund, as served by /api/funds/<id>.json. The Bibit fields (profile, holdings, fees,
 // documents) come from its Bibit records and are missing for a fund Bibit does not list.
-export function loadFundRecord(id) {
+function readFundRecord(id) {
   const fund = loadFundsById().get(id);
   const { bibit, bareksa, kontan, makmur } = fund.sources;
   const bibitRecord = mergeFirstValues(bibit.map((symbol) => readJson(null, 'funds', `${symbol}.json`)));
@@ -414,8 +383,19 @@ export function loadFundRecord(id) {
     kontan: loadKontan(kontan),
     bareksa: loadBareksa(bareksa),
     makmur: makmurFund,
-    ojk: loadOjk(fund.ojk),
+    ojk: loadOjk(fund.ojk, fund.currency),
   };
+}
+
+let lastRecord = null;
+
+// Each fund's page is built once per language, one right after the other (see localePaths), so the last record is kept.
+export function loadFundRecord(id) {
+  if (lastRecord?.id !== id) {
+    lastRecord = { id, record: readFundRecord(id) };
+  }
+
+  return lastRecord.record;
 }
 
 export function loadTypes() {

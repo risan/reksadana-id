@@ -129,6 +129,19 @@ test('share classes with the same NAV stay separate funds', () => {
   assert.deepEqual(findFund(result, 'bareksa:5259').sources.bibit, ['RD10885']);
 });
 
+test('a class written apart from its number is the same class, and another number is another class', () => {
+  const nav = fourDecimalNav(5);
+  const result = link([
+    record('bibit', 'RD1', { name: 'Sukuk Negara Kelas Dr 1', nav }),
+    record('bareksa', '2', { name: 'Sukuk Negara Kelas DR1', nav }),
+    record('bareksa', '3', { name: 'Sukuk Negara Kelas Income 2', nav }),
+    record('kontan', '4', { name: 'Sukuk Negara Kelas Income 1', nav }),
+  ]);
+
+  assert.deepEqual(findFund(result, 'bibit:RD1').sources.bareksa, ['2']);
+  assert.notEqual(findFund(result, 'bareksa:3'), findFund(result, 'kontan:4'));
+});
+
 test('equal NAVs from different managers are not linked', () => {
   const nav = fourDecimalNav(5);
   const result = link([
@@ -698,7 +711,7 @@ test('a latest NAV that is only a rounding apart, or one odd last day, does not 
   assert.equal(linkNames(history, differentFund), 2);
 });
 
-const ojkFund = (name, fields = {}) => ({ name, manager: 'PT Alpha Asset Management', currency: 'IDR', count: 1, ...fields });
+const ojkFund = (name, fields = {}) => ({ name, manager: 'PT Alpha Asset Management', currency: 'IDR', aum: 1e9, count: 1, ...fields });
 
 const linkedFund = (id, name, fields = {}) => ({ id, name, otherNames: [], manager: 'Alpha Asset Management, PT', currency: 'IDR', ...fields });
 
@@ -731,6 +744,60 @@ test('the name of the fund counts before its other names', () => {
 test('two funds with the same name get no OJK fund, and an OJK name listed twice joins no fund', () => {
   assert.deepEqual(matchOjk([linkedFund('RD1', 'Alpha Saham Maju'), linkedFund('BRK2', 'Alpha Saham Maju')], [ojkFund('REKSA DANA ALPHA SAHAM MAJU')]), {});
   assert.deepEqual(matchOjk([linkedFund('RD1', 'Alpha Saham Maju')], [ojkFund('REKSA DANA ALPHA SAHAM MAJU', { count: 2 })]), {});
+});
+
+test('a share class joins its own OJK record, past the sharia words and however the class is spaced', () => {
+  const funds = [
+    linkedFund('RD1', 'Alpha Syariah Money Market Kelas A', { otherNames: ['Alpha Syariah Money Market'] }),
+    linkedFund('RD2', 'Alpha Sukuk Negara Kelas Dr 1'),
+    linkedFund('RD3', 'Alpha Navigator Kelas A', { otherNames: ['Saham Alpha Navigator'] }),
+  ];
+  const ojk = [
+    ojkFund('REKSA DANA SYARIAH ALPHA SYARIAH MONEY MARKET KELAS A'),
+    ojkFund('REKSA DANA SYARIAH ALPHA SYARIAH MONEY MARKET KELAS B'),
+    ojkFund('REKSA DANA SYARIAH BERBASIS SUKUK ALPHA SUKUK NEGARA KELAS DR1'),
+    ojkFund('REKSA DANA SAHAM ALPHA NAVIGATOR', { aum: 0 }),
+    ojkFund('REKSA DANA SAHAM ALPHA NAVIGATOR KELAS A'),
+  ];
+
+  assert.deepEqual(matchOjk(funds, ojk), {
+    RD1: 'REKSA DANA SYARIAH ALPHA SYARIAH MONEY MARKET KELAS A',
+    RD2: 'REKSA DANA SYARIAH BERBASIS SUKUK ALPHA SUKUK NEGARA KELAS DR1',
+    RD3: 'REKSA DANA SAHAM ALPHA NAVIGATOR KELAS A',
+  });
+});
+
+test('no class joins the empty record of a fund with classes, and one listed under the plain name joins it', () => {
+  const ojk = [ojkFund('REKSA DANA ALPHA DANA', { aum: 0 }), ojkFund('REKSA DANA ALPHA DANA KELAS B'), ojkFund('REKSA DANA ALPHA TUNGGAL')];
+
+  assert.deepEqual(matchOjk([linkedFund('RD1', 'Alpha Dana Kelas A')], ojk), {});
+  assert.deepEqual(matchOjk([linkedFund('RD2', 'Alpha Tunggal Kelas A')], ojk), { RD2: 'REKSA DANA ALPHA TUNGGAL' });
+});
+
+test('a class whose OJK record is gone moves to the plain name only when that record holds assets', () => {
+  const funds = [linkedFund('RD1', 'Alpha Index', { otherNames: ['Alpha Index Kelas O'] }), linkedFund('RD2', 'Alpha Dana Kelas A'), linkedFund('RD3', 'Alpha Index Kelas E')];
+  const ojk = [
+    ojkFund('REKSA DANA ALPHA INDEX', { month: '2026-11' }),
+    ojkFund('REKSA DANA ALPHA INDEX KELAS O', { month: '2026-01' }),
+    ojkFund('REKSA DANA ALPHA DANA', { month: '2026-11', aum: 0 }),
+    ojkFund('REKSA DANA ALPHA DANA KELAS A', { month: '2026-01' }),
+    ojkFund('REKSA DANA ALPHA INDEX KELAS E', { month: '2026-01', aum: 0 }),
+  ];
+
+  assert.deepEqual(matchOjk(funds, ojk), { RD1: 'REKSA DANA ALPHA INDEX', RD2: 'REKSA DANA ALPHA DANA KELAS A', RD3: 'REKSA DANA ALPHA INDEX KELAS E' });
+});
+
+test('of two funds that claim one OJK name, the one that matches it with the sharia words in place wins', () => {
+  const funds = [linkedFund('RD1', 'Alpha Sharia Balanced'), linkedFund('BRK2', 'Reksa Dana Syariah Alpha Sharia Balanced')];
+
+  assert.deepEqual(matchOjk(funds, [ojkFund('REKSA DANA SYARIAH ALPHA SHARIA BALANCED')]), { BRK2: 'REKSA DANA SYARIAH ALPHA SHARIA BALANCED' });
+});
+
+test('a class OJK renamed joins the record that holds its assets', () => {
+  const name = 'REKSA DANA SYARIAH BERBASIS SUKUK AVRIST ADA SUKUK BERKAH SYARIAH';
+  const ojk = [ojkFund(name, { aum: 0 }), ojkFund(`${name} KELAS A`), ojkFund(`${name} DIVIDEN`)];
+
+  assert.deepEqual(matchOjk([linkedFund('RD69', 'Avrist Ada Sukuk Berkah Syariah Kelas A')], ojk), { RD69: `${name} DIVIDEN` });
 });
 
 test('a fund without a manager joins no OJK fund', () => {

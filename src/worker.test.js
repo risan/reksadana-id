@@ -86,6 +86,29 @@ test('a live fund page is a static asset, and an unknown one keeps the 404 page'
   assert.equal((await call('/funds/NOPE/')).status, 404);
 });
 
+test('the name of a built-in object property is not a retired ID', async () => {
+  const requests = [];
+  const assets = {
+    fetch: (url) => {
+      requests.push(new URL(url.url ?? url).pathname);
+
+      return fakeAssets(ASSETS).fetch(url);
+    },
+  };
+
+  for (const id of ['constructor', '__proto__']) {
+    assert.equal((await call(`/funds/${id}/`)).status, 404, id);
+
+    // Nothing but the fund and the registry is asked for, so nothing was taken for the fund's new ID.
+    for (const kind of ['nav', 'aum']) {
+      requests.length = 0;
+
+      assert.equal((await worker.fetch(new Request(`https://example.test/csv/${kind}/${id}.csv`), { ASSETS: assets })).status, 404, id);
+      assert.deepEqual(requests, [`/api/funds/${id}.json`, '/fund-ids.json']);
+    }
+  }
+});
+
 test('the Worker returns the ASSETS answer unchanged, so a no-fund ID keeps its search redirect', async () => {
   const assets = {
     fetch: async (url) => (new URL(url.url ?? url).pathname === '/funds/KTN14438/'

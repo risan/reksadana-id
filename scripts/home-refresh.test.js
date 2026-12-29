@@ -30,7 +30,7 @@ test('a source that fails does not hold back the data of the others, but the run
 
     assert.equal(status, expectedStatus, failing);
     assert.deepEqual(calls, [
-      'git pull', 'scrapers/kontan.js', 'scrapers/ojk.js', 'scripts/link-funds.js', 'scripts/check-funds.js', 'scrapers/prospectus-managers.js',
+      'git pull', 'scrapers/kontan.js', 'scrapers/ojk.js', 'scrapers/macro.js', 'scripts/link-funds.js', 'scripts/check-funds.js', 'scrapers/prospectus-managers.js',
       'git status', 'git add', 'git commit', 'git pull', 'git push',
     ]);
   }

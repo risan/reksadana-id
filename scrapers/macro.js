@@ -16,6 +16,8 @@ const REQUEST_TIMEOUT_MS = 60 * 1000;
 const MAX_PAGES = 100;
 // BI lists 0.00 % for 2002-12, before a year-on-year change exists; the real series starts a month later.
 const INFLATION_FIRST_MONTH = '2003-01';
+// How long the stored rates may go without a new day before a refused run counts as a failure. Lebaran closes BI for a week.
+const MAX_REFUSED_DAYS = 14;
 const DAY_IN_MS = 24 * 60 * 60 * 1000;
 const INDONESIAN_MONTHS = ['januari', 'februari', 'maret', 'april', 'mei', 'juni', 'juli', 'agustus', 'september', 'oktober', 'november', 'desember'];
 
@@ -51,11 +53,24 @@ const fetchText = (url, options = {}) => withRetries(async () => {
       throw new HttpError(url, response.status, response.statusText);
     }
 
-    return await response.text();
+    const text = await response.text();
+
+    if (isRefusal(text)) {
+      throw new RefusedError('Bank Indonesia refuses requests from this network');
+    }
+
+    return text;
   } finally {
     await sleep(REQUEST_DELAY_MS);
   }
 });
+
+// Since 2026-12-29, BI's firewall answers GitHub's runners with HTTP 200 and a page that says "Akses Ditolak".
+export const isRefusal = (text) => text.includes('Akses Ditolak');
+
+class RefusedError extends Error {
+  retryable = false;
+}
 
 const toIsoDay = (date) => date.toISOString().slice(0, 10);
 
@@ -64,10 +79,10 @@ export const parseJisdorRows = (xml) => {
   const rows = [...xml.matchAll(/<Table [^>]*>(.*?)<\/Table>/gs)].map((table) => {
     const field = (name) => table[1].match(new RegExp(`<${name}>([^<]*)</${name}>`))?.[1].trim();
 
-    return [field('tgl_subkursasing')?.slice(0, 10), Number(field('jual_subkursasing'))];
+    return { date: field('tgl_subkursasing')?.slice(0, 10), buy: Number(field('beli_subkursasing')), sell: Number(field('jual_subkursasing')) };
   });
 
-  return rows.filter(([date, rate]) => /^\d{4}-\d{2}-\d{2}$/.test(date) && rate > 0).map(([date, rate]) => [date, String(rate)]);
+  return rows.filter(({ date, buy, sell }) => /^\d{4}-\d{2}-\d{2}$/.test(date) && sell > 0 && buy <= sell).map(({ date, sell }) => [date, String(sell)]);
 };
 
 const fetchJisdorRows = async (startDate, endDate) => {
@@ -94,7 +109,8 @@ export const parseKursLokalRows = (xml) => [...xml.matchAll(/<Table [^>]*>(.*?)<
   const rawBuy = Number(field('beli_subkurslokal'));
   const rawSell = Number(field('jual_subkurslokal'));
 
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !(unit > 0) || !(rawBuy > 0) || !(rawSell > 0)) {
+  // Bank Indonesia has typing errors: a buy rate above the sell rate, which would be a false jump of up to 15%.
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !(unit > 0) || !(rawBuy > 0) || !(rawSell >= rawBuy)) {
     return [];
   }
 
@@ -215,21 +231,60 @@ const fetchPagedRows = async (url, parseRows, allPages) => {
 const updateFile = async ({ file, header }, fetchRows) => {
   const filePath = path.join(DATA_DIR, file);
   const storedRows = await readCsvRows(filePath);
-  const rows = mergeRowsByDate(storedRows, await fetchRows(storedRows.length === 0));
+  const rows = mergeRowsByDate(storedRows, await fetchRows(storedRows.at(-1)?.[0]));
 
   await writeFileAtomic(filePath, toCsv(header, rows));
 
   console.log(`${file}: ${rows.length - storedRows.length} new rows, ${rows.length} in total, newest ${rows.at(-1)[0]}`);
 };
 
+// The first refusal. It is for the whole network, so the tasks after it are not tried.
+let refusal = null;
+
 const runTask = async (name, task) => {
+  if (refusal) {
+    return null;
+  }
+
   try {
     await task();
 
     return null;
   } catch (error) {
+    if (error instanceof RefusedError) {
+      refusal = error;
+
+      return null;
+    }
+
     return `${name}: ${error.message}`;
   }
+};
+
+export const isRecent = (date, today) => Date.parse(today) - Date.parse(date) <= MAX_REFUSED_DAYS * DAY_IN_MS;
+
+// A refusal is only a warning while the stored rates are recent, so that a run from home can bring the next ones.
+const reportRefusal = async (error) => {
+  const newest = (await readCsvRows(path.join(DATA_DIR, USD_IDR.file))).at(-1)?.[0] ?? '1970-01-01';
+  const message = `${error.message}, so not every rate is updated and the newest USD/IDR is from ${newest}. Run \`npm run scrape:macro\` from a home connection.`;
+
+  if (isRecent(newest, toIsoDay(new Date()))) {
+    console.log(`::warning::${message}`);
+
+    return;
+  }
+
+  console.error(message);
+  process.exitCode = 1;
+};
+
+// The last days again, because BI can correct them, or everything since the newest stored day after a longer pause.
+export const firstDateToFetch = (newest, firstDate, recentStart) => {
+  if (newest === undefined) {
+    return firstDate;
+  }
+
+  return newest < recentStart ? newest : recentStart;
 };
 
 const main = async () => {
@@ -240,19 +295,19 @@ const main = async () => {
 
   const todayIso = toIsoDay(today);
   const failures = [
-    await runTask('USD/IDR', () => updateFile(USD_IDR, (isFirstRun) => fetchJisdorRows(isFirstRun ? JISDOR_FIRST_DATE : recentStart, todayIso))),
+    await runTask('USD/IDR', () => updateFile(USD_IDR, (newest) => fetchJisdorRows(firstDateToFetch(newest, JISDOR_FIRST_DATE, recentStart), todayIso))),
   ];
 
   for (const currency of FX_CURRENCIES) {
     failures.push(await runTask(`${currency}/IDR`, () => updateFile(
       fxSeriesConfig(currency),
-      (isFirstRun) => fetchKursLokalRows(currency, isFirstRun ? KURS_LOKAL_FIRST_DATE : recentStart, todayIso),
+      (newest) => fetchKursLokalRows(currency, firstDateToFetch(newest, KURS_LOKAL_FIRST_DATE, recentStart), todayIso),
     )));
   }
 
   failures.push(
-    await runTask('BI-Rate', () => updateFile(BI_RATE, (isFirstRun) => fetchPagedRows(BI_RATE_URL, parseBiRateRows, isFirstRun))),
-    await runTask('Inflation', () => updateFile(INFLATION, (isFirstRun) => fetchPagedRows(INFLATION_URL, parseInflationRows, isFirstRun))),
+    await runTask('BI-Rate', () => updateFile(BI_RATE, (newest) => fetchPagedRows(BI_RATE_URL, parseBiRateRows, newest === undefined))),
+    await runTask('Inflation', () => updateFile(INFLATION, (newest) => fetchPagedRows(INFLATION_URL, parseInflationRows, newest === undefined))),
   );
 
   const failedTasks = failures.filter(Boolean);
@@ -262,6 +317,10 @@ const main = async () => {
   if (failedTasks.length > 0) {
     console.error(`${failedTasks.length} series failed:\n${failedTasks.join('\n')}`);
     process.exitCode = 1;
+  }
+
+  if (refusal) {
+    await reportRefusal(refusal);
   }
 };
 
