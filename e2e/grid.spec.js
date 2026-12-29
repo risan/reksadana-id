@@ -151,17 +151,23 @@ test('the menu of the page size works with the keyboard and with a click that ha
   const button = page.locator('#size');
   const list = page.getByRole('listbox');
   const active = list.locator('[data-highlighted]');
+  const last = list.getByRole('option').last();
   const moveToLast = async () => {
     // The list moves the focus a moment after each key.
     await expect(active).toBeFocused();
     await page.keyboard.press('End');
-    await expect(list.getByRole('option').last()).toBeFocused();
+    await expect(last).toBeFocused();
   };
 
   await button.evaluate((element) => element.click());
   await expect(list).toHaveAccessibleName(/\S/);
   await moveToLast();
-  await expect(active).toHaveCSS('box-shadow', /inset/);
+  await expect(active).toHaveCount(1);
+  await expect(last).toHaveCSS('box-shadow', /inset/);
+  await expect(list.getByRole('option').first()).toHaveCSS('box-shadow', 'none');
+  // The shortcut of the search must not take the focus out of an open list.
+  await page.keyboard.press('/');
+  await expect(last).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(list).toHaveCount(0);
   await expect(button).toBeFocused();
@@ -175,11 +181,20 @@ test('the menu of the page size works with the keyboard and with a click that ha
 
 test('the list of the search has a name and marks the active option', async ({ page, open }) => {
   await open();
-  await page.locator('#q').fill('a');
-  await page.keyboard.press('ArrowDown');
 
+  const search = page.locator('#q');
   const list = page.getByRole('listbox');
+  const active = list.locator('[data-highlighted]');
 
+  await search.fill('a');
   await expect(list).toHaveAccessibleName(/\S/);
-  await expect(list.locator('[data-highlighted]')).toHaveCSS('box-shadow', /inset/);
+  await expect(active).toHaveCount(1);
+
+  const first = await active.getAttribute('id');
+
+  await page.keyboard.press('ArrowDown');
+  await expect(active).not.toHaveAttribute('id', first);
+  await expect(active).toHaveCSS('box-shadow', /inset/);
+  await expect(active).toBeInViewport();
+  await expect(search).toHaveAttribute('aria-activedescendant', await active.getAttribute('id'));
 });

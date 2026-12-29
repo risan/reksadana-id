@@ -1,7 +1,7 @@
 // The behaviour that every grid shares. This file is the same in saham-id, reksadana-id and fx: change all three together.
 import { nextTick, onBeforeUnmount, onMounted, watch } from 'vue';
 
-const FIELDS = 'input, textarea, select';
+const FIELDS = 'input, textarea, select, [role="listbox"]';
 
 // Keeps the head of the table under the toolbar, whose height changes with the width of the page.
 function followToolbar(root) {

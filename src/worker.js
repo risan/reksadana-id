@@ -24,7 +24,7 @@ const TEXT_HEADERS = {
   'Access-Control-Allow-Origin': '*',
 };
 
-const CRAWLER_USER_AGENT = /bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse/i;
+const CRAWLER_USER_AGENT = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|lighthouse/i;
 
 // The language the visitor chose with the switcher, if any. Only the two languages of the site count.
 function chosenLanguage(request) {
