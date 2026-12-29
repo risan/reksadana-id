@@ -101,13 +101,6 @@
   color-scheme: light;
 }
 
-/* A finger needs a higher row than a mouse. */
-@media (pointer: coarse) {
-  :root {
-    --option-h: 40px;
-  }
-}
-
 /* The dark tokens appear twice: once for a system that asks for dark (unless the reader picked light), once for a reader who picked dark. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
