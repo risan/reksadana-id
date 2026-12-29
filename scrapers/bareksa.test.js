@@ -223,11 +223,28 @@ test('parseFundPage keeps an explicit zero fee, and an amount in another currenc
   assert.equal(fund.feeRedemption, '');
 });
 
+// The pauses between requests and before a retry pass at once, on a mocked timer.
+const withoutPauses = async (t, task) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+
+  let isDone = false;
+  const result = task().finally(() => {
+    isDone = true;
+  });
+
+  while (!isDone) {
+    await new Promise(setImmediate);
+    t.mock.timers.runAll();
+  }
+
+  return result;
+};
+
 test('a 200 page without a profile table is fetched again, and a good page is stamped with today', async (t) => {
   const pages = ['<html><title>Please wait</title></html>', readFixture('fund-440.html')];
   const fetchMock = t.mock.method(globalThis, 'fetch', async () => new Response(pages.shift()));
 
-  const profile = await fetchProfile({ id: 440, slug: 'x' });
+  const profile = await withoutPauses(t, () => fetchProfile({ id: 440, slug: 'x' }));
 
   assert.equal(fetchMock.mock.callCount(), 2);
   assert.equal(profile.profileDate, new Date().toISOString().slice(0, 10));
@@ -263,7 +280,7 @@ test('an answer without a NAV list is asked again, and the last month is asked w
   ];
   const fetchMock = t.mock.method(globalThis, 'fetch', async () => Response.json(answers.shift()));
 
-  assert.deepEqual(await fetchRecentNavRows(1, '1m'), [['2026-10-08', '1768.1'], ['2026-10-09', '1769.2']]);
+  assert.deepEqual(await withoutPauses(t, () => fetchRecentNavRows(1, '1m')), [['2026-10-08', '1768.1'], ['2026-10-09', '1769.2']]);
   assert.equal(fetchMock.mock.callCount(), 2);
   assert.match(String(fetchMock.mock.calls[0].arguments[0]), /cperiod=1m/);
   assert.equal(fetchMock.mock.calls[0].arguments[1].headers.Cookie, undefined);
