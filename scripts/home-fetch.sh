@@ -32,8 +32,13 @@ if ! save || ! pull; then
   exit 1
 fi
 
-reksadana-fetch "$@"
-status=$?
+# One process per source, so that their memory does not add up.
+[ "$#" -gt 0 ] || set -- --kontan --ojk --bi
+status=0
+
+for source in "$@"; do
+  reksadana-fetch "$source" || status=1
+done
 
 if ! save; then
   echo "home-fetch: git commit failed" >&2

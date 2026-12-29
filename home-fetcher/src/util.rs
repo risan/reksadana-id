@@ -156,8 +156,8 @@ fn to_http_error(url: &str, error: ureq::Error) -> HttpError {
     }
 }
 
-/// Rows without the header. A missing file is no rows, like the JS helper.
-pub fn read_csv_rows(path: &str) -> Result<Vec<Vec<String>>, String> {
+/// The first columns of the rows, without the header. A missing file is no rows, like the JS helper.
+pub fn read_csv_rows(path: &str, columns: usize) -> Result<Vec<Vec<String>>, String> {
     if !Path::new(path).exists() {
         return Ok(Vec::new());
     }
@@ -172,7 +172,7 @@ pub fn read_csv_rows(path: &str) -> Result<Vec<Vec<String>>, String> {
 
     for record in reader.records() {
         let record = record.map_err(|error| format!("{path}: {error}"))?;
-        rows.push(record.iter().map(ToOwned::to_owned).collect());
+        rows.push(record.iter().take(columns).map(ToOwned::to_owned).collect());
     }
 
     if !rows.is_empty() {

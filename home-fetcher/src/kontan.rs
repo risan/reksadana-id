@@ -149,7 +149,7 @@ fn fund_page_url(id: u64) -> String {
 fn read_stored_funds() -> Result<BTreeMap<u64, FundInfo>, String> {
     let mut funds = BTreeMap::new();
 
-    for row in read_csv_rows(&format!("{DATA_DIR}/funds.csv"))? {
+    for row in read_csv_rows(&format!("{DATA_DIR}/funds.csv"), FUND_HEADER.len())? {
         if row.len() < 6 {
             continue;
         }
@@ -175,7 +175,7 @@ fn read_stored_funds() -> Result<BTreeMap<u64, FundInfo>, String> {
 
 fn merge_nav_file(id: u64, fresh: &[(String, String)]) -> Result<(String, String), String> {
     let path = format!("{DATA_DIR}/nav/{id}.csv");
-    let rows = merge_rows_by_date(read_csv_rows(&path)?, fresh);
+    let rows = merge_rows_by_date(read_csv_rows(&path, NAV_HEADER.len())?, fresh);
     let last = rows
         .last()
         .ok_or_else(|| format!("Kontan {id}: no NAV rows after merging"))?;
@@ -396,7 +396,8 @@ pub fn run(full: bool) -> Result<bool, String> {
         from_id = from_id.saturating_add(SCAN_CHUNK_SIZE);
     }
 
-    let bibit_rows = read_csv_rows(BIBIT_FUNDS_FILE)?;
+    // Symbol, name, type and manager. The other columns would take memory that the container does not have.
+    let bibit_rows = read_csv_rows(BIBIT_FUNDS_FILE, 4)?;
     let aliases = read_aliases(ALIASES_FILE)?;
     let symbols = {
         let funds = state.funds.lock().unwrap();

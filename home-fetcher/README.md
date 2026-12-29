@@ -33,7 +33,7 @@ Kontan uses 3 workers with 100 ms pacing (4/50 hit Kontan's 403 rate limit on th
 
 ## The container at home
 
-It has 128 MB for everything, so each program must stay under 10 MB. Bank Indonesia needs 4 MB. Git needs more than that
+It has 128 MB for everything, so each program must stay under 10 MB. Bank Indonesia needs 4 MB, and Kontan and OJK need up to 8 MB. Git needs more than that
 when its index lists every file of the repository (15 MB), so the clone knows only the folders that the fetcher uses:
 
 ```sh
