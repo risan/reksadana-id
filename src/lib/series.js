@@ -10,7 +10,6 @@ export const SOURCE_LABELS = {
   bibit: 'Bibit',
   bareksa: 'Bareksa',
   kontan: 'Kontan',
-  ojk: 'OJK',
 };
 
 function toTime(date) {
