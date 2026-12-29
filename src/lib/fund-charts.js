@@ -285,7 +285,7 @@ export async function mountFundCharts(symbol, includeToggle) {
         cursor: {
           sync,
           points: { size: 6, width: 1.5, stroke: () => cssColor('--surface'), fill: (_, seriesIndex) => (seriesIndex === 1 ? cssColor('--accent') : benchmarkColor()) },
-          drag: { ...ZOOM_DRAG, setScale: false },
+          drag: ZOOM_DRAG,
         },
         scales: { x: { time: true } },
         series: [
@@ -372,7 +372,7 @@ export async function mountFundCharts(symbol, includeToggle) {
         height: AUM_HEIGHT,
         padding: [6, 0, 0, 0],
         legend: { show: false },
-        cursor: { sync, points: { show: false }, drag: { ...ZOOM_DRAG, setScale: false } },
+        cursor: { sync, points: { show: false }, drag: ZOOM_DRAG },
         scales: { x: { time: true }, y: { range: (_, __, max) => [0, max * 1.05] } },
         series: [
           {},
@@ -452,17 +452,12 @@ export async function mountFundCharts(symbol, includeToggle) {
     }
   }
 
-  function zoomToSelection(chart) {
-    const { left, width } = chart.select;
-    const min = chart.posToVal(left, 'x');
-    const max = chart.posToVal(left + width, 'x');
+  function zoomToDates(_, min, max) {
     const first = data[0].findIndex((seconds) => seconds >= min);
     const last = data[0].findLastIndex((seconds) => seconds <= max);
 
     // Two points are the least that make a line.
     const isLine = first !== -1 && last > first;
-
-    chart.setSelect({ left: 0, top: 0, width: 0, height: 0 }, false);
 
     if (isLine) {
       startIndex = first;
@@ -484,7 +479,7 @@ export async function mountFundCharts(symbol, includeToggle) {
     disableUnavailableRanges();
 
     for (const chart of [navChart, aumChart].filter(Boolean)) {
-      attachZoomReset(chart, zoomReset, () => applyRange(range), zoomToSelection);
+      attachZoomReset(chart, zoomReset, () => applyRange(range), zoomToDates);
     }
 
     for (const button of rangeButtons) {
