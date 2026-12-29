@@ -53,6 +53,9 @@ function onKey(event) {
     emit('submit');
   }
 }
+
+// The list draws only the rows in view, so it must know their height: --option-h in global.css.
+const rowHeight = () => (matchMedia('(pointer: coarse)').matches ? 40 : 30);
 </script>
 
 <template>
@@ -106,7 +109,7 @@ function onKey(event) {
           v-else
           v-slot="{ option }"
           :options="funds"
-          :estimate-size="42"
+          :estimate-size="rowHeight"
           :text-content="(fund) => fund.name"
         >
           <ComboboxItem class="combo-option fund-option" :value="option" :text-value="option.name">
@@ -132,7 +135,7 @@ function onKey(event) {
 }
 .fund-option {
   width: 100%;
-  height: 42px;
+  height: var(--option-h);
 }
 .fund-option-name,
 .fund-option-type {

@@ -176,7 +176,7 @@ const labelId = computed(() => `${props.id}-label`);
   max-height: min(var(--reka-select-content-available-height, calc(100vh - 16px)), calc(100vh - 16px));
   overflow: hidden;
   border: 1px solid var(--rule-strong);
-  border-radius: 12px;
+  border-radius: var(--r-2);
   background: var(--surface);
   color: var(--ink);
   box-shadow: var(--shadow-pop);
@@ -190,14 +190,14 @@ const labelId = computed(() => `${props.id}-label`);
 .grid-select__viewport {
   width: 100%;
   max-height: inherit;
-  padding: 6px;
+  padding: 5px;
   overscroll-behavior: contain;
 }
 
 .grid-select__group-label {
   display: block;
   overflow: hidden;
-  padding: 6px 9px 5px;
+  padding: 4px 9px;
   color: var(--muted);
   font-size: var(--fs-xs);
   font-weight: var(--fw-label);
@@ -209,9 +209,9 @@ const labelId = computed(() => `${props.id}-label`);
 .grid-select__item {
   position: relative;
   display: flex;
-  min-height: 36px;
+  min-height: var(--option-h);
   align-items: center;
-  padding: 7px 34px 7px 9px;
+  padding: 3px 34px 3px 9px;
   border-radius: var(--r-1);
   color: var(--ink);
   cursor: pointer;
@@ -222,11 +222,10 @@ const labelId = computed(() => `${props.id}-label`);
 }
 
 .grid-select__item[data-highlighted] {
-  /* Seen only in the high contrast mode of Windows, which drops the background and the shadow. */
+  /* Seen only in the high contrast mode of Windows, which drops the background. */
   outline: 2px solid transparent;
   outline-offset: -2px;
-  box-shadow: inset 3px 0 var(--accent);
-  background: var(--accent-wash);
+  background: var(--option-active);
   color: var(--ink);
 }
 

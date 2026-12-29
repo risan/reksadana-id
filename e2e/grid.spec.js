@@ -1,6 +1,8 @@
 // What the explorers of the three sites share. This file is the same in saham-id, reksadana-id and fx.
 import { PHONE, expect, test } from './fixtures.js';
 
+const CLEAR = 'rgba(0, 0, 0, 0)';
+
 const edges = (page) =>
   page.evaluate(() => {
     const box = (selector) => document.querySelector(selector).getBoundingClientRect();
@@ -163,8 +165,8 @@ test('the menu of the page size works with the keyboard and with a click that ha
   await expect(list).toHaveAccessibleName(/\S/);
   await moveToLast();
   await expect(active).toHaveCount(1);
-  await expect(last).toHaveCSS('box-shadow', /inset/);
-  await expect(list.getByRole('option').first()).toHaveCSS('box-shadow', 'none');
+  await expect(last).not.toHaveCSS('background-color', CLEAR);
+  await expect(list.getByRole('option').first()).toHaveCSS('background-color', CLEAR);
   // The shortcut of the search must not take the focus out of an open list.
   await page.keyboard.press('/');
   await expect(last).toBeFocused();
@@ -197,7 +199,7 @@ test('the list of the search has a name and marks the active option', async ({ p
 
   await page.keyboard.press('ArrowDown');
   await expect(active).not.toHaveAttribute('id', first);
-  await expect(active).toHaveCSS('box-shadow', /inset/);
+  await expect(active).not.toHaveCSS('background-color', CLEAR);
   await expect(active).toBeInViewport();
   await expect(search).toHaveAttribute('aria-activedescendant', await active.getAttribute('id'));
 });
