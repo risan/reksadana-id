@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test, { mock } from 'node:test';
 import fs from 'node:fs/promises';
+import { computeReturns, dividendEvents, pickNavHistory } from '../src/lib/series.js';
 import { scrapeFund, updateChart, withServingHost, withWorkingUrl } from './bibit.js';
 
 const linkTo = (file) => withWorkingUrl({ name: 'x.pdf', file }).file;
@@ -92,6 +93,48 @@ test('a full chart replaces the stored rows of its date range and keeps the othe
 
   const end = await updateChart({ file: '/data/bibit/nav/TEST1.csv', pathname: '/products/TEST1/chart', header: ['date', 'nav', 'nav_adjusted'], toRow: (point) => [point.formated_date, point.value, point.value_adjusted], forceFull: true });
 
-  assert.equal(end, '2026-05-20');
+  assert.deepEqual(end, { end: '2026-05-20', coversAdjusted: false });
   assert.equal(files.get('nav/TEST1.csv'), 'date,nav,nav_adjusted\n2020-01-02,900,900\n2026-05-18,1000,1000\n2026-05-20,1002,1002\n2026-12-28,1100,\n');
+});
+
+const storedHistory = (files) => files.get('nav/TEST1.csv').trim().split('\n').slice(1).map((line) => {
+  const [date, nav, adjusted] = line.split(',');
+
+  return { date, nav: Number(nav), nav_adjusted: adjusted === '' ? null : Number(adjusted) };
+});
+
+test('a list NAV after the end of the chart leaves the other sources\' days between them, also when its date is not new', async (t) => {
+  const stored = 'date,nav,nav_adjusted\n2026-05-18,1000,1000\n2026-05-19,1001,1001\n';
+  const fund = { symbol: 'TEST1', nav: { date: '2026-12-28', value: 1100 } };
+  const files = fakeScrape(t, new Map([['nav/TEST1.csv', stored], ['funds/TEST1.json', JSON.stringify(fund)], ['documents/TEST1.json', '{}']]), () => []);
+
+  await scrapeFund(fund);
+
+  const bareksa = [['2026-05-20', 1002], ['2026-11-27', 1050], ['2026-12-24', 1090], ['2026-12-28', 1099]].map(([date, nav]) => ({ date, nav }));
+  const history = pickNavHistory({ nav: storedHistory(files), bareksa: { nav: bareksa, aum: [], units: [] } });
+
+  assert.deepEqual(history.points.map(({ date, value }) => [date, value]), [['2026-05-18', 1000], ['2026-05-19', 1001], ['2026-05-20', 1002], ['2026-11-27', 1050], ['2026-12-24', 1090], ['2026-12-28', 1100]]);
+  assert.deepEqual(Object.keys(computeReturns(history).simplereturn).filter((period) => period === '1d' || period === '1m'), ['1d', '1m']);
+});
+
+test('a truncated chart after a dividend leaves no adjusted NAV of the old basis, and the next full chart restores them', async (t) => {
+  const stored = 'date,nav,nav_adjusted\n2026-05-18,100,90\n2026-05-19,100,90\n2026-05-20,100,90\n';
+  const fund = { symbol: 'TEST1', is_has_dividend: 1, nav: { date: '2026-05-20', value: 100 } };
+  let chart = chartOf(['2026-05-18', 100], ['2026-05-19', 100]);
+  chart.chart.forEach((point) => point.value_adjusted = 81);
+  const files = fakeScrape(t, new Map([['nav/TEST1.csv', stored]]), (pathname) => (pathname.endsWith('/chart') ? chart : [{ date: 'new', value: 10 }]));
+
+  await scrapeFund(fund);
+
+  assert.equal(files.get('nav/TEST1.csv'), 'date,nav,nav_adjusted\n2026-05-18,100,81\n2026-05-19,100,81\n2026-05-20,100,\n');
+  assert.deepEqual(dividendEvents({ nav: storedHistory(files) }, { points: [] }), []);
+  assert.equal(files.has('dividends/TEST1.json'), false);
+
+  chart = chartOf(['2026-05-18', 100], ['2026-05-19', 100], ['2026-05-20', 100]);
+  chart.chart.forEach((point) => point.value_adjusted = 81);
+
+  await scrapeFund(fund);
+
+  assert.equal(files.get('nav/TEST1.csv'), 'date,nav,nav_adjusted\n2026-05-18,100,81\n2026-05-19,100,81\n2026-05-20,100,81\n');
+  assert.equal(files.has('dividends/TEST1.json'), true);
 });

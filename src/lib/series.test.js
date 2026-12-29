@@ -575,32 +575,84 @@ test('a total-return history can start later and be shorter than the NAV history
   assert.equal(periodStartIndex(total, 'all'), 0);
 });
 
-test('pickAumHistory gives a share class its own OJK figure when Bibit reports the total of all classes', () => {
-  const months = [
-    { month: '2026-09', aum: 1e9, fund_aum: 1.0856e12 },
-    { month: '2026-10', aum: 7e8, fund_aum: 1.0017e12 },
-  ];
-  // The first figure is the total rounded to three digits, and November is not in OJK yet.
-  const fund = { ojk: { months }, aum: [{ date: '2026-09-01', aum: 1.09e12 }, { date: '2026-10-01', aum: 1.0017e12 }, { date: '2026-11-01', aum: 9.6e11 }] };
-  const history = pickAumHistory(fund);
-
-  assert.deepEqual(history.points.map(({ date, value, source }) => [date, value, source]), [['2026-09-01', 1e9, 'ojk'], ['2026-10-01', 7e8, 'ojk']]);
+const classFund = ({ months, bibit = [], bareksa = [], name = 'Fund Kelas A', currency = 'IDR', launchDate = null }) => ({
+  fund: { name, currency, launch_date: launchDate },
+  ojk: { name: 'REKSA DANA FUND KELAS A', months },
+  aum: bibit.map(([date, aum]) => ({ date, aum })),
+  bareksa: { aum: bareksa.map(([date, value]) => ({ date, aum_idr: value, aum_usd: value })), units: [], nav: [] },
 });
 
-test('pickAumHistory takes Bareksa before OJK starts for a class Bibit reports as the total', () => {
-  const fund = {
-    ojk: { months: [{ month: '2023-10', aum: 4e11, fund_aum: 1e12 }] },
-    aum: [{ date: '2023-09-01', aum: 1.1e12 }, { date: '2023-10-01', aum: 1e12 }],
-    bareksa: { aum: [{ date: '2023-09-01', aum_idr: 4.1e11 }, { date: '2023-10-01', aum_idr: 4e11 }], units: [], nav: [] },
+const sizes = (fund) => pickAumHistory(fund).points.map(({ date, value, source }) => [date, value, source]);
+
+test('pickAumHistory gives a share class OJK\'s own figure in every month OJK covers, once a month', () => {
+  const fund = classFund({
+    months: [{ month: '2026-08', aum: 275e9 }, { month: '2026-09', aum: 0 }, { month: '2026-10', aum: 1.05e12 }, { month: '2026-11', aum: 48e9 }],
+    // A total, a total close to the class's figure, two rows in one month, and no row for September or November.
+    bibit: [['2026-08-01', 276e9], ['2026-10-01', 1.21e12], ['2026-10-30', 1.21e12]],
+  });
+
+  assert.deepEqual(sizes(fund), [['2026-08-01', 275e9, 'ojk'], ['2026-09-01', 0, 'ojk'], ['2026-10-01', 1.05e12, 'ojk'], ['2026-11-01', 48e9, 'ojk']]);
+});
+
+test('pickAumHistory takes Bareksa outside OJK\'s months, and drops a Bibit figure that is the total of the classes', () => {
+  const fund = classFund({
+    months: [{ month: '2023-10', aum: 4e11 }],
+    bibit: [['2023-08-01', 1.2e12], ['2023-09-01', 1.1e12], ['2023-10-01', 1e12], ['2023-11-01', 1e12]],
+    bareksa: [['2023-09-01', 4.1e11]],
+  });
+
+  assert.deepEqual(sizes(fund), [['2023-09-01', 4.1e11, 'bareksa'], ['2023-10-01', 4e11, 'ojk']]);
+});
+
+test('pickAumHistory keeps Bibit outside OJK\'s months for a class it reports by itself, rounded or not', () => {
+  const fund = classFund({
+    months: [{ month: '2026-10', aum: 4.012e11 }],
+    bibit: [['2023-09-01', 3e11], ['2026-10-01', 4e11], ['2026-11-01', 4.1e11]],
+  });
+
+  assert.deepEqual(sizes(fund), [['2023-09-01', 3e11, 'bibit'], ['2026-10-01', 4.012e11, 'ojk'], ['2026-11-01', 4.1e11, 'bibit']]);
+});
+
+test('pickAumHistory takes a USD class\'s dollar figure from OJK, and leaves a month without a rate to the other sources', () => {
+  const fund = classFund({
+    currency: 'USD',
+    months: [{ month: '2026-10', aum: 1e12 }, { month: '2026-11', aum: 1e12, aum_usd: 54e6 }],
+    bibit: [['2026-11-01', 77e6]],
+    bareksa: [['2026-10-01', 53e6]],
+  });
+
+  assert.deepEqual(sizes(fund), [['2026-10-01', 53e6, 'bareksa'], ['2026-11-01', 54e6, 'ojk']]);
+});
+
+test('pickAumHistory leaves a fund that is not a share class as it is', () => {
+  const fund = { ...classFund({ name: 'Fund', months: [{ month: '2026-10', aum: 4e11 }], bibit: [['2026-09-01', 5e11], ['2026-10-01', 5e11]] }), ojk: { name: 'REKSA DANA FUND', months: [{ month: '2026-10', aum: 4e11 }] } };
+
+  assert.deepEqual(sizes(fund), [['2026-09-01', 5e11, 'bibit'], ['2026-10-01', 5e11, 'bibit']]);
+});
+
+test('every source of a share class starts at its launch', () => {
+  const fund = classFund({
+    launchDate: '2026-09-15',
+    months: [{ month: '2026-08', aum: 1e9 }, { month: '2026-10', aum: 2e9 }],
+    bibit: [['2026-08-01', 1e9]],
+    bareksa: [['2026-08-01', 1e9], ['2026-09-01', 15e8]],
+  });
+
+  assert.deepEqual(sizes(fund), [['2026-09-01', 15e8, 'bareksa'], ['2026-10-01', 2e9, 'ojk']]);
+
+  const rows = (start) => dailyRows(start, [90, 95, 100, 101]).map(({ date, nav }) => ({ date, nav }));
+  const launched = { name: 'Fund Kelas B', launch_date: '2026-09-03' };
+
+  assert.equal(pickNavHistory({ fund: launched, bareksa: { nav: rows('2026-09-01'), aum: [], units: [] } }).points[0].date, '2026-09-03');
+  assert.equal(pickNavHistory({ fund: launched, kontan: { nav: rows('2026-09-01') } }).points[0].date, '2026-09-03');
+
+  const monthly = {
+    nav: [],
+    aum: ['2026-08-01', '2026-09-01', '2026-10-01'].map((date) => ({ date, aum_idr: 1e9 })),
+    units: ['2026-08-01', '2026-09-01', '2026-10-01'].map((date) => ({ date, units: 1e6 })),
   };
 
-  assert.deepEqual(pickAumHistory(fund).points.map((point) => point.value), [4.1e11, 4e11]);
-});
-
-test('pickAumHistory keeps the Bibit figure of a class that reports its own AUM', () => {
-  const fund = { ojk: { months: [{ month: '2026-10', aum: 4e11, fund_aum: 1e12 }] }, aum: [{ date: '2026-10-01', aum: 4e11 }, { date: '2026-11-01', aum: 4.1e11 }] };
-
-  assert.deepEqual(pickAumHistory(fund).points.map((point) => point.value), [4e11, 4.1e11]);
+  assert.deepEqual(pickNavHistory({ fund: launched, bareksa: monthly }).points.map((point) => point.date), ['2026-09-01', '2026-10-01']);
 });
 
 test('pickAumHistory accepts a more than tenfold rise that the next Bareksa month confirms, but not a fall', () => {

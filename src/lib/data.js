@@ -286,12 +286,8 @@ function loadMakmur(ids) {
 let ojkMonthsByName = null;
 let newestOjkMonth = '';
 
-// OJK lists each share class as a fund of its own, named after the fund with "Kelas ..." at the end.
-const fundOfClass = (row) => `${row.manager}|${row.fund.replace(/\s+kelas\s.*$/i, '').toUpperCase()}`;
-
 // Every fund OJK lists, by the name OJK writes, with one row per month (oldest first): the manager, custodian,
-// type, currency, AUM in rupiah (also for a USD fund), units in the fund's own currency, and, for a share class,
-// the AUM of all classes of its fund.
+// type, currency, AUM in rupiah (also for a USD fund), and units in the fund's own currency.
 function loadOjkMonthsByName() {
   if (ojkMonthsByName === null) {
     const files = existsSync(OJK_DIR) ? readdirSync(OJK_DIR).filter((file) => file.endsWith('.csv')).sort() : [];
@@ -303,31 +299,13 @@ function loadOjkMonthsByName() {
 
       newestOjkMonth = month;
 
-      const monthRows = new Map();
-
       for (const row of readCsvObjects(OJK_DIR, file)) {
-        if (!monthRows.has(row.fund)) {
-          monthRows.set(row.fund, row);
-        }
-      }
-
-      const classesByFund = Map.groupBy(monthRows.values(), fundOfClass);
-
-      for (const row of monthRows.values()) {
         const rows = ojkMonthsByName.get(row.fund) ?? [];
-        const classes = classesByFund.get(fundOfClass(row));
 
-        rows.push({
-          month,
-          manager: row.manager,
-          custodian: row.custodian,
-          type: row.type,
-          currency: row.currency,
-          aum: Number(row.aum),
-          units: Number(row.units),
-          ...(classes.length > 1 && { fund_aum: classes.reduce((total, other) => total + Number(other.aum), 0) }),
-        });
-        ojkMonthsByName.set(row.fund, rows);
+        if (rows.at(-1)?.month !== month) {
+          rows.push({ month, manager: row.manager, custodian: row.custodian, type: row.type, currency: row.currency, aum: Number(row.aum), units: Number(row.units) });
+          ojkMonthsByName.set(row.fund, rows);
+        }
       }
     }
   }
@@ -335,10 +313,20 @@ function loadOjkMonthsByName() {
   return ojkMonthsByName;
 }
 
+let usdRates = null;
+
+// The last JISDOR of each month, which a later row of the same month overwrites.
+function monthEndUsdRate(month) {
+  usdRates ??= new Map(readCsvObjects(MACRO_DIR, 'usd-idr.csv').map((row) => [row.date.slice(0, 7), Number(row.idr_per_usd)]));
+
+  return usdRates.get(month);
+}
+
 // What OJK's monthly statistics say about a fund, or null when the fund is not linked to an OJK fund.
 // `status` is "zero_aum" when OJK's latest AUM is 0 (the fund is dissolved or not launched, per OJK),
 // "not_listed" when OJK no longer lists the fund in its newest month, and "registered" otherwise.
-function loadOjk(name) {
+// A USD fund's months also have the AUM in dollars, at the rate OJK uses: the JISDOR of the month's end.
+function loadOjk(name, currency) {
   const months = name === null ? undefined : loadOjkMonthsByName().get(name);
 
   if (months === undefined) {
@@ -361,7 +349,11 @@ function loadOjk(name) {
     type: latest.type,
     currency: latest.currency,
     status,
-    months: months.map(({ month, aum, units, fund_aum }) => ({ month, aum, units, ...(fund_aum !== undefined && { fund_aum }) })),
+    months: months.map(({ month, aum, units }) => {
+      const rate = currency === 'USD' ? monthEndUsdRate(month) : undefined;
+
+      return { month, aum, units, ...(rate !== undefined && { aum_usd: aum / rate }) };
+    }),
   };
 }
 
@@ -391,7 +383,7 @@ function readFundRecord(id) {
     kontan: loadKontan(kontan),
     bareksa: loadBareksa(bareksa),
     makmur: makmurFund,
-    ojk: loadOjk(fund.ojk),
+    ojk: loadOjk(fund.ojk, fund.currency),
   };
 }
 

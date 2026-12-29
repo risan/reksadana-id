@@ -148,8 +148,10 @@ const fetchChart = async (pathname, period) => {
 
 // Each chart is stored as a CSV keyed by date. Rows from the API replace stored rows on the same date, and the
 // others are kept. A full chart also replaces every stored row inside its own date range.
-// Returns the chart's newest date, or null when it has no rows.
-export const updateChart = async ({ file, pathname, header, toRow, forceFull }) => {
+// `rescaled` says the chart's adjusted NAVs have a new basis (a new dividend), so kept rows lose theirs.
+// Returns the chart's newest date as `end`, and whether it reaches over every stored adjusted NAV as
+// `coversAdjusted`, or null when it has no rows.
+export const updateChart = async ({ file, pathname, header, toRow, forceFull, rescaled = false }) => {
   const storedRows = await readCsvRows(file);
   const period = forceFull ? 'ALL' : chartPeriodSince(storedRows.at(-1)?.[0]);
   const chart = await fetchChart(pathname, period);
@@ -160,7 +162,11 @@ export const updateChart = async ({ file, pathname, header, toRow, forceFull }) 
 
   const dates = chart.map((point) => point.formated_date).sort();
   const isReplaced = (date) => period === 'ALL' && date >= dates[0] && date <= dates.at(-1);
-  const rowsByDate = new Map(storedRows.filter((row) => !isReplaced(row[0])).map((row) => [row[0], row]));
+  const keptRows = storedRows.filter((row) => !isReplaced(row[0]));
+  // Adjusted NAVs of two bases side by side would look like a dividend that nobody paid.
+  const rowsByDate = new Map((rescaled ? keptRows.map(([date, nav]) => [date, nav, '']) : keptRows).map((row) => [row[0], row]));
+  const adjustedDates = storedRows.filter((row) => row[2]).map((row) => row[0]);
+  const coversAdjusted = adjustedDates.every((date) => date >= dates[0] && date <= dates.at(-1));
 
   for (const point of chart) {
     rowsByDate.set(point.formated_date, toRow(point));
@@ -170,7 +176,7 @@ export const updateChart = async ({ file, pathname, header, toRow, forceFull }) 
 
   await writeFileAtomic(file, toCsv(header, rows));
 
-  return dates.at(-1);
+  return { end: dates.at(-1), coversAdjusted };
 };
 
 const fileExists = (file) => fs.access(file).then(() => true, () => false);
@@ -228,7 +234,7 @@ const withWorkingUrls = async (documents) => {
 const saveNavFromList = async (file, nav) => {
   const storedRows = await readCsvRows(file);
 
-  if (storedRows.some((row) => row[0] === nav.date)) {
+  if (storedRows.at(-1)?.[0] >= nav.date) {
     return;
   }
 
@@ -258,22 +264,24 @@ export const scrapeFund = async (fund) => {
 
   const navChanged = Boolean(fund.nav?.date) && (fund.nav.date !== previous?.nav?.date || !(await fileExists(navFile)));
   const hasListRows = (await readCsvRows(navFile)).some((row) => row[2] === '');
-  let chartEnd = null;
+  let chart = null;
 
   // A new dividend rescales every past adjusted NAV, and rows saved from the fund list
   // should give way to the full chart once Bibit has one, so both need the full history.
   if (dividendsChanged || navChanged) {
-    chartEnd = await updateChart({
+    chart = await updateChart({
       file: navFile,
       pathname: `/products/${symbol}/chart`,
       header: NAV_HEADER,
       toRow: (point) => [point.formated_date, point.value, point.value_adjusted],
       forceFull: dividendsChanged || hasListRows,
+      rescaled: dividendsChanged,
     });
   }
 
-  // Some charts stop before the fund list's date.
-  if (navChanged && (chartEnd === null || chartEnd < fund.nav.date) && fund.nav.value !== null) {
+  // Some charts stop before the fund list's date. The stored history is checked, not the previous fund file: it can
+  // lack the list NAV of a date that is not new.
+  if (fund.nav?.date && fund.nav.value !== null) {
     await saveNavFromList(navFile, fund.nav);
   }
 
@@ -309,8 +317,8 @@ export const scrapeFund = async (fund) => {
     });
   }
 
-  // Save new dividends only once the full NAV refresh has landed, or the next run would skip it.
-  if (dividendsChanged && chartEnd) {
+  // Save new dividends only once the whole adjusted history has their basis, or the next run would not refetch it.
+  if (dividendsChanged && chart?.coversAdjusted) {
     await writeJson(dividendsFile, dividends);
   }
 

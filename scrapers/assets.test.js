@@ -23,7 +23,7 @@ test('Yahoo chart rows read daily closes, round float noise, and drop null, zero
     },
   };
 
-  assert.deepEqual(parseYahooChartRows(json, '2026-12-16'), [
+  assert.deepEqual(parseYahooChartRows(json, '2026-12-17'), [
     ['2026-12-11', '3743.7'],
     ['2026-12-14', '3689.6'],
   ]);
