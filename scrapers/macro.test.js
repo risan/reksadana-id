@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { findNextPageTarget, firstDateToFetch, isRecent, isRefusal, parseBiRateRows, parseInflationRows, parseJisdorRows, parseKursLokalRows } from './macro.js';
+import { findNextPageTarget, findStaleFiles, firstDateToFetch, isRefusal, parseBiRateRows, parseInflationRows, parseJisdorRows, parseKursLokalRows } from './macro.js';
 import { readFormFields } from './lib.js';
 
 const readFixture = (name) => fs.readFileSync(path.join(import.meta.dirname, 'fixtures', name), 'utf8');
@@ -81,11 +81,15 @@ test('the form fields are the inputs a browser sends, without buttons', () => {
   assert.equal(fields.has('ctl00$ButtonSearch'), false);
 });
 
-test('a refusal page is not an empty answer, and it only counts as a failure when the stored rates are old', () => {
+test('a refusal page is not an empty answer', () => {
   assert.equal(isRefusal('<h1>Akses Ditolak</h1> URL yang Anda minta ditolak.'), true);
   assert.equal(isRefusal(readFixture('jisdor.xml')), false);
-  assert.equal(isRecent('2026-12-15', '2026-12-29'), true);
-  assert.equal(isRecent('2026-12-14', '2026-12-29'), false);
+});
+
+test('every rate that has no new day for more than 14 days is named', () => {
+  const newest = { 'usd-idr.csv': '2026-12-28', 'eur-idr.csv': '2026-12-15', 'chf-idr.csv': '2026-12-14', 'sgd-idr.csv': undefined };
+
+  assert.deepEqual(findStaleFiles(newest, '2026-12-29'), ['chf-idr.csv (2026-12-14)', 'sgd-idr.csv (undefined)']);
 });
 
 test('a pause of more than a month is filled from the newest stored day', () => {

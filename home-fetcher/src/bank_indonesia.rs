@@ -18,6 +18,8 @@ const MONTHS: [&str; 12] = [
     "januari", "februari", "maret", "april", "mei", "juni", "juli", "agustus", "september",
     "oktober", "november", "desember",
 ];
+// Bank Indonesia lists 0.00 % for 2002-12, before a change over a year exists.
+const FIRST_INFLATION_MONTH: &str = "2003-01";
 // Bank Indonesia can correct the last days, so they are asked for again.
 const RECENT_DAYS: u64 = 30;
 const REQUEST_PAUSE_MS: u64 = 1_000;
@@ -115,9 +117,13 @@ fn parse_percentages(html: &str, date_words: usize) -> Rows {
                 .parse()
                 .ok()?;
 
-            Some((date.clone(), format!("{date},{percent}")))
+            percent.is_finite().then(|| (date.clone(), format!("{date},{percent}")))
         })
         .collect()
+}
+
+fn parse_inflation(html: &str) -> Rows {
+    parse_percentages(html, 2).split_off(FIRST_INFLATION_MONTH)
 }
 
 fn cell_text(cell: &str) -> String {
@@ -143,7 +149,7 @@ fn parse_date(text: &str, date_words: usize) -> Option<String> {
         return None;
     }
 
-    let year: i32 = words[date_words - 1].parse().ok()?;
+    let year: i32 = Some(words[date_words - 1]).filter(|year| year.len() == 4)?.parse().ok()?;
     let name = words[date_words - 2].to_lowercase();
     let month = MONTHS.iter().position(|month| *month == name)? as u32 + 1;
 
@@ -187,7 +193,9 @@ fn merge(stored: &str, mut fresh: Rows) -> String {
             .or_insert_with(|| line.to_string());
     }
 
-    let mut merged = stored[..kept_end].to_string();
+    let mut merged = stored[..kept_end].trim_end().to_string();
+
+    merged.push('\n');
 
     for line in fresh.values() {
         merged.push_str(line);
@@ -275,7 +283,7 @@ pub fn run() -> bool {
     ));
     results.push((
         "Inflation".to_string(),
-        update("inflation.csv", |_| fetch_page(INFLATION_URL).map(|html| parse_percentages(&html, 2))),
+        update("inflation.csv", |_| fetch_page(INFLATION_URL).map(|html| parse_inflation(&html))),
     ));
 
     println!("{} requests", http.count());
@@ -317,7 +325,7 @@ mod tests {
             lines(parse_percentages(BI_RATE, 3)),
             ["2026-06-18,5.75", "2026-07-22,5.75", "2026-08-19,5.75", "2026-09-23,5.75"]
         );
-        assert!(lines(parse_percentages(INFLATION, 2)).ends_with(&["2026-07,2.88".into(), "2026-08,3.19".into()]));
+        assert_eq!(lines(parse_inflation(INFLATION)), ["2003-01,8.68", "2026-07,2.88", "2026-08,3.19"]);
     }
 
     #[test]
@@ -342,6 +350,10 @@ mod tests {
             "date,rate\n2026-01-01,1\n2026-01-02,2.5\n2026-01-03,3\n2026-01-04,4\n"
         );
         assert_eq!(merge(stored, Rows::new()), stored);
+        assert_eq!(
+            merge("date,rate\n2026-01-01,1", Rows::from([("2026-01-02".into(), "2026-01-02,2".into())])),
+            "date,rate\n2026-01-01,1\n2026-01-02,2\n"
+        );
     }
 
     #[test]

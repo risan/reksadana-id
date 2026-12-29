@@ -37,13 +37,16 @@ It has 128 MB for everything, so each program must stay under 10 MB. Bank Indone
 when its index lists every file of the repository (15 MB), so the clone knows only the folders that the fetcher uses:
 
 ```sh
-git clone --filter=blob:none --sparse git@github.com:risan/reksadana-id.git /srv/reksadana
+git clone --filter=blob:none --no-checkout git@github.com:risan/reksadana-id.git /srv/reksadana
 cd /srv/reksadana
 # The folder `none` does not exist. It brings only the files directly in data/bibit, without the folders in it.
 git sparse-checkout set --cone --sparse-index scripts scrapers data/bibit/none data/kontan data/ojk data/macro
 git config gc.auto 0
 git config pack.threads 1
+git checkout main
 ```
+
+`git pull` does not update the program. After a change here, first copy the new one to `/usr/local/bin/reksadana-fetch`.
 
 Its crontab, in Jakarta time. Bank Indonesia publishes the dollar rate of the day after 16:00:
 

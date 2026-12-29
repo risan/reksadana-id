@@ -34,7 +34,7 @@ Everything is free to use with no API key or login:
 | `data/managers/` | Audited operating expenses parsed from prospectuses published on investment managers' websites | Weekly |
 | `data/kontan/` | Fund list and rolling 12-month daily NAV | Monthly (home network) |
 | `data/makmur/` | Latest price, returns, asset allocation, top holdings, and document links | Weekly |
-| `data/ojk/` | Official monthly AUM and units for registered funds from OJK | Monthly (8th–15th UTC) |
+| `data/ojk/` | Official monthly AUM and units for registered funds from OJK | Monthly (8th–15th UTC, and the 20th from home) |
 | `data/benchmarks/` | Daily levels for IDX stock indices (`ihsg`, `lq45`, `idx30`, `jii`, `issi`, `sri-kehati`), Bareksa category indices, COMEX gold (`gold-usd`), Bitcoin (`btc-usd`), and Ethereum (`eth-usd`), with metadata in `benchmarks.json` | Daily |
 | `data/macro/` | Bank Indonesia JISDOR (`usd-idr.csv`), Kurs Transaksi BI (`sgd-idr.csv`, `gbp-idr.csv`, `eur-idr.csv`, `chf-idr.csv`, `myr-idr.csv`), BI-Rate (`bi-rate.csv`), and monthly YoY inflation (`inflation.csv`) | Working days (home network) |
 
