@@ -224,6 +224,19 @@ test('pickAumHistory switches to Bareksa when Bibit is off by more than tenfold 
   assert.equal(pickAumHistory(fund).source, 'bibit');
 });
 
+test('a dollar fund that Bareksa takes for a rupiah fund has its dollars in the rupiah column', () => {
+  const fund = {
+    fund: { name: 'Fund USD', currency: 'USD' },
+    aum: [{ date: '2026-08-01', aum: 25_431_048.7 }],
+    bareksa: { aum: [{ date: '2026-08-01', aum_idr: 25_431_049, aum_usd: 1406.74 }, { date: '2026-09-01', aum_idr: 29_713_730, aum_usd: 1664.08 }], units: [], nav: [] },
+  };
+
+  assert.deepEqual(pickAumHistory(fund).points.map((point) => [point.date, Math.round(point.value), point.currency]), [
+    ['2026-08-01', 25_431_049, 'USD'],
+    ['2026-09-01', 29_713_730, 'USD'],
+  ]);
+});
+
 test('every AUM point carries its own currency: Bareksa by column, Bibit by the fund, null when unknown', () => {
   const bareksa = { aum: [{ date: '2026-08-01', aum_idr: 418_000_000, aum_usd: 25_000 }], units: [], nav: [] };
 

@@ -465,13 +465,22 @@ function extendAumWithBareksa(bibit, bareksa) {
   return !isFarOff(first.value, last.value) || isConfirmedRise ? [...bibit, ...newer] : bibit;
 }
 
+// Bareksa can take a dollar fund for a rupiah fund. Then its rupiah column holds the dollars that Bibit has, as the
+// newest month of both shows.
+function hasDollarsAsRupiah(fund) {
+  const bibitByMonth = new Map((fund.aum ?? []).map((row) => [row.date.slice(0, 7), row.aum]));
+  const newest = fund.bareksa?.aum?.findLast((row) => row.aum_idr > 0 && bibitByMonth.get(row.date.slice(0, 7)) > 0);
+
+  return newest !== undefined && Math.abs(bibitByMonth.get(newest.date.slice(0, 7)) / newest.aum_idr - 1) < 0.01;
+}
+
 // Every point knows its currency: Bareksa's column names it, and Bibit's figure is in the currency of the fund
 // (null when no source states it, which the pages then show without a currency).
 export function pickAumHistory(fund) {
   const isUsd = fundCurrency(fund) === 'USD';
   const currency = isUsd ? 'USD' : 'IDR';
   const launchMonth = classLaunchDate(fund).slice(0, 7);
-  const bareksa = since(dropAumErrors(cleanPoints(fund.bareksa?.aum ?? [], isUsd ? 'aum_usd' : 'aum_idr', 'bareksa', currency)), launchMonth);
+  const bareksa = since(dropAumErrors(cleanPoints(fund.bareksa?.aum ?? [], isUsd && !hasDollarsAsRupiah(fund) ? 'aum_usd' : 'aum_idr', 'bareksa', currency)), launchMonth);
   const bibitAll = since(dropAumErrors(cleanPoints(fund.aum ?? [], 'aum', 'bibit', fundCurrency(fund))), launchMonth);
 
   if (fund.ojk && SHARE_CLASS.test(`${fund.fund?.name} ${fund.ojk.name}`)) {
