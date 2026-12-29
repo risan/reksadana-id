@@ -785,49 +785,109 @@ export const linkFunds = ({ records: inputRecords, aliases, registry, today }) =
   };
 };
 
-// OJK names a fund type right after "Reksa Dana" ("REKSA DANA INDEKS BAHANA IDX30"), which the other sources leave out.
+// OJK writes the sharia label and the fund type right after "Reksa Dana" ("REKSA DANA SYARIAH TERPROTEKSI BAHANA
+// ..."), which the other sources often leave out.
+const OJK_SHARIA_WORDS = /^(syariah )?(berbasis sukuk )?/;
 const OJK_TYPE_WORD = /^(terproteksi|indeks|campuran|saham|pasar uang|pendapatan tetap) /;
+const OJK_NAME_FORMS = [
+  (name) => name,
+  (name) => name.replace(OJK_SHARIA_WORDS, ''),
+  (name) => name.replace(OJK_SHARIA_WORDS, '').replace(OJK_TYPE_WORD, ''),
+];
 
-// OJK lists every registered fund by name and manager, with no ID. A fund takes the OJK name that has the same
-// normalized name and manager as one of its own names, when both sides are unique: the fund has one such OJK name,
-// the OJK name has one such fund, and OJK itself lists the name once. The fund's own name counts before its other
-// names, and OJK's name as written before the name without its type word. `ojkFunds` are the newest OJK rows as
-// { name, manager, currency, count }, with `count` the number of rows with that name in its month.
+// OJK renamed these classes, so no name matches. Each holds the fund's assets to the rupiah.
+const OJK_RENAMED_CLASSES = { RD69: 'REKSA DANA SYARIAH BERBASIS SUKUK AVRIST ADA SUKUK BERKAH SYARIAH DIVIDEN' };
+
+// Whatever follows "Kelas" names the class, however it is spaced: "Kelas Dr 1" is "KELAS DR1".
+const splitClass = (name) => {
+  const [base, ...rest] = normalizeName(name).split(/\b(?:kelas|class)\b/);
+
+  return { base: base.trim(), shareClass: rest.join('').replaceAll(' ', '') };
+};
+
+// OJK lists every registered fund and share class by name and manager, with no ID. A fund takes the OJK name that
+// has the same normalized name, class, manager and currency as its own, when both sides are unique: the fund has
+// one such OJK name, the OJK name has one such fund that matches it best, and OJK itself lists the name once. The class is the one the
+// fund's names state, so a name without it cannot lead to another record. The fund's own name counts before its
+// other names, and OJK's name as written before its shorter forms. `ojkFunds` are the newest OJK rows as
+// { name, manager, currency, month, aum, count }, with `count` the number of rows with that name in its month.
 export const matchOjkFunds = (funds, ojkFunds) => {
-  const keyOf = (name, manager) => `${normalizeName(name)}|${normalizeManager(manager)}`;
-  const usable = ojkFunds.filter((ojk) => ojk.count === 1 && normalizeManager(ojk.manager) !== '');
-  const indexes = [
-    Map.groupBy(usable, (ojk) => keyOf(ojk.name, ojk.manager)),
-    Map.groupBy(usable, (ojk) => keyOf(normalizeName(ojk.name).replace(OJK_TYPE_WORD, ''), ojk.manager)),
-  ];
+  const keyOf = (base, shareClass, manager) => `${base}|${shareClass}|${normalizeManager(manager)}`;
+  const usable = ojkFunds.filter((ojk) => ojk.count === 1 && normalizeManager(ojk.manager) !== '')
+    .map((ojk) => ({ ...ojk, ...splitClass(ojk.name) }));
+  const indexes = OJK_NAME_FORMS.map((form) => Map.groupBy(usable, (ojk) => keyOf(form(ojk.base), ojk.shareClass, ojk.manager)));
+  const namesWithClasses = new Set(usable.filter((ojk) => ojk.shareClass !== '').map((ojk) => keyOf(ojk.base, '', ojk.manager)));
+  const hasClasses = (ojk) => namesWithClasses.has(keyOf(ojk.base, '', ojk.manager));
+  const newestMonth = usable.map((ojk) => ojk.month).sort().at(-1);
 
   const findCandidates = (fund) => {
-    for (const index of indexes) {
-      for (const name of [fund.name, ...fund.otherNames]) {
-        const candidates = (index.get(keyOf(name, fund.manager)) ?? []).filter((ojk) => fund.currency === '' || ojk.currency === fund.currency);
+    const renamed = usable.filter((ojk) => ojk.name === OJK_RENAMED_CLASSES[fund.id]);
 
-        if (candidates.length > 0) {
-          return candidates;
-        }
-      }
+    if (renamed.length > 0) {
+      return { candidates: renamed, form: 0 };
     }
 
-    return [];
+    const names = [fund.name, ...fund.otherNames].map(splitClass);
+    const shareClass = names.find((name) => name.shareClass !== '')?.shareClass ?? '';
+    const find = (wanted) => {
+      for (const [form, index] of indexes.entries()) {
+        for (const { base } of names) {
+          const candidates = (index.get(keyOf(base, wanted, fund.manager)) ?? []).filter((ojk) => fund.currency === '' || ojk.currency === fund.currency);
+
+          if (candidates.length > 0) {
+            return { candidates, form };
+          }
+        }
+      }
+
+      return { candidates: [], form: 0 };
+    };
+
+    const ofClass = find(shareClass);
+    const isGone = (ojk) => ojk.month < newestMonth;
+    // A class that had assets when OJK stopped listing its name may only have lost the class from the name.
+    const mayHaveMoved = ofClass.candidates.every((ojk) => isGone(ojk) && ojk.aum > 0);
+
+    if (shareClass === '' || (ofClass.candidates.length > 0 && !mayHaveMoved)) {
+      return ofClass;
+    }
+
+    // OJK lists some funds with one class under the plain name, and moves some there from a class name. The plain
+    // record of a fund with other classes holds no assets, so it is no class's record.
+    const plain = find('');
+
+    if (ofClass.candidates.length > 0) {
+      const movedTo = plain.candidates.filter((ojk) => ojk.aum > 0 && !isGone(ojk));
+
+      return movedTo.length > 0 ? { ...plain, candidates: movedTo } : ofClass;
+    }
+
+    return { ...plain, candidates: plain.candidates.filter((ojk) => ojk.aum > 0 && !hasClasses(ojk)) };
   };
 
-  const ojkNamesByFundId = new Map();
+  const claims = [];
 
   for (const fund of funds) {
-    const candidates = normalizeManager(fund.manager) === '' ? [] : findCandidates(fund);
+    const { candidates, form } = normalizeManager(fund.manager) === '' ? { candidates: [] } : findCandidates(fund);
 
     if (candidates.length === 1) {
-      ojkNamesByFundId.set(fund.id, candidates[0].name);
+      claims.push({ id: fund.id, name: candidates[0].name, form });
     }
   }
 
-  const fundsByOjkName = Map.groupBy(ojkNamesByFundId, ([, ojkName]) => ojkName);
+  const linked = new Map();
 
-  return new Map([...ojkNamesByFundId].filter(([, ojkName]) => fundsByOjkName.get(ojkName).length === 1));
+  // Of the funds that claim one OJK name, the one that needs the fewest words dropped to match it wins.
+  for (const [name, claimers] of Map.groupBy(claims, (claim) => claim.name)) {
+    const closest = Math.min(...claimers.map((claim) => claim.form));
+    const winners = claimers.filter((claim) => claim.form === closest);
+
+    if (winners.length === 1) {
+      linked.set(winners[0].id, name);
+    }
+  }
+
+  return linked;
 };
 
 const readNavSeries = (file, valueColumn) => {
@@ -947,7 +1007,7 @@ const loadOjkFunds = async () => {
     for (const row of await readCsvRecords(`${OJK_DIR}/${file}`)) {
       const known = latestByName.get(row.fund);
 
-      latestByName.set(row.fund, { name: row.fund, manager: row.manager, currency: row.currency, month, count: known?.month === month ? known.count + 1 : 1 });
+      latestByName.set(row.fund, { name: row.fund, manager: row.manager, currency: row.currency, aum: Number(row.aum), month, count: known?.month === month ? known.count + 1 : 1 });
     }
   }
 
