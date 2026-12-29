@@ -807,10 +807,10 @@ const splitClass = (name) => {
 
 // OJK lists every registered fund and share class by name and manager, with no ID. A fund takes the OJK name that
 // has the same normalized name, class, manager and currency as its own, when both sides are unique: the fund has
-// one such OJK name, the OJK name has one such fund that matches it best, and OJK itself lists the name once. The class is the one the
-// fund's names state, so a name without it cannot lead to another record. The fund's own name counts before its
-// other names, and OJK's name as written before its shorter forms. `ojkFunds` are the newest OJK rows as
-// { name, manager, currency, month, aum, count }, with `count` the number of rows with that name in its month.
+// one such OJK name, the OJK name has one such fund that matches it best, and OJK itself lists the name once. The
+// class is the one the fund's names state, so a name without it cannot lead to another record. The fund's own name
+// counts before its other names, and OJK's name as written before its shorter forms. `ojkFunds` are the newest OJK
+// rows as { name, manager, currency, month, aum, count }, with `count` the number of rows with that name in its month.
 export const matchOjkFunds = (funds, ojkFunds) => {
   const keyOf = (base, shareClass, manager) => `${base}|${shareClass}|${normalizeManager(manager)}`;
   const usable = ojkFunds.filter((ojk) => ojk.count === 1 && normalizeManager(ojk.manager) !== '')
