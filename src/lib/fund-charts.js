@@ -3,14 +3,14 @@ import 'uplot/dist/uPlot.min.css';
 import * as m from '../paraglide/messages.js';
 import { setLocale } from '../paraglide/runtime.js';
 import { rebaseBenchmark } from './benchmarks.js';
+import { ZOOM_DRAG, attachZoomReset, dateTicks, utcDate } from './chart-tools.js';
 import { observeChartSize, withAlpha } from './chart-utils.js';
 import { fetchFundRecord, getJson } from './fetch-json.js';
-import { changeClass, escapeHtml, formatChange, formatCompact, formatDate, formatMoney, formatMonth, formatMonthName, formatNav, formatNumber, tightenSeparators } from './format.js';
+import { changeClass, escapeHtml, formatChange, formatCompact, formatDate, formatMoney, formatMonth, formatNav, formatNumber, tightenSeparators } from './format.js';
 import { dividendEvents, periodStartIndex, pickAumHistory, pickNavHistory, withDividendsReinvested } from './series.js';
 
 const RANGE_PERIODS = { '1M': '1m', '3M': '3m', '6M': '6m', YTD: 'ytd', '1Y': '1y', '3Y': '3y', '5Y': '5y', All: 'all' };
 const DEFAULT_RANGE = '1Y';
-const DAY_SECONDS = 24 * 60 * 60;
 const PRICE_HEIGHT = 280;
 const AUM_HEIGHT = 92;
 
@@ -24,42 +24,6 @@ export function toSeconds(date) {
 
 export function toDate(seconds) {
   return new Date(seconds * 1000).toISOString().slice(0, 10);
-}
-
-// Month names inside a year, the year alone over several years, and the day within a month.
-// A label too close to an edge of the plot would be cut off, so it is left out.
-function dateTicks(locale) {
-  const EDGE_PIXELS = 20;
-
-  return (chart, ticks) => {
-    if (ticks.length === 0) {
-      return [];
-    }
-
-    const spanDays = (ticks.at(-1) - ticks[0]) / DAY_SECONDS;
-    const plotWidth = chart.bbox.width / uPlot.pxRatio;
-
-    return ticks.map((tick) => {
-      const position = chart.valToPos(tick, 'x');
-
-      if (position < EDGE_PIXELS || plotWidth - position < EDGE_PIXELS) {
-        return null;
-      }
-
-      const date = new Date(tick * 1000);
-      const month = formatMonthName(date.getUTCFullYear(), date.getUTCMonth() + 1, locale);
-
-      if (spanDays > 2 * 365) {
-        return date.getUTCMonth() === 0 ? String(date.getUTCFullYear()) : null;
-      }
-
-      if (spanDays > 75) {
-        return date.getUTCMonth() === 0 ? `${month} ${date.getUTCFullYear()}` : month;
-      }
-
-      return `${date.getUTCDate()} ${month}`;
-    });
-  };
 }
 
 function dateAxis(locale, show) {
@@ -292,6 +256,8 @@ export async function mountFundCharts(symbol, includeToggle) {
   let data = null;
   let range = DEFAULT_RANGE;
   let startIndex = 0;
+  let endIndex = points.length - 1;
+  const zoomReset = document.getElementById('zoom-reset');
   let navChart = null;
   let aumChart = null;
   // An index drawn over the NAV, chosen with the "Compare with" pills. Its levels load on first use.
@@ -301,7 +267,7 @@ export async function mountFundCharts(symbol, includeToggle) {
   const benchmarkLevels = new Map();
   let benchmarkId = '';
 
-  const hasBenchmarkLine = () => benchmarkId !== '' && data[2].at(-1) !== null;
+  const hasBenchmarkLine = () => benchmarkId !== '' && data[2][endIndex] !== null;
   const benchmarkColor = () => cssColor(benchmarks.get(benchmarkId)?.color ?? '--series-2');
   const hasAumChart = aumContainer !== null && aumHistory.points.length >= 2;
 
@@ -319,7 +285,7 @@ export async function mountFundCharts(symbol, includeToggle) {
         cursor: {
           sync,
           points: { size: 6, width: 1.5, stroke: () => cssColor('--surface'), fill: (_, seriesIndex) => (seriesIndex === 1 ? cssColor('--accent') : benchmarkColor()) },
-          drag: { x: false, y: false },
+          drag: { ...ZOOM_DRAG, setScale: false },
         },
         scales: { x: { time: true } },
         series: [
@@ -345,7 +311,7 @@ export async function mountFundCharts(symbol, includeToggle) {
           showDates: !hasAumChart,
           percentBase: () => (hasBenchmarkLine() ? points[startIndex].value : null),
         }),
-        tzDate: (seconds) => uPlot.tzDate(new Date(seconds * 1000), 'UTC'),
+        tzDate: utcDate,
         hooks: {
           // A hairline at the range's starting NAV shows at a glance whether the fund is above or below it.
           draw: [
@@ -406,7 +372,7 @@ export async function mountFundCharts(symbol, includeToggle) {
         height: AUM_HEIGHT,
         padding: [6, 0, 0, 0],
         legend: { show: false },
-        cursor: { sync, points: { show: false }, drag: { x: false, y: false } },
+        cursor: { sync, points: { show: false }, drag: { ...ZOOM_DRAG, setScale: false } },
         scales: { x: { time: true }, y: { range: (_, __, max) => [0, max * 1.05] } },
         series: [
           {},
@@ -418,7 +384,7 @@ export async function mountFundCharts(symbol, includeToggle) {
           },
         ],
         axes: [dateAxis(locale, true), { show: false }],
-        tzDate: (seconds) => uPlot.tzDate(new Date(seconds * 1000), 'UTC'),
+        tzDate: utcDate,
         hooks: { setCursor: [] },
       },
       aumData,
@@ -432,26 +398,16 @@ export async function mountFundCharts(symbol, includeToggle) {
     observeChartSize(aumContainer, () => aumChart, () => AUM_HEIGHT);
   }
 
-  function applyRange(chosenRange) {
-    if (!navChart) {
-      return;
-    }
-
-    range = chosenRange;
-
-    startIndex = periodStartIndex(history, RANGE_PERIODS[range]);
-
-    const end = points.at(-1);
+  // Shows the points from `startIndex` to `endIndex`: the readout, the start line and the benchmark all follow them.
+  function showWindow(min, max) {
     const start = points[startIndex];
-    const min = toSeconds(start.date);
-    const max = toSeconds(end.date);
+    const end = points[endIndex];
     const change = end.value / start.value - 1;
-
     const levels = benchmarkLevels.get(benchmarkId);
 
     data[2] = levels ? rebaseBenchmark(points, levels, startIndex) : points.map(() => null);
 
-    const benchmarkEnd = data[2].at(-1);
+    const benchmarkEnd = data[2][endIndex];
     const hasBenchmark = benchmarkEnd !== null;
     const benchmarkChange = hasBenchmark ? benchmarkEnd / start.value - 1 : null;
 
@@ -465,19 +421,56 @@ export async function mountFundCharts(symbol, includeToggle) {
     }`);
     navChart.setSeries(2, { show: hasBenchmark });
     navChart.setData(data);
+    navChart.setScale('x', { min, max });
+    aumChart?.setScale('x', { min, max });
+  }
 
+  function applyRange(chosenRange) {
+    if (!navChart) {
+      return;
+    }
+
+    range = chosenRange;
+    startIndex = periodStartIndex(history, RANGE_PERIODS[range]);
+    endIndex = points.length - 1;
+    zoomReset.hidden = true;
+
+    const min = data[0][startIndex];
+    const max = data[0][endIndex];
     // On "All" the size chart keeps its own full history, which can start or end outside the NAV's, so both charts
     // show the stretch that holds either, and their dates stay in line.
     const aumDates = aumChart?.data[0];
-    const xMin = range === 'All' && aumChart ? Math.min(min, aumDates[0]) : min;
-    const xMax = range === 'All' && aumChart ? Math.max(max, aumDates.at(-1)) : max;
 
-    navChart.setScale('x', { min: xMin, max: xMax });
-    aumChart?.setScale('x', { min: xMin, max: xMax });
+    if (range === 'All' && aumChart) {
+      showWindow(Math.min(min, aumDates[0]), Math.max(max, aumDates.at(-1)));
+    } else {
+      showWindow(min, max);
+    }
 
     for (const button of rangeButtons) {
       button.setAttribute('aria-pressed', String(button.dataset.range === range));
     }
+  }
+
+  function zoomToSelection(chart) {
+    const { left, width } = chart.select;
+    const min = chart.posToVal(left, 'x');
+    const max = chart.posToVal(left + width, 'x');
+    const first = data[0].findIndex((seconds) => seconds >= min);
+    const last = data[0].findLastIndex((seconds) => seconds <= max);
+
+    // Two points are the least that make a line.
+    const isLine = first !== -1 && last > first;
+
+    chart.setSelect({ left: 0, top: 0, width: 0, height: 0 }, false);
+
+    if (isLine) {
+      startIndex = first;
+      endIndex = last;
+      showWindow(data[0][first], data[0][last]);
+    }
+
+    return isLine;
   }
 
   // A range is offered only when the history being drawn reaches back that far.
@@ -489,6 +482,10 @@ export async function mountFundCharts(symbol, includeToggle) {
 
   if (navChart) {
     disableUnavailableRanges();
+
+    for (const chart of [navChart, aumChart].filter(Boolean)) {
+      attachZoomReset(chart, zoomReset, () => applyRange(range), zoomToSelection);
+    }
 
     for (const button of rangeButtons) {
       button.addEventListener('click', () => applyRange(button.dataset.range));

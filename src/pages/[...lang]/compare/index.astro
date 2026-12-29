@@ -59,8 +59,11 @@ const RANGE_LABELS = { '1m': m.period_1m(), '6m': m.period_6m(), ytd: m.period_y
       <span class="aside" id="chart-start"></span>
     </h2>
     <div class="card chart-card">
-      <div class="seg" role="group" aria-label={m.chart_range_label()}>
-        {CHART_RANGES.map((range) => <button type="button" data-range={range} aria-pressed="false">{RANGE_LABELS[range]}</button>)}
+      <div class="chart-range">
+        <div class="seg" role="group" aria-label={m.chart_range_label()}>
+          {CHART_RANGES.map((range) => <button type="button" data-range={range} aria-pressed="false">{RANGE_LABELS[range]}</button>)}
+        </div>
+        <button type="button" class="btn zoom-reset" id="zoom-reset" hidden>{m.chart_zoom_reset()}</button>
       </div>
       <div class="chart" id="compare-chart"></div>
       <p class="chart-empty" id="chart-message" hidden></p>
@@ -186,7 +189,7 @@ const RANGE_LABELS = { '1m': m.period_1m(), '6m': m.period_6m(), ytd: m.period_y
     color: var(--ink-2);
   }
 
-  .chart-card .seg {
+  .chart-card .chart-range {
     margin-bottom: var(--s-3);
   }
 

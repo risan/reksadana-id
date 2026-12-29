@@ -22,6 +22,7 @@ import { readTrayText, writeTray } from './compare-tray.js';
 import { picker } from './compare-picker.js';
 import { escapeHtml, prepareFunds } from './explorer.js';
 import { fetchFundRecord, getJson } from './fetch-json.js';
+import { ZOOM_DRAG, attachZoomReset, utcDate } from './chart-tools.js';
 import { observeChartSize } from './chart-utils.js';
 import { attachTooltip, axes, chartHeight, cssColor, drawValueLabels, toSeconds } from './fund-charts.js';
 import { changeClass, formatChange, formatDate, formatMoney, formatMonth, formatNav, formatNumber, formatPercent } from './format.js';
@@ -230,11 +231,16 @@ export async function mountComparePage() {
         height: chartHeight(CHART_HEIGHT),
         padding: [8, 0, 0, 16],
         legend: { show: false },
-        cursor: { points: { size: 7, width: 2, fill: () => cssColor('--surface') }, drag: { x: false, y: false } },
+        cursor: { points: { size: 7, width: 2, fill: () => cssColor('--surface') }, drag: ZOOM_DRAG },
         scales: {
           x: { time: true },
           y: {
-            range: (_, low, high) => {
+            range: (plot, low, high) => {
+              // A zoomed chart gives its height to the lines instead of to the level where they started.
+              if (plot.scales.x.min > toSeconds(range.startDate)) {
+                return uPlot.rangeNum(low, high, 0.08, true);
+              }
+
               const lower = Math.min(low, 100);
               const upper = Math.max(high, 100);
               const padding = (upper - lower) * 0.08 || 1;
@@ -248,13 +254,17 @@ export async function mountComparePage() {
           ...analysis.eligible.map((entry) => ({ label: entry.id, stroke: () => cssColor(`--series-${ids.indexOf(entry.id) + 1}`), width: 1.6, spanGaps: true, points: { show: false } })),
         ],
         axes: axes((value) => formatNumber(value, locale, 0), locale),
-        tzDate: (seconds) => uPlot.tzDate(new Date(seconds * 1000), 'UTC'),
+        tzDate: utcDate,
         hooks: {
           // The hairline at 100 shows which items are above or below where they all started.
           draw: [
             (plot) => {
               const y = Math.round(plot.valToPos(100, 'y', true)) + 0.5;
               const { ctx, bbox } = plot;
+
+              if (y < bbox.top || y > bbox.top + bbox.height) {
+                return;
+              }
 
               ctx.save();
               ctx.strokeStyle = cssColor('--rule-strong');
@@ -290,6 +300,7 @@ export async function mountComparePage() {
     });
 
     chart.hooks.setCursor.push(updateTooltip);
+    attachZoomReset(chart, document.getElementById('zoom-reset'), render);
     chartStart.textContent = m.compare_chart_start({ start: formatDate(range.startDate, locale), end: formatDate(analysis.commonEnd, locale) });
 
     for (const button of rangeButtons) {

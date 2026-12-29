@@ -150,7 +150,7 @@ This site, [saham-id](https://github.com/risan/saham-id) and [fx](https://github
 
 - `src/styles/global.css`: colors, type, spacing and controls.
 - `src/styles/grid.css`: the explorer, from its sticky toolbar and table head to the cards on a phone.
-- `src/lib/use-grid.js` and `src/lib/sparkline-geometry.js`.
+- `src/lib/use-grid.js`, `src/lib/sparkline-geometry.js` and `src/lib/chart-tools.js`.
 - `playwright.config.js`, `e2e/fixtures.js` and `e2e/grid.spec.js`: the browser tests that the three have in common.
 - `GridIntro.vue`, `StatStrip.vue`, `SegFilter.vue`, `SortPicker.vue`, `GridSelect.vue`, `GridPager.vue`, `SortButton.vue` and `Sparkline.vue` in `src/components`.
 
