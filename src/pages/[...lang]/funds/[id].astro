@@ -358,7 +358,7 @@ const sources = [
 ].filter(Boolean);
 ---
 
-<Base title={`${info.name} (${id})`} description={manager ? m.fund_description({ name: info.name, manager }) : m.fund_description_no_manager({ name: info.name })} section="funds">
+<Base crumb={info.name} title={`${info.name} (${id})`} description={manager ? m.fund_description({ name: info.name, manager }) : m.fund_description_no_manager({ name: info.name })} section="funds">
   <header class="fund-head">
     <nav class="crumbs" aria-label={m.crumbs_label()}>
       <a href={href('/')}>{m.nav_funds()}</a>

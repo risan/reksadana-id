@@ -10,12 +10,27 @@ import { icon } from '../lib/icons.js';
 import { buildRelease } from '../lib/vendor/pagepatrol/upload-maps.mjs';
 import * as m from '../paraglide/messages.js';
 
-const { title, description = m.site_description(), section, indexable = true, alternatePath, missing = false } = Astro.props;
+const { title, description = m.site_description(), section, indexable = true, alternatePath, missing = false, crumb } = Astro.props;
 
 const locale = Astro.currentLocale ?? 'id';
 const pagePath = unlocalizedPath(Astro.url.pathname);
 const switchPath = alternatePath ?? pagePath;
 const absoluteUrl = (targetLocale) => new URL(localizeHref(pagePath, targetLocale), Astro.site).href;
+
+const siteName = 'Reksadana ID';
+const pageTitle = title === siteName ? title : `${title} · ${siteName}`;
+const homeUrl = new URL(localizeHref('/', locale), Astro.site).href;
+// What a search result can show: the name of the site for the home page, and the path to a page with a `crumb`.
+const structuredData = crumb
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: siteName, item: homeUrl },
+        { '@type': 'ListItem', position: 2, name: crumb, item: absoluteUrl(locale) },
+      ],
+    }
+  : pagePath === '/' && indexable && { '@context': 'https://schema.org', '@type': 'WebSite', name: siteName, url: homeUrl };
 
 const NAV_LINKS = [
   ['funds', '/', m.nav_funds(), 'table-2'],
@@ -74,7 +89,19 @@ const themeLabel = (mode) => m.theme_label({ mode });
     {!indexable && <meta name="robots" content="noindex" />}
     <link rel="icon" href={`data:image/svg+xml,${encodeURIComponent(faviconSvg)}`} />
     <link rel="preload" href={mainFont} as="font" type="font/woff2" crossorigin />
-    <title>{title === 'Reksadana ID' ? title : `${title} · Reksadana ID`}</title>
+    <title>{pageTitle}</title>
+    {indexable && (
+      <Fragment>
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={siteName} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={absoluteUrl(locale)} />
+        <meta property="og:locale" content={locale === 'id' ? 'id_ID' : 'en_US'} />
+        <meta name="twitter:card" content="summary" />
+      </Fragment>
+    )}
+    {structuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')} />}
     {
       // Not `defer`: the scripts of the page would then wait for it.
       // The 404 pages report the address as a missing page instead of counting a view.
