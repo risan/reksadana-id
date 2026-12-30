@@ -189,3 +189,83 @@ test('a fund with dividends is only measured against inflation with its dividend
   await page.getByText('Include dividends', { exact: true }).first().click();
   await expect(meaning).toBeVisible();
 });
+
+// Daily values with a known level at the start of the last five years, three years and one year, and at the end.
+function dailyPoints([five, three, one, last], end) {
+  const points = [];
+
+  for (let time = Date.UTC(2019, 11, 1); time <= Date.parse(end); time += 24 * 60 * 60 * 1000) {
+    const date = new Date(time).toISOString().slice(0, 10);
+
+    points.push({ date, value: date < '2021' ? five : date < '2023' ? three : date < '2025' ? one : last });
+  }
+
+  return points;
+}
+
+const comparedRow = (page, name) =>
+  page.locator('#compare-table tr', { has: page.getByRole('rowheader', { name, exact: true }) }).locator('td');
+
+test('the comparison shows the returns after inflation, only for values in rupiah', async ({ page }) => {
+  for (const [id, levels, end] of [
+    ['ihsg', [80, 100, 200, 100], '2025-03-17'],
+    ['btc-usd', [100, 1000, 2000, 1700], '2025-03-17'],
+    ['idx30', [100, 100, 100, 100], '2025-02-28'],
+    ['usd-idr', [15_000, 15_000, 15_000, 15_000], '2025-03-17'],
+  ]) {
+    await page.route(`**/api/benchmarks/${id}.json`, (route) =>
+      route.fulfill({ json: { id, points: dailyPoints(levels, end) } }),
+    );
+  }
+
+  const note = page.locator('#inflation-note');
+  const after = (period) => comparedRow(page, `After inflation ${period}`);
+
+  // Worked out by hand from data/macro/inflation.csv: the figures of each February from 2021 to 2025.
+  await page.goto('/en/compare/?f=ihsg,btc-usd');
+  await expect(after('1Y')).toHaveText(['−50.0%', '−14.9%']);
+  await expect(after('3Y')).toHaveText(['−7.6%', '+57.0%']);
+  await expect(after('5Y')).toHaveText(['+11.6%', '+1,417.5%']);
+  await expect(after('3Y').nth(0).locator('.best-dot')).toHaveCount(0);
+  await expect(after('3Y').nth(1).locator('.best-dot')).toBeVisible();
+  await expect(note).toContainText(
+    'to Feb 2025 (1Y −0.1%, 3Y +8.3%, 5Y +12.0%), from Bank Indonesia. Below zero, the money can probably buy less than before.',
+  );
+
+  await page.getByText('In IDR', { exact: true }).click();
+  await expect(after('3Y')).toHaveText(['−7.6%', '—']);
+
+  // The third one ends in February, so all figures end there, and inflation in January.
+  await page.goto('/en/compare/?f=ihsg,btc-usd,idx30');
+  await expect(after('5Y')).toHaveText(['+10.7%', '—', '−11.4%']);
+  await expect(note).toContainText('to Jan 2025 (1Y +0.8%, 3Y +8.8%, 5Y +12.9%)');
+
+  // Without a value in rupiah there is nothing to compare with.
+  await page.goto('/en/compare/?f=eth-usd,btc-usd');
+  await expect(page.locator('#compare-table')).toBeVisible();
+  await expect(comparedRow(page, 'Return 1Y')).toHaveCount(2);
+  await expect(after('1Y')).toHaveCount(0);
+  await expect(note).toBeHidden();
+});
+
+test('the returns after inflation count the dividends of a fund when asked', async ({ page }) => {
+  const note = page.locator('#inflation-note');
+  const fund = comparedRow(page, 'After inflation 3Y').nth(1);
+  const value = async () => Number((await fund.textContent()).replace('−', '-').replace('%', ''));
+
+  await page.goto('/en/compare/?f=ihsg,RD5995');
+  await expect(note).toContainText('Fund dividends are not counted here.');
+
+  const before = await value();
+
+  await page.getByText('Include dividends', { exact: true }).click();
+  await expect(note).toContainText('Below zero, the money can probably buy less than before.');
+  expect(await value()).toBeGreaterThan(before);
+  await page.getByText('Include dividends', { exact: true }).click();
+
+  // A fund in dollars has no return after inflation here, so its dividends don't matter.
+  await page.getByText('In IDR', { exact: true }).click();
+  await page.goto('/en/compare/?f=ihsg,RD3937');
+  await expect(fund).toHaveText('—');
+  await expect(note).toContainText('Below zero');
+});

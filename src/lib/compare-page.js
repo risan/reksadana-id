@@ -16,7 +16,7 @@ import {
   selectionQuery,
   selectionText,
 } from './compare.js';
-import { GOLD_ID } from './benchmarks.js';
+import { GOLD_ID, inflationAt } from './benchmarks.js';
 import { benchmarkKindName } from './benchmark-kinds.js';
 import { describeCosts } from './costs-text.js';
 import { readTrayText, writeTray } from './compare-tray.js';
@@ -36,6 +36,7 @@ import { computeReturns, dividendEvents, indexAtOrBefore, pickNavHistory, withDi
 const QUICK_BENCHMARK_IDS = ['ihsg', 'idx30', 'gold-idr', 'btc-usd', 'eth-usd', 'usd-idr', 'sgd-idr', 'myr-idr'];
 const TABLE_PERIODS = ['1m', 'ytd', '1y', '3y', '5y'];
 const CAGR_PERIODS = ['3y', '5y'];
+const INFLATION_PERIODS = ['1y', '3y', '5y'];
 const DRAWDOWN_PERIODS = ['1y', '3y'];
 const DEFAULT_RANGE = '1y';
 const CHART_HEIGHT = 320;
@@ -78,6 +79,8 @@ export async function mountComparePage() {
   const table = document.getElementById('compare-table');
   const tableEnd = document.getElementById('table-end');
   const goldNote = document.getElementById('gold-note');
+  const inflationNote = document.getElementById('inflation-note');
+  const inflationMonths = JSON.parse(document.getElementById('inflation-months').textContent);
   const includeDividends = document.getElementById('include-dividends');
   const convertIdr = document.getElementById('convert-idr');
 
@@ -412,10 +415,20 @@ export async function mountComparePage() {
     // Values that read the same in the table are tied, so the best is judged on what is shown: a return to a tenth of a percent.
     const roundedTo = (value, decimals) => (value === null ? null : Number(value.toFixed(decimals)));
     const returnOf = (read) => (column) => roundedTo(column.returns ? (read(column.returns) ?? null) : null, 3);
-    const returnCell = (read, format, colored) => (column) => {
-      const value = returnOf(read)(column);
+    const numberCell = (read, format, colored) => (column) => {
+      const value = read(column);
 
       return value === null ? missing : `<span class="${colored ? changeClass(value) : ''}">${format(value, locale, 1)}</span>`;
+    };
+    const returnCell = (read, format, colored) => numberCell(returnOf(read), format, colored);
+    // Inflation in Indonesia only says something about a value in rupiah.
+    const inRupiah = (column) => itemCurrency(column.id) === 'IDR' || column.convertedToIdr;
+    const inflation = analysis?.commonEnd && columns.some((column) => column.returns && inRupiah(column)) ? inflationAt(inflationMonths, analysis.commonEnd) : null;
+    const inflationPeriods = INFLATION_PERIODS.filter((period) => (inflation?.changes[period] ?? null) !== null);
+    const afterInflation = (period) => (column) => {
+      const value = column.returns?.simplereturn[period] ?? null;
+
+      return value === null || !inRupiah(column) ? null : roundedTo((1 + value) / (1 + inflation.changes[period]) - 1, 3);
     };
     const expenseRatioOf = (column) => roundedTo(!column.isBenchmark && column.status === 'ready' ? (column.record.costs.expense_ratio?.value ?? null) : null, 4);
     const buyOn = (column) =>
@@ -469,6 +482,7 @@ export async function mountComparePage() {
         ${returnsGroupLabel ? group(returnsGroupLabel) : ''}
         ${analysis ? TABLE_PERIODS.map((period) => row(`${m.returns_row_return()} ${periodLabels[period]}`, returnCell((returns) => returns.simplereturn[period], formatChange, true), { className: 'num', best: { read: returnOf((returns) => returns.simplereturn[period]), prefer: 'high' } })).join('') : ''}
         ${analysis ? CAGR_PERIODS.map((period) => row(`${m.returns_row_per_year()} ${periodLabels[period]}`, returnCell((returns) => returns.cagr[period], formatChange, true), { title: m.returns_row_per_year_title(), className: 'num', best: { read: returnOf((returns) => returns.cagr[period]), prefer: 'high' } })).join('') : ''}
+        ${inflationPeriods.map((period) => row(`${m.compare_row_after_inflation()} ${periodLabels[period]}`, numberCell(afterInflation(period), formatChange, true), { className: 'num', best: { read: afterInflation(period), prefer: 'high' } })).join('')}
         ${analysis ? DRAWDOWN_PERIODS.map((period) => row(`${m.returns_row_worst_fall()} ${periodLabels[period]}`, returnCell((returns) => returns.maxdrawdown[period], formatPercent, false), { title: m.returns_row_worst_fall_title(), className: 'num', best: { read: returnOf((returns) => returns.maxdrawdown[period]), prefer: 'high' } })).join('') : ''}
         ${costsSection}
       </tbody>`;
@@ -478,6 +492,21 @@ export async function mountComparePage() {
         ? m.compare_returns_note_idr({ date: formatDate(analysis.commonEnd, locale) })
         : m.compare_returns_note({ date: formatDate(analysis.commonEnd, locale) })
       : '';
+
+    inflationNote.hidden = inflationPeriods.length === 0;
+
+    if (!inflationNote.hidden) {
+      const isShown = (column) => inflationPeriods.some((period) => afterInflation(period)(column) !== null);
+      const lacksDividends = !includeDividends.checked && columns.some((column) => column.totalHistory && isShown(column));
+
+      inflationNote.textContent = [
+        m.compare_inflation_note({
+          month: formatMonth(`${inflation.month}-01`, locale),
+          changes: inflationPeriods.map((period) => `${periodLabels[period]} ${formatChange(inflation.changes[period], locale, 1)}`).join(', '),
+        }),
+        lacksDividends ? m.compare_inflation_note_dividends() : m.compare_inflation_note_meaning(),
+      ].join(' ');
+    }
 
     // The terms of nbp.pl ask for its name, the date of the data, and that it was changed.
     goldNote.hidden = !ids.includes(GOLD_ID);
