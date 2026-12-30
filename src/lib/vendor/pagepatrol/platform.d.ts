@@ -4,6 +4,7 @@ export type NodeProcess = {
     on(event: string, listener: (...args: any[]) => void): unknown;
     off(event: string, listener: (...args: any[]) => void): unknown;
     listenerCount(event: string): number;
+    rawListeners(event: string): ((...args: any[]) => void)[];
     exit(code: number): void;
     stderr: {
         write(text: string): unknown;

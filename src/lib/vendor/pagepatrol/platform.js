@@ -5,6 +5,9 @@ export function safeString(value) {
         if (typeof value === "string") {
             return value;
         }
+        if (value instanceof Error) {
+            return String(value);
+        }
         if (typeof value === "object" && value !== null) {
             return JSON.stringify(value) ?? String(value);
         }
@@ -83,12 +86,21 @@ function printable(error) {
     return `Uncaught ${safeString(error)}`;
 }
 export function installNodeHooks(client, proc) {
+    // Without a listener for rejections, Node gives them to the listeners for
+    // uncaught exceptions. Ours must not take them away from the app.
+    const handOver = (error) => {
+        const others = proc.rawListeners("uncaughtException").filter((listener) => listener !== onException);
+        for (const listener of others) {
+            listener.call(proc, error instanceof Error ? error : new Error(safeString(error), { cause: error }), "unhandledRejection");
+        }
+        return others.length > 0;
+    };
     // Adding a listener turns off Node's own crash. When ours is the only one,
     // crash the way Node would (print, exit 1) once the event is sent.
     const fatal = (event) => (error) => {
         try {
             client.captureException(error);
-            if (proc.listenerCount(event) > 1) {
+            if (proc.listenerCount(event) > 1 || (event === "unhandledRejection" && handOver(error))) {
                 void client.flush();
                 return;
             }
@@ -109,8 +121,21 @@ export function installNodeHooks(client, proc) {
             proc.exit(1);
         }
     };
-    const onException = fatal("uncaughtException");
-    const onRejection = fatal("unhandledRejection");
+    const reportException = fatal("uncaughtException");
+    const reportRejection = fatal("unhandledRejection");
+    // With --unhandled-rejections=strict, Node gives a rejection to these listeners first, and then as a rejection too.
+    let raised = false;
+    const onException = (error, origin) => {
+        raised = origin === "unhandledRejection";
+        reportException(error);
+    };
+    const onRejection = (error) => {
+        if (raised) {
+            raised = false;
+            return;
+        }
+        reportRejection(error);
+    };
     const onBeforeExit = () => {
         void client.flush();
     };
@@ -126,29 +151,30 @@ export function installNodeHooks(client, proc) {
 export function installConsoleCapture(client, con) {
     const original = { error: con.error, warn: con.warn };
     let capturing = false;
+    let closed = false;
     const wrap = (method, level) => function (...args) {
         original[method].apply(con, args);
         // A console call made while capturing must not capture again.
-        if (capturing) {
+        if (capturing || closed) {
             return;
         }
         capturing = true;
         try {
-            if (args[0] instanceof Error) {
-                client.captureException(args[0], { level });
-            }
-            else {
-                client.captureMessage(args.map(safeString).join(" "), level);
-            }
+            client.captureConsole(args, level);
         }
         finally {
             capturing = false;
         }
     };
-    con.error = wrap("error", "error");
-    con.warn = wrap("warn", "warning");
+    const wrapped = { error: wrap("error", "error"), warn: wrap("warn", "warning") };
+    Object.assign(con, wrapped);
     return () => {
-        con.error = original.error;
-        con.warn = original.warn;
+        closed = true;
+        // Another library can have wrapped the console after us. Its wrapper stays.
+        for (const method of ["error", "warn"]) {
+            if (con[method] === wrapped[method]) {
+                con[method] = original[method];
+            }
+        }
     };
 }
