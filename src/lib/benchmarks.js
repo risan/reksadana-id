@@ -76,3 +76,29 @@ export function rebaseBenchmark(fundPoints, levels, startIndex) {
     return levelIndex < 0 ? null : levels[levelIndex].value * scale;
   });
 }
+
+const INFLATION_YEARS = { '1y': 1, '3y': 3, '5y': 5, '10y': 10 };
+// The figure of a month comes out early in the next one, and Bank Indonesia can be some weeks late.
+const MAX_INFLATION_LAG_MONTHS = 3;
+
+const monthNumber = (date) => Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7));
+
+// How much prices rose over the years before a date. `months` are { month: '2026-11', percent: 3.01 }, oldest first,
+// and each percent compares with the same month a year earlier. So a chain of them, one per year, gives the rise over
+// whole years, and nothing gives a shorter period. It ends at the last month before the one of the date.
+export function inflationAt(months, endDate) {
+  const last = months.findLast(({ month }) => month < endDate.slice(0, 7));
+
+  if (!last || monthNumber(endDate) - monthNumber(last.month) > MAX_INFLATION_LAG_MONTHS) {
+    return null;
+  }
+
+  const percentByMonth = new Map(months.map(({ month, percent }) => [monthNumber(month), percent]));
+  const riseOver = (years) => {
+    const percents = Array.from({ length: years }, (_, year) => percentByMonth.get(monthNumber(last.month) - 12 * year));
+
+    return percents.includes(undefined) ? null : percents.reduce((level, percent) => level * (1 + percent / 100), 1) - 1;
+  };
+
+  return { month: last.month, rises: Object.fromEntries(Object.entries(INFLATION_YEARS).map(([period, years]) => [period, riseOver(years)])) };
+}

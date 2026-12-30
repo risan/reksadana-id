@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { benchmarkAt, rebaseBenchmark, suggestBenchmarkIds } from './benchmarks.js';
+import { benchmarkAt, inflationAt, rebaseBenchmark, suggestBenchmarkIds } from './benchmarks.js';
 
 test('each fund type is compared with its own category index', () => {
   assert.deepEqual(suggestBenchmarkIds({ type: 'Pasar Uang', currency: 'IDR', sharia: false }), ['bareksa-money-market', 'bi-rate']);
@@ -77,4 +77,30 @@ test('an index with no level near the range start draws nothing', () => {
   const levels = [{ date: '2026-03-15', value: 100 }];
 
   assert.deepEqual(rebaseBenchmark(fund, levels, 0), [null, null]);
+});
+
+const YEARLY_INFLATION = [
+  { month: '2023-11', percent: 2.86 },
+  { month: '2024-11', percent: 1.55 },
+  { month: '2025-11', percent: 2.72 },
+  { month: '2026-10', percent: 9 },
+  { month: '2026-11', percent: 3.01 },
+];
+
+test('inflation over some years is a chain of the yearly figures of one month', () => {
+  const { month, rises } = inflationAt(YEARLY_INFLATION, '2026-12-28');
+
+  assert.equal(month, '2026-11');
+  assert.equal(rises['1y'].toFixed(6), '0.030100');
+  // 1.0301 × 1.0272 × 1.0155
+  assert.equal(rises['3y'].toFixed(6), '0.074520');
+  assert.equal(rises['5y'], null);
+  assert.equal(rises['10y'], null);
+});
+
+test('inflation ends before the month of the date, and is not used when it is too old', () => {
+  assert.equal(inflationAt(YEARLY_INFLATION, '2026-11-30').month, '2026-10');
+  assert.equal(inflationAt(YEARLY_INFLATION, '2027-02-28').month, '2026-11');
+  assert.equal(inflationAt(YEARLY_INFLATION, '2027-03-01'), null);
+  assert.equal(inflationAt(YEARLY_INFLATION, '2023-11-30'), null);
 });

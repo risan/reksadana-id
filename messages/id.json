@@ -213,6 +213,8 @@
   "returns_note": "Perubahan NAB, dihitung dari riwayat {source}.",
   "returns_note_dividends": "Dana ini membayar dividen yang tidak dihitung di sini, jadi total imbal hasilnya lebih tinggi. Centang \"Termasuk dividen\" untuk menghitungnya.",
   "returns_note_per_year": "\"Per tahun\" hanya tampil untuk periode satu tahun atau lebih.",
+  "returns_row_inflation": "Inflasi",
+  "returns_note_inflation": "Inflasi: kenaikan harga menurut Bank Indonesia, sampai {month}. Kalau imbal hasil dana lebih rendah dari inflasi, uangnya bisa membeli lebih sedikit barang daripada sebelumnya.",
   "asset_equity": "Saham",
   "asset_bonds": "Obligasi",
   "asset_money": "Pasar uang",

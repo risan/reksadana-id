@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import { fundBenchmarks, fundIdOfBibitSymbol, fundPerformance, isActive, latestAum, latestNavDate, listFundIds, loadBenchmarks, loadFundRecord, loadFundSummaries, shortManagerName, staleSourceDate } from '../../../lib/data.js';
+import { fundBenchmarks, fundIdOfBibitSymbol, fundPerformance, isActive, latestAum, latestNavDate, listFundIds, loadBenchmarks, loadFundRecord, loadFundSummaries, loadInflation, shortManagerName, staleSourceDate } from '../../../lib/data.js';
+import { inflationAt } from '../../../lib/benchmarks.js';
 import { describeCosts } from '../../../lib/costs-text.js';
 import { explorerTypeKey } from '../../../lib/explorer.js';
 import { changeClass, escapeHtml, formatChange, formatDate, formatMoney, formatMonth, formatNav, formatNumber, formatPercent, tightenSeparators } from '../../../lib/format.js';
@@ -313,6 +314,10 @@ const medians = { nav: medianReturns(peers?.nav), total: medianReturns(peers?.to
 // The medians are of funds that report today, which says nothing about a fund that stopped.
 const hasMedians = active && Object.values(medians.nav).some((value) => value !== null);
 
+// Inflation in Indonesia says nothing about the value of a fund in dollars.
+const inflation = currency === 'IDR' && navDate ? inflationAt(loadInflation(), navDate) : null;
+const hasInflation = inflation !== null && returnPeriods.some((period) => (inflation.rises[period] ?? null) !== null);
+
 // Every row of the returns table comes from here; a row for another yardstick is one more entry in `yardsticks`.
 function returnRows(returns, medianOfType) {
   const cell = (text, className = '') => ({ text, className: text === '—' ? 'nil' : className });
@@ -333,6 +338,7 @@ function returnRows(returns, medianOfType) {
         color: benchmark.color,
         cells: returnPeriods.map((period) => changeCell(benchmark.returns.simplereturn?.[period] ?? null)),
       })),
+      hasInflation && { label: m.returns_row_inflation(), cells: returnPeriods.map((period) => changeCell(inflation.rises[period] ?? null)) },
     ].filter(Boolean),
   };
 }
@@ -629,6 +635,7 @@ const sources = [
                   <p class="table-note">{m.benchmark_rate_note({ name: rateBenchmark.shortName, rate: `${formatNumber(rateBenchmark.value, locale, 2, 2)}%`, date: formatDate(rateBenchmark.end_date, locale) })}</p>
                 )
               }
+              {hasInflation && <p class="table-note">{m.returns_note_inflation({ month: formatMonth(`${inflation.month}-01`, locale) })}</p>}
               {
                 performance.source && (
                   <p class="table-note">

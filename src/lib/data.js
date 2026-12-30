@@ -642,6 +642,14 @@ export function loadBenchmarks() {
   return benchmarkSeries;
 }
 
+let inflationMonths = null;
+
+export function loadInflation() {
+  inflationMonths ??= readCsvObjects(MACRO_DIR, 'inflation.csv').map((row) => ({ month: row.month, percent: Number(row.yoy_percent) }));
+
+  return inflationMonths;
+}
+
 // The benchmarks suggested for a fund, measured over the fund's own history (its first to its latest NAV) so that the periods line up.
 export function fundBenchmarks(fund, history) {
   const endDate = history.points.at(-1)?.date;

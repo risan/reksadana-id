@@ -213,6 +213,8 @@
   "returns_note": "Change in NAV, computed from the {source} history.",
   "returns_note_dividends": "This fund pays dividends, which these figures leave out, so its total return is higher. Tick \"Include dividends\" to count them.",
   "returns_note_per_year": "\"Per year\" is shown for periods of a year or more.",
+  "returns_row_inflation": "Inflation",
+  "returns_note_inflation": "Inflation: the rise in prices in Indonesia, from Bank Indonesia, to {month}. If the fund's return is lower than inflation, the money can buy less than before.",
   "asset_equity": "Equity",
   "asset_bonds": "Bonds",
   "asset_money": "Money market",

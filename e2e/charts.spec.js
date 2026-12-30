@@ -132,3 +132,21 @@ test('gold in rupiah is an early choice, and says where it comes from', async ({
   await page.goto('/en/download/');
   await expect(page.locator('.source-note')).toContainText('We calculate it from the gold price');
 });
+
+test('the returns of a fund stand beside inflation, but not for a fund in dollars', async ({ page }) => {
+  for (const [path, name, note] of [
+    ['/funds/RD1667/', 'Inflasi', 'kenaikan harga menurut Bank Indonesia, sampai'],
+    ['/en/funds/RD1667/', 'Inflation', 'the rise in prices in Indonesia, from Bank Indonesia, to'],
+  ]) {
+    await page.goto(path);
+
+    const row = page.locator('.returns-table tr:visible', { has: page.getByRole('rowheader', { name, exact: true }) });
+
+    await expect(row).toHaveText(/\+\d+[.,]\d+%/);
+    await expect(page.locator('.table-note', { hasText: note })).toBeVisible();
+  }
+
+  await page.goto('/en/funds/RD4253/');
+  await expect(page.locator('.returns-table')).toBeVisible();
+  await expect(page.getByRole('rowheader', { name: 'Inflation', exact: true })).toHaveCount(0);
+});
