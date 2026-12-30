@@ -23,7 +23,7 @@
   "is_cash_sweepable": 0,
   "is_oversubscribed": false,
   "currency_exchange": {
-    "exchange_rate": 18456,
+    "exchange_rate": 18389,
     "currency": "USD"
   },
   "is_has_dividend": false,
@@ -211,11 +211,11 @@
     "percentage": null
   },
   "cagr": {
-    "1y": -0.000746334182105568,
-    "3y": 0.0917767539683143,
-    "5y": 0.045591322302205084,
+    "1y": 0.001578047604436028,
+    "3y": 0.09164456382431574,
+    "5y": 0.044444668352742855,
     "10y": null,
-    "all": 0.07579063668124753
+    "all": 0.07623140806631223
   },
   "cagr_adjusted": {
     "1y": 0.001578047604436028,
