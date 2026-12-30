@@ -36,7 +36,7 @@ Everything is free to use with no API key or login:
 | `data/makmur/` | Latest price, returns, asset allocation, top holdings, and document links | Weekly |
 | `data/ojk/` | Official monthly AUM and units for registered funds from OJK | Monthly (8th–15th UTC, and the 20th from home) |
 | `data/benchmarks/` | Daily levels for IDX stock indices (`ihsg`, `lq45`, `idx30`, `jii`, `issi`, `sri-kehati`), Bareksa category indices, COMEX gold (`gold-usd`), an estimated gold price in rupiah per gram (`gold-idr`), Bitcoin (`btc-usd`), and Ethereum (`eth-usd`), with metadata in `benchmarks.json` | Daily |
-| `data/macro/` | Bank Indonesia JISDOR (`usd-idr.csv`), Kurs Transaksi BI (`sgd-idr.csv`, `gbp-idr.csv`, `eur-idr.csv`, `chf-idr.csv`, `myr-idr.csv`), BI-Rate (`bi-rate.csv`), and monthly YoY inflation (`inflation.csv`) | Working days (home network) |
+| `data/macro/` | Bank Indonesia JISDOR (`usd-idr.csv`), Kurs Transaksi BI (`sgd-idr.csv`, `gbp-idr.csv`, `eur-idr.csv`, `chf-idr.csv`, `myr-idr.csv`), BI-Rate (`bi-rate.csv`), monthly YoY inflation (`inflation.csv`), and the monthly average rates of bank deposits (`deposit-rates.csv`) | Working days (home network) |
 
 ## API Reference
 
@@ -50,7 +50,7 @@ All endpoints live under `https://reksadana.risanb.com`:
 | `GET /csv/nav/<id>.csv` | Merged daily NAV history (`date,nav,source`) |
 | `GET /csv/aum/<id>.csv` | Merged AUM history (`date,aum,source`) |
 | `GET /api/types.json` | Fund type codes and labels |
-| `GET /api/benchmarks.json` | Metadata, date range, and latest value for all comparison series (stock/fund indices, gold, BTC, ETH, BI-Rate, and IDR FX rates) |
+| `GET /api/benchmarks.json` | Metadata, date range, and latest value for all comparison series (stock/fund indices, gold, BTC, ETH, BI-Rate, a bank deposit, and IDR FX rates) |
 | `GET /api/benchmarks/<id>.json` | Full daily series (`{ date, value }`, oldest first) for one benchmark, asset, rate, or currency |
 | `GET /fund-ids.json` | Map of retired fund IDs to their replacement IDs |
 
@@ -89,7 +89,7 @@ npm run scrape:prospectus          # Operating expenses from Bareksa prospectus 
 npm run scrape:prospectus:managers # Operating expenses from managers' websites
 npm run scrape:benchmarks          # IDX & Bareksa benchmark indices
 npm run scrape:assets              # Gold (USD/oz and IDR/gram), Bitcoin (USD), Ethereum (USD)
-npm run scrape:macro               # Bank Indonesia FX rates (USD, SGD, GBP, EUR, CHF, MYR), BI-Rate, inflation
+npm run scrape:macro               # Bank Indonesia FX rates (USD, SGD, GBP, EUR, CHF, MYR), BI-Rate, inflation (deposit rates: only home-fetcher)
 npm run scrape:ojk                 # OJK monthly fund statistics
 npm run link                       # Rebuild data/funds.csv and data/fund-ids.csv
 ```
@@ -138,7 +138,7 @@ This project is independent, not affiliated with any data provider, and **not fi
 | [Bareksa](https://www.bareksa.com/) | Fund profiles, historical NAV, monthly AUM/units/allocation, IDX & category indices, prospectus links |
 | [Kontan](https://pusatdata.kontan.co.id/reksadana) | Rolling 12-month daily NAV |
 | [Makmur](https://www.makmur.id/) | Public fund pages (prices, returns, holdings, documents) |
-| [Bank Indonesia](https://www.bi.go.id/) | JISDOR (USD/IDR), Kurs Transaksi BI (SGD, GBP, EUR, CHF, MYR), BI-Rate, CPI inflation |
+| [Bank Indonesia](https://www.bi.go.id/) | JISDOR (USD/IDR), Kurs Transaksi BI (SGD, GBP, EUR, CHF, MYR), BI-Rate, CPI inflation, average deposit rates (SEKI table I.28). We calculate `deposito` from the 1-month rates, after 20% tax |
 | [OJK](https://reksadana.ojk.go.id/) | Official monthly AUM and units (*Statistik NAB Reksa Dana*) |
 | [Yahoo Finance](https://finance.yahoo.com/) | Daily COMEX gold futures (`GC=F`) |
 | [nbp.pl](https://api.nbp.pl/en.html) | Daily gold price in zloty and its dollar rate. We calculate `gold-idr` from them and JISDOR: `gold-idr.txt` next to it has the source, the change and the date of the data. Its terms of use ask for all three, and do not allow the bank's full name or logo |

@@ -206,6 +206,43 @@ function dailyPoints([five, three, one, last], end) {
 const comparedRow = (page, name) =>
   page.locator('#compare-table tr', { has: page.getByRole('rowheader', { name, exact: true }) }).locator('td');
 
+test('a bank deposit is an early choice, and says how old its rate is', async ({ page, request }) => {
+  const items = await (await request.get('/api/benchmarks.json')).json();
+  const deposit = items.find(({ id }) => id === 'deposito');
+  const rates = readFileSync('data/macro/deposit-rates.csv', 'utf8').trimEnd().split('\n');
+
+  expect(deposit.rate_month).toBe(rates.at(-1).split(',')[0]);
+  // Another month than that of the data, so that no text can have it by chance.
+  deposit.rate_month = '2031-02';
+  await page.route('**/api/benchmarks.json', (route) => route.fulfill({ json: items }));
+
+  for (const [path, texts] of [
+    ['/compare/', ['Deposito: uang di deposito 1 bulan', 'untuk Feb 2031']],
+    ['/en/compare/', ['Deposit: money in a 1-month deposit', 'for Feb 2031']],
+  ]) {
+    const note = page.locator('#deposit-note');
+
+    await page.goto(`${path}?f=ihsg,gold-idr`);
+    await expect(page.locator('#compare-table')).toBeVisible();
+    await expect(note).toBeHidden();
+    await page.goto(`${path}?f=ihsg,deposito`);
+
+    for (const text of texts) {
+      await expect(note).toContainText(text);
+    }
+
+    await expect(page.locator('#compare-chart .u-over')).toBeVisible();
+    // It has data up to the newest exchange rate, so it does not make the period of the others end earlier.
+    await expect(page.locator('#compare-notices')).toBeEmpty();
+  }
+
+  await expect(comparedRow(page, 'Return 1Y').nth(1)).toHaveText(/^\+\d\.\d%/);
+
+  await page.goto('/compare/');
+  await page.locator('#picker-input').click();
+  await expect(page.getByRole('option', { name: /Deposito 1 bulan/ })).toBeVisible();
+});
+
 test('the comparison shows the returns after inflation, only for values in rupiah', async ({ page }) => {
   for (const [id, levels, end] of [
     ['ihsg', [80, 100, 200, 100], '2025-03-17'],

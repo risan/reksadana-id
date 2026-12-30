@@ -88,6 +88,16 @@ impl Http {
         })
     }
 
+    pub fn get_bytes(&self, url: &str) -> Result<Vec<u8>, HttpError> {
+        self.request(|| match self.agent.get(url).call() {
+            Ok(mut response) => response.body_mut().read_to_vec().map_err(|error| HttpError {
+                status: None,
+                message: format!("GET {url} failed: {error}"),
+            }),
+            Err(error) => Err(to_http_error(url, error)),
+        })
+    }
+
     pub fn post_form(&self, url: &str, fields: &[(String, String)]) -> Result<String, HttpError> {
         let form: Vec<(&str, &str)> = fields
             .iter()
@@ -113,9 +123,9 @@ impl Http {
         })
     }
 
-    fn request<F>(&self, call: F) -> Result<String, HttpError>
+    fn request<T, F>(&self, call: F) -> Result<T, HttpError>
     where
-        F: Fn() -> Result<String, HttpError>,
+        F: Fn() -> Result<T, HttpError>,
     {
         for attempt in 1..=MAX_ATTEMPTS {
             self.count.fetch_add(1, Ordering::Relaxed);

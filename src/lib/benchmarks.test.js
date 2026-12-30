@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { benchmarkAt, inflationAt, rebaseBenchmark, suggestBenchmarkIds } from './benchmarks.js';
+import { benchmarkAt, depositPoints, inflationAt, rebaseBenchmark, suggestBenchmarkIds } from './benchmarks.js';
 
 test('each fund type is compared with its own category index', () => {
   assert.deepEqual(suggestBenchmarkIds({ type: 'Pasar Uang', currency: 'IDR', sharia: false }), ['bareksa-money-market', 'bi-rate']);
@@ -103,4 +103,22 @@ test('inflation ends at the month before the date, or one earlier while that fig
 
   // A gap with later figures after it is not a figure that still has to come.
   assert.equal(inflationAt([...INFLATION, { month: '2027-01', percent: 3 }], '2027-01-31'), null);
+});
+
+test('a deposit grows by the rate of each month after tax, and is renewed on the first day of the next', () => {
+  const points = depositPoints([{ month: '2000-12', percent: 50 }, { month: '2001-01', percent: 12 }, { month: '2001-02', percent: 6 }], '2001-03-08');
+  const levels = new Map(points.map(({ date, value }) => [date, value]));
+
+  assert.deepEqual(points[0], { date: '2001-01-01', value: 100 });
+  // 100 × 12% × 80% × 30/365 on the last day of January.
+  assert.equal(levels.get('2001-01-31'), 100.789);
+  // 100.81534 × (1 + 6% × 80% × 28/365), and the rate of February also counts for the 7 days after it.
+  assert.equal(levels.get('2001-03-01'), 101.1866);
+  assert.equal(points.at(-1).date, '2001-03-08');
+  assert.equal(levels.get('2001-03-08'), 101.2797);
+  assert.equal(levels.has('2001-01-06'), false);
+});
+
+test('a deposit stops three months after its newest rate', () => {
+  assert.equal(depositPoints([{ month: '2001-11', percent: 6 }], '2003-01-01').at(-1).date, '2002-02-28');
 });

@@ -2,6 +2,7 @@ import { computeReturns, daysBetween, indexAtOrBefore } from './series.js';
 
 // The terms of its source ask for a note with its date wherever it is shown.
 export const GOLD_ID = 'gold-idr';
+export const DEPOSIT_ID = 'deposito';
 
 // The series a fund is usually compared with, by its type. A global or USD fund has no suitable series here:
 // they are all in rupiah and track the Indonesian market.
@@ -75,6 +76,43 @@ export function rebaseBenchmark(fundPoints, levels, startIndex) {
 
     return levelIndex < 0 ? null : levels[levelIndex].value * scale;
   });
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+// Since this day, banks keep 20% of the interest as tax (PP 131/2000). Before it, the tax was another one.
+const DEPOSIT_FIRST_DATE = '2001-01-01';
+const DEPOSIT_TAX = 0.2;
+// The rates come about two months late. A rate that is older than this says too little about today.
+const MAX_MONTHS_AFTER_NEWEST_RATE = 3;
+
+// What 100 rupiah becomes in a 1-month deposit that is renewed every month, on each weekday until `endDate`.
+// `rates` are { month: '2026-10', percent: 5.33 }, a year's interest before tax, oldest first.
+export function depositPoints(rates, endDate) {
+  const percents = new Map(rates.map(({ month, percent }) => [month, percent]));
+  const [newestYear, newestMonth] = rates.at(-1).month.split('-').map(Number);
+  const lastTime = Math.min(Date.parse(endDate), Date.UTC(newestYear, newestMonth + MAX_MONTHS_AFTER_NEWEST_RATE, 0));
+  const points = [];
+  let level = 100;
+  let deposited = level;
+  let percent = 0;
+
+  for (let time = Date.parse(DEPOSIT_FIRST_DATE); time <= lastTime; time += DAY_MS) {
+    const day = new Date(time);
+    const date = day.toISOString().slice(0, 10);
+
+    if (day.getUTCDate() === 1) {
+      deposited = level;
+      percent = percents.get(date.slice(0, 7)) ?? percent;
+    }
+
+    if (day.getUTCDay() % 6 !== 0) {
+      points.push({ date, value: Number(level.toFixed(4)) });
+    }
+
+    level += (deposited * (percent / 100) * (1 - DEPOSIT_TAX)) / 365;
+  }
+
+  return points;
 }
 
 const INFLATION_YEARS = { '1y': 1, '3y': 3, '5y': 5, '10y': 10 };

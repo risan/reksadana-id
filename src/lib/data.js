@@ -1,7 +1,7 @@
 import { closeSync, existsSync, fstatSync, openSync, readFileSync, readSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { parseCsv } from '../../scrapers/lib.js';
-import { benchmarkAt, GOLD_ID, suggestBenchmarkIds } from './benchmarks.js';
+import { benchmarkAt, DEPOSIT_ID, depositPoints, GOLD_ID, suggestBenchmarkIds } from './benchmarks.js';
 import { buildCosts, pickOperatingExpense } from './costs.js';
 import { makmurFundUrl } from './referrals.js';
 import { computeReturns, dividendEvents, fundCurrency, largeMoves, periodStartDate, periodStartIndex, pickAumHistory, pickNavHistory, sparkline, withDividendsReinvested } from './series.js';
@@ -548,6 +548,19 @@ const BI_RATE_SERIES = {
   currency: 'IDR',
 };
 
+const DEPOSIT_SERIES = {
+  id: DEPOSIT_ID,
+  name: { id: 'Deposito 1 bulan (rata-rata bank, setelah pajak)', en: '1-month deposit (bank average, after tax)' },
+  description: {
+    id: 'Perkiraan nilai 100 rupiah di deposito 1 bulan yang diperpanjang setiap bulan sejak 2001, dengan suku bunga rata-rata bank umum dari Bank Indonesia, setelah pajak 20%.',
+    en: 'Estimated value of 100 rupiah in a 1-month deposit that is renewed every month since 2001, at the average rate of commercial banks from Bank Indonesia, after 20% tax.',
+  },
+  kind: 'deposit',
+  source: 'Bank Indonesia',
+  publisher: 'Bank Indonesia',
+  currency: 'IDR',
+};
+
 const FX_SERIES = [
   {
     id: 'usd-idr',
@@ -608,7 +621,7 @@ const FX_SERIES = [
 let benchmarkSeries = null;
 
 // The series funds are compared with, each as its metadata and points ({ date, value }, oldest first):
-// the indices, gold, and crypto in data/benchmarks/, and the BI-Rate and exchange rates from data/macro/.
+// the indices, gold, and crypto in data/benchmarks/, and the BI-Rate deposit and exchange rates from data/macro/.
 export function loadBenchmarks() {
   if (benchmarkSeries === null) {
     const toPoints = (rows, valueColumn) => rows.map((row) => ({ date: row.date, value: Number(row[valueColumn]) }));
@@ -628,6 +641,9 @@ export function loadBenchmarks() {
       };
     });
 
+    const depositRates = readCsvObjects(MACRO_DIR, 'deposit-rates.csv').map((row) => ({ month: row.month, percent: Number(row['1m']) }));
+    const deposit = depositPoints(depositRates, fxSeries[0].points.at(-1).date);
+
     benchmarkSeries = [
       ...indexMetadata.map((metadata) => ({
         ...metadata,
@@ -635,6 +651,7 @@ export function loadBenchmarks() {
         points: toPoints(readCsvObjects(BENCHMARKS_DIR, `${metadata.id}.csv`), 'value'),
       })),
       { ...BI_RATE_SERIES, start_date: biRatePoints[0].date, points: biRatePoints },
+      { ...DEPOSIT_SERIES, start_date: deposit[0].date, rate_month: depositRates.at(-1).month, points: deposit },
       ...fxSeries,
     ];
   }
