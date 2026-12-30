@@ -9,7 +9,7 @@ use std::io::Cursor;
 use calamine::{Data, Reader, Xls, XlsOptions};
 use chrono::{Days, NaiveDate, Utc};
 
-use crate::util::{decode_html, elements, month_key, month_year, Http};
+use crate::util::{decode_html, month_key, month_year, Http};
 
 const DATA_DIR: &str = "data/macro";
 const JISDOR_URL: &str = "https://www.bi.go.id/biwebservice/wskursbi.asmx/getSubKursJisdor3";
@@ -34,9 +34,28 @@ const FIRST_INFLATION_MONTH: &str = "2003-01";
 const RECENT_DAYS: u64 = 30;
 const REQUEST_PAUSE_MS: u64 = 1_000;
 const REQUEST_TIMEOUT_MS: u64 = 60_000;
+// The pages have 0.7 MB.
+const MAX_PAGE_BYTES: u64 = 2_000_000;
 
 /// The lines of a file by their date, which is the first field.
 type Rows = BTreeMap<String, String>;
+
+/// The text inside every `<tag ...>...</tag>`. A regex engine would need more memory than the page itself.
+fn elements<'a>(text: &'a str, tag: &str) -> impl Iterator<Item = &'a str> {
+    let open = format!("<{tag}");
+    let close = format!("</{tag}>");
+    let mut rest = text;
+
+    std::iter::from_fn(move || {
+        let tag_start = &rest[rest.find(&open)?..];
+        let inner = &tag_start[tag_start.find('>')? + 1..];
+        let end = inner.find(&close)?;
+
+        rest = &inner[end + close.len()..];
+
+        Some(&inner[..end])
+    })
+}
 
 fn field<'a>(table: &'a str, name: &str) -> Option<&'a str> {
     elements(table, name).next().map(str::trim)
@@ -406,7 +425,7 @@ where
 
 /// Returns whether a series failed, like the other sources.
 pub fn run() -> bool {
-    let http = Http::new(REQUEST_TIMEOUT_MS, REQUEST_PAUSE_MS);
+    let http = Http::new(REQUEST_TIMEOUT_MS, REQUEST_PAUSE_MS, MAX_PAGE_BYTES);
     let today = Utc::now().date_naive();
     let recent_start = (today - Days::new(RECENT_DAYS)).to_string();
     let today = today.to_string();

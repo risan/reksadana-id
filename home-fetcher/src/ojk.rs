@@ -1,10 +1,12 @@
 use std::collections::HashSet;
 use std::fs;
+use std::sync::LazyLock;
 
 use chrono::Utc;
+use regex_lite::Regex;
 
 use crate::util::{
-    decode_html, elements, month_year, months_in_window, sort_by_name, write_csv_atomic, Http, HttpError,
+    decode_html, month_year, months_in_window, sort_by_name, write_csv_atomic, Http, HttpError,
 };
 
 const PAGE_URL: &str = "https://reksadana.ojk.go.id/Public/StatistikNABReksadanaPublicDetail.aspx";
@@ -15,24 +17,24 @@ const SHOW_ALL_ROWS_COMMAND: &str = "12|PAGERONCLICK5|PSP-1";
 const REFRESHED_MONTHS: usize = 2;
 const REQUEST_PAUSE_MS: u64 = 3_000;
 const REQUEST_TIMEOUT_MS: u64 = 90_000;
+// The page has 0.8 MB.
+const MAX_PAGE_BYTES: u64 = 4_000_000;
 
-/// The rows of the grid that hold a fund: `<tr id="..._DXDataRow12" ...>...</tr>`.
-fn data_rows(callback: &str) -> impl Iterator<Item = &str> {
-    callback.split("<tr id=\"").skip(1).filter_map(|text| {
-        let (id, rest) = text.split_once('"')?;
-        let (_, number) = id.rsplit_once("_DXDataRow")?;
-        let (_, inner) = rest.split_once('>')?;
-        let (row, _) = inner.split_once("</tr>")?;
-
-        (!number.is_empty() && number.bytes().all(|byte| byte.is_ascii_digit())).then_some(row)
-    })
-}
-
-fn attribute<'a>(tag: &'a str, name: &str) -> Option<&'a str> {
-    let (_, rest) = tag.split_once(&format!("{name}=\""))?;
-
-    rest.split_once('"').map(|(value, _)| value)
-}
+static ITEM_COUNT: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\((\d+) items\)").expect("valid item count regex"));
+static INPUT_TAG: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"<input[^>]*>").expect("valid input regex"));
+static INPUT_NAME: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r#"name="([^"]+)""#).expect("valid name regex"));
+static INPUT_TYPE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r#"type="([^"]+)""#).expect("valid type regex"));
+static INPUT_VALUE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r#"value="([^"]*)""#).expect("valid value regex"));
+static DATA_ROW: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r#"(?s)<tr id="[^"]*_DXDataRow\d+"[^>]*>(.*?)</tr>"#).expect("valid row regex")
+});
+static CELL: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r#"(?s)<td[^>]*>(.*?)</td>"#).expect("valid cell regex"));
 
 fn parse_error(message: String) -> HttpError {
     // A zero status distinguishes a parse/format error from a real network failure.
@@ -43,15 +45,11 @@ fn parse_error(message: String) -> HttpError {
 }
 
 pub fn parse_item_count(html: &str) -> Result<usize, String> {
-    // "(2165 items)"
-    let count = html
-        .match_indices(" items)")
-        .filter_map(|(end, _)| html[..end].rsplit_once('('))
-        .map(|(_, count)| count)
-        .find(|count| !count.is_empty() && count.bytes().all(|byte| byte.is_ascii_digit()))
+    let captures = ITEM_COUNT
+        .captures(html)
         .ok_or("The page does not say how many funds it has")?;
 
-    count
+    captures[1]
         .parse()
         .map_err(|error| format!("The page has an invalid fund count: {error}"))
 }
@@ -71,8 +69,11 @@ fn number_text(text: &str) -> Result<String, ()> {
 pub fn parse_callback_rows(callback: &str) -> Result<Vec<Vec<String>>, String> {
     let mut rows = Vec::new();
 
-    for row in data_rows(callback) {
-        let cells: Vec<String> = elements(row, "td").map(decode_html).collect();
+    for row in DATA_ROW.captures_iter(callback) {
+        let cells: Vec<String> = CELL
+            .captures_iter(&row[1])
+            .map(|cell| decode_html(&cell[1]))
+            .collect();
 
         if cells.len() != HEADER.len() {
             return Err(format!(
@@ -114,25 +115,29 @@ fn set_field(fields: &mut Vec<(String, String)>, key: &str, value: &str) {
 pub fn read_form_fields(html: &str) -> Vec<(String, String)> {
     let mut fields = Vec::new();
 
-    for text in html.split("<input").skip(1) {
-        let Some((tag, _)) = text.split_once('>') else {
+    for tag in INPUT_TAG.find_iter(html) {
+        let tag = tag.as_str();
+        let Some(name) = INPUT_NAME.captures(tag).map(|captures| captures[1].to_string()) else {
             continue;
         };
-        let Some(name) = attribute(tag, "name").filter(|name| !name.is_empty()) else {
-            continue;
-        };
-        let field_type = attribute(tag, "type").unwrap_or_default();
+        let field_type = INPUT_TYPE
+            .captures(tag)
+            .map(|captures| captures[1].to_string())
+            .unwrap_or_default();
 
         if matches!(
-            field_type,
+            field_type.as_str(),
             "submit" | "button" | "image" | "checkbox" | "radio"
         ) {
             continue;
         }
 
-        let value = attribute(tag, "value").map(decode_html).unwrap_or_default();
+        let value = INPUT_VALUE
+            .captures(tag)
+            .map(|captures| decode_html(&captures[1]))
+            .unwrap_or_default();
 
-        set_field(&mut fields, name, &value);
+        set_field(&mut fields, &name, &value);
     }
 
     fields
@@ -152,6 +157,9 @@ fn fetch_month(
     }
 
     let mut fields = read_form_fields(&page);
+
+    // The page, its form and the answer are large, so each one goes as soon as it is used.
+    drop(page);
     set_field(&mut fields, "__CALLBACKID", GRID_ID);
     set_field(
         &mut fields,
@@ -163,7 +171,11 @@ fn fetch_month(
         ),
     );
 
-    let rows = parse_callback_rows(&http.post_form(&url, &fields)?).map_err(parse_error)?;
+    let callback = http.post_form(&url, &fields)?;
+
+    drop(fields);
+
+    let rows = parse_callback_rows(&callback).map_err(parse_error)?;
 
     if rows.len() != item_count {
         return Err(parse_error(format!(
@@ -214,7 +226,7 @@ fn stored_months() -> Result<HashSet<String>, String> {
 pub fn run() -> Result<bool, String> {
     fs::create_dir_all(DATA_DIR).map_err(|error| format!("{DATA_DIR}: {error}"))?;
 
-    let http = Http::new(REQUEST_TIMEOUT_MS, REQUEST_PAUSE_MS);
+    let http = Http::new(REQUEST_TIMEOUT_MS, REQUEST_PAUSE_MS, MAX_PAGE_BYTES);
     let stored = stored_months()?;
     let window = months_in_window(Utc::now().date_naive());
     let months = choose_months(&window, &stored);

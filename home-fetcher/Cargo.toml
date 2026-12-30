@@ -15,6 +15,7 @@ serde_json = "1.0.157"
 chrono = { version = "0.4.45", default-features = false, features = ["clock", "std"] }
 calamine = { version = "0.41.0", default-features = false }
 dlmalloc = { version = "0.2.14", features = ["global"] }
+regex-lite = "0.1.9"
 
 [profile.release]
 opt-level = "z"
