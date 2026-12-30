@@ -496,7 +496,8 @@ export async function mountComparePage() {
     inflationNote.hidden = inflationPeriods.length === 0;
 
     if (!inflationNote.hidden) {
-      const lacksDividends = !includeDividends.checked && columns.some((column) => column.totalHistory);
+      const isShown = (column) => inflationPeriods.some((period) => afterInflation(period)(column) !== null);
+      const lacksDividends = !includeDividends.checked && columns.some((column) => column.totalHistory && isShown(column));
 
       inflationNote.textContent = [
         m.compare_inflation_note({
