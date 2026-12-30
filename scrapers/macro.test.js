@@ -90,6 +90,8 @@ test('every rate that has no new day for more than 14 days is named', () => {
   const newest = { 'usd-idr.csv': '2026-12-28', 'eur-idr.csv': '2026-12-15', 'chf-idr.csv': '2026-12-14', 'sgd-idr.csv': undefined };
 
   assert.deepEqual(findStaleFiles(newest, '2026-12-29'), ['chf-idr.csv (2026-12-14)', 'sgd-idr.csv (undefined)']);
+  assert.deepEqual(findStaleFiles({ 'deposit-rates.csv': '2026-10' }, '2027-01-29', 120), []);
+  assert.deepEqual(findStaleFiles({ 'deposit-rates.csv': '2026-10' }, '2027-01-30', 120), ['deposit-rates.csv (2026-10)']);
 });
 
 test('a pause of more than a month is filled from the newest stored day', () => {

@@ -16,7 +16,7 @@ import {
   selectionQuery,
   selectionText,
 } from './compare.js';
-import { GOLD_ID, inflationAt } from './benchmarks.js';
+import { DEPOSIT_ID, GOLD_ID, inflationAt } from './benchmarks.js';
 import { benchmarkKindName } from './benchmark-kinds.js';
 import { describeCosts } from './costs-text.js';
 import { readTrayText, writeTray } from './compare-tray.js';
@@ -33,7 +33,7 @@ import { anchor, localizeHref } from './i18n.js';
 import { readIncludeDividends, showIncludeDividends, writeIncludeDividends } from './dividend-setting.js';
 import { computeReturns, dividendEvents, indexAtOrBefore, pickNavHistory, withDividendsReinvested } from './series.js';
 
-const QUICK_BENCHMARK_IDS = ['ihsg', 'idx30', 'gold-idr', 'btc-usd', 'eth-usd', 'usd-idr', 'sgd-idr', 'myr-idr'];
+const QUICK_BENCHMARK_IDS = ['ihsg', 'idx30', 'gold-idr', 'deposito', 'btc-usd', 'eth-usd', 'usd-idr', 'sgd-idr', 'myr-idr'];
 const TABLE_PERIODS = ['1m', 'ytd', '1y', '3y', '5y'];
 const CAGR_PERIODS = ['3y', '5y'];
 const INFLATION_PERIODS = ['1y', '3y', '5y'];
@@ -79,6 +79,7 @@ export async function mountComparePage() {
   const table = document.getElementById('compare-table');
   const tableEnd = document.getElementById('table-end');
   const goldNote = document.getElementById('gold-note');
+  const depositNote = document.getElementById('deposit-note');
   const inflationNote = document.getElementById('inflation-note');
   const inflationMonths = JSON.parse(document.getElementById('inflation-months').textContent);
   const includeDividends = document.getElementById('include-dividends');
@@ -506,6 +507,15 @@ export async function mountComparePage() {
         }),
         lacksDividends ? m.compare_inflation_note_dividends() : m.compare_inflation_note_meaning(),
       ].join(' ');
+    }
+
+    // From the same answer as the chart: the list of all series can be an older one from the cache.
+    const rateMonth = ids.includes(DEPOSIT_ID) ? loaded.get(DEPOSIT_ID)?.benchmark?.rate_month : null;
+
+    depositNote.hidden = !rateMonth;
+
+    if (!depositNote.hidden) {
+      depositNote.textContent = m.compare_deposit_note({ month: formatMonth(`${rateMonth}-01`, locale) });
     }
 
     // The terms of nbp.pl ask for its name, the date of the data, and that it was changed.
