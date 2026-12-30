@@ -1,9 +1,10 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import { listArchives, zipArchive } from '../../../lib/archives.js';
+import { GOLD_ID } from '../../../lib/benchmarks.js';
 import { FUND_TYPES } from '../../../lib/fund-types.js';
-import { readFundsCsv } from '../../../lib/data.js';
-import { formatNumber } from '../../../lib/format.js';
+import { loadBenchmarks, readFundsCsv } from '../../../lib/data.js';
+import { formatDate, formatNumber } from '../../../lib/format.js';
 import { anchor, localePaths, localizeHref } from '../../../lib/i18n.js';
 import { icon } from '../../../lib/icons.js';
 import * as m from '../../../paraglide/messages.js';
@@ -16,6 +17,7 @@ const archives = listArchives().map((archive) => ({ ...archive, bytes: zipArchiv
 
 const formatSize = (bytes) => (bytes < 1e6 ? `${formatNumber(bytes / 1e3, locale, 0)} KB` : `${formatNumber(bytes / 1e6, locale, 1, 1)} MB`);
 
+const goldDate = loadBenchmarks().find(({ id }) => id === GOLD_ID).points.at(-1).date;
 const navArchiveCount = archives.filter((archive) => archive.name.startsWith('bareksa-nav-')).length;
 
 function archiveDescription(archive) {
@@ -98,7 +100,9 @@ const SOURCES = [
     files: [
       ['data/benchmarks/benchmarks.json', m.download_benchmarks_list()],
       ['data/benchmarks/<id>.csv', m.download_benchmarks_csv()],
+      ['data/benchmarks/gold-idr.txt', m.download_gold_notice()],
     ],
+    note: m.compare_gold_note({ link: anchor('https://nbp.pl/', 'nbp.pl'), date: formatDate(goldDate, locale) }),
   },
   {
     name: 'Bank Indonesia',
@@ -207,6 +211,7 @@ const SOURCES = [
                   ))}
                 </tbody>
               </table>
+              {source.note && <p class="muted small source-note" set:html={source.note} />}
             </div>
           ))
         }
@@ -539,6 +544,10 @@ const SOURCES = [
 
   .source-head h3 {
     font-size: var(--fs-base);
+  }
+
+  .source-note {
+    padding: var(--s-3) var(--s-4);
   }
 
   .files-table {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { parseCoinbaseCandleRows, parseYahooChartRows } from './assets.js';
+import { goldNotice, goldRupiahRows, parseCoinbaseCandleRows, parseYahooChartRows, startDateOf } from './assets.js';
 
 test('Yahoo chart rows read daily closes, round float noise, and drop null, zero, and weekend bars', () => {
   const json = {
@@ -57,4 +57,58 @@ test('Coinbase candles take the daily close, sort oldest first, and drop the in-
 
 test('a Coinbase answer that is not a list throws', () => {
   assert.throws(() => parseCoinbaseCandleRows({ message: 'rate limit' }, '2026-12-16'), /not a candle list/);
+});
+
+const GOLD = {
+  prices: [['2026-12-23', 479.12], ['2026-12-28', 481.18], ['2026-12-29', 480.08]],
+  dollarRates: [['2026-12-23', 4.1542], ['2026-12-28', 4.1433], ['2026-12-29', 4.1538]],
+  rupiahRates: [['2026-12-22', '18400'], ['2026-12-23', '18442'], ['2026-12-28', '18458']],
+};
+const without = (rows, date) => rows.filter(([day]) => day !== date);
+
+test('gold in rupiah belongs to the day before nbp.pl publishes it, with the rates of that day', () => {
+  assert.deepEqual(goldRupiahRows(GOLD), [['2026-12-23', '2136132'], ['2026-12-28', '2138710']]);
+});
+
+test('gold waits for a late rate of Bank Indonesia, and uses the last one on a holiday', () => {
+  assert.deepEqual(goldRupiahRows({ ...GOLD, rupiahRates: [['2026-12-22', '18400'], ['2026-12-24', '18450']] }), [['2026-12-23', '2131268']]);
+  assert.deepEqual(goldRupiahRows({ ...GOLD, rupiahRates: [] }), []);
+
+  // 14 days are a long holiday, and 15 days are a gap.
+  assert.equal(goldRupiahRows({ ...GOLD, rupiahRates: [['2026-12-09', '18400'], ['2026-12-28', '18458']] }).length, 2);
+  assert.deepEqual(goldRupiahRows({ ...GOLD, rupiahRates: [['2026-12-08', '18400'], ['2026-12-28', '18458']] }), [['2026-12-28', '2138710']]);
+});
+
+test('gold with a missing dollar rate, or a double or wrong value of nbp.pl, stops, so a stored price stays', () => {
+  const { prices, dollarRates } = GOLD;
+
+  for (const wrong of [without(dollarRates, '2026-12-28'), []]) {
+    assert.throws(() => goldRupiahRows({ ...GOLD, dollarRates: wrong }), /misses the dollar rate of 2026-12-2[38]/);
+  }
+
+  // Without the gold price of the 28th, that of the 29th still belongs to the 28th.
+  assert.deepEqual(goldRupiahRows({ ...GOLD, prices: without(prices, '2026-12-28') }), [['2026-12-28', '2138710']]);
+
+  for (const wrong of [
+    { prices: [...prices, prices[2]] },
+    { dollarRates: dollarRates.toReversed() },
+    { prices: [['2026-12-28', undefined]] },
+    { prices: [['2026-12-28', 0]] },
+    { dollarRates: [['28-12-2026', 4.1433]] },
+  ]) {
+    assert.throws(() => goldRupiahRows({ ...GOLD, ...wrong }), /not as expected/);
+  }
+
+  // The dollar rate of today can come out after the gold price of today.
+  assert.equal(goldRupiahRows({ ...GOLD, dollarRates: without(dollarRates, '2026-12-29') }).length, 2);
+});
+
+test('a run after a long stop starts at the last stored day', () => {
+  assert.equal(startDateOf([], '2013-05-20', '2026-11-30'), '2013-05-20');
+  assert.equal(startDateOf([['2026-11-20', '1']], '2013-05-20', '2026-11-30'), '2026-11-20');
+  assert.equal(startDateOf([['2026-12-28', '1']], '2013-05-20', '2026-11-30'), '2026-11-30');
+});
+
+test('the notice has the source, the change and the date', () => {
+  assert.match(goldNotice('2026-12-28'), /Source: nbp\.pl.*We modified the data.*Data updated as at 28\.12\.2026\./s);
 });

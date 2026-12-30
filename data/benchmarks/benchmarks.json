@@ -143,6 +143,19 @@
     "start_date": "2000-08-30"
   },
   {
+    "id": "gold-idr",
+    "name": { "id": "Emas (perkiraan, rupiah/gram)", "en": "Gold (estimate, rupiah/gram)" },
+    "description": {
+      "id": "Perkiraan harga 1 gram emas murni dalam rupiah. Kami menghitungnya dari harga emas dan kurs dolar di nbp.pl serta kurs JISDOR Bank Indonesia. Harga di toko lebih tinggi.",
+      "en": "Estimated price of 1 gram of pure gold in rupiah. We calculate it from the gold price and dollar rate of nbp.pl and the JISDOR rate of Bank Indonesia. Shops charge more."
+    },
+    "kind": "commodity",
+    "source": "nbp.pl, Bank Indonesia",
+    "publisher": "nbp.pl",
+    "currency": "IDR",
+    "start_date": "2013-05-20"
+  },
+  {
     "id": "btc-usd",
     "name": { "id": "Bitcoin (BTC/USD)", "en": "Bitcoin (BTC/USD)" },
     "description": {

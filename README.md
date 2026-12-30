@@ -35,7 +35,7 @@ Everything is free to use with no API key or login:
 | `data/kontan/` | Fund list and rolling 12-month daily NAV | Monthly (home network) |
 | `data/makmur/` | Latest price, returns, asset allocation, top holdings, and document links | Weekly |
 | `data/ojk/` | Official monthly AUM and units for registered funds from OJK | Monthly (8th–15th UTC, and the 20th from home) |
-| `data/benchmarks/` | Daily levels for IDX stock indices (`ihsg`, `lq45`, `idx30`, `jii`, `issi`, `sri-kehati`), Bareksa category indices, COMEX gold (`gold-usd`), Bitcoin (`btc-usd`), and Ethereum (`eth-usd`), with metadata in `benchmarks.json` | Daily |
+| `data/benchmarks/` | Daily levels for IDX stock indices (`ihsg`, `lq45`, `idx30`, `jii`, `issi`, `sri-kehati`), Bareksa category indices, COMEX gold (`gold-usd`), an estimated gold price in rupiah per gram (`gold-idr`), Bitcoin (`btc-usd`), and Ethereum (`eth-usd`), with metadata in `benchmarks.json` | Daily |
 | `data/macro/` | Bank Indonesia JISDOR (`usd-idr.csv`), Kurs Transaksi BI (`sgd-idr.csv`, `gbp-idr.csv`, `eur-idr.csv`, `chf-idr.csv`, `myr-idr.csv`), BI-Rate (`bi-rate.csv`), and monthly YoY inflation (`inflation.csv`) | Working days (home network) |
 
 ## API Reference
@@ -88,7 +88,7 @@ npm run scrape:makmur              # Makmur fund pages
 npm run scrape:prospectus          # Operating expenses from Bareksa prospectus PDFs
 npm run scrape:prospectus:managers # Operating expenses from managers' websites
 npm run scrape:benchmarks          # IDX & Bareksa benchmark indices
-npm run scrape:assets              # COMEX gold (USD/oz), Bitcoin (USD), Ethereum (USD)
+npm run scrape:assets              # Gold (USD/oz and IDR/gram), Bitcoin (USD), Ethereum (USD)
 npm run scrape:macro               # Bank Indonesia FX rates (USD, SGD, GBP, EUR, CHF, MYR), BI-Rate, inflation
 npm run scrape:ojk                 # OJK monthly fund statistics
 npm run link                       # Rebuild data/funds.csv and data/fund-ids.csv
@@ -141,6 +141,7 @@ This project is independent, not affiliated with any data provider, and **not fi
 | [Bank Indonesia](https://www.bi.go.id/) | JISDOR (USD/IDR), Kurs Transaksi BI (SGD, GBP, EUR, CHF, MYR), BI-Rate, CPI inflation |
 | [OJK](https://reksadana.ojk.go.id/) | Official monthly AUM and units (*Statistik NAB Reksa Dana*) |
 | [Yahoo Finance](https://finance.yahoo.com/) | Daily COMEX gold futures (`GC=F`) |
+| [nbp.pl](https://api.nbp.pl/en.html) | Daily gold price in zloty and its dollar rate. We calculate `gold-idr` from them and JISDOR: `gold-idr.txt` next to it has the source, the change and the date of the data. Its terms of use ask for all three, and do not allow the bank's full name or logo |
 | [Coinbase](https://www.coinbase.com/) | Daily UTC closing prices for Bitcoin (`BTC-USD`) and Ethereum (`ETH-USD`) |
 
 ### Shared design

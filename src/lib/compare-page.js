@@ -16,6 +16,7 @@ import {
   selectionQuery,
   selectionText,
 } from './compare.js';
+import { GOLD_ID } from './benchmarks.js';
 import { benchmarkKindName } from './benchmark-kinds.js';
 import { describeCosts } from './costs-text.js';
 import { readTrayText, writeTray } from './compare-tray.js';
@@ -32,7 +33,7 @@ import { anchor, localizeHref } from './i18n.js';
 import { readIncludeDividends, showIncludeDividends, writeIncludeDividends } from './dividend-setting.js';
 import { computeReturns, dividendEvents, indexAtOrBefore, pickNavHistory, withDividendsReinvested } from './series.js';
 
-const QUICK_BENCHMARK_IDS = ['ihsg', 'idx30', 'gold-usd', 'btc-usd', 'eth-usd', 'usd-idr', 'sgd-idr', 'myr-idr'];
+const QUICK_BENCHMARK_IDS = ['ihsg', 'idx30', 'gold-idr', 'btc-usd', 'eth-usd', 'usd-idr', 'sgd-idr', 'myr-idr'];
 const TABLE_PERIODS = ['1m', 'ytd', '1y', '3y', '5y'];
 const CAGR_PERIODS = ['3y', '5y'];
 const DRAWDOWN_PERIODS = ['1y', '3y'];
@@ -76,6 +77,7 @@ export async function mountComparePage() {
   const tableSection = document.getElementById('compare-table-section');
   const table = document.getElementById('compare-table');
   const tableEnd = document.getElementById('table-end');
+  const goldNote = document.getElementById('gold-note');
   const includeDividends = document.getElementById('include-dividends');
   const convertIdr = document.getElementById('convert-idr');
 
@@ -476,6 +478,16 @@ export async function mountComparePage() {
         ? m.compare_returns_note_idr({ date: formatDate(analysis.commonEnd, locale) })
         : m.compare_returns_note({ date: formatDate(analysis.commonEnd, locale) })
       : '';
+
+    // The terms of nbp.pl ask for its name, the date of the data, and that it was changed.
+    goldNote.hidden = !ids.includes(GOLD_ID);
+
+    if (!goldNote.hidden) {
+      goldNote.innerHTML = m.compare_gold_note({
+        link: anchor('https://nbp.pl/', 'nbp.pl'),
+        date: formatDate(benchmarksById.get(GOLD_ID).end_date, locale),
+      });
+    }
   }
 
   function render() {

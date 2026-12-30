@@ -96,3 +96,39 @@ test('the reset button goes away when too few items are left for a chart', async
   await page.locator('.selected-chip .remove').first().click();
   await expect(page.locator('#zoom-reset')).toBeHidden();
 });
+
+test('gold in rupiah is an early choice, and says where it comes from', async ({ page, request }) => {
+  const items = await (await request.get('/api/benchmarks.json')).json();
+  const gold = items.find(({ id }) => id === 'gold-idr');
+
+  expect(gold.attribution).toContain(`Data updated as at ${gold.end_date.split('-').toReversed().join('.')}.`);
+  // Another date than that of the chart and of the other items.
+  gold.end_date = '2031-02-03';
+  await page.route('**/api/benchmarks.json', (route) => route.fulfill({ json: items }));
+
+  for (const [path, locale, texts] of [
+    ['/compare/', 'id-ID', ['Harga emas dalam rupiah adalah perkiraan. Kami menghitungnya', 'Data per 3 Feb 2031.']],
+    ['/en/compare/', 'en-GB', ['The gold price in rupiah is an estimate. We calculate it', 'as at 3 Feb 2031.']],
+  ]) {
+    const note = page.locator('#gold-note');
+
+    await page.goto(`${path}?f=ihsg,btc-usd`);
+    await expect(page.locator('#compare-table')).toBeVisible();
+    await expect(note).toBeHidden();
+    await page.goto(`${path}?f=ihsg,gold-idr`);
+
+    for (const text of texts) {
+      await expect(note).toContainText(text);
+    }
+
+    await expect(note.getByRole('link', { name: 'nbp.pl' })).toBeVisible();
+    await expect(page.locator('#compare-table')).toContainText(new Intl.NumberFormat(locale).format(gold.latest_value));
+    await expect(page.locator('#compare-chart .u-over')).toBeVisible();
+  }
+
+  await page.goto('/compare/');
+  await page.locator('#picker-input').click();
+  await expect(page.getByRole('option', { name: /Emas \(perkiraan, rupiah\/gram\)/ })).toBeVisible();
+  await page.goto('/en/download/');
+  await expect(page.locator('.source-note')).toContainText('We calculate it from the gold price');
+});

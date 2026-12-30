@@ -1,5 +1,8 @@
 import { computeReturns, daysBetween, indexAtOrBefore } from './series.js';
 
+// The terms of its source ask for a note with its date wherever it is shown.
+export const GOLD_ID = 'gold-idr';
+
 // The series a fund is usually compared with, by its type. A global or USD fund has no suitable series here:
 // they are all in rupiah and track the Indonesian market.
 export function suggestBenchmarkIds({ type, currency, sharia }) {
