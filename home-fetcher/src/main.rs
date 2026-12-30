@@ -5,6 +5,10 @@ mod util;
 
 use std::env;
 
+// The allocator of musl does not reuse the many small freed pieces well: Kontan grew to 30 MB with it.
+#[global_allocator]
+static ALLOCATOR: dlmalloc::GlobalDlmalloc = dlmalloc::GlobalDlmalloc;
+
 const FLAGS: [&str; 4] = ["--kontan", "--ojk", "--bi", "--full"];
 
 fn main() {

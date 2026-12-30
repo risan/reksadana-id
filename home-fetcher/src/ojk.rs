@@ -3,7 +3,7 @@ use std::fs;
 use std::sync::LazyLock;
 
 use chrono::Utc;
-use regex::Regex;
+use regex_lite::Regex;
 
 use crate::util::{
     decode_html, month_year, months_in_window, sort_by_name, write_csv_atomic, Http, HttpError,
@@ -17,6 +17,8 @@ const SHOW_ALL_ROWS_COMMAND: &str = "12|PAGERONCLICK5|PSP-1";
 const REFRESHED_MONTHS: usize = 2;
 const REQUEST_PAUSE_MS: u64 = 3_000;
 const REQUEST_TIMEOUT_MS: u64 = 90_000;
+// The page has 0.8 MB.
+const MAX_PAGE_BYTES: u64 = 4_000_000;
 
 static ITEM_COUNT: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"\((\d+) items\)").expect("valid item count regex"));
@@ -155,6 +157,9 @@ fn fetch_month(
     }
 
     let mut fields = read_form_fields(&page);
+
+    // The page, its form and the answer are large, so each one goes as soon as it is used.
+    drop(page);
     set_field(&mut fields, "__CALLBACKID", GRID_ID);
     set_field(
         &mut fields,
@@ -166,7 +171,11 @@ fn fetch_month(
         ),
     );
 
-    let rows = parse_callback_rows(&http.post_form(&url, &fields)?).map_err(parse_error)?;
+    let callback = http.post_form(&url, &fields)?;
+
+    drop(fields);
+
+    let rows = parse_callback_rows(&callback).map_err(parse_error)?;
 
     if rows.len() != item_count {
         return Err(parse_error(format!(
@@ -217,7 +226,7 @@ fn stored_months() -> Result<HashSet<String>, String> {
 pub fn run() -> Result<bool, String> {
     fs::create_dir_all(DATA_DIR).map_err(|error| format!("{DATA_DIR}: {error}"))?;
 
-    let http = Http::new(REQUEST_TIMEOUT_MS, REQUEST_PAUSE_MS);
+    let http = Http::new(REQUEST_TIMEOUT_MS, REQUEST_PAUSE_MS, MAX_PAGE_BYTES);
     let stored = stored_months()?;
     let window = months_in_window(Utc::now().date_naive());
     let months = choose_months(&window, &stored);

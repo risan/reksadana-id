@@ -6,10 +6,14 @@ use std::sync::{Arc, LazyLock, Mutex};
 use std::thread;
 use std::time::Duration;
 
-use regex::Regex;
+use regex_lite::Regex;
 use serde_json::{Map, Value};
 
 const MAX_ATTEMPTS: usize = 5;
+// ureq takes 128 kB for each of them, on every connection. The headers of an answer must fit in the input buffer, and ureq
+// refuses more than 64 kB of them anyway.
+const INPUT_BUFFER_BYTES: usize = 64 * 1024;
+const OUTPUT_BUFFER_BYTES: usize = 16 * 1024;
 
 #[derive(Clone, Debug, Default)]
 pub struct FundInfo {
@@ -39,11 +43,13 @@ impl std::error::Error for HttpError {}
 pub struct Http {
     agent: ureq::Agent,
     delay: Duration,
+    max_text_bytes: u64,
     count: AtomicUsize,
 }
 
 impl Http {
-    pub fn new(timeout_ms: u64, delay_ms: u64) -> Self {
+    /// An answer with more than `max_text_bytes` is an error, because the container has little memory.
+    pub fn new(timeout_ms: u64, delay_ms: u64, max_text_bytes: u64) -> Self {
         // ureq 3 is built without a default TLS provider; install ring once for both sources.
         // Ring lacks post-quantum algorithms; these are public HTML endpoints, and ring keeps the binary ~3 MB.
         #[allow(deprecated)]
@@ -54,12 +60,15 @@ impl Http {
             .timeout_connect(Some(timeout))
             .timeout_recv_body(Some(timeout))
             .user_agent("Mozilla/5.0 (X11; Linux x86_64) reksadana-id-scraper")
+            .input_buffer_size(INPUT_BUFFER_BYTES)
+            .output_buffer_size(OUTPUT_BUFFER_BYTES)
             .build();
         let agent = ureq::Agent::new_with_config(config);
 
         Self {
             agent,
             delay: Duration::from_millis(delay_ms),
+            max_text_bytes,
             count: AtomicUsize::new(0),
         }
     }
@@ -78,6 +87,9 @@ impl Http {
             {
                 Ok(mut response) => response
                     .body_mut()
+                    .with_config()
+                    .limit(self.max_text_bytes)
+                    .lossy_utf8(true)
                     .read_to_string()
                     .map_err(|error| HttpError {
                         status: None,
@@ -113,6 +125,9 @@ impl Http {
             {
                 Ok(mut response) => response
                     .body_mut()
+                    .with_config()
+                    .limit(self.max_text_bytes)
+                    .lossy_utf8(true)
                     .read_to_string()
                     .map_err(|error| HttpError {
                         status: None,
@@ -227,6 +242,11 @@ pub fn write_csv_atomic(path: &str, header: &[&str], rows: &[Vec<String>]) -> Re
 
 /// The JS helper decodes exactly these entities and trims the result.
 pub fn decode_html(text: &str) -> String {
+    // Each replace makes a copy, and OJK's form has a field of 300 kB without any entity.
+    if !text.contains('&') {
+        return text.trim().to_string();
+    }
+
     text.replace("&quot;", "\"")
         .replace("&#039;", "'")
         .replace("&#39;", "'")
@@ -248,7 +268,8 @@ pub fn normalize_name(name: &str) -> String {
     for character in lowercase.chars() {
         if character.is_ascii_alphanumeric() {
             cleaned.push(character);
-        } else {
+        } else if !cleaned.ends_with(' ') {
+            // One space for each run of other characters, so that "Reksa. Dana" is the phrase too, like in the JS.
             cleaned.push(' ');
         }
     }
@@ -553,12 +574,16 @@ mod tests {
         assert_eq!(normalize_name("Reksa Dana Bahana Pendapatan Tetap Utama 2"), "bahana pendapatan tetap utama 2");
         assert_eq!(normalize_name("RD  Hpam Ultima Ekuitas 1"), "hpam ultima ekuitas 1");
         assert_eq!(normalize_name("Dana Reksa"), "dana reksa");
+        assert_eq!(normalize_name("Reksa. Dana  Ordo (Reksadana)"), "ordo");
     }
 
     #[test]
     fn normalizes_managers_like_the_js() {
         assert_eq!(normalize_manager("PT. Danareksa Investment Management Indonesia d/h BNI AM, PT"), "danareksa investment management indonesia");
         assert_eq!(normalize_manager("BNI Asset Management, PT"), "danareksa investment management indonesia");
+        // The word boundaries of the JS are only for ASCII letters.
+        assert_eq!(normalize_manager("Alpha D / HÉtoile"), "alpha");
+        assert_eq!(normalize_manager("Abd/Hij Asset"), "abd hij asset");
         assert_eq!(normalize_manager("Henan Putihrai Asset Management, PT"), "henan putihrai asset management");
     }
 

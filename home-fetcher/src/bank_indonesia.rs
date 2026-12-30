@@ -34,6 +34,8 @@ const FIRST_INFLATION_MONTH: &str = "2003-01";
 const RECENT_DAYS: u64 = 30;
 const REQUEST_PAUSE_MS: u64 = 1_000;
 const REQUEST_TIMEOUT_MS: u64 = 60_000;
+// The pages have 0.7 MB.
+const MAX_PAGE_BYTES: u64 = 2_000_000;
 
 /// The lines of a file by their date, which is the first field.
 type Rows = BTreeMap<String, String>;
@@ -423,7 +425,7 @@ where
 
 /// Returns whether a series failed, like the other sources.
 pub fn run() -> bool {
-    let http = Http::new(REQUEST_TIMEOUT_MS, REQUEST_PAUSE_MS);
+    let http = Http::new(REQUEST_TIMEOUT_MS, REQUEST_PAUSE_MS, MAX_PAGE_BYTES);
     let today = Utc::now().date_naive();
     let recent_start = (today - Days::new(RECENT_DAYS)).to_string();
     let today = today.to_string();

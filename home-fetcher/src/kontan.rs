@@ -4,7 +4,7 @@ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{LazyLock, Mutex};
 use std::time::Instant;
 
-use regex::Regex;
+use regex_lite::Regex;
 
 use crate::util::{
     decode_html, match_bibit_symbols, merge_rows_by_date, read_aliases, read_csv_columns, read_csv_rows,
@@ -20,6 +20,8 @@ const ALIASES_FILE: &str = "scrapers/fund-aliases.json";
 const CONCURRENCY: usize = 3;
 const REQUEST_DELAY_MS: u64 = 100;
 const REQUEST_TIMEOUT_MS: u64 = 30_000;
+// A chart has 35 kB and a fund page 70 kB.
+const MAX_PAGE_BYTES: u64 = 500_000;
 const FUND_HEADER: [&str; 7] = [
     "kontan_id",
     "name",
@@ -96,7 +98,10 @@ pub fn parse_chart(html: &str) -> Result<Chart, String> {
 
     for (date, value) in dates.iter().zip(values.iter()) {
         if !CHART_DATE.is_match(date) {
-            return Err(format!("Chart has an invalid date: \"{date}\""));
+            // All messages stay in memory until the end, so not a whole page as a date.
+            let start: String = date.chars().take(30).collect();
+
+            return Err(format!("Chart has an invalid date: \"{start}\""));
         }
 
         let nav: f64 = value.parse().unwrap_or(f64::NAN);
@@ -313,7 +318,7 @@ fn highest_id(state: &State) -> u64 {
 
 pub fn run(full: bool) -> Result<bool, String> {
     let started = Instant::now();
-    let http = Http::new(REQUEST_TIMEOUT_MS, REQUEST_DELAY_MS);
+    let http = Http::new(REQUEST_TIMEOUT_MS, REQUEST_DELAY_MS, MAX_PAGE_BYTES);
 
     let blocked = match http.get(&chart_url(PROBE_ID)) {
         Ok(_) => false,
