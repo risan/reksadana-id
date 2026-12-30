@@ -76,3 +76,33 @@ export function rebaseBenchmark(fundPoints, levels, startIndex) {
     return levelIndex < 0 ? null : levels[levelIndex].value * scale;
   });
 }
+
+const INFLATION_YEARS = { '1y': 1, '3y': 3, '5y': 5, '10y': 10 };
+
+const monthNumber = (date) => Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7));
+
+// How much prices changed over the years before a date. `months` are { month: '2026-11', percent: 3.01 }, oldest first,
+// and each percent compares with the same month a year earlier. So a chain of them, one per year, gives the change over
+// whole years, and nothing gives a shorter period. It ends at the month before the one of the date. In the first days
+// of a month that figure is not out yet, and only then the one before it counts.
+export function inflationAt(months, endDate) {
+  const percents = new Map(months.map(({ month, percent }) => [monthNumber(month), percent]));
+  const wanted = monthNumber(endDate) - 1;
+  const newest = monthNumber(months.at(-1).month);
+  const last = newest === wanted - 1 ? newest : wanted;
+
+  if (!percents.has(last)) {
+    return null;
+  }
+
+  const changeOver = (years) => {
+    const chain = Array.from({ length: years }, (_, year) => percents.get(last - 12 * year));
+
+    return chain.includes(undefined) ? null : chain.reduce((level, percent) => level * (1 + percent / 100), 1) - 1;
+  };
+
+  return {
+    month: months.find(({ month }) => monthNumber(month) === last).month,
+    changes: Object.fromEntries(Object.entries(INFLATION_YEARS).map(([period, years]) => [period, changeOver(years)])),
+  };
+}

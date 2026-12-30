@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { benchmarkAt, rebaseBenchmark, suggestBenchmarkIds } from './benchmarks.js';
+import { benchmarkAt, inflationAt, rebaseBenchmark, suggestBenchmarkIds } from './benchmarks.js';
 
 test('each fund type is compared with its own category index', () => {
   assert.deepEqual(suggestBenchmarkIds({ type: 'Pasar Uang', currency: 'IDR', sharia: false }), ['bareksa-money-market', 'bi-rate']);
@@ -77,4 +77,30 @@ test('an index with no level near the range start draws nothing', () => {
   const levels = [{ date: '2026-03-15', value: 100 }];
 
   assert.deepEqual(rebaseBenchmark(fund, levels, 0), [null, null]);
+});
+
+// The figures of ten Novembers, and one other month that must not count.
+const NOVEMBERS = [3.58, 3.3, 3.23, 3, 1.59, 1.75, 5.42, 2.86, 1.55, 2.72].map((percent, index) => ({ month: `${2016 + index}-11`, percent }));
+const INFLATION = [...NOVEMBERS, { month: '2026-10', percent: 9 }, { month: '2026-11', percent: 3.01 }];
+const rounded = ({ changes }) => Object.fromEntries(Object.entries(changes).map(([period, change]) => [period, change && Number(change.toFixed(6))]));
+
+test('inflation over some years is a chain of the yearly figures of one month', () => {
+  // 1.0301 | × 1.0272 × 1.0155 | × 1.0286 × 1.0542 | × 1.0175 × 1.0159 × 1.03 × 1.0323 × 1.033
+  assert.deepEqual(rounded(inflationAt(INFLATION, '2026-12-28')), { '1y': 0.0301, '3y': 0.07452, '5y': 0.165155, '10y': 0.322856 });
+  assert.equal(inflationAt(INFLATION, '2026-12-28').month, '2026-11');
+});
+
+test('a missing year leaves out only the periods that need it', () => {
+  const months = INFLATION.filter(({ month }) => month !== '2023-11');
+
+  assert.deepEqual(rounded(inflationAt(months, '2026-12-28')), { '1y': 0.0301, '3y': 0.07452, '5y': null, '10y': null });
+});
+
+test('inflation ends at the month before the date, or one earlier while that figure is not out yet', () => {
+  assert.equal(inflationAt(INFLATION, '2026-11-30').month, '2026-10');
+  assert.equal(inflationAt(INFLATION, '2027-01-04').month, '2026-11');
+  assert.equal(inflationAt(INFLATION, '2027-02-01'), null);
+
+  // A gap with later figures after it is not a figure that still has to come.
+  assert.equal(inflationAt([...INFLATION, { month: '2027-01', percent: 3 }], '2027-01-31'), null);
 });

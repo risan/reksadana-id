@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from './fixtures.js';
 
 // Points at a part of the chart and gives the date of the tooltip there.
@@ -131,4 +132,60 @@ test('gold in rupiah is an early choice, and says where it comes from', async ({
   await expect(page.getByRole('option', { name: /Emas \(perkiraan, rupiah\/gram\)/ })).toBeVisible();
   await page.goto('/en/download/');
   await expect(page.locator('.source-note')).toContainText('We calculate it from the gold price');
+});
+
+test('the returns of a fund stand beside inflation, in the right columns', async ({ page }) => {
+  const percents = new Map(
+    readFileSync('data/macro/inflation.csv', 'utf8')
+      .trim()
+      .split('\n')
+      .slice(1)
+      .map((line) => line.split(',')),
+  );
+  const yearsOf = { '1Y': 1, '3Y': 3, '5Y': 5, '10Y': 10 };
+
+  await page.goto('/en/funds/RD1667/');
+
+  const row = page.locator('.returns-table tr:visible', {
+    has: page.getByRole('rowheader', { name: 'Inflation', exact: true }),
+  });
+  const note = page.locator('.table-note', { hasText: 'Inflation: the change in prices' });
+  const headers = (await page.locator('.returns-table thead th').allTextContents()).slice(1);
+  const [, name, year] = (await note.textContent()).match(/to (\w{3}) (\d{4}), from/);
+  const month = String(new Date(`1 ${name} 2000 UTC`).getUTCMonth() + 1).padStart(2, '0');
+
+  expect(headers).toEqual(expect.arrayContaining(['1M', 'YTD', ...Object.keys(yearsOf)]));
+  await expect(row.locator('td')).toHaveText(
+    headers.map((header) => {
+      let level = 1;
+
+      for (let ago = 0; ago < yearsOf[header]; ago++) {
+        level *= 1 + Number(percents.get(`${year - ago}-${month}`)) / 100;
+      }
+
+      return yearsOf[header] ? `+${((level - 1) * 100).toFixed(2)}%` : '—';
+    }),
+  );
+  expect(await note.textContent()).toContain('from Bank Indonesia. If the fund');
+  await page.goto('/funds/RD1667/');
+  await expect(page.locator('.table-note', { hasText: 'Inflasi: perubahan harga' })).toContainText(
+    ` ${year}, menurut Bank Indonesia`,
+  );
+
+  // In dollars, inflation in Indonesia says nothing.
+  await page.goto('/en/funds/RD4253/');
+  await expect(page.locator('.returns-table')).toBeVisible();
+  await expect(page.getByRole('rowheader', { name: 'Inflation', exact: true })).toHaveCount(0);
+});
+
+test('a fund with dividends is only measured against inflation with its dividends', async ({ page }) => {
+  await page.goto('/en/funds/RD5995/');
+
+  const note = page.locator('.table-note', { hasText: 'Inflation: the change in prices' });
+  const meaning = note.getByText('can probably buy less');
+
+  await expect(note).toBeVisible();
+  await expect(meaning).toBeHidden();
+  await page.getByText('Include dividends', { exact: true }).first().click();
+  await expect(meaning).toBeVisible();
 });
