@@ -316,7 +316,7 @@ const hasMedians = active && Object.values(medians.nav).some((value) => value !=
 
 // Inflation in Indonesia says nothing about the value of a fund in dollars.
 const inflation = currency === 'IDR' && navDate ? inflationAt(loadInflation(), navDate) : null;
-const hasInflation = inflation !== null && returnPeriods.some((period) => (inflation.rises[period] ?? null) !== null);
+const hasInflation = inflation !== null && returnPeriods.some((period) => (inflation.changes[period] ?? null) !== null);
 
 // Every row of the returns table comes from here; a row for another yardstick is one more entry in `yardsticks`.
 function returnRows(returns, medianOfType) {
@@ -338,7 +338,7 @@ function returnRows(returns, medianOfType) {
         color: benchmark.color,
         cells: returnPeriods.map((period) => changeCell(benchmark.returns.simplereturn?.[period] ?? null)),
       })),
-      hasInflation && { label: m.returns_row_inflation(), cells: returnPeriods.map((period) => changeCell(inflation.rises[period] ?? null)) },
+      hasInflation && { label: m.returns_row_inflation(), cells: returnPeriods.map((period) => changeCell(inflation.changes[period] ?? null)) },
     ].filter(Boolean),
   };
 }
@@ -635,7 +635,15 @@ const sources = [
                   <p class="table-note">{m.benchmark_rate_note({ name: rateBenchmark.shortName, rate: `${formatNumber(rateBenchmark.value, locale, 2, 2)}%`, date: formatDate(rateBenchmark.end_date, locale) })}</p>
                 )
               }
-              {hasInflation && <p class="table-note">{m.returns_note_inflation({ month: formatMonth(`${inflation.month}-01`, locale) })}</p>}
+              {
+                hasInflation && (
+                  <p class="table-note">
+                    {m.returns_note_inflation({ month: formatMonth(`${inflation.month}-01`, locale) })}
+                    {' '}
+                    {(dividends.length === 0 || total) && <span data-view={dividends.length > 0 ? 'total' : undefined}>{m.returns_note_inflation_meaning()}</span>}
+                  </p>
+                )
+              }
               {
                 performance.source && (
                   <p class="table-note">

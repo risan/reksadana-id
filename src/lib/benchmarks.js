@@ -78,27 +78,31 @@ export function rebaseBenchmark(fundPoints, levels, startIndex) {
 }
 
 const INFLATION_YEARS = { '1y': 1, '3y': 3, '5y': 5, '10y': 10 };
-// The figure of a month comes out early in the next one, and Bank Indonesia can be some weeks late.
-const MAX_INFLATION_LAG_MONTHS = 3;
 
 const monthNumber = (date) => Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7));
 
-// How much prices rose over the years before a date. `months` are { month: '2026-11', percent: 3.01 }, oldest first,
-// and each percent compares with the same month a year earlier. So a chain of them, one per year, gives the rise over
-// whole years, and nothing gives a shorter period. It ends at the last month before the one of the date.
+// How much prices changed over the years before a date. `months` are { month: '2026-11', percent: 3.01 }, oldest first,
+// and each percent compares with the same month a year earlier. So a chain of them, one per year, gives the change over
+// whole years, and nothing gives a shorter period. It ends at the month before the one of the date. In the first days
+// of a month that figure is not out yet, and only then the one before it counts.
 export function inflationAt(months, endDate) {
-  const last = months.findLast(({ month }) => month < endDate.slice(0, 7));
+  const percents = new Map(months.map(({ month, percent }) => [monthNumber(month), percent]));
+  const wanted = monthNumber(endDate) - 1;
+  const newest = monthNumber(months.at(-1).month);
+  const last = newest === wanted - 1 ? newest : wanted;
 
-  if (!last || monthNumber(endDate) - monthNumber(last.month) > MAX_INFLATION_LAG_MONTHS) {
+  if (!percents.has(last)) {
     return null;
   }
 
-  const percentByMonth = new Map(months.map(({ month, percent }) => [monthNumber(month), percent]));
-  const riseOver = (years) => {
-    const percents = Array.from({ length: years }, (_, year) => percentByMonth.get(monthNumber(last.month) - 12 * year));
+  const changeOver = (years) => {
+    const chain = Array.from({ length: years }, (_, year) => percents.get(last - 12 * year));
 
-    return percents.includes(undefined) ? null : percents.reduce((level, percent) => level * (1 + percent / 100), 1) - 1;
+    return chain.includes(undefined) ? null : chain.reduce((level, percent) => level * (1 + percent / 100), 1) - 1;
   };
 
-  return { month: last.month, rises: Object.fromEntries(Object.entries(INFLATION_YEARS).map(([period, years]) => [period, riseOver(years)])) };
+  return {
+    month: months.find(({ month }) => monthNumber(month) === last).month,
+    changes: Object.fromEntries(Object.entries(INFLATION_YEARS).map(([period, years]) => [period, changeOver(years)])),
+  };
 }
