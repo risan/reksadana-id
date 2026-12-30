@@ -228,12 +228,12 @@ test('errors of the live Worker are reported, also those with an answer for the 
   };
   const visit = (origin, path, assets) => worker.fetch(new Request(`${origin}${path}`), { ASSETS: assets }, context);
 
-  for (const origin of ['http://localhost:8787', 'http://reksadana.risanb.com:8787', 'https://preview.reksadana-id.workers.dev', 'https://reksadana.risanb.com']) {
+  for (const origin of ['http://localhost:8787', 'http://reksadana.datatins.com:8787', 'https://preview.reksadana-id.workers.dev', 'https://reksadana.datatins.com']) {
     assert.equal((await visit(origin, '/csv/nav/RD1983.csv', down)).status, 502);
     assert.equal((await visit(origin, '/funds/RD1/', missing)).status, 404);
     await assert.rejects(visit(origin, '/', broken), /no assets/);
 
-    if (origin !== 'https://reksadana.risanb.com') {
+    if (origin !== 'https://reksadana.datatins.com') {
       assert.deepEqual([requests, waiting], [[], []]);
     }
   }

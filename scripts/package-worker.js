@@ -8,7 +8,7 @@ const WORKER_DIR = `${OUTPUT_DIR}/workers/default`;
 const config = {
   name: 'reksadana-id',
   compatibilityDate: '2026-10-01',
-  domains: ['reksadana.risanb.com'],
+  domains: ['reksadana.datatins.com'],
   workersDev: false,
   env: { ASSETS: { type: 'assets' } },
   assets: {

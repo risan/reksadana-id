@@ -2,7 +2,7 @@
 
 Open dataset, static API, and web explorer for Indonesian mutual funds (*reksa dana*), built with Astro and updated daily via GitHub Actions.
 
-**Live site:** [reksadana.risanb.com](https://reksadana.risanb.com) (Indonesian at `/`, English at `/en/`)
+**Live site:** [reksadana.datatins.com](https://reksadana.datatins.com) (Indonesian at `/`, English at `/en/`)
 
 ## Table of Contents
 
@@ -20,8 +20,8 @@ Open dataset, static API, and web explorer for Indonesian mutual funds (*reksa d
 Everything is free to use with no API key or login:
 
 1. **Read directly from this repo** — all raw files are CSV and JSON under `data/`. Start with `data/funds.csv` for the master list of funds.
-2. **Download ZIP archives** — grab per-source archives at [reksadana.risanb.com/download/](https://reksadana.risanb.com/download/) (`/download/<name>.zip`).
-3. **Call the read-only API** — static JSON and CSV endpoints with open CORS (`Access-Control-Allow-Origin: *`), documented at [reksadana.risanb.com/api/](https://reksadana.risanb.com/api/).
+2. **Download ZIP archives** — grab per-source archives at [reksadana.datatins.com/download/](https://reksadana.datatins.com/download/) (`/download/<name>.zip`).
+3. **Call the read-only API** — static JSON and CSV endpoints with open CORS (`Access-Control-Allow-Origin: *`), documented at [reksadana.datatins.com/api/](https://reksadana.datatins.com/api/).
 
 ## What's Included
 
@@ -40,7 +40,7 @@ Everything is free to use with no API key or login:
 
 ## API Reference
 
-All endpoints live under `https://reksadana.risanb.com`:
+All endpoints live under `https://reksadana.datatins.com`:
 
 | Endpoint | Description |
 |---|---|
@@ -111,11 +111,11 @@ The site deploys automatically on **Cloudflare Workers Builds** from `main`:
 
 ## Error Reports
 
-Errors in the browser are sent to PagePatrol, the site owner's own app at `patrol.risanb.com`. This happens only on `reksadana.risanb.com`; the client stays off on localhost and preview sites. [`src/lib/error-client.js`](src/lib/error-client.js) starts it. PagePatrol also counts the visits, with the script in [`src/layouts/Base.astro`](src/layouts/Base.astro).
+Errors in the browser are sent to PagePatrol, the site owner's own app at `patrol.risanb.com`. This happens only on `reksadana.datatins.com`; the client stays off on localhost and preview sites. [`src/lib/error-client.js`](src/lib/error-client.js) starts it. PagePatrol also counts the visits, with the script in [`src/layouts/Base.astro`](src/layouts/Base.astro).
 
 A report holds the error and its stack, the errors or simple values that caused it, the page address without the query or hash, the browser name, the screen and window size, and up to 15 recent steps on the page: paths visited, the kind of control clicked (such as `button`), failed requests, and that a console warning or error happened. The steps never hold typed text, page text, or the search and filters in the address.
 
-Errors of the Worker go there too, from [`src/lib/worker-errors.js`](src/lib/worker-errors.js), and only when a visitor opened `reksadana.risanb.com`. That includes a failed read of the fund data, which a visitor sees as error 502.
+Errors of the Worker go there too, from [`src/lib/worker-errors.js`](src/lib/worker-errors.js), and only when a visitor opened `reksadana.datatins.com`. That includes a failed read of the fund data, which a visitor sees as error 502.
 
 **Source maps** turn the minified stack of a report back into file names and lines. `npm run build` makes them for the browser code, and [`scripts/upload-source-maps.js`](scripts/upload-source-maps.js) then:
 

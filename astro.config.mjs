@@ -31,7 +31,7 @@ const olderPhones = {
 };
 
 export default defineConfig({
-  site: 'https://reksadana.risanb.com',
+  site: 'https://reksadana.datatins.com',
   output: 'static',
   build: { concurrency: 1 },
   integrations: [vue({ appEntrypoint: '/src/lib/vue-app.js' }), englishNotFoundPage, sitemap],
