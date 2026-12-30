@@ -189,3 +189,48 @@ test('a fund with dividends is only measured against inflation with its dividend
   await page.getByText('Include dividends', { exact: true }).first().click();
   await expect(meaning).toBeVisible();
 });
+
+test('the comparison shows the returns after inflation, only for values in rupiah', async ({ page }) => {
+  const rowCells = (name) =>
+    page.locator('#compare-table tr', { has: page.getByRole('rowheader', { name, exact: true }) }).locator('td');
+  const numbers = async (name) =>
+    (await rowCells(name).allTextContents()).map((text) => Number(text.replace('−', '-').replace('%', '')));
+  const note = page.locator('#inflation-note');
+
+  await page.goto('/en/compare/?f=ihsg,btc-usd');
+  await expect(rowCells('After inflation 3Y')).toHaveText([/%$/, /%$/]);
+
+  for (const period of ['1Y', '3Y', '5Y']) {
+    const inflation = Number((await note.textContent()).match(new RegExp(`${period} \\+([\\d.]+)%`))[1]);
+    const [returns, after] = [await numbers(`Return ${period}`), await numbers(`After inflation ${period}`)];
+
+    for (const [index, value] of returns.entries()) {
+      // The page shows one decimal, so the two roundings can differ a little.
+      expect(Math.abs(((100 + value) / (100 + inflation) - 1) * 100 - after[index])).toBeLessThan(
+        0.05 + 0.1 * (1 + value / 100),
+      );
+    }
+  }
+
+  await expect(rowCells('After inflation 3Y').nth(1).locator('.best-dot')).toBeVisible();
+  await expect(note).toContainText('Below zero, the money can probably buy less than before.');
+  await page.getByText('In IDR', { exact: true }).click();
+  await expect(rowCells('After inflation 3Y')).toHaveText([/%$/, '—']);
+
+  // Without a value in rupiah there is nothing to compare with.
+  await page.goto('/en/compare/?f=eth-usd,btc-usd');
+  await expect(rowCells('Return 3Y')).toHaveText([/%$/, /%$/]);
+  await expect(rowCells('After inflation 3Y')).toHaveCount(0);
+  await expect(note).toBeHidden();
+});
+
+test('the comparison says that the returns after inflation lack the dividends', async ({ page }) => {
+  await page.goto('/en/compare/?f=ihsg,RD5995');
+
+  const note = page.locator('#inflation-note');
+
+  await expect(note).toContainText('Fund dividends are not counted here.');
+  await page.getByText('Include dividends', { exact: true }).click();
+  await expect(note).toContainText('Below zero, the money can probably buy less than before.');
+  await expect(note).not.toContainText('not counted');
+});

@@ -2,7 +2,7 @@
 import '../../../styles/grid.css';
 import ComparePicker from '../../../components/ComparePicker.vue';
 import Base from '../../../layouts/Base.astro';
-import { loadFundSummaries } from '../../../lib/data.js';
+import { loadFundSummaries, loadInflation } from '../../../lib/data.js';
 import { formatCount } from '../../../lib/format.js';
 import { CHART_RANGES } from '../../../lib/compare.js';
 import { localePaths } from '../../../lib/i18n.js';
@@ -78,8 +78,10 @@ const RANGE_LABELS = { '1m': m.period_1m(), '6m': m.period_6m(), ytd: m.period_y
     </div>
     <p class="muted small table-note"><span class="best-dot" aria-hidden="true"></span> {m.compare_best_note()}</p>
     <p class="muted small table-note" id="table-end"></p>
+    <p class="muted small table-note" id="inflation-note" hidden></p>
     <p class="muted small table-note" id="gold-note" hidden></p>
   </section>
+  <script is:inline type="application/json" id="inflation-months" set:html={JSON.stringify(loadInflation())} />
 </Base>
 
 <style is:global>
