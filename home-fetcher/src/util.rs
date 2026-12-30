@@ -6,10 +6,10 @@ use std::sync::{Arc, LazyLock, Mutex};
 use std::thread;
 use std::time::Duration;
 
-use regex::Regex;
 use serde_json::{Map, Value};
 
 const MAX_ATTEMPTS: usize = 5;
+const BUFFER_BYTES: usize = 16 * 1024;
 
 #[derive(Clone, Debug, Default)]
 pub struct FundInfo {
@@ -54,6 +54,9 @@ impl Http {
             .timeout_connect(Some(timeout))
             .timeout_recv_body(Some(timeout))
             .user_agent("Mozilla/5.0 (X11; Linux x86_64) reksadana-id-scraper")
+            // The default is 128 kB for each of them, on every connection. Memory is scarce in the container.
+            .input_buffer_size(BUFFER_BYTES)
+            .output_buffer_size(BUFFER_BYTES)
             .build();
         let agent = ureq::Agent::new_with_config(config);
 
@@ -225,6 +228,24 @@ pub fn write_csv_atomic(path: &str, header: &[&str], rows: &[Vec<String>]) -> Re
     fs::rename(&temporary, path).map_err(|error| format!("{path}: {error}"))
 }
 
+/// The text inside every `<tag ...>...</tag>`. Like all parsing here it has no regular
+/// expressions, because their engine keeps some megabytes for each worker.
+pub fn elements<'a>(text: &'a str, tag: &str) -> impl Iterator<Item = &'a str> {
+    let open = format!("<{tag}");
+    let close = format!("</{tag}>");
+    let mut rest = text;
+
+    std::iter::from_fn(move || {
+        let tag_start = &rest[rest.find(&open)?..];
+        let inner = &tag_start[tag_start.find('>')? + 1..];
+        let end = inner.find(&close)?;
+
+        rest = &inner[end + close.len()..];
+
+        Some(&inner[..end])
+    })
+}
+
 /// The JS helper decodes exactly these entities and trims the result.
 pub fn decode_html(text: &str) -> String {
     text.replace("&quot;", "\"")
@@ -236,10 +257,6 @@ pub fn decode_html(text: &str) -> String {
         .trim()
         .to_string()
 }
-
-static NAME_PHRASES: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"\b(reksa dana|reksadana|rd)\b").expect("valid name regex")
-});
 
 pub fn normalize_name(name: &str) -> String {
     let lowercase = name.to_lowercase();
@@ -253,15 +270,42 @@ pub fn normalize_name(name: &str) -> String {
         }
     }
 
-    NAME_PHRASES
-        .replace_all(&cleaned, " ")
-        .split_whitespace()
-        .collect::<Vec<_>>()
-        .join(" ")
+    // Not split_whitespace: like in the JS, "reksa" and "dana" are one phrase only with a single space between them.
+    let mut words = cleaned.split(' ').peekable();
+    let mut kept = Vec::new();
+
+    while let Some(word) = words.next() {
+        match word {
+            "" | "reksadana" | "rd" => {}
+            "reksa" if words.peek() == Some(&"dana") => {
+                words.next();
+            }
+            _ => kept.push(word),
+        }
+    }
+
+    kept.join(" ")
 }
 
-static FORMER_NAME: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\bd\s*/\s*h\b.*$").expect("valid d/h regex"));
+/// The name before "d/h" (formerly).
+fn without_former_name(manager: &str) -> &str {
+    let is_word = |character: char| character.is_alphanumeric() || character == '_';
+
+    for (slash, _) in manager.match_indices('/') {
+        let Some(name) = manager[..slash].trim_end().strip_suffix('d') else {
+            continue;
+        };
+        let Some(former) = manager[slash + 1..].trim_start().strip_prefix('h') else {
+            continue;
+        };
+
+        if !name.ends_with(is_word) && !former.starts_with(is_word) {
+            return name;
+        }
+    }
+
+    manager
+}
 
 static MANAGER_ALIASES: LazyLock<HashMap<&'static str, &'static str>> = LazyLock::new(|| {
     HashMap::from([
@@ -290,7 +334,7 @@ static MANAGER_ALIASES: LazyLock<HashMap<&'static str, &'static str>> = LazyLock
 
 pub fn normalize_manager(manager: &str) -> String {
     let lowercase = manager.to_lowercase();
-    let without_former = FORMER_NAME.replace(&lowercase, "");
+    let without_former = without_former_name(&lowercase);
     let mut cleaned = String::with_capacity(without_former.len());
 
     for character in without_former.chars() {
@@ -553,12 +597,16 @@ mod tests {
         assert_eq!(normalize_name("Reksa Dana Bahana Pendapatan Tetap Utama 2"), "bahana pendapatan tetap utama 2");
         assert_eq!(normalize_name("RD  Hpam Ultima Ekuitas 1"), "hpam ultima ekuitas 1");
         assert_eq!(normalize_name("Dana Reksa"), "dana reksa");
+        assert_eq!(normalize_name("Reksa. Dana Ordo Reksadana"), "reksa dana ordo");
+        assert_eq!(normalize_name("Reksa Reksa Dana"), "reksa");
     }
 
     #[test]
     fn normalizes_managers_like_the_js() {
         assert_eq!(normalize_manager("PT. Danareksa Investment Management Indonesia d/h BNI AM, PT"), "danareksa investment management indonesia");
         assert_eq!(normalize_manager("BNI Asset Management, PT"), "danareksa investment management indonesia");
+        assert_eq!(normalize_manager("Abc Asset D / H Def"), "abc asset");
+        assert_eq!(normalize_manager("Abd/Hij Asset"), "abd hij asset");
         assert_eq!(normalize_manager("Henan Putihrai Asset Management, PT"), "henan putihrai asset management");
     }
 

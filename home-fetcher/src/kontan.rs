@@ -1,10 +1,8 @@
 use std::collections::BTreeMap;
 use std::fs;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
-use std::sync::{LazyLock, Mutex};
+use std::sync::Mutex;
 use std::time::Instant;
-
-use regex::Regex;
 
 use crate::util::{
     decode_html, match_bibit_symbols, merge_rows_by_date, read_aliases, read_csv_columns, read_csv_rows,
@@ -36,30 +34,49 @@ const SCAN_CHUNK_SIZE: u64 = 1_000;
 const MAX_FORBIDDEN_IN_A_ROW: usize = 25;
 const PROBE_ID: u64 = 8;
 
-static CHART_DATES_ARRAY: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"var\s+pausecontent\s*=\s*new Array\(\s*\)").expect("valid chart marker")
-});
-static CHART_VALUES_ARRAY: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"var\s+data1\s*=\s*new Array\(\s*\)").expect("valid chart marker")
-});
-static CHART_PUSH: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r#"(pausecontent|data1)\.push\(\s*['"]([^'"]*)['"]\s*\)"#)
-        .expect("valid chart push regex")
-});
-static CHART_DATE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^\d{4}-\d{2}-\d{2}$").expect("valid date regex"));
-static FUND_PAGE_HEADER: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
-        r#"(?s)<div class="wdt_perusahaan">\s*<div class="wrn_atas">([^<]*)</div>\s*<div class="wrn_tbal[^"]*"[^>]*>([^<]*)</div>"#,
-    )
-    .expect("valid fund page regex")
-});
-static FUND_PAGE_CATEGORY: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
-        r#"(?s)<div class="wdt_jenis[^"]*">\s*<div class="wrn_atas">Kategori</div>\s*<div class="wrn_tbal[^"]*">([^<]*)</div>"#,
-    )
-    .expect("valid category regex")
-});
+/// Whether the script has `var <name> = new Array()`.
+fn has_empty_array(html: &str, name: &str) -> bool {
+    html.match_indices(name).any(|(start, _)| {
+        let before = &html[..start];
+        let empty = html[start + name.len()..]
+            .trim_start()
+            .strip_prefix('=')
+            .and_then(|rest| rest.trim_start().strip_prefix("new Array("))
+            .is_some_and(|rest| rest.trim_start().starts_with(')'));
+
+        empty && before.ends_with(char::is_whitespace) && before.trim_end().ends_with("var")
+    })
+}
+
+/// The text of every `<name>.push('text')`.
+fn pushed<'a>(html: &'a str, name: &str) -> Vec<&'a str> {
+    let call = format!("{name}.push(");
+
+    html.match_indices(&call)
+        .filter_map(|(start, _)| {
+            let quoted = html[start + call.len()..].trim_start().strip_prefix(['\'', '"'])?;
+            let (text, rest) = quoted.split_once(['\'', '"'])?;
+
+            rest.trim_start().starts_with(')').then_some(text)
+        })
+        .collect()
+}
+
+fn is_date(text: &str) -> bool {
+    text.len() == 10
+        && text.bytes().enumerate().all(|(index, byte)| match index {
+            4 | 7 => byte == b'-',
+            _ => byte.is_ascii_digit(),
+        })
+}
+
+/// The text of the `<div>` that comes next, whose class starts with `class`, and what follows that div.
+fn next_div<'a>(html: &'a str, class: &str) -> Option<(&'a str, &'a str)> {
+    let (_, inner) = html.trim_start().strip_prefix("<div class=\"")?.strip_prefix(class)?.split_once('>')?;
+    let end = inner.find('<')?;
+
+    Some((&inner[..end], inner[end..].strip_prefix("</div>")?))
+}
 
 #[derive(Debug)]
 pub struct Chart {
@@ -68,20 +85,12 @@ pub struct Chart {
 }
 
 pub fn parse_chart(html: &str) -> Result<Chart, String> {
-    if !CHART_DATES_ARRAY.is_match(html) || !CHART_VALUES_ARRAY.is_match(html) {
+    if !has_empty_array(html, "pausecontent") || !has_empty_array(html, "data1") {
         return Err("Response is not a Kontan chart page".into());
     }
 
-    let mut dates = Vec::new();
-    let mut values = Vec::new();
-
-    for captures in CHART_PUSH.captures_iter(html) {
-        if &captures[1] == "pausecontent" {
-            dates.push(captures[2].to_string());
-        } else {
-            values.push(captures[2].to_string());
-        }
-    }
+    let dates = pushed(html, "pausecontent");
+    let values = pushed(html, "data1");
 
     if dates.len() != values.len() {
         return Err(format!(
@@ -95,7 +104,7 @@ pub fn parse_chart(html: &str) -> Result<Chart, String> {
     let mut has_conflict = false;
 
     for (date, value) in dates.iter().zip(values.iter()) {
-        if !CHART_DATE.is_match(date) {
+        if !is_date(date) {
             return Err(format!("Chart has an invalid date: \"{date}\""));
         }
 
@@ -105,11 +114,11 @@ pub fn parse_chart(html: &str) -> Result<Chart, String> {
             continue;
         }
 
-        if nav_by_date.get(date).is_some_and(|stored| *stored != nav) {
+        if nav_by_date.get(*date).is_some_and(|stored| *stored != nav) {
             has_conflict = true;
         }
 
-        nav_by_date.insert(date.clone(), nav);
+        nav_by_date.insert(date.to_string(), nav);
     }
 
     Ok(Chart {
@@ -122,18 +131,21 @@ pub fn parse_chart(html: &str) -> Result<Chart, String> {
 }
 
 pub fn parse_fund_page(html: &str) -> Result<(String, String, String), String> {
-    let header = FUND_PAGE_HEADER
-        .captures(html)
-        .ok_or("Fund page has no manager, name, or category")?;
-    let category = FUND_PAGE_CATEGORY
-        .captures(html)
-        .ok_or("Fund page has no manager, name, or category")?;
+    // A block has a label and then a text in bold. The company's label is the name of the manager.
+    let block = |opening: &str, is_label: fn(&str) -> bool| {
+        html.match_indices(opening).find_map(|(start, _)| {
+            let (_, content) = html[start..].split_once('>')?;
+            let (label, rest) = next_div(content, "wrn_atas\"")?;
+            let (text, _) = next_div(rest, "wrn_tbal")?;
 
-    Ok((
-        decode_html(&header[1]),
-        decode_html(&header[2]),
-        decode_html(&category[1]),
-    ))
+            is_label(label).then_some((label, text))
+        })
+    };
+    let missing = "Fund page has no manager, name, or category";
+    let (manager, name) = block("<div class=\"wdt_perusahaan\">", |_| true).ok_or(missing)?;
+    let (_, category) = block("<div class=\"wdt_jenis", |label| label == "Kategori").ok_or(missing)?;
+
+    Ok((decode_html(manager), decode_html(name), decode_html(category)))
 }
 
 fn chart_url(id: u64) -> String {
