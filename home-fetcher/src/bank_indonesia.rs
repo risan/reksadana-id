@@ -6,10 +6,10 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::io::Cursor;
 
-use calamine::{Data, Reader, Xls};
+use calamine::{Data, Reader, Xls, XlsOptions};
 use chrono::{Days, NaiveDate, Utc};
 
-use crate::util::{decode_html, month_key, Http};
+use crate::util::{decode_html, month_key, month_year, Http};
 
 const DATA_DIR: &str = "data/macro";
 const JISDOR_URL: &str = "https://www.bi.go.id/biwebservice/wskursbi.asmx/getSubKursJisdor3";
@@ -18,6 +18,9 @@ const BI_RATE_URL: &str = "https://www.bi.go.id/id/statistik/indikator/bi-rate.a
 const INFLATION_URL: &str = "https://www.bi.go.id/id/statistik/indikator/data-inflasi.aspx";
 const DEPOSIT_RATES_URL: &str = "https://www.bi.go.id/SEKI/tabel/TABEL1_28.xls";
 const DEPOSIT_TERMS: [&str; 5] = ["1 Bulan", "3 Bulan", "6 Bulan", "12 Bulan", "24 Bulan"];
+// The table has 210 kB and 25,000 cells. The container has little memory, so a much larger one is refused.
+const MAX_DEPOSIT_BYTES: u64 = 500_000;
+const MAX_DEPOSIT_CELLS: usize = 50_000;
 // The names of the groups of banks stand before this column.
 const FIRST_MONTH_COLUMN: usize = 3;
 const CURRENCIES: [&str; 5] = ["SGD", "GBP", "EUR", "CHF", "MYR"];
@@ -167,18 +170,25 @@ fn parse_date(text: &str, date_words: usize) -> Option<String> {
     NaiveDate::from_ymd_opt(year, month, words[0].parse().ok()?).map(|date| date.to_string())
 }
 
-/// The month of "Jan", "Mei" or "Okt*". The sheets mix Indonesian and English names.
+/// "Jan", "Mei" or "Okt*": a star marks a provisional rate.
 fn month_of(label: &str) -> Option<u32> {
-    let short = label.trim().to_lowercase().chars().take(3).collect::<String>();
-    let position = match short.as_str() {
-        "may" => Some(4),
-        "aug" => Some(7),
-        "oct" => Some(9),
-        "dec" => Some(11),
-        _ => MONTHS.iter().position(|month| !short.is_empty() && month.starts_with(&short)),
+    let month = match label.trim_end_matches('*').trim_end() {
+        "Jan" => 1,
+        "Feb" => 2,
+        "Mar" => 3,
+        "Apr" => 4,
+        "May" | "Mei" => 5,
+        "Jun" => 6,
+        "Jul" => 7,
+        "Aug" | "Agu" | "Agt" | "Ags" => 8,
+        "Sep" => 9,
+        "Oct" | "Okt" => 10,
+        "Nov" => 11,
+        "Dec" | "Des" => 12,
+        _ => return None,
     };
 
-    position.map(|index| index as u32 + 1)
+    Some(month)
 }
 
 fn cell_name(cell: &Data) -> &str {
@@ -197,63 +207,94 @@ fn cell_number(cell: &Data) -> Option<f64> {
     }
 }
 
+fn is_blank(cell: &Data) -> bool {
+    match cell {
+        Data::Empty => true,
+        Data::String(text) => text.trim().is_empty(),
+        _ => false,
+    }
+}
+
+fn row_name<'a>(row: &'a [Data]) -> &'a str {
+    row[..FIRST_MONTH_COLUMN].iter().map(cell_name).find(|name| !name.is_empty()).unwrap_or_default()
+}
+
 /// The average rates of all commercial banks ("Bank Umum") in one sheet, a line per month with a field per term.
+/// The table has been regular since 1990, so everything that is not as expected is an error.
 fn parse_deposit_sheet(rows: &[&[Data]]) -> Result<Rows, String> {
+    let title = rows.first().and_then(|row| row.first()).map(cell_name).unwrap_or_default();
+
+    if !title.starts_with("I.28 ") || !title.contains("BERJANGKA RUPIAH") {
+        return Err(format!("another title: {title}"));
+    }
+
     let month_row = rows
         .iter()
         .position(|row| row.get(FIRST_MONTH_COLUMN).is_some_and(|cell| cell_name(cell) == "Jan"))
-        .filter(|index| *index > 0)
         .ok_or("no row of months")?;
-    let year_labels = rows[month_row - 1];
-    let mut year = cell_number(&year_labels[FIRST_MONTH_COLUMN]).ok_or("no year above the first month")? as i32;
-    let name_of = |row: &[Data]| row[..FIRST_MONTH_COLUMN].iter().map(cell_name).find(|name| !name.is_empty()).map(str::to_string);
-    let banks_row = rows
-        .iter()
-        .position(|row| name_of(row).as_deref() == Some("Bank Umum"))
-        .ok_or("no group Bank Umum")?;
+    let months = rows[month_row];
+    let years = rows[month_row - 1];
+    let mut banks = (0..rows.len()).filter(|index| row_name(rows[*index]) == "Bank Umum");
+    let (Some(banks_row), None) = (banks.next(), banks.next()) else {
+        return Err("not exactly one group Bank Umum".to_string());
+    };
     let terms = rows
         .get(banks_row + 1..=banks_row + DEPOSIT_TERMS.len())
-        .filter(|terms| terms.iter().zip(DEPOSIT_TERMS).all(|(row, term)| name_of(row).as_deref() == Some(term)))
+        .filter(|terms| terms.iter().zip(DEPOSIT_TERMS).all(|(row, term)| row_name(row) == term))
         .ok_or("other terms than expected")?;
-    let mut found = Rows::new();
+    let last_column = months.iter().rposition(|cell| !is_blank(cell)).unwrap_or(FIRST_MONTH_COLUMN);
+    let mut year = cell_number(&years[FIRST_MONTH_COLUMN])
+        .filter(|year| year.fract() == 0.0)
+        .ok_or("no year above the first month")?;
     let mut previous = 0;
+    let mut found = Rows::new();
+    let mut not_out_yet = false;
 
-    for column in FIRST_MONTH_COLUMN..rows[month_row].len() {
-        let label = cell_name(&rows[month_row][column]);
+    for column in FIRST_MONTH_COLUMN..=last_column {
+        let no_rates = terms.iter().all(|row| is_blank(&row[column]));
 
-        // After each December, its column is there again without a name.
-        if label.is_empty() {
-            continue;
+        if is_blank(&months[column]) {
+            // After each December its column is there again without a name, and once an empty one.
+            if no_rates || terms.iter().all(|row| row[column] == row[column - 1]) {
+                continue;
+            }
+
+            return Err(format!("rates without a month in column {column}"));
         }
 
-        let month = month_of(label).ok_or_else(|| format!("unknown month {label}"))?;
+        let label = cell_name(&months[column]);
+        let month = month_of(label).ok_or_else(|| format!("unknown month in column {column}"))?;
 
         if month != previous % 12 + 1 {
             return Err(format!("{label} does not follow month {previous} of {year}"));
         }
 
         if previous == 12 {
-            year += 1;
+            year += 1.0;
         }
 
         previous = month;
 
         // Not every year has its number above January, so the months are counted. A number that is there must agree.
-        if cell_number(&year_labels[column]).is_some_and(|number| number as i32 != year) {
+        if !is_blank(&years[column]) && cell_number(&years[column]) != Some(year) {
             return Err(format!("{label} is not in {year}"));
         }
 
-        let rates: Vec<String> = terms
-            .iter()
-            .map(|row| cell_number(&row[column]).filter(|rate| *rate > 0.0).map_or(String::new(), |rate| rate.to_string()))
-            .collect();
-
-        // A month that is not out yet.
-        if rates.iter().all(String::is_empty) {
+        if no_rates {
+            not_out_yet = true;
             continue;
         }
 
-        let key = month_key(year, month);
+        let key = month_key(year as i32, month);
+        let rates: Vec<String> = terms
+            .iter()
+            .filter_map(|row| cell_number(&row[column]).filter(|rate| *rate > 0.0))
+            .map(|rate| rate.to_string())
+            .collect();
+
+        if not_out_yet || rates.len() != DEPOSIT_TERMS.len() {
+            return Err(format!("a rate is missing in or before {key}"));
+        }
 
         found.insert(key.clone(), format!("{key},{}", rates.join(",")));
     }
@@ -261,16 +302,40 @@ fn parse_deposit_sheet(rows: &[&[Data]]) -> Result<Rows, String> {
     Ok(found)
 }
 
-/// Every month of table I.28. The sheets overlap, and the last one is the newest.
-fn parse_deposit_rates(workbook: Vec<u8>) -> Result<Rows, String> {
-    let mut workbook: Xls<_> = Xls::new(Cursor::new(workbook)).map_err(|error| error.to_string())?;
-    let mut found = Rows::new();
+/// Every month of table I.28, which must reach the newest stored month and have no gap.
+fn parse_deposit_rates(workbook: Vec<u8>, stored_newest: &str, this_month: &str) -> Result<Rows, String> {
+    let mut options = XlsOptions::default();
+    options.max_cells = MAX_DEPOSIT_CELLS;
+
+    let mut workbook: Xls<_> =
+        Xls::new_with_options(Cursor::new(workbook), options).map_err(|error| error.to_string())?;
+    let mut sheets = Vec::new();
 
     for name in workbook.sheet_names() {
         let sheet = workbook.worksheet_range(&name).map_err(|error| format!("sheet {name}: {error}"))?;
         let rows: Vec<&[Data]> = sheet.rows().collect();
 
-        found.extend(parse_deposit_sheet(&rows).map_err(|error| format!("sheet {name}: {error}"))?);
+        sheets.push(parse_deposit_sheet(&rows).map_err(|error| format!("sheet {name}: {error}"))?);
+    }
+
+    // The sheets overlap, and the one with the newest month has the newest figures.
+    sheets.sort_by(|left, right| left.keys().next_back().cmp(&right.keys().next_back()));
+
+    let found: Rows = sheets.into_iter().flatten().collect();
+    let newest = found.keys().next_back().map(String::as_str).unwrap_or_default();
+
+    if newest < stored_newest || newest > this_month {
+        return Err(format!("the newest month is {newest}, and {stored_newest} is stored"));
+    }
+
+    let months: Vec<u32> = found
+        .keys()
+        .map(|key| month_year(key))
+        .map(|(year, month)| year as u32 * 12 + month)
+        .collect();
+
+    if months.windows(2).any(|pair| pair[1] != pair[0] + 1) {
+        return Err("a month is missing".to_string());
     }
 
     Ok(found)
@@ -403,8 +468,10 @@ pub fn run() -> bool {
     ));
     results.push((
         "Deposit rates".to_string(),
-        update("deposit-rates.csv", |_| {
-            http.get_bytes(DEPOSIT_RATES_URL).map_err(|error| error.to_string()).and_then(parse_deposit_rates)
+        update("deposit-rates.csv", |newest| {
+            http.get_bytes(DEPOSIT_RATES_URL, MAX_DEPOSIT_BYTES)
+                .map_err(|error| error.to_string())
+                .and_then(|workbook| parse_deposit_rates(workbook, newest, &today[..7]))
         }),
     ));
 
@@ -483,38 +550,82 @@ mod tests {
 
     #[test]
     fn reads_the_deposit_rates_of_all_commercial_banks() {
-        let rows = lines(parse_deposit_rates(DEPOSIT_RATES.to_vec()).unwrap());
+        let rows = lines(parse_deposit_rates(DEPOSIT_RATES.to_vec(), "2024-01", "2024-04").unwrap());
 
         assert_eq!(rows.len(), 14);
-        // The bank writes 0 where it has no rate.
-        assert_eq!(rows[0], "2023-01,10,11,12,13,");
+        assert_eq!(rows[0], "2023-01,10,11,12,13,14");
         assert_eq!(rows[11], "2023-12,10.11,11.11,12.11,13.11,14.11");
-        // Two sheets have these months, and the newer sheet counts.
+        // Both sheets have January. The one that goes on longer counts, although it is the first one here.
         assert_eq!(rows[12..], ["2024-01,4.83751,5.5,5.6,5.7,5.8", "2024-02,4.8,5.4,5.5,5.6,5.7"]);
     }
 
     #[test]
-    fn a_deposit_table_that_changed_is_an_error() {
-        let text = |value: &str| Data::String(value.to_string());
-        let sheet = |second_month: &str, second_year: f64, last_term: &str| {
-            let mut rows = vec![
-                vec![Data::Empty, Data::Empty, Data::Empty, Data::Float(2025.0), Data::Float(second_year)],
-                vec![Data::Empty, Data::Empty, Data::Empty, text("Jan"), text(second_month)],
-                vec![Data::Empty, Data::Empty, text("Bank Umum"), Data::Empty, Data::Empty],
-            ];
+    fn a_deposit_table_from_another_time_is_an_error() {
+        assert!(parse_deposit_rates(DEPOSIT_RATES.to_vec(), "2024-03", "2024-04").is_err());
+        assert!(parse_deposit_rates(DEPOSIT_RATES.to_vec(), "2024-01", "2024-01").is_err());
+        assert!(parse_deposit_rates(b"<h1>Akses Ditolak</h1>".to_vec(), "2024-01", "2024-04").is_err());
+    }
 
-            for term in ["1 Bulan", "3 Bulan", "6 Bulan", "12 Bulan", last_term] {
-                rows.push(vec![Data::Empty, Data::Empty, text(term), Data::Float(5.0), Data::Float(6.0)]);
+    #[test]
+    fn a_deposit_sheet_that_changed_is_an_error() {
+        let text = |value: &str| Data::String(value.to_string());
+        let good = || {
+            let mut rows = vec![vec![Data::Empty; 7]; 10];
+
+            rows[0][0] = text("I.28 SUKU BUNGA SIMPANAN BERJANGKA RUPIAH");
+            rows[1][3] = Data::Float(2025.0);
+            rows[3][2] = text("Bank Umum");
+
+            for (index, month) in ["Jan", "Feb", "Mar*", "Apr"].iter().enumerate() {
+                rows[2][3 + index] = text(month);
             }
 
-            parse_deposit_sheet(&rows.iter().map(Vec::as_slice).collect::<Vec<_>>())
-        };
+            for (index, term) in DEPOSIT_TERMS.iter().enumerate() {
+                rows[4 + index][2] = text(term);
 
-        assert_eq!(lines(sheet("Feb*", 2025.0, "24 Bulan").unwrap()), ["2025-01,5,5,5,5,5", "2025-02,6,6,6,6,6"]);
-        assert!(sheet("Mar", 2025.0, "24 Bulan").is_err());
-        assert!(sheet("Feb", 2026.0, "24 Bulan").is_err());
-        assert!(sheet("Feb", 2025.0, "36 Bulan").is_err());
-        assert!(parse_deposit_rates(b"<h1>Akses Ditolak</h1>".to_vec()).is_err());
+                // April is not out yet.
+                for column in 3..6 {
+                    rows[4 + index][column] = Data::Int(column as i64);
+                }
+            }
+
+            rows
+        };
+        let parse = |rows: &[Vec<Data>]| parse_deposit_sheet(&rows.iter().map(Vec::as_slice).collect::<Vec<_>>());
+
+        assert_eq!(lines(parse(&good()).unwrap()), ["2025-01,3,3,3,3,3", "2025-02,4,4,4,4,4", "2025-03,5,5,5,5,5"]);
+
+        for (row, column, value) in [
+            (0, 0, text("I.29 SUKU BUNGA SIMPANAN BERJANGKA VALUTA ASING")),
+            (1, 3, Data::Float(2025.5)),
+            (1, 3, Data::Empty),
+            (1, 4, Data::Float(2026.0)),
+            (1, 4, text("2026")),
+            (2, 4, text("Mar")),
+            (2, 4, text("F")),
+            (2, 4, Data::Float(2.0)),
+            (2, 4, Data::Empty),
+            (9, 2, text("Bank Umum")),
+            (3, 2, text("Bank Persero")),
+            (8, 2, text("36 Bulan")),
+            (4, 4, Data::Empty),
+            (4, 4, Data::Float(0.0)),
+            (5, 4, text("n.a.")),
+        ] {
+            let mut rows = good();
+
+            rows[row][column] = value.clone();
+            assert!(parse(&rows).is_err(), "row {row}, column {column}: {value:?}");
+        }
+
+        // A whole month without rates before one with rates.
+        let mut rows = good();
+
+        for row in &mut rows[4..9] {
+            row[4] = Data::Empty;
+        }
+
+        assert!(parse(&rows).is_err());
     }
 
     #[test]

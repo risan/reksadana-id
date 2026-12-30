@@ -85,11 +85,13 @@ const DEPOSIT_TAX = 0.2;
 // The rates come about two months late. A rate that is older than this says too little about today.
 const MAX_MONTHS_AFTER_NEWEST_RATE = 3;
 
-// What 100 rupiah becomes in a 1-month deposit that is renewed every month, on each weekday until `endDate`.
-// `rates` are { month: '2026-10', percent: 5.33 }, a year's interest before tax, oldest first.
+// What 100 rupiah becomes in a 1-month deposit that is renewed every month, on each day until `endDate`.
+// `rates` are { month: '2026-10', percent: 5.33 }, a year's interest before tax, oldest first. Only the newest one also
+// counts for later months, so a month that is missing before it is an error.
 export function depositPoints(rates, endDate) {
   const percents = new Map(rates.map(({ month, percent }) => [month, percent]));
-  const [newestYear, newestMonth] = rates.at(-1).month.split('-').map(Number);
+  const newest = rates.at(-1).month;
+  const [newestYear, newestMonth] = newest.split('-').map(Number);
   const lastTime = Math.min(Date.parse(endDate), Date.UTC(newestYear, newestMonth + MAX_MONTHS_AFTER_NEWEST_RATE, 0));
   const points = [];
   let level = 100;
@@ -97,18 +99,18 @@ export function depositPoints(rates, endDate) {
   let percent = 0;
 
   for (let time = Date.parse(DEPOSIT_FIRST_DATE); time <= lastTime; time += DAY_MS) {
-    const day = new Date(time);
-    const date = day.toISOString().slice(0, 10);
+    const date = new Date(time).toISOString().slice(0, 10);
 
-    if (day.getUTCDate() === 1) {
+    if (date.endsWith('-01')) {
       deposited = level;
-      percent = percents.get(date.slice(0, 7)) ?? percent;
+      percent = percents.get(date.slice(0, 7) > newest ? newest : date.slice(0, 7));
+
+      if (!(percent > 0)) {
+        throw new Error(`No deposit rate for ${date.slice(0, 7)}`);
+      }
     }
 
-    if (day.getUTCDay() % 6 !== 0) {
-      points.push({ date, value: Number(level.toFixed(4)) });
-    }
-
+    points.push({ date, value: Number(level.toFixed(4)) });
     level += (deposited * (percent / 100) * (1 - DEPOSIT_TAX)) / 365;
   }
 

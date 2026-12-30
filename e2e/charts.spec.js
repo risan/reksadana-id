@@ -206,19 +206,49 @@ function dailyPoints([five, three, one, last], end) {
 const comparedRow = (page, name) =>
   page.locator('#compare-table tr', { has: page.getByRole('rowheader', { name, exact: true }) }).locator('td');
 
-test('a bank deposit is an early choice, and says how old its rate is', async ({ page, request }) => {
-  const items = await (await request.get('/api/benchmarks.json')).json();
-  const deposit = items.find(({ id }) => id === 'deposito');
-  const rates = readFileSync('data/macro/deposit-rates.csv', 'utf8').trimEnd().split('\n');
+test('a bank deposit grows by the 1-month rates of the table', async ({ request }) => {
+  const deposit = await (await request.get('/api/benchmarks/deposito.json')).json();
+  const levels = new Map(deposit.points.map(({ date, value }) => [date, value]));
+  const [header, ...rows] = readFileSync('data/macro/deposit-rates.csv', 'utf8')
+    .trimEnd()
+    .split('\n')
+    .map((line) => line.split(','));
+  const rates = new Map(rows.map((row) => [row[0], Number(row[header.indexOf('1m')])]));
+  const firstDays = [...levels.keys()].filter((date) => date.endsWith('-01'));
 
-  expect(deposit.rate_month).toBe(rates.at(-1).split(',')[0]);
-  // Another month than that of the data, so that no text can have it by chance.
-  deposit.rate_month = '2031-02';
-  await page.route('**/api/benchmarks.json', (route) => route.fulfill({ json: items }));
+  expect(deposit.rate_month).toBe(rows.at(-1)[0]);
+  expect(firstDays.length).toBeGreaterThan(300);
+
+  for (const [index, date] of firstDays.slice(1).entries()) {
+    const month = firstDays[index].slice(0, 7);
+    const days = (Date.parse(date) - Date.parse(firstDays[index])) / 86_400_000;
+    // After the newest month of the table, its rate goes on.
+    const rate = rates.get(month) ?? rates.get(deposit.rate_month);
+
+    expect(levels.get(date) / levels.get(firstDays[index]) - 1, month).toBeCloseTo(
+      (rate / 100) * 0.8 * (days / 365),
+      5,
+    );
+  }
+});
+
+test('a bank deposit is an early choice, and says how old its rate is', async ({ page, request }) => {
+  const deposit = await (await request.get('/api/benchmarks/deposito.json')).json();
+
+  // Another month than that of the list, which can be an older one from the cache.
+  await page.route('**/api/benchmarks/deposito.json', (route) =>
+    route.fulfill({ json: { ...deposit, rate_month: '2031-02' } }),
+  );
 
   for (const [path, texts] of [
-    ['/compare/', ['Deposito: uang di deposito 1 bulan', 'untuk Feb 2031']],
-    ['/en/compare/', ['Deposit: money in a 1-month deposit', 'for Feb 2031']],
+    [
+      '/compare/',
+      ['Deposito: uang di deposito 1 bulan', 'untuk Feb 2031, dan kami juga memakainya sampai 3 bulan setelahnya'],
+    ],
+    [
+      '/en/compare/',
+      ['Deposit: money in a 1-month deposit', 'for Feb 2031, and we also use it for up to 3 months after it'],
+    ],
   ]) {
     const note = page.locator('#deposit-note');
 
@@ -232,11 +262,14 @@ test('a bank deposit is an early choice, and says how old its rate is', async ({
     }
 
     await expect(page.locator('#compare-chart .u-over')).toBeVisible();
-    // It has data up to the newest exchange rate, so it does not make the period of the others end earlier.
-    await expect(page.locator('#compare-notices')).toBeEmpty();
   }
 
-  await expect(comparedRow(page, 'Return 1Y').nth(1)).toHaveText(/^\+\d\.\d%/);
+  // It has data for every day, so the other one decides where the comparison ends.
+  const items = await (await request.get('/api/benchmarks.json')).json();
+
+  for (const { id, kind, end_date: end } of items.filter((item) => item.kind !== 'rate')) {
+    expect(deposit.points.at(-1).date >= end, `${id} (${kind})`).toBe(true);
+  }
 
   await page.goto('/compare/');
   await page.locator('#picker-input').click();

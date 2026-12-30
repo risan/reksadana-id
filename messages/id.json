@@ -475,7 +475,7 @@
   "compare_not_in_sources": "Tidak ada di sumber kami",
   "compare_returns_note": "Semua angka sampai {date}, tanggal terakhir yang dimiliki bersama semua item di grafik.",
   "compare_gold_note": "Harga emas dalam rupiah adalah perkiraan. Kami menghitungnya dari harga emas dan kurs dolar di {link} serta kurs JISDOR Bank Indonesia. Harga di toko lebih tinggi. Data per {date}.",
-  "compare_deposit_note": "Deposito: uang di deposito 1 bulan yang diperpanjang setiap bulan, dengan suku bunga rata-rata bank umum dari Bank Indonesia, setelah pajak 20%. Suku bunga terbaru adalah untuk {month}, dan kami juga memakainya untuk bulan-bulan setelahnya. Bunga di bank Anda bisa lebih tinggi atau lebih rendah.",
+  "compare_deposit_note": "Deposito: uang di deposito 1 bulan yang diperpanjang setiap bulan, dengan suku bunga rata-rata bank umum dari Bank Indonesia, setelah pajak 20%. Suku bunga terbaru adalah untuk {month}, dan kami juga memakainya sampai 3 bulan setelahnya, jadi nilai terbaru masih bisa berubah. Bunga di bank Anda bisa lebih tinggi atau lebih rendah.",
   "compare_row_after_inflation": "Setelah inflasi",
   "compare_inflation_note": "Setelah inflasi: imbal hasil dalam rupiah, disesuaikan dengan perubahan harga di Indonesia sampai {month} ({changes}), menurut Bank Indonesia.",
   "compare_inflation_note_meaning": "Kalau hasilnya minus, uangnya kemungkinan bisa membeli lebih sedikit barang daripada sebelumnya.",

@@ -116,9 +116,18 @@ test('a deposit grows by the rate of each month after tax, and is renewed on the
   assert.equal(levels.get('2001-03-01'), 101.1866);
   assert.equal(points.at(-1).date, '2001-03-08');
   assert.equal(levels.get('2001-03-08'), 101.2797);
-  assert.equal(levels.has('2001-01-06'), false);
+  // Interest also grows on a Saturday.
+  assert.equal(levels.get('2001-01-06'), 100.1315);
+});
+
+test('a deposit without a rate for a month before the newest one is an error', () => {
+  const rates = [{ month: '2001-01', percent: 12 }, { month: '2001-02', percent: 0 }, { month: '2001-03', percent: 6 }];
+
+  assert.throws(() => depositPoints(rates, '2001-04-02'), /2001-02/);
+  assert.throws(() => depositPoints(rates.toSpliced(1, 1), '2001-04-02'), /2001-02/);
+  assert.throws(() => depositPoints(rates.slice(2), '2001-04-02'), /2001-01/);
 });
 
 test('a deposit stops three months after its newest rate', () => {
-  assert.equal(depositPoints([{ month: '2001-11', percent: 6 }], '2003-01-01').at(-1).date, '2002-02-28');
+  assert.equal(depositPoints([{ month: '2001-01', percent: 6 }], '2003-01-01').at(-1).date, '2001-04-30');
 });

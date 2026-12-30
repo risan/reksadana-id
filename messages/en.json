@@ -475,7 +475,7 @@
   "compare_not_in_sources": "Not in our sources",
   "compare_returns_note": "All figures run to {date}, the last observation the items in the chart have in common.",
   "compare_gold_note": "The gold price in rupiah is an estimate. We calculate it from the gold price and dollar rate of {link} and the JISDOR rate of Bank Indonesia. Shops charge more. Data updated as at {date}.",
-  "compare_deposit_note": "Deposit: money in a 1-month deposit that is renewed every month, at the average rate of commercial banks from Bank Indonesia, after 20% tax. The newest rate is for {month}, and we also use it for the months after it. Your bank can pay more or less.",
+  "compare_deposit_note": "Deposit: money in a 1-month deposit that is renewed every month, at the average rate of commercial banks from Bank Indonesia, after 20% tax. The newest rate is for {month}, and we also use it for up to 3 months after it, so the newest values can still change. Your bank can pay more or less.",
   "compare_row_after_inflation": "After inflation",
   "compare_inflation_note": "After inflation: the return in rupiah, adjusted for the change in prices in Indonesia to {month} ({changes}), from Bank Indonesia.",
   "compare_inflation_note_meaning": "Below zero, the money can probably buy less than before.",

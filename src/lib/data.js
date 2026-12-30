@@ -642,17 +642,21 @@ export function loadBenchmarks() {
     });
 
     const depositRates = readCsvObjects(MACRO_DIR, 'deposit-rates.csv').map((row) => ({ month: row.month, percent: Number(row['1m']) }));
-    const deposit = depositPoints(depositRates, fxSeries[0].points.at(-1).date);
-
-    benchmarkSeries = [
+    const otherSeries = [
       ...indexMetadata.map((metadata) => ({
         ...metadata,
         ...(metadata.id === GOLD_ID ? { attribution: readText(BENCHMARKS_DIR, `${GOLD_ID}.txt`) } : {}),
         points: toPoints(readCsvObjects(BENCHMARKS_DIR, `${metadata.id}.csv`), 'value'),
       })),
       { ...BI_RATE_SERIES, start_date: biRatePoints[0].date, points: biRatePoints },
-      { ...DEPOSIT_SERIES, start_date: deposit[0].date, rate_month: depositRates.at(-1).month, points: deposit },
       ...fxSeries,
+    ];
+    // Up to the newest day of all the others, so that a comparison with one of them does not end earlier.
+    const deposit = depositPoints(depositRates, otherSeries.map(({ points }) => points.at(-1).date).sort().at(-1));
+
+    benchmarkSeries = [
+      ...otherSeries,
+      { ...DEPOSIT_SERIES, start_date: deposit[0].date, rate_month: depositRates.at(-1).month, points: deposit },
     ];
   }
 

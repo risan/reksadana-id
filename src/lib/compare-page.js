@@ -509,10 +509,13 @@ export async function mountComparePage() {
       ].join(' ');
     }
 
-    depositNote.hidden = !ids.includes(DEPOSIT_ID);
+    // From the same answer as the chart: the list of all series can be an older one from the cache.
+    const rateMonth = ids.includes(DEPOSIT_ID) ? loaded.get(DEPOSIT_ID)?.benchmark?.rate_month : null;
+
+    depositNote.hidden = !rateMonth;
 
     if (!depositNote.hidden) {
-      depositNote.textContent = m.compare_deposit_note({ month: formatMonth(`${benchmarksById.get(DEPOSIT_ID).rate_month}-01`, locale) });
+      depositNote.textContent = m.compare_deposit_note({ month: formatMonth(`${rateMonth}-01`, locale) });
     }
 
     // The terms of nbp.pl ask for its name, the date of the data, and that it was changed.

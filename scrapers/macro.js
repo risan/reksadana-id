@@ -18,6 +18,10 @@ const MAX_PAGES = 100;
 const INFLATION_FIRST_MONTH = '2003-01';
 // How long the stored rates may go without a new day before a run counts as a failure. Lebaran closes BI for a week.
 const MAX_AGE_DAYS = 14;
+// The deposit rates come only from home. The table is about two months late, and the site uses its newest rate until the
+// end of the third month after it. This is shortly before that.
+const DEPOSIT_RATES_FILE = 'deposit-rates.csv';
+const DEPOSIT_RATES_MAX_AGE_DAYS = 120;
 const DAY_IN_MS = 24 * 60 * 60 * 1000;
 const INDONESIAN_MONTHS = ['januari', 'februari', 'maret', 'april', 'mei', 'juni', 'juli', 'agustus', 'september', 'oktober', 'november', 'desember'];
 
@@ -261,8 +265,8 @@ const runTask = async (name, task) => {
   }
 };
 
-export const findStaleFiles = (newestByFile, today) => Object.entries(newestByFile)
-  .filter(([, newest]) => !(Date.parse(today) - Date.parse(newest) <= MAX_AGE_DAYS * DAY_IN_MS))
+export const findStaleFiles = (newestByFile, today, maxAgeDays = MAX_AGE_DAYS) => Object.entries(newestByFile)
+  .filter(([, newest]) => !(Date.parse(today) - Date.parse(newest) <= maxAgeDays * DAY_IN_MS))
   .map(([file, newest]) => `${file} (${newest})`);
 
 // The container at home brings the rates that GitHub's runners cannot get, so old rates mean that it stopped, or that
@@ -276,6 +280,14 @@ const checkAge = async () => {
   }
 
   const staleFiles = findStaleFiles(newestByFile, toIsoDay(new Date()));
+
+  const depositRates = { [DEPOSIT_RATES_FILE]: (await readCsvRows(path.join(DATA_DIR, DEPOSIT_RATES_FILE))).at(-1)?.[0] };
+  const staleDepositRates = findStaleFiles(depositRates, toIsoDay(new Date()), DEPOSIT_RATES_MAX_AGE_DAYS);
+
+  if (staleDepositRates.length > 0) {
+    console.error(`No new deposit rates: ${staleDepositRates.join(', ')}. Check \`scripts/home-fetch.sh --bi\` in the container at home.`);
+    process.exitCode = 1;
+  }
 
   if (staleFiles.length > 0) {
     console.error(`No new rates for ${MAX_AGE_DAYS} days: ${staleFiles.join(', ')}. Check \`scripts/home-fetch.sh --bi\` in the container at home.`);

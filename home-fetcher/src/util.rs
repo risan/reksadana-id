@@ -88,9 +88,9 @@ impl Http {
         })
     }
 
-    pub fn get_bytes(&self, url: &str) -> Result<Vec<u8>, HttpError> {
+    pub fn get_bytes(&self, url: &str, max_bytes: u64) -> Result<Vec<u8>, HttpError> {
         self.request(|| match self.agent.get(url).call() {
-            Ok(mut response) => response.body_mut().read_to_vec().map_err(|error| HttpError {
+            Ok(mut response) => response.body_mut().with_config().limit(max_bytes).read_to_vec().map_err(|error| HttpError {
                 status: None,
                 message: format!("GET {url} failed: {error}"),
             }),
