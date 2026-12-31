@@ -27,9 +27,9 @@
     "currency": "IDR"
   },
   "is_has_dividend": false,
-  "min_asset": 0,
-  "minsell": 0,
-  "minbuy": 0,
+  "min_asset": 10000,
+  "minsell": 10000,
+  "minbuy": 10000,
   "min_buy_next_purchase": null,
   "min_buy_after_sell_all": null,
   "executive": {},
@@ -151,6 +151,7 @@
       "serie_id": 3923
     }
   ],
+  "exitload": [],
   "investment_manager": {
     "name": "PT Schroder Investment Management Indonesia",
     "ojkCode": "SCH02"
@@ -168,7 +169,7 @@
   },
   "shareholders": [],
   "expenseratio": {
-    "percentage": 0.0131
+    "percentage": 0.0144
   },
   "avg_yield": {
     "date": null,
@@ -226,9 +227,9 @@
     "all": null
   },
   "nav": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "first_date": "2018-03-20",
-    "value": 1015.54
+    "value": 1015.69
   },
   "trade": null
 }
