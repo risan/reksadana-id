@@ -21,6 +21,7 @@ on:
           - bareksa-nav-all
           - bareksa-profiles
           - prospectus
+          - djppr
           - benchmarks
           - assets
           - macro
@@ -101,9 +102,9 @@ jobs:
 
       # The audited operating expenses in each fund's prospectus, read from the PDF that Bareksa links. A fund is
       # read again only when its link points at another file, so a normal week asks for the links and little more.
-      # The other scrapers need no packages; this one reads PDFs with pdfjs-dist.
-      - name: Install packages for the prospectus reader
-        if: (success() || failure()) && steps.decide.outputs.prospectus == 'true'
+      # The other scrapers need no packages; the two that read PDFs use pdfjs-dist.
+      - name: Install packages for the PDF readers
+        if: (success() || failure()) && (steps.decide.outputs.prospectus == 'true' || steps.decide.outputs.djppr == 'true')
         run: npm ci --ignore-scripts
 
       - name: Scrape prospectuses
@@ -118,6 +119,13 @@ jobs:
         id: manager_prospectus
         if: (success() || failure()) && steps.decide.outputs.prospectus == 'true'
         run: npm run scrape:prospectus:managers
+
+      # The daily quotes of the benchmark government bonds, from the yearly PDF files of DJPPR. Each file carries
+      # every day of its year, so a weekly read misses no day.
+      - name: Scrape DJPPR bond yields
+        id: djppr
+        if: (success() || failure()) && steps.decide.outputs.djppr == 'true'
+        run: npm run scrape:djppr
 
       # Index levels, gold/crypto prices, Bank Indonesia's rates, and OJK's monthly statistics do not depend on
       # Bibit. They run before the linker, which reads the OJK files.
@@ -177,6 +185,7 @@ jobs:
             source_row Benchmarks "${{ steps.benchmarks.outcome }}" benchmarks
             source_row Assets "${{ steps.assets.outcome }}" benchmarks
             source_row "Bank Indonesia" "${{ steps.macro.outcome }}" macro
+            source_row "DJPPR yields" "${{ steps.djppr.outcome }}" macro
             source_row OJK "${{ steps.ojk.outcome }}" ojk
             echo "| Link funds | ${{ steps.link.outcome }} | $(git status --porcelain data | wc -l) (all of data/) |"
           } >> "$GITHUB_STEP_SUMMARY"
