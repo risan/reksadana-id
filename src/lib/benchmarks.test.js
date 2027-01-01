@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { benchmarkAt, depositPoints, inflationAt, rebaseBenchmark, suggestBenchmarkIds } from './benchmarks.js';
+import { benchmarkAt, bondYieldGroups, depositPoints, inflationAt, rebaseBenchmark, suggestBenchmarkIds } from './benchmarks.js';
 
 test('each fund type is compared with its own category index', () => {
   assert.deepEqual(suggestBenchmarkIds({ type: 'Pasar Uang', currency: 'IDR', sharia: false }), ['bareksa-money-market', 'bi-rate']);
-  assert.deepEqual(suggestBenchmarkIds({ type: 'Obligasi', currency: 'IDR', sharia: null }), ['bareksa-fixed-income']);
-  assert.deepEqual(suggestBenchmarkIds({ type: 'Terproteksi', currency: 'IDR', sharia: null }), ['bareksa-fixed-income']);
+  assert.deepEqual(suggestBenchmarkIds({ type: 'Obligasi', currency: 'IDR', sharia: null }), ['bareksa-fixed-income', 'djppr-sun-10y']);
+  assert.deepEqual(suggestBenchmarkIds({ type: 'Terproteksi', currency: 'IDR', sharia: null }), ['bareksa-fixed-income', 'djppr-sun-10y']);
   assert.deepEqual(suggestBenchmarkIds({ type: 'Campuran', currency: 'IDR', sharia: false }), ['bareksa-balanced', 'ihsg']);
 });
 
@@ -52,6 +52,39 @@ test('a rate has the value in force on the end date and no returns', () => {
 
 test('a series that starts after the end date gives nothing', () => {
   assert.equal(benchmarkAt({ id: 'ihsg', kind: 'stock', points: [{ date: '2026-01-01', value: 1 }] }, '2025-12-31'), null);
+});
+
+test('the latest DJPPR yields are grouped by bond type and sorted by tenor', () => {
+  const series = [
+    { id: 'djppr-sun-10y', kind: 'rate', points: [{ date: '2026-12-23', value: 6.7 }] },
+    { id: 'djppr-sun-5y', kind: 'rate', points: [{ date: '2026-12-23', value: 6.4 }] },
+    { id: 'djppr-sbsn-25y', kind: 'rate', points: [{ date: '2026-12-23', value: 7.1 }] },
+    { id: 'djppr-sbsn-2y', kind: 'rate', points: [{ date: '2026-12-23', value: 5.9 }] },
+    { id: 'djppr-sun-20y', kind: 'stock', points: [{ date: '2026-12-23', value: 8 }] },
+    { id: 'bi-rate', kind: 'rate', points: [{ date: '2026-12-23', value: 5 }] },
+  ];
+
+  assert.deepEqual(bondYieldGroups(series), [
+    {
+      code: 'sun',
+      tenors: [
+        { tenor: 5, value: 6.4, date: '2026-12-23' },
+        { tenor: 10, value: 6.7, date: '2026-12-23' },
+      ],
+    },
+    {
+      code: 'sbsn',
+      tenors: [
+        { tenor: 2, value: 5.9, date: '2026-12-23' },
+        { tenor: 25, value: 7.1, date: '2026-12-23' },
+      ],
+    },
+  ]);
+});
+
+test('an empty or missing bond yield series is left out', () => {
+  assert.deepEqual(bondYieldGroups([]), []);
+  assert.deepEqual(bondYieldGroups([{ id: 'djppr-sun-5y', kind: 'rate', points: [] }]), []);
 });
 
 test('an index drawn over a fund starts at the fund NAV of the range start and keeps its own growth', () => {

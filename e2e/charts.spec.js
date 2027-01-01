@@ -134,6 +134,34 @@ test('gold in rupiah is an early choice, and says where it comes from', async ({
   await expect(page.locator('.source-note')).toContainText('We calculate it from the gold price');
 });
 
+test('bond fund pages and the compare page show the DJPPR benchmark yields', async ({ page, request }) => {
+  const sun10 = await (await request.get('/api/benchmarks/djppr-sun-10y.json')).json();
+  const latest = sun10.points.at(-1);
+  const formatted = new Intl.NumberFormat('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(
+    latest.value,
+  );
+
+  await page.goto('/en/funds/BRK1772/');
+  await expect(page.locator('.table-note', { hasText: '10-year government bond benchmark is' })).toContainText(
+    `${formatted}% a year`,
+  );
+
+  await page.goto('/en/compare/');
+  const section = page.locator('#bond-yields');
+  const sun = section.locator('.yield-group').nth(0);
+  const sbsn = section.locator('.yield-group').nth(1);
+
+  await expect(section).toBeVisible();
+  await expect(section).toContainText('As of');
+  await expect(sun.locator('dt')).toHaveText(['5Y', '10Y', '15Y', '20Y']);
+  await expect(sun.locator('dd').nth(1)).toHaveText(`${formatted}%`);
+  await expect(sbsn.locator('dt')).toHaveText(['2Y', '4Y', '13Y', '25Y']);
+
+  await page.goto('/compare/');
+  await page.locator('#picker-input').click();
+  await expect(page.getByRole('option', { name: /Emas Pegadaian \(harga buyback 1 gram\)/ })).toBeVisible();
+});
+
 test('the returns of a fund stand beside inflation, in the right columns', async ({ page }) => {
   const percents = new Map(
     readFileSync('data/macro/inflation.csv', 'utf8')
