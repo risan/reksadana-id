@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { findNextPageTarget, findStaleFiles, firstDateToFetch, isRefusal, parseBiRateRows, parseInflationRows, parseJisdorRows, parseKursLokalRows } from './macro.js';
+import { findNextPageTarget, findStaleFiles, firstDateToFetch, isRefusal, parseBiRateRows, parseInflationRows, parseJisdorRows, parseKursLokalRows, parseLpsRows } from './macro.js';
 import { readFormFields } from './lib.js';
 
 const readFixture = (name) => fs.readFileSync(path.join(import.meta.dirname, 'fixtures', name), 'utf8');
@@ -98,4 +98,25 @@ test('a pause of more than a month is filled from the newest stored day', () => 
   assert.equal(firstDateToFetch(undefined, '2013-01-01', '2026-11-29'), '2013-01-01');
   assert.equal(firstDateToFetch('2026-12-28', '2013-01-01', '2026-11-29'), '2026-11-29');
   assert.equal(firstDateToFetch('2026-09-01', '2013-01-01', '2026-11-29'), '2026-09-01');
+});
+
+test('LPS periods overlap, so the one that started last wins, and only changes become rows', () => {
+  const periods = [
+    { startDate: '2025-06-01T00:00:00', endDate: '2025-09-30T00:00:00', rateUmum: 4.0, rateBpr: 6.5, rateValas: 2.25 },
+    { startDate: '2025-08-28T00:00:00', endDate: '2025-09-30T00:00:00', rateUmum: 3.75, rateBpr: 6.25, rateValas: 2.25 },
+  ];
+
+  assert.deepEqual(parseLpsRows(periods), [
+    ['2025-06-01', '4', '6.5', '2.25'],
+    ['2025-08-28', '3.75', '6.25', '2.25'],
+  ]);
+});
+
+test('LPS rejects an empty, invalid, or gapped table', () => {
+  assert.throws(() => parseLpsRows([]), /without periods/);
+  assert.throws(() => parseLpsRows([{ startDate: 'x', endDate: '2025-01-01', rateUmum: 1, rateBpr: 1, rateValas: 1 }]), /not as expected/);
+  assert.throws(() => parseLpsRows([
+    { startDate: '2025-01-01T00:00:00', endDate: '2025-01-01T00:00:00', rateUmum: 1, rateBpr: 1, rateValas: 1 },
+    { startDate: '2025-01-03T00:00:00', endDate: '2025-01-03T00:00:00', rateUmum: 1, rateBpr: 1, rateValas: 1 },
+  ]), /no rate for 2025-01-02/);
 });

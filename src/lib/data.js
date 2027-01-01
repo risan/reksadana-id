@@ -561,6 +561,19 @@ const DEPOSIT_SERIES = {
   currency: 'IDR',
 };
 
+const LPS_RATE_SERIES = {
+  id: 'lps-rate',
+  name: { id: 'Bunga penjaminan LPS (bank umum)', en: 'LPS deposit insurance rate (commercial banks)' },
+  description: {
+    id: 'Tingkat bunga penjaminan simpanan bank umum oleh Lembaga Penjamin Simpanan (LPS), dalam persen per tahun.',
+    en: 'Deposit guarantee rate for commercial banks from the Indonesia Deposit Insurance Corporation (LPS), in percent per year.',
+  },
+  kind: 'rate',
+  source: 'LPS',
+  publisher: 'LPS',
+  currency: 'IDR',
+};
+
 const FX_SERIES = [
   {
     id: 'usd-idr',
@@ -627,6 +640,7 @@ export function loadBenchmarks() {
     const toPoints = (rows, valueColumn) => rows.map((row) => ({ date: row.date, value: Number(row[valueColumn]) }));
     const indexMetadata = JSON.parse(readText(BENCHMARKS_DIR, 'benchmarks.json'));
     const biRatePoints = toPoints(readCsvObjects(MACRO_DIR, 'bi-rate.csv'), 'rate');
+    const lpsRatePoints = toPoints(readCsvObjects(MACRO_DIR, 'lps-rate.csv'), 'rate_umum');
     const fxSeries = FX_SERIES.map(({ column, ...metadata }) => {
       const points = toPoints(readCsvObjects(MACRO_DIR, `${metadata.id}.csv`), column);
 
@@ -649,6 +663,7 @@ export function loadBenchmarks() {
         points: toPoints(readCsvObjects(BENCHMARKS_DIR, `${metadata.id}.csv`), 'value'),
       })),
       { ...BI_RATE_SERIES, start_date: biRatePoints[0].date, points: biRatePoints },
+      { ...LPS_RATE_SERIES, start_date: lpsRatePoints[0].date, points: lpsRatePoints },
       ...fxSeries,
     ];
     // Up to the newest day of all the others, so that a comparison with one of them does not end earlier.
