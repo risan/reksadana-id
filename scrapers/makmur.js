@@ -13,7 +13,6 @@ const FUND_HEADER = ['makmur_id', 'name', 'manager', 'category', 'route_category
 const { fetchText, getRequestCount } = createTextFetcher({
   headers: {
     Accept: 'text/html,application/xml',
-    'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) reksadana-id-scraper',
   },
   timeoutMs: REQUEST_TIMEOUT_MS,
   delayMs: REQUEST_DELAY_MS,

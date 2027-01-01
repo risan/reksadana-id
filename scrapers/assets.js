@@ -44,7 +44,6 @@ const fetchJson = (urlOrUrls) => {
       const response = await fetch(url, {
         headers: {
           Accept: 'application/json',
-          'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) reksadana-id-scraper',
         },
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       });

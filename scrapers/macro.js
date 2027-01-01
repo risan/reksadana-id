@@ -47,7 +47,6 @@ const fetchText = (url, options = {}) => withRetries(async () => {
       ...options,
       headers: {
         Accept: 'text/html,application/xml',
-        'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) reksadana-id-scraper',
         ...options.headers,
       },
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
