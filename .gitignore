@@ -4,8 +4,6 @@ dist/
 .astro/
 .wrangler/
 .cloudflare/
-home-fetcher/target/
 # A half-written file of an interrupted fetch.
 data/**/*.tmp
-home-fetcher/data/
 test-results/

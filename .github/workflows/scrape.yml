@@ -49,6 +49,9 @@ jobs:
         with:
           node-version-file: .node-version
 
+      # The scrapers use impit for a browser-like HTTP client, and the PDF readers use pdfjs-dist.
+      - run: npm ci --ignore-scripts
+
       # `inputs.sources` is empty on a scheduled run.
       - name: Decide which sources to scrape
         id: decide
@@ -102,11 +105,6 @@ jobs:
 
       # The audited operating expenses in each fund's prospectus, read from the PDF that Bareksa links. A fund is
       # read again only when its link points at another file, so a normal week asks for the links and little more.
-      # The other scrapers need no packages; the two that read PDFs use pdfjs-dist.
-      - name: Install packages for the PDF readers
-        if: (success() || failure()) && (steps.decide.outputs.prospectus == 'true' || steps.decide.outputs.djppr == 'true')
-        run: npm ci --ignore-scripts
-
       - name: Scrape prospectuses
         id: prospectus
         if: (success() || failure()) && steps.decide.outputs.prospectus == 'true'
