@@ -76,8 +76,8 @@ test('every source runs in its own process, also after one that failed, and an u
   const { run, published, calls } = makeBox(t);
 
   assert.equal(run('1', 1, []), 1);
-  assert.deepEqual(calls(), ['--kontan', '--ojk', '--bi']);
+  assert.deepEqual(calls(), ['--kontan', '--ojk', '--bi', '--sbdk']);
   assert.equal(published('data/macro/a.csv'), '1');
   assert.equal(run('2', 0, ['--bi', '--typo']), 2);
-  assert.equal(calls().length, 3);
+  assert.equal(calls().length, 4);
 });
