@@ -143,6 +143,32 @@
     "start_date": "2027-01-01"
   },
   {
+    "id": "gold-pegadaian",
+    "name": { "id": "Emas Pegadaian (harga jual 1 gram)", "en": "Pegadaian gold (1-gram selling price)" },
+    "description": {
+      "id": "Harga jual 1 gram emas Tabungan Emas Pegadaian di pegadaian.co.id, dalam rupiah.",
+      "en": "Selling price of 1 gram of Pegadaian Tabungan Emas gold at pegadaian.co.id, in rupiah."
+    },
+    "kind": "commodity",
+    "source": "Pegadaian",
+    "publisher": "PT Pegadaian",
+    "currency": "IDR",
+    "start_date": "2026-01-07"
+  },
+  {
+    "id": "gold-pegadaian-buyback",
+    "name": { "id": "Emas Pegadaian (harga buyback 1 gram)", "en": "Pegadaian gold (1-gram buyback price)" },
+    "description": {
+      "id": "Harga buyback (harga beli kembali) 1 gram emas Tabungan Emas Pegadaian di pegadaian.co.id, dalam rupiah.",
+      "en": "Buyback price of 1 gram of Pegadaian Tabungan Emas gold at pegadaian.co.id, in rupiah."
+    },
+    "kind": "commodity",
+    "source": "Pegadaian",
+    "publisher": "PT Pegadaian",
+    "currency": "IDR",
+    "start_date": "2026-01-07"
+  },
+  {
     "id": "gold-usd",
     "name": { "id": "Emas (COMEX, USD/troy ons)", "en": "Gold (COMEX, USD/troy oz)" },
     "description": {

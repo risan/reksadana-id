@@ -9,6 +9,7 @@ const YAHOO_HOSTS = ['https://query2.finance.yahoo.com', 'https://query1.finance
 const COINBASE_ENDPOINT = 'https://api.exchange.coinbase.com/products';
 const NBP_ENDPOINT = 'https://api.nbp.pl/api';
 const GALERI24_URL = 'https://galeri24.co.id/harga-emas';
+const PEGADAIAN_URL = 'https://pegadaian.co.id/gold/prices/chart';
 const RECENT_DAYS = 30;
 const COINBASE_WINDOW_DAYS = 290;
 const NBP_WINDOW_DAYS = 90;
@@ -23,6 +24,9 @@ export const SERIES = [
   { id: 'gold-idr', provider: 'nbp', firstDate: '2013-05-20' },
   // Galeri 24 keeps only the current day, so the history builds up from daily runs.
   { id: 'gold-galeri24', provider: 'galeri24', firstDate: '2027-01-01' },
+  // Pegadaian serves at most 360 days on its chart, so the older days stay in the stored file.
+  { id: 'gold-pegadaian', provider: 'pegadaian', tipe: 'jual', firstDate: '2026-01-07' },
+  { id: 'gold-pegadaian-buyback', provider: 'pegadaian', tipe: 'beli', firstDate: '2026-01-07' },
   { id: 'btc-usd', provider: 'coinbase', product: 'BTC-USD', firstDate: '2015-07-20' },
   { id: 'eth-usd', provider: 'coinbase', product: 'ETH-USD', firstDate: '2016-05-18' },
 ];
@@ -165,6 +169,12 @@ const fetchCoinbaseRows = async (product, startDate, todayUtc) => {
 // The terms of nbp.pl allow reuse with the source, the date of the data, and a note that it was changed.
 const nbp = createTextFetcher({ headers: { Accept: 'application/json' }, timeoutMs: REQUEST_TIMEOUT_MS, delayMs: REQUEST_DELAY_MS });
 const galeri24 = createTextFetcher({ headers: { Accept: 'text/html' }, timeoutMs: REQUEST_TIMEOUT_MS, delayMs: REQUEST_DELAY_MS });
+// Pegadaian serves the chart only to a request that looks like its price page asking for it.
+const pegadaian = createTextFetcher({
+  headers: { Accept: 'application/json, text/plain, */*', Referer: 'https://pegadaian.co.id/harga-emas' },
+  timeoutMs: REQUEST_TIMEOUT_MS,
+  delayMs: REQUEST_DELAY_MS,
+});
 
 // A rate of Bank Indonesia that is older says nothing about the day. The longest holiday so far took 12 days.
 const MAX_RATE_AGE_DAYS = 14;
@@ -335,6 +345,45 @@ export const parseGaleri24Rows = (html) => {
 
 const fetchGaleri24Rows = async () => parseGaleri24Rows(await galeri24.fetchText(GALERI24_URL));
 
+// Pegadaian's chart has the selling and buyback price of each day, in rupiah per 0.01 gram, for the last 360 days.
+// The longest list has every day; the shorter ones repeat only its last days.
+export const parsePegadaianRows = (json, tipe) => {
+  const grafik = json?.data?.allGrafik;
+
+  if (!Array.isArray(grafik)) {
+    throw new Error(`Pegadaian answer has no chart: ${json?.responseDesc ?? 'no description'}`);
+  }
+
+  const lists = grafik
+    .filter((entry) => entry?.tipe === tipe && Array.isArray(entry?.jsonFluktuasi?.priceList))
+    .toSorted((a, b) => b.jsonFluktuasi.priceList.length - a.jsonFluktuasi.priceList.length);
+  const prices = lists[0]?.jsonFluktuasi?.priceList ?? [];
+  const byDate = new Map();
+
+  for (const item of prices) {
+    const date = String(item?.lastUpdate ?? '').slice(0, 10);
+    const price = Number(item?.harga);
+
+    if (String(item?.unit) !== '0.01') {
+      throw new Error(`Pegadaian price of ${date} is not per 0.01 gram: ${item?.unit}`);
+    }
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date) && price > 0) {
+      byDate.set(date, String(Math.round(price * 100)));
+    }
+  }
+
+  const rows = [...byDate.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+
+  if (rows.length === 0) {
+    throw new Error(`Pegadaian has no ${tipe} price`);
+  }
+
+  return rows;
+};
+
+const fetchPegadaianRows = async (tipe) => parsePegadaianRows(JSON.parse(await pegadaian.fetchText(PEGADAIAN_URL)), tipe);
+
 const fetchRows = (series, startDate, today) => {
   const todayUtc = toIsoDay(today);
 
@@ -345,6 +394,8 @@ const fetchRows = (series, startDate, today) => {
       return fetchGoldRupiahRows(startDate, todayUtc);
     case 'galeri24':
       return fetchGaleri24Rows();
+    case 'pegadaian':
+      return fetchPegadaianRows(series.tipe);
     default:
       return fetchCoinbaseRows(series.product, startDate, todayUtc);
   }
@@ -393,7 +444,7 @@ const main = async () => {
     describeItem: (series) => `Asset ${series.id}`,
   });
 
-  console.log(`${requestCount + nbp.getRequestCount() + galeri24.getRequestCount()} requests`);
+  console.log(`${requestCount + nbp.getRequestCount() + galeri24.getRequestCount() + pegadaian.getRequestCount()} requests`);
 
   if (failures.length > 0) {
     console.error(`${failures.length} assets failed:\n${failures.join('\n')}`);
