@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { goldNotice, goldRupiahRows, parseCoinbaseCandleRows, parseGaleri24Rows, parseYahooChartRows, startDateOf } from './assets.js';
+import { goldNotice, goldRupiahRows, parseCoinbaseCandleRows, parseGaleri24Rows, parsePegadaianRows, parseYahooChartRows, startDateOf } from './assets.js';
 
 test('Yahoo chart rows read daily closes, round float noise, and drop null, zero, and weekend bars', () => {
   const json = {
@@ -134,4 +134,64 @@ test('Galeri 24 rows resolve the Nuxt payload and keep only active 1-gram GALERI
 test('Galeri 24 rejects a page without usable prices', () => {
   assert.throws(() => parseGaleri24Rows('<html></html>'), /no price data/);
   assert.throws(() => parseGaleri24Rows(`<script id="__NUXT_DATA__">[{"goldPrice":1},[]]</script>`), /no 1-gram/);
+});
+
+const PEGADAIAN_CHART = {
+  responseCode: '2000000100',
+  data: {
+    allGrafik: [
+      {
+        tipe: 'jual',
+        timeInterval: 7,
+        jsonFluktuasi: {
+          priceList: [{ harga: '22400', unit: '0.01', lastUpdate: '2027-01-01 00:00:00' }],
+        },
+      },
+      {
+        tipe: 'beli',
+        timeInterval: 360,
+        jsonFluktuasi: {
+          priceList: [
+            { harga: '21720', unit: '0.01', lastUpdate: '2027-01-01 00:00:00' },
+            { harga: '21820', unit: '0.01', lastUpdate: '2026-12-31 00:00:00' },
+          ],
+        },
+      },
+      {
+        tipe: 'jual',
+        timeInterval: 360,
+        jsonFluktuasi: {
+          priceList: [
+            { harga: '22400', unit: '0.01', lastUpdate: '2027-01-01 00:00:00' },
+            { harga: '22240', unit: '0.01', lastUpdate: '2026-12-31 00:00:00' },
+            { harga: '22300', unit: '0.01', lastUpdate: '2026-12-30 00:00:00' },
+            { harga: '0', unit: '0.01', lastUpdate: '2026-12-29 00:00:00' },
+            { harga: '22400', unit: '0.01', lastUpdate: 'not a date' },
+          ],
+        },
+      },
+    ],
+  },
+};
+
+test('Pegadaian rows take the selling or buyback prices per gram, oldest first, from the longest list', () => {
+  assert.deepEqual(parsePegadaianRows(PEGADAIAN_CHART, 'jual'), [
+    ['2026-12-30', '2230000'],
+    ['2026-12-31', '2224000'],
+    ['2027-01-01', '2240000'],
+  ]);
+  assert.deepEqual(parsePegadaianRows(PEGADAIAN_CHART, 'beli'), [
+    ['2026-12-31', '2182000'],
+    ['2027-01-01', '2172000'],
+  ]);
+});
+
+test('Pegadaian rejects an answer without a chart, an unexpected unit, or the wrong price kind', () => {
+  assert.throws(() => parsePegadaianRows({ responseDesc: 'Error' }, 'jual'), /no chart: Error/);
+  assert.throws(() => parsePegadaianRows(PEGADAIAN_CHART, 'other'), /no other price/);
+
+  const wrongUnit = structuredClone(PEGADAIAN_CHART);
+
+  wrongUnit.data.allGrafik[2].jsonFluktuasi.priceList[0].unit = '1';
+  assert.throws(() => parsePegadaianRows(wrongUnit, 'jual'), /not per 0.01 gram: 1/);
 });
