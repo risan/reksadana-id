@@ -1,5 +1,5 @@
 export { STALE_FILES } from "./noise.js";
-export declare const SDK_NAME = "ooops-js/0.7.2";
+export declare const SDK_NAME = "ooops-js/0.7.3";
 export type Level = "error" | "warning" | "info";
 export type Options = {
     endpoint: string;
