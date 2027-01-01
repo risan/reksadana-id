@@ -8,6 +8,7 @@ const HEADER = ['date', 'value'];
 const YAHOO_HOSTS = ['https://query2.finance.yahoo.com', 'https://query1.finance.yahoo.com'];
 const COINBASE_ENDPOINT = 'https://api.exchange.coinbase.com/products';
 const NBP_ENDPOINT = 'https://api.nbp.pl/api';
+const GALERI24_URL = 'https://galeri24.co.id/harga-emas';
 const RECENT_DAYS = 30;
 const COINBASE_WINDOW_DAYS = 290;
 const NBP_WINDOW_DAYS = 90;
@@ -20,6 +21,8 @@ export const SERIES = [
   { id: 'gold-usd', provider: 'yahoo', symbol: 'GC=F', firstDate: '2000-08-30' },
   // The first day with a rate of Bank Indonesia.
   { id: 'gold-idr', provider: 'nbp', firstDate: '2013-05-20' },
+  // Galeri 24 keeps only the current day, so the history builds up from daily runs.
+  { id: 'gold-galeri24', provider: 'galeri24', firstDate: '2027-01-01' },
   { id: 'btc-usd', provider: 'coinbase', product: 'BTC-USD', firstDate: '2015-07-20' },
   { id: 'eth-usd', provider: 'coinbase', product: 'ETH-USD', firstDate: '2016-05-18' },
 ];
@@ -161,6 +164,7 @@ const fetchCoinbaseRows = async (product, startDate, todayUtc) => {
 
 // The terms of nbp.pl allow reuse with the source, the date of the data, and a note that it was changed.
 const nbp = createTextFetcher({ headers: { Accept: 'application/json' }, timeoutMs: REQUEST_TIMEOUT_MS, delayMs: REQUEST_DELAY_MS });
+const galeri24 = createTextFetcher({ headers: { Accept: 'text/html' }, timeoutMs: REQUEST_TIMEOUT_MS, delayMs: REQUEST_DELAY_MS });
 
 // A rate of Bank Indonesia that is older says nothing about the day. The longest holiday so far took 12 days.
 const MAX_RATE_AGE_DAYS = 14;
@@ -255,6 +259,82 @@ const fetchGoldRupiahRows = async (startDate, todayUtc) => {
   return goldRupiahRows({ prices, dollarRates, rupiahRates: await readCsvRows(RUPIAH_RATES_FILE) });
 };
 
+
+// Galeri 24 serves its prices inside a Nuxt payload: an array where each number points to the value at that
+// position, so the object has to be resolved through those references. The page only lists the current day.
+export const parseGaleri24Rows = (html) => {
+  const match = html.match(/<script[^>]*id="__NUXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+
+  if (!match) {
+    throw new Error('Galeri 24 page has no price data');
+  }
+
+  const data = JSON.parse(match[1]);
+  const resolve = (value, seen = new Set()) => {
+    if (typeof value === 'number') {
+      if (!Number.isInteger(value) || value < 0 || value >= data.length || seen.has(value)) {
+        return null;
+      }
+
+      const nextSeen = new Set(seen);
+
+      nextSeen.add(value);
+
+      return resolve(data[value], nextSeen);
+    }
+
+    if (Array.isArray(value)) {
+      if (value.length === 2 && ['Ref', 'ShallowRef', 'Reactive', 'ShallowReactive'].includes(value[0])) {
+        return resolve(value[1], seen);
+      }
+
+      return value.map((item) => resolve(item, seen));
+    }
+
+    if (value && typeof value === 'object') {
+      return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, resolve(item, seen)]));
+    }
+
+    return value;
+  };
+  const holder = data.find((entry) => entry && typeof entry === 'object' && !Array.isArray(entry) && Object.hasOwn(entry, 'goldPrice'));
+
+  if (!holder) {
+    throw new Error('Galeri 24 page has no gold prices');
+  }
+
+  const items = resolve(holder.goldPrice);
+
+  if (!Array.isArray(items)) {
+    throw new Error('Galeri 24 prices are not a list');
+  }
+
+  const byDate = new Map();
+
+  for (const item of items) {
+    if (item?.vendorName !== 'GALERI 24' || String(item.denomination) !== '1' || String(item.status) !== '1') {
+      continue;
+    }
+
+    const date = item.date;
+    const value = Number(item.sellingPrice);
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date) && value > 0) {
+      byDate.set(date, String(Math.round(value)));
+    }
+  }
+
+  const rows = [...byDate.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+
+  if (rows.length === 0) {
+    throw new Error('Galeri 24 has no 1-gram GALERI 24 price');
+  }
+
+  return rows;
+};
+
+const fetchGaleri24Rows = async () => parseGaleri24Rows(await galeri24.fetchText(GALERI24_URL));
+
 const fetchRows = (series, startDate, today) => {
   const todayUtc = toIsoDay(today);
 
@@ -263,6 +343,8 @@ const fetchRows = (series, startDate, today) => {
       return fetchYahooRows(series.symbol, startDate, today.getTime(), todayUtc);
     case 'nbp':
       return fetchGoldRupiahRows(startDate, todayUtc);
+    case 'galeri24':
+      return fetchGaleri24Rows();
     default:
       return fetchCoinbaseRows(series.product, startDate, todayUtc);
   }
@@ -311,7 +393,7 @@ const main = async () => {
     describeItem: (series) => `Asset ${series.id}`,
   });
 
-  console.log(`${requestCount + nbp.getRequestCount()} requests`);
+  console.log(`${requestCount + nbp.getRequestCount() + galeri24.getRequestCount()} requests`);
 
   if (failures.length > 0) {
     console.error(`${failures.length} assets failed:\n${failures.join('\n')}`);

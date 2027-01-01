@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { goldNotice, goldRupiahRows, parseCoinbaseCandleRows, parseYahooChartRows, startDateOf } from './assets.js';
+import { goldNotice, goldRupiahRows, parseCoinbaseCandleRows, parseGaleri24Rows, parseYahooChartRows, startDateOf } from './assets.js';
 
 test('Yahoo chart rows read daily closes, round float noise, and drop null, zero, and weekend bars', () => {
   const json = {
@@ -111,4 +111,27 @@ test('a run after a long stop starts at the last stored day', () => {
 
 test('the notice has the source, the change and the date', () => {
   assert.match(goldNotice('2026-12-28'), /Source: nbp\.pl.*We modified the data.*Data updated as at 28\.12\.2026\./s);
+});
+
+test('Galeri 24 rows resolve the Nuxt payload and keep only active 1-gram GALERI 24 selling prices', () => {
+  const data = [
+    { goldPrice: 1 },
+    [2, 8, 9],
+    { vendorName: 3, denomination: 4, date: 5, sellingPrice: 6, status: 7 },
+    'GALERI 24',
+    '1',
+    '2027-01-01',
+    '2302000',
+    '1',
+    { vendorName: 'ANTAM', denomination: '1', date: '2027-01-01', sellingPrice: '2449000', status: '1' },
+    { vendorName: 'GALERI 24', denomination: '0.5', date: '2027-01-01', sellingPrice: '1207000', status: '1' },
+  ];
+  const html = `<script type="application/json" id="__NUXT_DATA__">${JSON.stringify(data)}</script>`;
+
+  assert.deepEqual(parseGaleri24Rows(html), [['2027-01-01', '2302000']]);
+});
+
+test('Galeri 24 rejects a page without usable prices', () => {
+  assert.throws(() => parseGaleri24Rows('<html></html>'), /no price data/);
+  assert.throws(() => parseGaleri24Rows(`<script id="__NUXT_DATA__">[{"goldPrice":1},[]]</script>`), /no 1-gram/);
 });

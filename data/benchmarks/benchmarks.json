@@ -130,6 +130,19 @@
     "start_date": "2004-01-02"
   },
   {
+    "id": "gold-galeri24",
+    "name": { "id": "Emas Galeri 24 (harga jual 1 gram)", "en": "Galeri 24 gold (1-gram selling price)" },
+    "description": {
+      "id": "Harga jual 1 gram emas batangan bermerek GALERI 24 di galeri24.co.id, dalam rupiah. Harga toko sudah termasuk biaya pembuatan dan margin.",
+      "en": "Selling price of a 1-gram GALERI 24 branded gold bar at galeri24.co.id, in rupiah. Shop prices include fabrication and margin."
+    },
+    "kind": "commodity",
+    "source": "Galeri 24",
+    "publisher": "Galeri 24",
+    "currency": "IDR",
+    "start_date": "2027-01-01"
+  },
+  {
     "id": "gold-usd",
     "name": { "id": "Emas (COMEX, USD/troy ons)", "en": "Gold (COMEX, USD/troy oz)" },
     "description": {
