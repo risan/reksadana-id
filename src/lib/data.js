@@ -587,6 +587,39 @@ const PHEI_HPW_10Y_SERIES = {
   currency: 'IDR',
 };
 
+// The daily quotes of the benchmark government bonds from DJPPR, the debt management office of the Ministry of Finance.
+const DJPPR_BONDS = {
+  SUN: {
+    file: 'djppr-sun.csv',
+    tenors: [5, 10, 15, 20],
+    nameEn: 'government bond',
+    descriptionId: 'Surat Berharga Negara (SUN)',
+    descriptionEn: 'Indonesian government bonds (SUN)',
+  },
+  SBSN: {
+    file: 'djppr-sbsn.csv',
+    tenors: [2, 4, 13, 25],
+    nameEn: 'sharia government bond',
+    descriptionId: 'Surat Berharga Syariah Negara (SBSN)',
+    descriptionEn: 'Indonesian sharia government bonds (SBSN)',
+  },
+};
+
+const DJPPR_SERIES = Object.entries(DJPPR_BONDS).flatMap(([code, bond]) => bond.tenors.map((tenor) => ({
+  id: `djppr-${code.toLowerCase()}-${tenor}y`,
+  file: bond.file,
+  tenor,
+  name: { id: `${code} Benchmark ${tenor} tahun (DJPPR)`, en: `${tenor}-year ${bond.nameEn} benchmark (DJPPR)` },
+  description: {
+    id: `Imbal hasil harian ${bond.descriptionId} seri benchmark tenor ${tenor} tahun, dalam persen per tahun.`,
+    en: `Daily yield of the ${tenor}-year benchmark series of ${bond.descriptionEn}, in percent per year.`,
+  },
+  kind: 'rate',
+  source: 'DJPPR',
+  publisher: 'Kementerian Keuangan',
+  currency: 'IDR',
+})));
+
 const FX_SERIES = [
   {
     id: 'usd-idr',
@@ -657,6 +690,13 @@ export function loadBenchmarks() {
     const phei10yPoints = readCsvObjects(MACRO_DIR, 'phei-hpw.csv')
       .filter((row) => row.tenor_year === '10')
       .map((row) => ({ date: row.date, value: Number(row.today_yield) }));
+    const djpprSeries = DJPPR_SERIES.map(({ file, tenor, ...metadata }) => {
+      const points = readCsvObjects(MACRO_DIR, file)
+        .filter((row) => Number(row.tenor_year) === tenor)
+        .map((row) => ({ date: row.date, value: Number(row.yield) }));
+
+      return { ...metadata, start_date: points[0].date, points };
+    });
     const fxSeries = FX_SERIES.map(({ column, ...metadata }) => {
       const points = toPoints(readCsvObjects(MACRO_DIR, `${metadata.id}.csv`), column);
 
@@ -681,6 +721,7 @@ export function loadBenchmarks() {
       { ...BI_RATE_SERIES, start_date: biRatePoints[0].date, points: biRatePoints },
       { ...LPS_RATE_SERIES, start_date: lpsRatePoints[0].date, points: lpsRatePoints },
       { ...PHEI_HPW_10Y_SERIES, start_date: phei10yPoints[0].date, points: phei10yPoints },
+      ...djpprSeries,
       ...fxSeries,
     ];
     // Up to the newest day of all the others, so that a comparison with one of them does not end earlier.

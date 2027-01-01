@@ -19,6 +19,7 @@
     "scrape:benchmarks": "node scrapers/benchmarks.js",
     "scrape:assets": "node scrapers/assets.js",
     "scrape:macro": "node scrapers/macro.js",
+    "scrape:djppr": "node scrapers/djppr.js",
     "scrape:ojk": "node scrapers/ojk.js",
     "sync:bareksa-nav": "node scripts/bareksa-nav-sync.js",
     "link": "node scripts/link-funds.js",

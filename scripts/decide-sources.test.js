@@ -46,12 +46,16 @@ test('the NAV of all Bareksa funds runs on Saturday only, and either NAV run can
 });
 
 // 2026-10-18 is the Sunday after 2026-10-17.
-test('the prospectuses are read on Sunday evening only, and can be requested alone', () => {
-  assert.deepEqual(decide('', '2026-10-18T22:17:00Z'), ['bibit', 'bareksa_nav', 'bareksa_profiles', 'prospectus', 'benchmarks', 'assets', 'macro']);
+test('the prospectuses and the DJPPR quotes are read on Sunday evening only, and can be requested alone', () => {
+  assert.deepEqual(decide('', '2026-10-18T22:17:00Z'), ['bibit', 'bareksa_nav', 'bareksa_profiles', 'prospectus', 'djppr', 'benchmarks', 'assets', 'macro']);
   assert.equal(decide('', '2026-10-17T22:17:00Z').includes('prospectus'), false);
   assert.equal(decide('', '2026-10-14T22:17:00Z').includes('prospectus'), false);
   assert.deepEqual(decide('prospectus', '2026-10-14T22:17:00Z'), ['prospectus']);
+  assert.equal(decide('', '2026-10-17T22:17:00Z').includes('djppr'), false);
+  assert.equal(decide('', '2026-10-14T22:17:00Z').includes('djppr'), false);
+  assert.deepEqual(decide('djppr', '2026-10-14T22:17:00Z'), ['djppr']);
   assert.equal(decide('all', '2026-10-14T22:17:00Z').includes('prospectus'), true);
+  assert.equal(decide('all', '2026-10-14T22:17:00Z').includes('djppr'), true);
 });
 
 test('assets can be requested alone and are part of all', () => {
