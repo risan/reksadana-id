@@ -1,12 +1,12 @@
 import { HttpError } from '../lib.js';
-import { USER_AGENT, fetchWithPause } from '../prospectus.js';
+import { fetchWithPause } from '../prospectus.js';
 
 export const manager = 'Indo Premier Investment Management, PT';
 
 const API = 'https://ipim.indopremier.com/xdata';
 const SITE = 'https://indopremierinvestment.com/';
 
-const postJson = (url, body) => fetchWithPause(url, { method: 'POST', headers: { 'User-Agent': USER_AGENT, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+const postJson = (url, body) => fetchWithPause(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 
 // A fund is in the lists of its kind and in the list of all funds; the ticker tells them apart.
 export const parseFunds = (response) => [...new Map(Object.values(response.data).flat().map((fund) => [fund.ticker, fund])).values()];

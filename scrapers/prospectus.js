@@ -6,7 +6,6 @@ const BASE_URL = 'https://www.bareksa.com';
 const DATA_DIR = path.join(import.meta.dirname, '..', 'data', 'bareksa');
 const FUNDS_FILE = path.join(DATA_DIR, 'funds.csv');
 const PROSPECTUS_FILE = path.join(DATA_DIR, 'prospectus.csv');
-export const USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 const CONCURRENCY = 3;
 const REQUEST_DELAY_MS = 250;
 const REQUEST_TIMEOUT_MS = 120 * 1000;
@@ -575,7 +574,7 @@ export const evaluateFund = (pdf, fund, lastYear) => {
 
 export const fetchWithPause = async (url, options) => {
   try {
-    return await fetch(url, { headers: { 'User-Agent': USER_AGENT, Accept: '*/*' }, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS), ...options });
+    return await fetch(url, { headers: { Accept: '*/*' }, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS), ...options });
   } finally {
     await sleep(REQUEST_DELAY_MS);
   }

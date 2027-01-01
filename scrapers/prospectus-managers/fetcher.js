@@ -1,7 +1,6 @@
 import { createTextFetcher } from '../lib.js';
-import { USER_AGENT } from '../prospectus.js';
 
-const { fetchText } = createTextFetcher({ headers: { 'User-Agent': USER_AGENT, Accept: '*/*' }, timeoutMs: 60 * 1000, delayMs: 400 });
+const { fetchText } = createTextFetcher({ headers: { Accept: '*/*' }, timeoutMs: 60 * 1000, delayMs: 400 });
 
 export { fetchText };
 

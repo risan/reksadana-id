@@ -25,7 +25,6 @@ const fetchText = (url, options = {}) => withRetries(async () => {
       ...options,
       headers: {
         Accept: 'text/html,*/*',
-        'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) reksadana-id-scraper',
         ...options.headers,
       },
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
@@ -35,7 +34,15 @@ const fetchText = (url, options = {}) => withRetries(async () => {
       throw new HttpError(url, response.status, response.statusText);
     }
 
-    return await response.text();
+    const text = await response.text();
+
+    // The site's firewall answers a browser-impersonating client with a rejection page and status 200. OJK
+    // is fetched from a home connection; treat this like the silence that GitHub's runners get.
+    if (text.includes('<title>Request Rejected</title>')) {
+      throw Object.assign(new Error(`${url} was rejected by the site's firewall`), { rejected: true });
+    }
+
+    return text;
   } finally {
     await sleep(REQUEST_PAUSE_MS);
   }
@@ -67,8 +74,8 @@ export const parseCallbackRows = (callback) => [...callback.matchAll(/<tr id="[^
   return [...cells.slice(0, 5), toNumberText(cells[5]), toNumberText(cells[6])];
 });
 
-// fetch() throws a TypeError("fetch failed") when no HTTP answer came back at all; the cause holds the reason.
-const isNetworkError = (error) => error instanceof TypeError && error.message === 'fetch failed';
+// Native fetch throws a TypeError("fetch failed") when no HTTP answer came back at all; the cause holds the reason.
+const isNetworkError = (error) => error.rejected === true || (error instanceof TypeError && error.message === 'fetch failed');
 
 const describe = (error) => (error.cause?.code ? `${error.message} (${error.cause.code})` : error.message);
 

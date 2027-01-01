@@ -1,3 +1,4 @@
+import './browser.js';
 import fs from 'node:fs/promises';
 import FUND_ALIASES from './fund-aliases.json' with { type: 'json' };
 

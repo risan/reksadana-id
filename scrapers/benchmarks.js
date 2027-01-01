@@ -41,7 +41,6 @@ const fetchJson = (url) => withRetries(async () => {
     const response = await fetch(url, {
       headers: {
         Accept: 'application/json, text/javascript, */*',
-        'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) reksadana-id-scraper',
         'X-Requested-With': 'XMLHttpRequest',
       },
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),

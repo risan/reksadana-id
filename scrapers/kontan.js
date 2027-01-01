@@ -23,7 +23,6 @@ const PROBE_ID = 8;
 const { fetchText, getRequestCount } = createTextFetcher({
   headers: {
     Accept: 'text/html',
-    'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) reksadana-id-scraper',
   },
   timeoutMs: REQUEST_TIMEOUT_MS,
   delayMs: REQUEST_DELAY_MS,
