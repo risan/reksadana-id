@@ -1,6 +1,6 @@
 #!/bin/sh
-# Fetch the sources GitHub cannot reach (Kontan, OJK, Bank Indonesia) with the small Rust binary and push the raw data.
-# The GitHub runner does the link; this box never runs the 694 MB Node linker.
+# Fetch the sources GitHub cannot reach (Kontan, OJK fund statistics and SBDK, PHEI, Bank Indonesia) with the small Rust
+# binary and push the raw data. The GitHub runner does the link; this box never runs the 694 MB Node linker.
 # Usage: home-fetch.sh [--kontan] [--ojk] [--bi] [--sbdk] [--phei]   (without one of them: all)
 set -u
 

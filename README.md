@@ -95,7 +95,7 @@ npm run link                       # Rebuild data/funds.csv and data/fund-ids.cs
 ```
 
 **Manual tasks:**
-- **Kontan, OJK & Bank Indonesia** block GitHub runners. A small container at home runs `scripts/home-fetch.sh` (uses [`home-fetcher/`](home-fetcher/README.md)) and pushes their data: Bank Indonesia on every working day, all three once a month. The daily run on GitHub fails when the stored exchange rates are more than 14 days old, so it shows when the container stops.
+- **Kontan, OJK (fund statistics and SBDK), PHEI & Bank Indonesia** block GitHub runners. A small container at home runs `scripts/home-fetch.sh` (using the `home-fetcher` binary from the `datatins-scraper` repository) and pushes their data: Bank Indonesia on every working day, all of them once a month. The daily run on GitHub fails when the stored exchange rates are more than 14 days old, so it shows when the container stops.
 - **Manulife's prospectuses** are blocked for GitHub runners too. `scripts/home-refresh.sh` refreshes them with Kontan and OJK, or run `npm run scrape:prospectus:managers -- --manager=manulife` from a home connection.
 - **Full Bareksa NAV history** (beyond 1 year) requires a logged-in browser tab via `npm run sync:bareksa-nav`.
 

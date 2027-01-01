@@ -1,11 +1,8 @@
 // A browser-like HTTP client: TLS, HTTP/2 and the standard headers come from a real Chrome profile, and
 // cookies stay in memory for the whole run. Replacing `fetch` keeps every scraper and test on the same API.
 const withoutUserAgent = (headers) => {
-  const entries = headers instanceof Headers
-    ? [...headers]
-    : Array.isArray(headers)
-      ? headers
-      : Object.entries(headers);
+  const entries =
+    headers instanceof Headers ? [...headers] : Array.isArray(headers) ? headers : Object.entries(headers);
 
   return Object.fromEntries(entries.filter(([name]) => name.toLowerCase() !== 'user-agent'));
 };
@@ -34,14 +31,21 @@ class CookieJar {
     const path = attribute('path') ?? '/';
     const maxAge = attribute('max-age');
     const expires = attribute('expires');
-    const expired = maxAge !== undefined
-      ? Number(maxAge) <= 0
-      : expires !== undefined && Date.parse(expires) <= Date.now();
+    const expired =
+      maxAge !== undefined ? Number(maxAge) <= 0 : expires !== undefined && Date.parse(expires) <= Date.now();
 
-    this.cookies = this.cookies.filter((entry) => !(entry.domain === domain && entry.path === path && entry.name === name));
+    this.cookies = this.cookies.filter(
+      (entry) => !(entry.domain === domain && entry.path === path && entry.name === name),
+    );
 
     if (!expired) {
-      this.cookies.push({ name, value, domain, path, secure: attributes.some((part) => part.trim().toLowerCase() === 'secure') });
+      this.cookies.push({
+        name,
+        value,
+        domain,
+        path,
+        secure: attributes.some((part) => part.trim().toLowerCase() === 'secure'),
+      });
     }
   }
 
@@ -49,9 +53,12 @@ class CookieJar {
     const { hostname, pathname, protocol } = new URL(url);
 
     return this.cookies
-      .filter((entry) => (hostname === entry.domain || hostname.endsWith(`.${entry.domain}`)) &&
-        pathname.startsWith(entry.path) &&
-        (!entry.secure || protocol === 'https:'))
+      .filter(
+        (entry) =>
+          (hostname === entry.domain || hostname.endsWith(`.${entry.domain}`)) &&
+          pathname.startsWith(entry.path) &&
+          (!entry.secure || protocol === 'https:'),
+      )
       .map((entry) => `${entry.name}=${entry.value}`)
       .join('; ');
   }
@@ -61,7 +68,8 @@ let client;
 
 // A test can replace fetch before a scraper starts (with a data: preload). Only replace Node's own fetch,
 // and do not load the native addon when the scraper runs in a folder where it is not installed.
-const isNodeFetch = (fn) => typeof fn === 'function' && Function.prototype.toString.call(fn).includes('internal/deps/undici');
+const isNodeFetch = (fn) =>
+  typeof fn === 'function' && Function.prototype.toString.call(fn).includes('internal/deps/undici');
 
 if (isNodeFetch(globalThis.fetch)) {
   // The CommonJS entry point carries every error class; some are not visible as named exports.
@@ -78,7 +86,8 @@ if (isNodeFetch(globalThis.fetch)) {
     'Sec-Ch-Ua': '"Chromium";v="154", "Google Chrome";v="154", "Not A(Brand";v="99"',
     'Sec-Ch-Ua-Mobile': '?0',
     'Sec-Ch-Ua-Platform': '"macOS"',
-    'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36',
+    'User-Agent':
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36',
   };
 
   const getClient = () => {
