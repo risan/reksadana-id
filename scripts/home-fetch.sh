@@ -1,17 +1,17 @@
 #!/bin/sh
 # Fetch the sources GitHub cannot reach (Kontan, OJK, Bank Indonesia) with the small Rust binary and push the raw data.
 # The GitHub runner does the link; this box never runs the 694 MB Node linker.
-# Usage: home-fetch.sh [--kontan] [--ojk] [--bi] [--sbdk]   (without one of them: all)
+# Usage: home-fetch.sh [--kontan] [--ojk] [--bi] [--sbdk] [--phei]   (without one of them: all)
 set -u
 
 cd "$(dirname "$0")/.." || exit 1
 PATH="$PATH:/usr/local/bin"
 
-[ "$#" -gt 0 ] || set -- --kontan --ojk --bi --sbdk
+[ "$#" -gt 0 ] || set -- --kontan --ojk --bi --sbdk --phei
 
 for source in "$@"; do
   case "$source" in
-    --kontan | --ojk | --bi | --sbdk) ;;
+    --kontan | --ojk | --bi | --sbdk | --phei) ;;
     *)
       echo "home-fetch: unknown source $source" >&2
       exit 2

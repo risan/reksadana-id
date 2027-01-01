@@ -574,6 +574,19 @@ const LPS_RATE_SERIES = {
   currency: 'IDR',
 };
 
+const PHEI_HPW_10Y_SERIES = {
+  id: 'phei-hpw-10y',
+  name: { id: 'SBN Benchmark 10 tahun (PHEI)', en: '10-year government bond benchmark (PHEI)' },
+  description: {
+    id: 'Imbal hasil harian Surat Berharga Negara tenor 10 tahun dari PHEI, dalam persen per tahun.',
+    en: 'Daily yield of the 10-year Indonesian government bond benchmark from PHEI, in percent per year.',
+  },
+  kind: 'rate',
+  source: 'PHEI',
+  publisher: 'PHEI',
+  currency: 'IDR',
+};
+
 const FX_SERIES = [
   {
     id: 'usd-idr',
@@ -641,6 +654,9 @@ export function loadBenchmarks() {
     const indexMetadata = JSON.parse(readText(BENCHMARKS_DIR, 'benchmarks.json'));
     const biRatePoints = toPoints(readCsvObjects(MACRO_DIR, 'bi-rate.csv'), 'rate');
     const lpsRatePoints = toPoints(readCsvObjects(MACRO_DIR, 'lps-rate.csv'), 'rate_umum');
+    const phei10yPoints = readCsvObjects(MACRO_DIR, 'phei-hpw.csv')
+      .filter((row) => row.tenor_year === '10')
+      .map((row) => ({ date: row.date, value: Number(row.today_yield) }));
     const fxSeries = FX_SERIES.map(({ column, ...metadata }) => {
       const points = toPoints(readCsvObjects(MACRO_DIR, `${metadata.id}.csv`), column);
 
@@ -664,6 +680,7 @@ export function loadBenchmarks() {
       })),
       { ...BI_RATE_SERIES, start_date: biRatePoints[0].date, points: biRatePoints },
       { ...LPS_RATE_SERIES, start_date: lpsRatePoints[0].date, points: lpsRatePoints },
+      { ...PHEI_HPW_10Y_SERIES, start_date: phei10yPoints[0].date, points: phei10yPoints },
       ...fxSeries,
     ];
     // Up to the newest day of all the others, so that a comparison with one of them does not end earlier.
