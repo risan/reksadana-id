@@ -7,6 +7,7 @@ const JISDOR_URL = 'https://www.bi.go.id/biwebservice/wskursbi.asmx/getSubKursJi
 const KURS_LOKAL_URL = 'https://www.bi.go.id/biwebservice/wskursbi.asmx/getSubKursLokal3';
 const BI_RATE_URL = 'https://www.bi.go.id/id/statistik/indikator/bi-rate.aspx';
 const INFLATION_URL = 'https://www.bi.go.id/id/statistik/indikator/data-inflasi.aspx';
+const LPS_URL = 'https://apps.lps.go.id/LPSRate/ListPeriode';
 const JISDOR_FIRST_DATE = '2013-01-01';
 const KURS_LOKAL_FIRST_DATE = '2001-01-01';
 const JISDOR_RECENT_DAYS = 30;
@@ -30,6 +31,7 @@ export const FX_CURRENCIES = ['SGD', 'GBP', 'EUR', 'CHF', 'MYR'];
 const USD_IDR = { file: 'usd-idr.csv', header: ['date', 'idr_per_usd'] };
 const BI_RATE = { file: 'bi-rate.csv', header: ['date', 'rate'] };
 const INFLATION = { file: 'inflation.csv', header: ['month', 'yoy_percent'] };
+const LPS_RATE = { file: 'lps-rate.csv', header: ['date', 'rate_umum', 'rate_bpr', 'rate_valas'] };
 
 const fxSeriesConfig = (currency) => {
   const code = currency.toLowerCase();
@@ -231,6 +233,51 @@ const fetchPagedRows = async (url, parseRows, allPages) => {
   throw new Error(`${url} has more than ${MAX_PAGES} pages`);
 };
 
+
+// LPS lists overlapping guarantee periods. On a day covered by more than one, the period that started last wins.
+// The table is turned into rate-change rows, the shape the benchmark loader reads.
+export const parseLpsRows = (periods) => {
+  if (!Array.isArray(periods) || periods.length === 0) {
+    throw new Error('LPS answered without periods');
+  }
+
+  const parsed = periods.map((period) => {
+    const start = period?.startDate?.slice(0, 10);
+    const end = period?.endDate?.slice(0, 10);
+    const rates = [period?.rateUmum, period?.rateBpr, period?.rateValas].map(Number);
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(start) || !/^\d{4}-\d{2}-\d{2}$/.test(end) || start > end || rates.some((rate) => !Number.isFinite(rate))) {
+      throw new Error('LPS has a period that is not as expected');
+    }
+
+    return { start, end, rates };
+  });
+  const first = parsed.map((period) => period.start).sort()[0];
+  const last = parsed.map((period) => period.end).sort().at(-1);
+  const rows = [];
+  let previous = '';
+
+  for (let time = Date.parse(first); time <= Date.parse(last); time += DAY_IN_MS) {
+    const date = new Date(time).toISOString().slice(0, 10);
+    const winner = parsed.filter((period) => period.start <= date && date <= period.end).sort((a, b) => a.start.localeCompare(b.start)).at(-1);
+
+    if (!winner) {
+      throw new Error(`LPS has no rate for ${date}`);
+    }
+
+    const values = winner.rates.map(String);
+
+    if (values.join(',') !== previous) {
+      rows.push([date, ...values]);
+      previous = values.join(',');
+    }
+  }
+
+  return rows;
+};
+
+const fetchLpsRows = async () => parseLpsRows(JSON.parse(await fetchText(LPS_URL, { headers: { Accept: 'application/json' } })));
+
 const updateFile = async ({ file, header }, fetchRows) => {
   const filePath = path.join(DATA_DIR, file);
   const storedRows = await readCsvRows(filePath);
@@ -326,6 +373,7 @@ const main = async () => {
   failures.push(
     await runTask('BI-Rate', () => updateFile(BI_RATE, (newest) => fetchPagedRows(BI_RATE_URL, parseBiRateRows, newest === undefined))),
     await runTask('Inflation', () => updateFile(INFLATION, (newest) => fetchPagedRows(INFLATION_URL, parseInflationRows, newest === undefined))),
+    await runTask('LPS', () => updateFile(LPS_RATE, () => fetchLpsRows())),
   );
 
   const failedTasks = failures.filter(Boolean);
