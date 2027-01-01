@@ -2,8 +2,9 @@
 import '../../../styles/grid.css';
 import ComparePicker from '../../../components/ComparePicker.vue';
 import Base from '../../../layouts/Base.astro';
-import { loadFundSummaries, loadInflation } from '../../../lib/data.js';
-import { formatCount } from '../../../lib/format.js';
+import { loadBenchmarks, loadFundSummaries, loadInflation } from '../../../lib/data.js';
+import { formatCount, formatDate, formatNumber } from '../../../lib/format.js';
+import { bondYieldGroups } from '../../../lib/benchmarks.js';
 import { CHART_RANGES } from '../../../lib/compare.js';
 import { localePaths } from '../../../lib/i18n.js';
 import { icon } from '../../../lib/icons.js';
@@ -14,6 +15,8 @@ export const getStaticPaths = () => localePaths();
 const locale = Astro.currentLocale ?? 'id';
 const dividendFundCount = loadFundSummaries().funds.filter((fund) => fund.total).length;
 const RANGE_LABELS = { '1m': m.period_1m(), '6m': m.period_6m(), ytd: m.period_ytd(), '1y': m.period_1y(), '3y': m.period_3y(), '5y': m.period_5y(), all: m.period_all() };
+const bondGroups = bondYieldGroups(loadBenchmarks());
+const bondYieldDate = bondGroups.flatMap((group) => group.tenors.map(({ date }) => date)).sort().at(-1);
 ---
 
 <Base title={m.compare_title()} description={m.compare_description()} section="compare">
@@ -82,6 +85,35 @@ const RANGE_LABELS = { '1m': m.period_1m(), '6m': m.period_6m(), ytd: m.period_y
     <p class="muted small table-note" id="deposit-note" hidden></p>
     <p class="muted small table-note" id="gold-note" hidden></p>
   </section>
+
+  {
+    bondGroups.length > 0 && (
+      <section class="section" id="bond-yields">
+        <h2 class="section-title">
+          {m.compare_bond_title()}
+          <span class="aside">{m.compare_tip_date({ date: formatDate(bondYieldDate, locale) })}</span>
+        </h2>
+        <div class="card bond-yield-card">
+          <div class="yield-groups">
+            {bondGroups.map((group) => (
+              <div class="yield-group">
+                <h3 class="card-title">{group.code === 'sun' ? m.compare_bond_sun() : m.compare_bond_sbsn()}</h3>
+                <dl class="yield-list">
+                  {group.tenors.map((item) => (
+                    <div class="yield-item">
+                      <dt>{m.compare_bond_tenor({ tenor: item.tenor })}</dt>
+                      <dd>{formatNumber(item.value, locale, 2, 2)}%</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+          </div>
+          <p class="muted small yield-note">{m.compare_bond_note()}</p>
+        </div>
+      </section>
+    )
+  }
   <script is:inline type="application/json" id="inflation-months" set:html={JSON.stringify(loadInflation())} />
 </Base>
 
@@ -348,6 +380,45 @@ const RANGE_LABELS = { '1m': m.period_1m(), '6m': m.period_6m(), ytd: m.period_y
   .compare-table .tag {
     font-size: var(--fs-xs);
     line-height: 20px;
+  }
+
+  .yield-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--s-5);
+  }
+
+  .yield-group .card-title {
+    margin-bottom: var(--s-3);
+  }
+
+  .yield-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+    gap: var(--s-2);
+    margin: 0;
+  }
+
+  .yield-item {
+    padding: var(--s-2) var(--s-3);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-1);
+    background: var(--panel);
+  }
+
+  .yield-item dt {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+  }
+
+  .yield-item dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--fw-strong);
+  }
+
+  .yield-note {
+    margin-top: var(--s-3);
   }
 
   @media (max-width: 719px) {

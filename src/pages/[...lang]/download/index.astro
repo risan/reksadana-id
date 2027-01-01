@@ -118,6 +118,42 @@ const SOURCES = [
     ],
   },
   {
+    name: 'LPS',
+    url: 'https://www.lps.go.id/',
+    site: 'lps.go.id',
+    rhythm: m.download_rhythm_when_changed(),
+    files: [['data/macro/lps-rate.csv', m.download_macro_lps()]],
+  },
+  {
+    name: 'PHEI',
+    url: 'https://www.phei.co.id/',
+    site: 'phei.co.id',
+    rhythm: m.download_rhythm_daily(),
+    files: [
+      ['data/macro/phei-hpw.csv', m.download_macro_phei_hpw()],
+      ['data/macro/phei-csm.csv', m.download_macro_phei_csm()],
+      ['data/macro/phei-indeks.csv', m.download_macro_phei_indeks()],
+      ['data/macro/phei-sbn.csv', m.download_macro_phei_sbn()],
+    ],
+  },
+  {
+    name: 'DJPPR',
+    url: 'https://djppr.kemenkeu.go.id/',
+    site: 'djppr.kemenkeu.go.id',
+    rhythm: m.download_rhythm_weekly(),
+    files: [
+      ['data/macro/djppr-sun.csv', m.download_macro_djppr_sun()],
+      ['data/macro/djppr-sbsn.csv', m.download_macro_djppr_sbsn()],
+    ],
+  },
+  {
+    name: 'OJK SBDK',
+    url: 'https://www.ojk.go.id/',
+    site: 'ojk.go.id',
+    rhythm: m.download_rhythm_ojk(),
+    files: [['data/macro/ojk-sbdk.csv', m.download_macro_sbdk()]],
+  },
+  {
     name: 'OJK',
     url: 'https://reksadana.ojk.go.id/',
     site: 'reksadana.ojk.go.id',

@@ -16,7 +16,7 @@ export function suggestBenchmarkIds({ type, currency, sharia }) {
       return ['bareksa-money-market', 'bi-rate'];
     case 'Obligasi':
     case 'Terproteksi':
-      return ['bareksa-fixed-income'];
+      return ['bareksa-fixed-income', 'djppr-sun-10y'];
     case 'Saham':
       return sharia ? ['ihsg', 'jii', 'bareksa-equity'] : ['ihsg', 'bareksa-equity'];
     case 'Campuran':
@@ -28,7 +28,7 @@ export function suggestBenchmarkIds({ type, currency, sharia }) {
 
 // A series as of a date: the figures a fund page compares with the fund's own. An index gets its returns over
 // the periods computeReturns knows, ending on the last day on or before `endDate`, so they line up with the
-// fund's. A rate (the BI-Rate) has no return, only the value in force on that day.
+// fund's. A rate (the BI-Rate or a bond benchmark yield) has no return, only the value in force on that day.
 export function benchmarkAt(series, endDate, startDate = '') {
   const endIndex = indexAtOrBefore(series.points, endDate);
 
@@ -46,6 +46,35 @@ export function benchmarkAt(series, endDate, startDate = '') {
   const firstIndex = Math.max(0, indexAtOrBefore(series.points, startDate));
 
   return { ...entry, returns: computeReturns({ points: series.points.slice(firstIndex), primary: 'benchmark' }, endDate) };
+}
+
+// The latest DJPPR benchmark yields, grouped by bond type in the order shown on the compare page.
+const BOND_CODES = ['sun', 'sbsn'];
+
+export function bondYieldGroups(series) {
+  const groups = [];
+
+  for (const code of BOND_CODES) {
+    const tenors = [];
+
+    for (const item of series) {
+      const match = item.id.match(new RegExp(`^djppr-${code}-(\\d+)y$`));
+
+      if (item.kind !== 'rate' || match === null || item.points.length === 0) {
+        continue;
+      }
+
+      const latest = item.points.at(-1);
+
+      tenors.push({ tenor: Number(match[1]), value: latest.value, date: latest.date });
+    }
+
+    if (tenors.length > 0) {
+      groups.push({ code, tenors: tenors.sort((a, b) => a.tenor - b.tenor) });
+    }
+  }
+
+  return groups;
 }
 
 // A series that stops more than this many days before a date has nothing to say about that date.

@@ -33,7 +33,7 @@ import { anchor, localizeHref } from './i18n.js';
 import { readIncludeDividends, showIncludeDividends, writeIncludeDividends } from './dividend-setting.js';
 import { computeReturns, dividendEvents, indexAtOrBefore, pickNavHistory, withDividendsReinvested } from './series.js';
 
-const QUICK_BENCHMARK_IDS = ['ihsg', 'idx30', 'gold-idr', 'deposito', 'btc-usd', 'eth-usd', 'usd-idr', 'sgd-idr', 'myr-idr'];
+const QUICK_BENCHMARK_IDS = ['ihsg', 'idx30', 'gold-idr', 'gold-pegadaian-buyback', 'deposito', 'btc-usd', 'eth-usd', 'usd-idr', 'sgd-idr', 'myr-idr'];
 const TABLE_PERIODS = ['1m', 'ytd', '1y', '3y', '5y'];
 const CAGR_PERIODS = ['3y', '5y'];
 const INFLATION_PERIODS = ['1y', '3y', '5y'];

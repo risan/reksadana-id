@@ -609,7 +609,7 @@ const DJPPR_SERIES = Object.entries(DJPPR_BONDS).flatMap(([code, bond]) => bond.
   id: `djppr-${code.toLowerCase()}-${tenor}y`,
   file: bond.file,
   tenor,
-  name: { id: `${code} Benchmark ${tenor} tahun (DJPPR)`, en: `${tenor}-year ${bond.nameEn} benchmark (DJPPR)` },
+  name: { id: `${code} Benchmark ${tenor} tahun`, en: `${tenor}-year ${bond.nameEn} benchmark` },
   description: {
     id: `Imbal hasil harian ${bond.descriptionId} seri benchmark tenor ${tenor} tahun, dalam persen per tahun.`,
     en: `Daily yield of the ${tenor}-year benchmark series of ${bond.descriptionEn}, in percent per year.`,
