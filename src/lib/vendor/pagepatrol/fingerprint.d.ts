@@ -8,6 +8,7 @@ export declare function cleanFileName(location: string): string;
 export declare function parseStack(stack: string): Frame[];
 export declare function normalizeMessage(message: string): string;
 export declare function messageShape(message: string): string;
+export declare function afterMessage(stack: string, message: string): string;
 export type FingerprintInput = {
     level: string;
     type: string;
